@@ -1,0 +1,7 @@
+<<[ブックマークレット] ウェブページのタイトルをコピー>>
+
+8<
+javascript:void(prompt('',document.title))
+>8
+
+ダイアログが出たら Ctrl-C

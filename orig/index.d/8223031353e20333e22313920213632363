@@ -1,0 +1,54 @@
+!!! [ThinkPad] Sylpheed でホイールが効かない
+
+Thunderbird は長年お世話になってきたけど、
+IMAP4 を使い始めてからバックグラウンド処理をやりすぎるところが目立って、
+ちょっとうっとうしくなってきた。
+
+で、Sylpheed を最近使い始めているんだけど、動作が堅くてよい。
+また、Thunderbird で使っているプラグイン：
+
+* External Editor 
+* Remove Duplicate Messages
+
+の二つの機能が最初から内蔵されている点もよろしい。
+
+ただ、何か使いにくい…なぜかと思ったら、ホイールが効かない。
+でも、これは何か対策があるはずとぐぐったところ、
+
+* http://bourbon-software.seesaa.net/article/128754365.html{ソフトウェアの活用術: ThinkPadのトラックポイントでSylpheedをスクロールする方法}
+
+に記されていた。要約すると、こんな感じでよいようだ。
+
+---
+
+8<
+cd %windir%\System32
+please.vbs notepad `dir /s /b tp4table.dat`
+>8
+
+
+https://gist.github.com/zetamatta/b74b7952aaf9dc1702be{please.vbs} は管理者モードでコマンドを起動する VBScript。メモ帳で、最初のセクションなしのところに以下の行を追加
+
+8<
+; Sylpheed
+*,*,sylpheed.exe,*,*,*,VkKeys,0,9
+>8
+
+C:\Program Files 以下でも行う
+
+8<
+cd "c:\Program Files
+please.vbs notepad `dir /s /b tp4table.dat`
+>8
+
+この後、リブートすれば反映される。
+
+これでSylpheed でも ThinkPad のトラックポイントによるホイールエミュレーションが効くようになる。
+ただ、表示範囲だけでなく、選択行も合わせて移動するため、
+ちょっとチラツキが見えてしまう。
+まぁ、これは仕方がない。
+
+---
+
+しかし、Firefox はもう使ってないし、これで Thunderbird もやめたら、
+もう Mozilla とは全く縁が切れてしまうなぁ。

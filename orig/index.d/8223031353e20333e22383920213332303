@@ -1,0 +1,15 @@
+<<「RT:ページタイトル 『選択テキスト』URL」という形式で引用できるブックマークレット>>
+
+8<
+javascript:(function(){var v=window.getSelection();window.open('http://twitter.com/share?url=' + encodeURIComponent(window.location.href) + '&text='+encodeURIComponent('RT:'+document.title+(v==''?'':'\n『'+v+'』')),'RT')}())
+>8
+
+別ウインドウで開くけど、きょうび、タブブラウザだから問題ないじゃろ？
+
+!! 2015.04.07
+
+最終的には、こんな形に落ち着いた。文言変えただけで、ロジックは変わってない。
+
+8<
+javascript:(function(){var v=window.getSelection();window.open('http://twitter.com/share?url=' + encodeURIComponent(window.location.href) + '&text='+encodeURIComponent((v==''?'':'『'+v+'』\n')+'RT '+document.title),'RT')}())
+>8
