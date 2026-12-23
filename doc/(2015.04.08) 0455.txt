@@ -1,0 +1,19 @@
+<<*.rc ファイルのような UTF16 テキストファイルを git diff で正しく差異表示>>
+
+!! ``.gitattributes`` 新規作成：
+
+8<
+*.rc diff=rc
+>8
+
+!! ``.git/config`` 追記：
+
+8<
+[diff "rc"]
+     textconv = nkf32
+>8
+
+!! 参考
+
+* http://qiita.com/takedakn/items/660d17fe10ede8441ee6{Gitで管理しているExcelファイルの差分を見る - Qiita}
+* http://git-scm.com/book/ja/v1/Git-%E3%81%AE%E3%82%AB%E3%82%B9%E3%82%BF%E3%83%9E%E3%82%A4%E3%82%BA-Git-%E3%81%AE%E5%B1%9E%E6%80%A7{Git - Git の属性}

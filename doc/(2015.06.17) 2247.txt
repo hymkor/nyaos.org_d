@@ -1,0 +1,47 @@
+!!! Google Chrome のテキストエリアを任意のエディターで編集する Powered by #golangjp
+
+どういう経緯か忘れたのですが：
+
+* http://sfujiwara.hatenablog.com/entry/20100129/1264743217{
+  Google Chrome のテキストエリアを外部エディタで編集する Edit with Emacs}
+
+という記事を見つけました。概略的には
+
+* Google Chrome は Firefox とは違い、外部プロセスを起動することは禁止されている
+* そこで Chrome Extension の Edit with Emacs は、Emacs のサービスを 127.0.0.1:9292 に立ち上げて、XMLHttpRequest を使って、テキストエリアの内容を Emacs と交換している。
+* 上記の記事では、Emacs のサーバーのかわりに Perl でサービスを立ち上げて、任意のエディターを Chrome で使えるようにしている
+
+という感じです。記事の方法だと Perl 一式が必要だし、Linux でしか動作が検証されていないようでした（別に Windows で動かないとは言っていないが）。
+が、記事のおかげで原理はだいたい分かったので、勉強がてら Go 1.4 for Windows で「だいたい同じもの」を作ってみました。
+
+* https://github.com/zetamatta/editsrv{
+    Any Editor's Server for chrome-extension: 'Edit with Emacs'}
+
+最初、よー分からんで何故か TCP のレベルからやろうとして挫折したのですが、
+net/http で書き直したところ、比較的簡単に出来ました。
+「editsrv.exe gvim.exe」を走らせておくと、
+テキストエリアの右下に出る 'edit' のマークをクリックした時に
+gvim.exe が起動するようになります。
+(なお、UTF8 対応エディターである必要があります)
+
+ただ、twitter の本家サイトについては、テキストエリアの内容が
+何故か HTML で飛んでくるので、このサイトだけは特別扱いして、
+HTML ⇔ プレーンテキストの変換を相互にやってます。やりすぎかな。
+
+普通、この手のものは「思いついたのはいいが、なかなかうまいこと作れない」ものなんですが、自分にしては、あっさりできて驚きでした。
+
+ま、多分、似たようなものの Go 版は先人がとっくの昔に作ってそうではありますが…まぁ、手段が目的みたいなもんですから、そこんところは目をつぶってくださいませ。
+
+!! 追記(2015.07.05)
+
+起動するエディターが gvim の場合は vimtweak.dll ([32bit版|http://www.vim.org/scripts/script.php?script_id=687]、[64bit版|https://github.com/jdve/vimtweak] )を gvim.exe と同じフォルダーに入れて、
+
+8<
+   au! BufNewFile,BufRead editsrv* call libcallnr("vimtweak.dll", "EnableTopMost", 1)
+>8
+
+という一文を %USERPROFILE%\.gvimrc に入れれば、gvim.exe が Chrome の裏で起動することはなくなる。
+
+しかし、アクティブになっているわけではないので、そのままキーボードをうつと、Chrome の方にキー入力がいってしまう。
+
+道のりは長い

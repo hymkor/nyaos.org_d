@@ -1,0 +1,23 @@
+<<引用符で囲まれた領域を、置換の対象外にする技 #Lua>>
+
+置換の対象にならないような文字列「```\a(通し番号)```」に一旦置き換えるという方法。
+wifky.plでやった技だけど、Lua のパターン置換でもいけた
+( nyagos の https://github.com/zetamatta/nyagos/commit/833feff04e2f5d132d032138ca6d967bd005f24f{brace.lua} で使ってみた )。
+
+8<
+local save={}
+
+cmdline = cmdline:gsub("((['\"])[^%2]*%2)", function(s,_)
+    local i=#save+1
+    save[i] = s
+    return '\a('..i..')'
+end)
+
+--- このへんで目的の置換を行う ---
+
+
+cmdline = cmdline:gsub("\a%((%d+)%)",function(s)
+    return save[s+0]
+end)
+>8
+
