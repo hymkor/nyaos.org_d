@@ -1,0 +1,174 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20040306-%E3%82%A8%E3%83%AD%E3%82%A4%E3%82%AB%E3%82%88%E3%82%8A%E3%83%90%E3%82%B0%E3%82%92%E3%81%93%E3%82%81%E3%81%A6">(2004.03.06) エロイカよりバグをこめて</h2>
+<!-- source: 8223030343e20333e2036392023e288a3e38da3e284a3e28ba3e28883e28a83e38093e280b3e28293e18393e28183e186a -->
+<!-- timestamp: 2007-04-10 13:47:34 -->
+<p>来週から、またセントヘレナ島です。</p>
+<h3 id="%E9%8A%80%E6%B2%B3%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%E8%88%88%E4%BA%A1%E5%8F%B2">銀河ソフトウェア興亡史</h3>
+<p>プロプライエタリなソフトウェア…舌噛みそうだ。
+この覚えにくく、書きにくい形容詞、なんとかならんか。
+「オープンソース」とは別の方向で、勝るとも劣らないバッドな名称だ</p>
+<p><a href="http://www.rubyist.net/~matz/20040302.html#p01">Matzにっき
+(2004-03-02)</a>を読んでいて思ったんだが、
+今後のプロプライエタリなソフトウェアは</p>
+<ul>
+<li>特注ソフトウェア [有料]</li>
+<li>ハードウェアのオマケウェア [有料だが一見無料]</li>
+<li>賞味期限のあるソフトウェア(ゲーム・対ウィルスソフト) [有料]</li>
+<li>ウェブによるネットワークサービス [無料]
+<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+</ul>
+<p>に「十数年くらいかけて」に集約されていきそうな気がする。
+次のような根拠による。</p>
+<ul>
+<li>オープンソースソフトウェアは誰もが使う分野で、
+高い競争力を持つ。(開発者の関心が集り易いため)
+<ul>
+<li>⇒ 特注ソフト以外は衰退しやすい。</li>
+</ul>
+</li>
+<li>ソフトウェアも無限に高機能/高性能になるわけでなく、
+ある時点で退化しはじめる
+(Microsoft Office のように意味のない進化ばかり進み、重くなる)。
+<ul>
+<li>⇒ 機能での差別化が難しくなり、
+資本をかけりゃ売れるわけではなくなる。</li>
+</ul>
+</li>
+<li>性能が十分であれば、消費者は無料なものを選ぶ。</li>
+</ul>
+<p>思い付きで書いたことで、あまり考えがまとまってないので、
+ツッコミどころ満載だろうな(汗)。</p>
+<h3 id="to-do%E7%AE%A1%E7%90%86">TO DO管理</h3>
+<ul>
+<li><a href="http://nais.to/~yto/clog/2004-03-04.html#2004-03-04-3">
+    たつをの ChangeLog</a></li>
+<li><a href="http://capsctrl.que.jp/kdmsnr/diary/20040305.html#p06">
+    capsctrldays</a></li>
+</ul>
+<p>みなさん漢字を使うことが多いようですねぇ。
+わたしは漢字変換が面倒なので、ANK 文字です。
+方式としては</p>
+<pre><code>    [ ] 未着手
+    [x] 完了
+    [v] 実施中
+    [-] やらんでえーことにした
+</code></pre>
+<p>というのを付箋紙95で書いておき、
+毎朝、完了扱い(<code>[x][-]</code>)ものを、作業メモ
+(<code>~/Journal/<i>YYYYMMDD</i>.txt</code>)
+にカット＆ペーストして、消し込みます。</p>
+<p>遅延はいつものことなので、もはや書きません。
+あとは重要度によって、ソートしたり、グループ化したりするくらいかな。</p>
+<h3 id="%E6%8C%99%E5%8B%95%E4%B8%8D%E5%AF%A9">挙動不審</h3>
+<ul>
+<li><a href="http://tetsu-talow.txt-nifty.com/blog/2004/03/os.html">
+    哲太郎の備忘録:OSがバッファオーバーフロー攻撃から開放される日</a>
+(<a href="http://www.otsune.com/diary/2004/03/05.html#200403056">
+void GraphicWizardsLair( void ); //</a>より)
+<ul>
+<li>確かにスタックセグメントやデータセグメントのコードを
+実行できないようにすればいいわけだから、
+ハードウェアで何とかできる問題ですね。</li>
+<li><cite>『セグメント機構をちゃんと使っていたOS/2はちゃんと
+データやスタックはセグメントで分離されてて実行不可にされていました』
+</cite>
+―― ということは、OS/2 にはバッファオーバーフローによる
+脆弱性は存在しない！？
+セグメント機構をきちんと使っていたから、安定してたのかなぁ。</li>
+</ul>
+</li>
+<li><a href="http://tabesugi.net/memo/cur/cur.html#051526">がびーん</a>
+<ul>
+<li>＿|￣|●</li>
+</ul>
+</li>
+<li><a href="http://sapporo.cool.ne.jp/none11/0015.htm">
+    グラディウス お馬鹿にプレイ</a>
+(<a href="http://capsctrl.que.jp/kdmsnr/diary/20040305.html#p04">capsctrldays</a>より)
+<ul>
+<li>お馬鹿というより、むしろケンシロウだ…。</li>
+</ul>
+</li>
+<li><a href="http://www.google.com/intl/ja/phone.html">携帯から Google!</a>
+(<a href="http://capsctrl.que.jp/kdmsnr/diary/20040304.html#p04">capsctrldays</a>より)
+<ul>
+<li>φ(。。)</li>
+</ul>
+</li>
+</ul>
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>ソフトじゃないけど、ソフトの役割を果たすということで&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="%E8%A8%B3-code-golf-%EF%BD%9C-reverse">[訳] Code Golf ｜ Reverse</h2>
+<!-- source: b58e8a3bd50234f646560274f6c66602c70225566756273756 -->
+<!-- timestamp: 2007-04-10 13:51:53 -->
+<ul>
+<li>原文：<a href="http://codegolf.com/reverse">Code Golf｜Reverse</a></li>
+</ul>
+<p>なぁ、ゲームをやろうじゃないか…</p>
+<h3 id="%E8%AA%B2%E9%A1%8C">課題</h3>
+<p>このチャレンジは、諸君がこれまでやった他のチャレンジとは、ちょっと異る。単純にある入力を与えられたら、ある特定の出力を出さねばならないというわけではなく、複数の正解がありえるのだ。</p>
+<p>このチャレンジの基本は、<a href="http://e-scribe.com/news/155">BASIC Computer Games</a>という書籍で取り挙げられている。そこでは、リバースと呼ばれるゲームが特集されていた：</p>
+<blockquote>
+<p>ゲーム：リバースでは、数の列を、左から右に数値的な順序で
+　並べ替え<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>なくちゃいけない。
+　動かそうとするには、(左から数えて)なんぼの数をひっくりかえすか
+　コンピューターに示すわけだ。
+　例えば、現在のリストは 「2 3 4 5 1 6 7 8 9」で、
+　4 つリバースしたとすると、結果「5 4 3 2 1 6 7 8 9」となる。
+　今度、5 つリバースすると、勝ちになる。
+やって欲しいことは、でたらめな順序のリストを与えると、数値的な順序にしあげるための入れ替える動きを生成するということだ。
+【この辺、てきとう。すみません】</p>
+</blockquote>
+<p>望ましい結果を得るための動作が複数あるのはあきらかで、
+そのうちいくつかは他よりも短かったりもするだろう。
+さしあたって、パズルを解くのにかかるのにどれだけ動くのかについて、
+気にしないでよい。コードのサイズだけ考慮すればよい。</p>
+<h3 id="%E3%82%88%E3%82%8A%E5%A4%9A%E3%81%8F%E3%81%AE%E6%83%85%E5%A0%B1">より多くの情報</h3>
+<ul>
+<li>ミッションとして、1 から始まってでたらめな順番で並べられている
+連続する数字の列を標準入力で受け取ることになるだろう。
+数字は空白で区切られている。最低 5、最大 45 の数を常に受け取りうる。</li>
+<li>昇順にリストを配置するのに必要な「動作」を標準出力へ出すべきだろう。
+それぞれの「動作」とは、そのターンにリバースすることにした数値の量のことだ。
+「動作」は、1行中で空白で区切られていているか、
+あるいは、各「動作」ごとに専用の行が設けられているべきだ。
+これの例は、下記のセクションを見てほしい。</li>
+<li>プログラムは 6回走ることになる。
+成功とみなされるには、6個全てをパスしなくてはならない。</li>
+</ul>
+<h3 id="%E4%BE%8B">例</h3>
+<p>標準入力からの数のリストで始まる。</p>
+<pre><code>2 3 4 5 1 6 7 8 9
+</code></pre>
+<p>コードは、次のようなリストにする「動作」を生成すべきだ。</p>
+<pre><code>1 2 3 4 5 6 7 8 9
+</code></pre>
+<p>これに対する(実際、常識的というだけの解だ)
+一つの解は、以下の結果を得るために、最初の4つの数をリバースすることだろう。</p>
+<pre><code>5 4 3 2 1 6 7 8 9
+</code></pre>
+<p>次にすべき「動作」は、望む結果を得るために、最初の 5 つをリバースすることだ。
+それゆえ、あなたのプログラムは、</p>
+<pre><code>4 5
+</code></pre>
+<p>か、あるいは</p>
+<pre><code>4
+5
+</code></pre>
+<p>という感じの出力を生成すべきだろう。</p>
+<p>上で述べたように、プログラムは 6 回走ることになる。
+最初の 3 回では、同じ入力を受けとる。
+入力内容と解く「動作」を見るには、以下のリンクをクリックしてほしい
+複数の妥当な出力がありえることを覚えておいてほしい。</p>
+<ul>
+<li><a href="http://codegolf.com/competition/run/22/1">Run 1 - 10 numbers</a></li>
+<li><a href="http://codegolf.com/competition/run/22/2">Run 2 - Another 10 numbers</a></li>
+<li><a href="http://codegolf.com/competition/run/22/3">Run 3 - 20 numbers</a></li>
+</ul>
+<p>残りの 3 回のランでは、乱数列を受信する。
+常に 5 つ以上、もしかしたら、45 までの数を受け取る。
+random run の例を見るには、
+<a href="http://codegolf.com/competition/run/22/4">こちらをクリック</a>してほしい。
+さらにランダムな例がいるなら、ページをリロードすればいい。</p>
+<h3 id="%E8%AC%9D%E8%BE%9E">謝辞</h3>
+<p>このチャレンジを提案した <a href="http://e-scribe.com/">Paul Bissex</a> に感謝する。
+リバースについて、そして、
+どうやって彼が1トンの言語((fn in a ton of languages：コードがでかい言語
+ってことか？))で、インタラクティブな解法プログラム<sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup>を書いたか
+を語った <a href="http://e-scribe.com/news/193">彼のブログ記事</a>も見ていただきたい。
+リバースのアイデアの由来となった BASIC Computer Games を
+<a href="http://www.atariarchives.org/basicgames/showpage.php?page=135">スキャンしたページ</a>
+も見ることができる。
+そこには、インタラクティブにゲームを奏でる((fn 「play the game interactively」
+を「奏(かな)でる」というのは、IBM の keyboard → 鍵盤なみの超訳かもしれない。
+でも、主語がプログラムだったら、楽器っぽく書いても、
+そんなおかしい…かなやっぱり))
+60行の BASIC プログラムも含まれている。</p>
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>arrange&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:2">
+<p>solvers&#160;<a href="#fnref:2" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

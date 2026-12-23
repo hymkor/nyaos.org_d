@@ -1,0 +1,144 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20070523">(2007.05.23)</h2>
+<!-- source: 8223030373e20353e2233392 -->
+<!-- timestamp: 2007-05-23 19:47:16 -->
+<ul>
+<li>
+<p>twitter に轟く叫びを書きたいんだけど、AirH&quot; 環境のせいか、なんかレスポンスが。。</p>
+</li>
+<li>
+<p>バッテリメーターが 96% より上に上がらない。バッテリの劣化か！？
+(というか、そもそも、こんなの可視化できたの！？)</p>
+<ul>
+<li>と思ったら、一回50%近くまで使ってから、再充電したら 100% になった。</li>
+</ul>
+</li>
+<li>
+<p>最近、w3m でまともに見られないページが増えていやん。</p>
+</li>
+<li>
+<p>わたしの場合、Explorer 二刀流ですな。Windowsキー＋Ｅでホイホイ出るので。
+便利なファイラーも魅力的なんだけど、自分の管理下にない端末で作業する時に、
+途端にストレスが増えてしまうのは避けたいもんで。</p>
+</li>
+</ul>
+<p class="centering block" align="center"> xkeymacs + skkime を常用している奴が言うな！ </p>
+* xrange は Python3000 になったら消えるんじゃなくて、
+  既に 2.x 系列で obsolute なのかな。
+<ul>
+<li>当にっきの場合「現場からの叫び」か、あるいは「テク」を出すと、
+ブクマがよくつくらしい。。。</li>
+</ul>
+<h3 id="wifky-%E3%81%82%E3%82%8C%E3%81%93%E3%82%8C">[wifky] あれこれ</h3>
+<h4 id="%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%82%92-rss-%E3%81%AB%E8%BC%89%E3%81%9B%E3%81%9F%E3%81%84">コメントを RSS に載せたい</h4>
+<p>という轟く叫びを耳にしたので、次の nikky で実装する。</p>
+<pre><code>□ output comment.0 to RSS
+</code></pre>
+<p>という設定追加でいいかな。</p>
+<p>それにしても、comment.0 なんかせず、comment.txt にしときゃよかったよ。
+comment.0 , comment.1 …と沢山コメントテキストを持つことを想定してたんだけどね。
+実際、そんな使い方は皆無だ。</p>
+<h4 id="%E8%A8%AD%E5%AE%9A%E9%A0%85%E7%9B%AE%E3%81%AB%E3%82%B5%E3%83%96%E3%82%BB%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3%E3%82%92%E8%A8%AD%E5%AE%9A%E3%81%A7%E3%81%8D%E3%82%8B%E3%82%88%E3%81%86%E3%81%AB%E3%81%99%E3%82%8B">設定項目にサブセクションを設定できるようにする</h4>
+<pre><code>$::preferences{&quot;セクション名&quot;} = [
+    { type=&gt;&quot;subsection&quot; ,
+      desc=&gt;&quot;サブセクション名&quot; ,
+      subsection=&gt;[
+        { type=&gt;&quot;text&quot;
+            ;
+        }
+      }
+    } ,
+    # 
+];
+</code></pre>
+<p>やって、それほど意味があるのか思案どころなので、確度は微妙。
+(それより %::config 内のキー衝突問題の方が将来的には深刻のはず)</p>
+<p>むしろ、設定項目の種類自体を増やせるようにした方がいいかもしれない。</p>
+<pre><code>    %::preferences_type = (
+        &quot;text&quot; =&gt; [ … ] ,
+        &quot;radio&quot; =&gt; [ … ] ,
+    );
+</code></pre>
+<p>みたいな。</p>
+<h4 id="%E3%83%89%E3%83%A9%E3%82%B9%E3%83%86%E3%82%A3%E3%83%83%E3%82%AF%E3%81%AB%E6%96%87%E6%B3%95%E6%8B%A1%E5%BC%B5">ドラスティックに文法拡張</h4>
+<p>本体内蔵かプラグイン外出しか未定だけど、案はある。</p>
+<ul>
+<li><code>== 〜 =={ … }</code> による訂正(<code>&lt;INS&gt; 〜 &lt;/INS&gt;&lt;DEL&gt; … &lt;/DEL&gt;</code>)</li>
+<li>画像に ALT 属性を付ける記法：<code>&lt;&lt;{添付ファイル名}{ALT属性値}</code></li>
+<li>PukiWiki 風に <code>~</code> + 改行で実改行(→<code>\&lt;BR\&gt;</code>)とする。</li>
+<li><code>\&amp;#英数字;</code>は、そのまま実体参照とみなす。</li>
+<li>「<code>\&gt;\&gt;〜\&gt;\&gt;</code>」で右寄せ
+(<code>\&lt;div align=&quot;right&quot; class=&quot;alignright&quot;\&gt;〜\&lt;/div\&gt;</code>)</li>
+<li>「<code>\&gt;\&gt;〜\&lt;\&lt;</code>」は従来どおりセンタリングだが、
+特に「256倍目立つ記法」とは位置付けないものとする。
+(ユーザが CSS で自由に決めるべきもの)</li>
+</ul>
+<p>wifky.sourceforge.jp の方で、Comment を求めてみようかな。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

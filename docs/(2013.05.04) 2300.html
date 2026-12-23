@@ -1,0 +1,120 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20130504-2300">(2013.05.04) 2300</h2>
+<!-- source: 8223031333e20353e20343920223330303 -->
+<!-- timestamp: 2013-05-04 23:20:01 -->
+<h3 id="---title-bash%E3%81%BF%E3%81%9F%E3%81%84%E3%81%AB-alt--%E3%81%A7%E5%89%8D%E5%9B%9E%E3%81%AE%E5%BC%95%E6%95%B0%E3%82%92%E6%8C%BF%E5%85%A5%E3%81%99%E3%82%8B---"><!-- ((title bashみたいに ``Alt-.`` で前回の引数を挿入する)) --></h3>
+<p>えーと、最初は「bindkey CTRL_O vzlike-previous-history」で用が足りるかと思ったのですが、
+実際に Cygwin の bash で <code>ALT-.</code> を試してみると、
+「押した回数分前の履歴の、最後の引数を取り出す」という機能のようでした。
+ふむ</p>
+<p class="centering block" align="center"> それ Lua なら出来るよ！ </p>
+[escdot.lua](%282013.05.04%29%202300.files/escdot.lua):
+<pre><code>local lastresult
+function nyaos.keyhook.escdot(t)
+    if t.key ~= nyaos.key.CTRL_J then
+        lastresult = nil
+        return
+    end
+    local count,backspace=1,0
+    if lastresult then
+        count = lastresult[1]
+        if count &gt;= #nyaos.history then
+            count = 1
+        end
+        backspace = lastresult[2]
+    end
+    local lastone = nyaos.history[#nyaos.history-count]
+    if not lastone then
+        return
+    end
+    lastone = string.gsub(lastone,&quot;%s+$&quot;,&quot;&quot;)
+    local quote=false
+    local start=0
+    for i=1,string.len(lastone) do
+        local c=string.sub(lastone,i,i)
+        if c == '&quot;' then
+            quote = not quote
+        elseif c == ' ' and not quote then
+            start = i
+        end
+    end
+    local result=string.sub(lastone,start+1)
+    lastresult = { count+1 , nyaos.len(result) }
+    local r={}
+    for i=1,backspace do
+        r[i] = nyaos.key.BACKSPACE
+    end
+    return r,result
+end
+</code></pre>
+<p>「source <a href="%282013.05.04%29%202300.files/escdot.lua">escdot.lua</a>」すると、<code>CTRL-J</code> が <code>ALT-.</code> がわりになります。</p>
+<p>(NYAOS では ALT-. のキーアサインが出来ないことが判明…。というか、ALT_A とかも普通に駄目じゃん。
+普通に<a href="https://bitbucket.org/zetamatta/nyaos3000/issue/43/alt_a">不具合</a>… )</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

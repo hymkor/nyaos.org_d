@@ -1,0 +1,147 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20121112">(2012.11.12)</h2>
+<!-- source: 8223031323e21313e2132392 -->
+<!-- timestamp: 2012-11-12 12:26:49 -->
+<h3 id="lua-%E7%B0%A1%E5%8D%98%E3%81%AA%E3%82%AF%E3%83%A9%E3%82%B9%E6%A7%8B%E6%96%87%E3%82%92%E4%BD%9C%E3%81%A3%E3%81%A6%E3%81%BF%E3%81%9F">[Lua] 簡単なクラス構文を作ってみた</h3>
+<p>かの、まつもとゆきひろ氏は「Lua のオブジェクト指向は内臓が見えちゃってる感じがする」
+とかおっしゃったそうですが、隠すのは別に難しくありません。</p>
+<p>Pure Lua のみで、簡単な class 構文を作ってみました。
+こんな感じで使えます。</p>
+<pre><code>require 'class'
+
+String = class{
+    new=function(self,str)
+        self.str = str
+    end,
+    puts=function(self)
+        print(self.str)
+    end,
+    __add=function(self,another)
+        return String(self.str .. another.str)
+    end,
+}
+
+local a = String(&quot;ahaha&quot;)
+local b = String(&quot;ihihi&quot;)
+local c = a + b
+c:puts()
+</code></pre>
+<p>実行結果:</p>
+<pre><code>$ lua t_class.lua
+ahahaihihi
+</code></pre>
+<p>class{～} という書き方が見慣れないかもしれませんが、
+Lua では func( {～} ) を func{ ～ } と書ける機能を使っています。
+つまり、キーワード class は関数です。
+この class という名前の関数の中で、Lua 特有のメタテーブル操作を隠蔽化しています。</p>
+<p>ちなみに、class 関数の戻り値はコンストラクタの役割を果す関数です。</p>
+<p>class 関数を定義している「class.lua」の実装は次の通りです。</p>
+<pre><code>function class(def)
+    local prototype={}
+    local metatable={}
+    for key,val in pairs(def) do
+        if string.sub(key,1,2)=='__' then
+            metatable[key]=val
+        else
+            prototype[key]=val
+        end
+    end
+    metatable.__index = prototype
+
+    -- return constructor
+    return function(...)
+        local self={}
+        setmetatable(self,metatable)
+        if prototype.new then
+            prototype.new(self,...)
+        end
+        return self
+    end
+end
+</code></pre>
+<p>与えられたテーブルの中のメンバーが<code>__</code>で始まっているか否かで、
+プロトタイプのテーブルとメタテーブルに寄り分けてています。
+プロトタイプのテーブルは、メタテーブルの <code>__index</code> に割り合てられます。</p>
+<p>あとは、このままでは簡単に継承できませんので、もう少し class 関数の改良が必要ですね。</p>
+<h3 id="nyaos-cd-%E3%81%97%E3%81%9F%E3%82%89%E8%87%AA%E5%8B%95%E7%9A%84%E3%81%ABls--a-%E3%82%92%E5%AE%9F%E8%A1%8C%E3%81%99%E3%82%8B">[nyaos] cd したら自動的にls -a を実行する</h3>
+<p>某所で質問があったので。</p>
+<pre><code>cd{
+    __cd__ $*
+    ls -a
+}
+</code></pre>
+<p>以上を _nya に記述するといいです。</p>
+<ul>
+<li>foo という内臓コマンドに対して、<code>__foo__</code> という別名が定義されています。</li>
+<li>foo{ … } は関数定義です。</li>
+<li>改行を外すと「$*」の評価のタイミングがおかしくなるので、
+セミコロンでマルチステートメントにはせず、必ず改行を入れてください。</li>
+</ul>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20051114">(2005.11.14)</h2>
+<!-- source: 8223030353e21313e2134392 -->
+<!-- timestamp: 2013-06-18 15:22:13 -->
+<h3 id="%E3%81%AB%E3%81%A3%E3%81%8D%E3%83%9A%E3%83%BC%E3%82%B8%E3%81%AE%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3%E5%A4%89%E3%81%88%E3%81%A6%E3%81%BF%E3%81%9F">にっきページのデザイン変えてみた</h3>
+<p>どんなもんでしょう。
+ヘッダ部分の背景に、夕日の画像を貼り付けてみました。</p>
+<h3 id="%E3%82%B3%E3%83%AD%E3%83%B3%E3%83%93%E3%82%A2%E5%A4%A7%E5%AD%A6%E3%81%A7%E3%81%AF%E3%81%AA%E3%81%84%E3%81%8C%E2%80%A6">コロンビア大学ではないが…</h3>
+<p>職場で、技術力詐称の疑いで、やってきて1,2週間程度の、
+（自称）ＶＢプログラマの人がポアされた。</p>
+<p>聞くところによると「インデックスが有効範囲にありません」とかいう、
+ＶＢでは定番的らしい実行時エラーの意味を質問したもんだから、一発で</p>
+<p class="centering block" align="center"> この人やばい </p>
+と管理担当者に思われたらしい。
+（Java だと「ぬるぽ」に相当するエラーという認識でオケー？＞えらい人）
+<p>正直言うと、わたしは最初から、この人をちょっと警戒していたところがある。
+本人の話によると、小さなゲーム会社で、プログラマーだけでなく、
+シナリオライターとかもやったことがあるということであるが、
+それだけでも「業界の慣習の違い」による認識のズレで、
+えらいことになる可能性がある。</p>
+<p>あと、いかにも…な経歴に、なんとなく、うさんくささを感じていたようにも思う。
+ただ、根拠なく人を色眼鏡で見るのはよくないし、
+そもそも彼の管理は自分の責任範囲でも無いので、
+そこで考えを止めていたのだが…。
+嫌な予感が、こうまでクリティカルヒットすると「なんかなー」という感じである。</p>
+<p>まぁ、さほど影響が出ないうちに、発覚したのは幸い哉。</p>
+<h3 id="%E3%83%AF%E3%83%BC%E3%83%97%E3%83%AD%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%E3%81%AB%E3%81%8A%E3%81%91%E3%82%8B%E6%94%B9%E8%A1%8C%E3%82%B3%E3%83%BC%E3%83%89">ワープロテキストにおける改行コード</h3>
+<p>どうも最近、立場上、人の報告書をリファインすることが多いのだが、
+Word 等のようなワードプロセッサにおいて、
+メールテキストのような改行の仕方をする人が多いのは、本当に困ったもんだ。
+そういう人の Word 文章は、どうにも「格好悪い」。</p>
+<p>プレーンテキストでよくある、改行コードによる段落表現は
+下記のようなものである。</p>
+<pre><code>    ┌―――――――――――――――――――――┐
+    ｜↓　　　　　　　　　　　　　　　　　　　　｜
+    ｜□□●●●●●●●●●●●●●●↓　　　　｜
+    ｜□□●●●●●●●●●●●●●●●●↓　　｜
+    ｜□□●●●●●●●●●●●●↓　　　　　　｜
+    ｜□□●●●●●●●●●●●●●●↓　　　　｜
+    ｜↓　　　　　　　　　　　　　　　　　　　　｜
+	    ：
+
+    □…空白やタブ文字、●…文字、↓…改行コード
+</code></pre>
+<p>これは、プレーンテキストが</p>
+<ul>
+<li>折り返し「後」の行のインデント</li>
+<li>折り返し「後」の行への引用マーク</li>
+</ul>
+<p>を表現するのに適したデータ構造になっていないために
+許容されている「慣習」である。
+実際のところ、折り返し「前」の行の文字数が変わった時、
+折り返し「後」の行の位置合わせが非常に面倒くさい。
+それゆえ、改行ードの多用が定着したのでは無いかと思われる。</p>
+<p>また、英語圏だと、単語の改行可能な位置の判別が
+難しいというのもあったのだろうと想像する。</p>
+<p>ところが、ワードプロセッサは明示的にマージン指定ができる。それゆえ</p>
+<pre><code>    ┌―――――――――――――――――――――┐
+    ｜↓　　　　　　　　　　　　　　　　　　　　｜
+    ｜⇒⇒●●●●●●●●●●●●●●●●●●●｜
+    ｜⇒⇒●●●●●●●●●●●●●●●●●●●｜
+    ｜⇒⇒●●●●●●●●●●●●●●●●●●●｜
+    ｜⇒⇒●●●●●●●●●●●●●●↓　　　　｜
+    ｜↓
+
+    ⇒ … 左マージン指定により文字がおかれない空間
+</code></pre>
+<p>のように、左端・右端を合わせのは、非常に簡単なのである。
+素直にテキストを書いていって、自然に折り返すに任せるだけで、
+左端は前行の左マージンと同じところから始まるし、右端も揃う。</p>
+<p>それなのに、横幅について目分量で「この辺で行を改めるかな…」
+と改行コードを入れて、右端をわざわざガタガタにするのは、
+みっともない以外の何者でもない。
+わざわざ、重いアプリケーションを使って、何をしているのやら。</p>
+<p>なお、LaTeX とか HTML 、一部のWiki記法では、
+「草稿テキストの改行コード ≠ 表示上の改行」、
+ではないので、上の文章の「改行コード」は
+&lt;br&gt; とか \par などに読み変えていただきたい。
+さすれば、大凡、内容は通じるのではないかと思われる。</p>
+<p>しかし、これ、なかなか説明が難しい。
+意味を理解していただけるものだろうか？</p>
+<h3 id="wifky-%E3%81%AB%E3%81%A3%E3%81%8D%E3%83%97%E3%83%A9%E3%82%B0%E3%82%A4%E3%83%B3%E3%81%AE%E3%83%90%E3%82%B0">[wifky] にっきプラグインのバグ</h3>
+<blockquote>
+<p><strong>future</strong> : sageで観てたらpreタグの中身（序文のとこ）
+&quot;&quot; がまとめて一行で表示されてしまってますが…、RSSの仕様なのかな？
+は、Sage 1.3 が悪いかのような決着の仕方になりかけていたが、
+Ｆ氏と Sage の名誉の為に申し上げると、
+これ明らかに、直前バージョンの「にっきプラグイン」の RSS 出力のバグである。</p>
+</blockquote>
+<p>条件としては、<code>〜</code> タグの中に空行が挟まっている時に
+発生していたはずである。
+原因としては、wifky の仕様では &lt;pre&gt;ブロックは空行を含むことができるのに、
+RSS 出力の際には空行で単純分割した段落単位で構文解釈させてしまっていたのだ。
+これにより、空行以降が &lt;pre&gt; ブロック中のテキストと
+認識されなくなっていたのだった。</p>
+<p>で、たまたま、パフォーマンス改善を意図して、13日に、
+構文解釈の単位を、段落から、記事(section)単位に改めた。
+これにより結果として空行入り &lt;pre&gt; ブロックの挙動が治ってしまったわけだ。</p>
+<p>ということで、正しい指摘をしてくれたＦ氏に、
+なんか汚名を着せちゃって、ごめんなさいというわけです。
+まこと、失礼いたしました。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

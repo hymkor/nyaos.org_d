@@ -1,0 +1,155 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20060201">(2006.02.01)</h2>
+<!-- source: 8223030363e20323e2031392 -->
+<!-- timestamp: 2007-04-10 13:49:26 -->
+<h3 id="%E6%9C%80%E5%BE%8C%E3%81%AE%E6%8C%AF%E6%9B%BF%E4%BC%91%E6%97%A5">最後の振替休日</h3>
+<p>12月24,25日,1月1日,2日と世間がめでたい時に限って、
+出社(出張?)を余儀なくされてきたわけですが、
+それの振替休日も、本日をもってようやく消化完了しました。</p>
+<p>けど、有給全然使ってないのよねぇ。</p>
+<h3 id="wifky-safari-%E3%81%A7-css-%E3%81%AE%E8%89%B2%E6%8C%87%E5%AE%9A%E3%81%8C%E6%A9%9F%E8%83%BD%E3%81%97%E3%81%A6%E3%81%84%E3%81%AA%E3%81%84%E4%BB%B6">[wifky] safari で CSS の色指定が機能していない件</h3>
+<p>yato 様・amano 様のご報告により、Safari で表示ができなくなったと判明。
+<img src="http://mugiwara.jp/pub/Safari.png" alt="画面キャプチャー" />を拝見するに、
+レイアウトは狂っていないから、CSS の全てが読めていないわけではないようです。
+（wifky は、テーブルレイアウトを使わず、CSS でレイアウトしている）</p>
+<p>実際に機能していないところは、一部の色指定だけのようです。
+確実に分かっているものだけを列挙すると：</p>
+<table>
+<thead>
+<tr>
+<th>タグ</th>
+<th>色指定</th>
+<th>有効?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>body</td>
+<td>background-color: #333333;</td>
+<td>×</td>
+</tr>
+<tr>
+<td></td>
+<td>color: #dddddd;</td>
+<td>×</td>
+</tr>
+<tr>
+<td>h2</td>
+<td>border-color:red</td>
+<td>○</td>
+</tr>
+<tr>
+<td>A:link</td>
+<td>color: #ffffff;</td>
+<td>○</td>
+</tr>
+<tr>
+<td>pre</td>
+<td>background-color:black;</td>
+<td>○</td>
+</tr>
+<tr>
+<td></td>
+<td>border-color : red;</td>
+<td>○</td>
+</tr>
+</tbody>
+</table>
+<p>ふむ、一見すると、body の指定だけが無効になっているかのようにも見えますが…
+が、そんな単純なものでもないような気がしますね。</p>
+<p>ちなみに前のスタイルシートでは</p>
+<table>
+<thead>
+<tr>
+<th>タグ</th>
+<th>色指定</th>
+<th>有効?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>body</td>
+<td>color:white;</td>
+<td>？</td>
+</tr>
+<tr>
+<td></td>
+<td>background-color:black;</td>
+<td>？</td>
+</tr>
+</tbody>
+</table>
+<p>てな感じで、指定していましたが、機能してたのかな。う〜ん。</p>
+<p>とりあえず、wifky のバージョンのせいか、CSS 指定のせいかの
+切り分けのため、CSS の方を一旦戻してみます。
+（==ちょっとレイアウトだけ戻ってませんが、これは
+オプション指定を tDiary互換テーマモードのままにしているためです…==
+← みっともなさに耐えきれず、従来テーマモードに戻しました）</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

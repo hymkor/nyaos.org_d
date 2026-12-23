@@ -1,0 +1,127 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20101026">(2010.10.26)</h2>
+<!-- source: 8223031303e21303e2236392 -->
+<!-- timestamp: 2010-10-26 19:55:37 -->
+<h3 id="nyaos-311-0-%E3%82%92%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F">NYAOS 3.1.1_0 をリリースしました</h3>
+<ul>
+<li>
+<p><a href="http://www.nyaos.org/index.cgi?p=NYAOS+3000">NYAOS.ORG - NYAOS 3000</a></p>
+</li>
+<li>
+<p>3.1.1_0 (2010/10/24)</p>
+<ul>
+<li>nyaos.filter3.xxxxx を実装。</li>
+<li>No Such file or directory の前にファイル名を表示するようにした。</li>
+</ul>
+</li>
+</ul>
+<p>以下、nyaos_ja.txt からの引用です。</p>
+<blockquote>
+<p>nyaos.filter3.xxxxx (xxxxx は任意) という関数を定義しておくと、外部コマンド
+を呼ぶシステムコール直前に、呼び出しパラメータを加工することができます。</p>
+<p>nyaos.filter3.xxxxx はコマンド名とフルコマンドラインの二つをパラメータとして
+受け取ります。これを加工して、戻り値として二つを返すことでシステムコール
+(Windows だと CreateProcess、OS/2 だとDosExecPgm)のパラメータを差し替えるこ
+とができます。(戻り値が二個無い場合は、差し替えは行われません)</p>
+<p>以下は、#! (shebang) を実現するための定義例です。</p>
+<pre><code></code></pre>
+</blockquote>
+<p>function drop_first_token( s )
+for i=1,string.len(s) do
+if string.sub(s,i,i) == ' ' then
+return string.sub(s,i)
+end
+end
+return ''
+end</p>
+<p>function nyaos.filter3.shebang( name , param )
+local suffix = string.lower( string.sub( name , #name - 3 ) )
+if suffix ~= '.exe' and suffix ~= '.com' then
+local fd=io.open( name , 'r' )
+local line=fd:read()
+fd:close()
+if string.sub(line,1,2)=='#!' then
+local interpretor = string.sub(line,3)
+local new_param = interpretor .. ' ' .. name .. ' ' .. drop_first_token( param )
+return interpretor , new_param
+end
+end
+end</p>
+<pre><code>
+上の例だと、次のようなプログラム(hoge)を「Perl ./hoge」ではなく「./hoge」で実行することができます。
+
+</code></pre>
+<p>#!C:\Perl\bin\perl.exe</p>
+<p>print &quot;Perl executed!\n&quot;;
+print &quot;Param: $0 &quot; . join(' ',@ARGV) . &quot;\n&quot;;</p>
+<pre><code>
+#! 行はインタプリタのフルパスを、ディレクトリパラメータ \ で区切らないといけませんが、Lua スクリプトの方を改良すれば、/ を使うことなども出来るようになるでしょう。そこは工夫次第です。
+</code></pre>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

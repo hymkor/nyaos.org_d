@@ -1,0 +1,226 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20130211">(2013.02.11)</h2>
+<!-- source: 8223031333e20323e2131392 -->
+<!-- timestamp: 2013-02-12 08:05:47 -->
+<h3 id="nyaos-%E3%82%AD%E3%83%A3%E3%83%AC%E3%83%83%E3%83%88%E3%82%92%E3%82%A8%E3%82%B9%E3%82%B1%E3%83%BC%E3%83%97%E6%96%87%E5%AD%97%E3%81%AB%E3%81%99%E3%82%8B">[NYAOS] キャレット(^)をエスケープ文字にする</h3>
+<h4 id="%E7%B5%8C%E7%B7%AF">経緯</h4>
+<ol>
+<li>「<a href="https://bitbucket.org/zetamatta/nyaos3000/issue/17/ignored-as-escape-char">キャレットは Windows 標準のエスケープ文字なのに無視される、バグだ</a>」と起案される(1/15)</li>
+<li>「バグ」扱いされて心外なので、「改善」に変更した上で、棚上げにする(1/17)</li>
+<li>やる気になったので、再び開く(2/9)</li>
+<li>対応完了(2/10) → <a href="https://bitbucket.org/zetamatta/nyaos3000/commits/54c548c5daa">commit 54c548c5daa</a></li>
+</ol>
+<p>Martin さんは起案してくれるのはありがたいけど、そのあと、レスポンスがあんまりないのが残念だ。
+まぁ、こっちが邪険にしてしまったのが悪かったんだろう
+<em>(だいたい俺が悪い)</em></p>
+<h4 id="%E3%83%86%E3%82%B9%E3%83%88%E3%81%8C%E9%9D%A2%E5%80%92%E3%81%A0%E3%81%A3%E3%81%9F">テストが面倒だった</h4>
+<table>
+<thead>
+<tr>
+<th>コマンドライン</th>
+<th>CMD動作</th>
+<th>NYAOS期待動作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>echo foo ^' bar</td>
+<td>foo ' bar</td>
+<td>同左</td>
+</tr>
+<tr>
+<td>echo foo ^｜ bar</td>
+<td>foo ｜ bar</td>
+<td>同左</td>
+</tr>
+<tr>
+<td>echo foo ^&quot; bar</td>
+<td>foo &quot; bar</td>
+<td>同左</td>
+</tr>
+<tr>
+<td>echo &quot;foo ^' bar&quot;</td>
+<td>&quot;foo ^' bar&quot;</td>
+<td>同左</td>
+</tr>
+<tr>
+<td>echo &quot;foo &quot; bar&quot;</td>
+<td>&quot;foo &quot; bar</td>
+<td>quote&gt;</td>
+</tr>
+<tr>
+<td>echo &quot;foo ^&quot; bar&quot;</td>
+<td>&quot;foo ^&quot; bar&quot;</td>
+<td>quote&gt;</td>
+</tr>
+<tr>
+<td>echo &quot;foo ^｜ bar&quot;</td>
+<td>&quot;foo ^｜ bar&quot;</td>
+<td>同左</td>
+</tr>
+<tr>
+<td>fecho foo ^' bar</td>
+<td>foo  bar</td>
+<td>同左</td>
+</tr>
+<tr>
+<td>fecho foo ^｜ bar</td>
+<td>foo ｜ bar</td>
+<td>同左</td>
+</tr>
+<tr>
+<td>fecho foo ^&quot; bar</td>
+<td>Unmatched &quot;.</td>
+<td>同左</td>
+</tr>
+<tr>
+<td>fecho &quot;foo ^' bar&quot;</td>
+<td>foo ^ bar</td>
+<td>同左</td>
+</tr>
+<tr>
+<td>fecho &quot;foo &quot; bar&quot;</td>
+<td>Unmatched &quot;.</td>
+<td>quote&gt;</td>
+</tr>
+<tr>
+<td>fecho &quot;foo ^&quot; bar&quot;</td>
+<td>Unmatched &quot;.</td>
+<td>quote&gt;</td>
+</tr>
+<tr>
+<td>fecho &quot;foo ^｜ bar&quot;</td>
+<td>foo ^｜ bar</td>
+<td>同左</td>
+</tr>
+<tr>
+<td>&quot;hoge and hoge&quot;</td>
+<td>called as &quot;[&quot;hoge and hoge&quot;] [] [] [] [] [] [] [] [] []&quot;</td>
+<td>同左</td>
+</tr>
+<tr>
+<td>hoge^ and^ hoge</td>
+<td>hoge^ は、内部コマンドまたは外部コマンド、操作可能なプログラムまたはバッチ ファイルとして認識されていません。</td>
+<td>called as...</td>
+</tr>
+<tr>
+<td>echo &quot;</td>
+<td>&quot;</td>
+<td>quote&gt;</td>
+</tr>
+<tr>
+<td>echo ^</td>
+<td>More ?</td>
+<td>同左</td>
+</tr>
+<tr>
+<td>echo &quot; &quot;&quot; &quot;</td>
+<td>&quot; &quot;&quot; &quot;</td>
+<td>同左</td>
+</tr>
+<tr>
+<td>fecho &quot;.&quot;&quot;.&quot;</td>
+<td>..</td>
+<td>同左</td>
+</tr>
+<tr>
+<td>&quot;hoge and hoge.cmd&quot; &quot;&quot;&quot;&quot;</td>
+<td>called as &quot;[&quot;hoge and hoge.cmd&quot;] [&quot;&quot;&quot;&quot;]</td>
+<td>同左</td>
+</tr>
+</tbody>
+</table>
+<pre><code>$ type &quot;hoge and hoge.cmd&quot;
+@echo called as &quot;[%0] [%1] [%2] [%3] [%4] [%5] [%6] [%7] [%8] [%9]&quot;
+</code></pre>
+<p>fecho は UNIX Like tools の fecho.exe のこと</p>
+<h4 id="%E4%BB%95%E6%A7%98">仕様</h4>
+<p>CMD.EXE でのキャレットの仕様としては</p>
+<ul>
+<li>キャレットは続く文字の機能を無効化する。</li>
+<li>ただし、ダブルクォーテーションに囲まれたキャレットは機能しない</li>
+<li>ダブルクォーテーションが閉じてなくてもエラーにしないし、行は終結する</li>
+</ul>
+<p>ということになっているらしい。NYAOS は一応 CMD.EXE 準拠だけど、
+ダブルクォーテーションが閉じてなければ、
+続く行の入力を促すようになっている点が違う。</p>
+<h3 id="%E4%BC%9A%E7%A4%BE%E3%81%A8%E5%AE%B6%E3%81%A7%E3%83%95%E3%82%A9%E3%83%AB%E3%83%80%E3%83%BC%E3%82%92%E5%85%B1%E6%9C%89%E3%81%97%E3%81%9F%E3%81%84%E3%81%91%E3%81%A9%E2%80%A6">会社と家でフォルダーを共有したいけど…</h3>
+<p>Dropbox はバックアップがわりにしていて、外に持ち出したくないデータまで入ってるからなぁ。</p>
+<p>Google Drive なり Skydrive なり、もう一つフォルダ共有ツールを導入したらいいんだけれども、
+常駐物を増やしたくないし。</p>
+<p>家では A と B というフォルダーを共有して、会社では A のみを共有するということができるツールは無いものか</p>
+<ul>
+<li>追記
+<ul>
+<li>SugarSync が要件を満たしそうなので、現在、試し中</li>
+</ul>
+</li>
+</ul>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

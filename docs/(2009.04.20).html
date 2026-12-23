@@ -1,0 +1,159 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20090420">(2009.04.20)</h2>
+<!-- source: 8223030393e20343e2230392 -->
+<!-- timestamp: 2009-04-21 11:48:57 -->
+<ul>
+<li>
+<p>業務改善には、スルーされても決してめげない、アンチスルー耐性が必要</p>
+</li>
+<li>
+<p>Sun が Oracle に買収されたと聞く。
+オープンソース最大の利点である
+「プログラミングの自由」を発揮して、MySQL は生き残ることができるか!?</p>
+</li>
+<li>
+<p>ある人のやること(tips)を逐一メモっていても仕方ないと思う。
+その人の「学び方」「考え方」を学ばないとね。
+でないと、まがりなりにも20年近くコンピューターと戯れてきた人間との差は縮まん。</p>
+</li>
+<li>
+<p>今の課題は、極限までウンザリしてしまった、
+この気持ちをどう前向きにもってゆくかだと思う。なぁ、パトラッシュ</p>
+</li>
+</ul>
+<h3 id="%E7%A7%BB%E8%A1%8C%E3%83%BB%E5%B1%95%E9%96%8B%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E6%AE%B4%E3%82%8A%E6%9B%B8%E3%81%8D">移行・展開に関する殴り書き</h3>
+<p>こんなことを書くのも馬鹿馬鹿しいが、守れていない実態がある。</p>
+<h4 id="%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E5%B1%95%E9%96%8B%E4%B8%8A%E3%81%AE%E6%B3%A8%E6%84%8F">ファイル展開上の注意</h4>
+<ul>
+<li>複数のファイルを輸送する時は、一つのファイルに固めてから「一度で」転送すべし。
+ファイル単位で転送しない。</li>
+<li>LinuxのファイルはLinux上で、WindowsのファイルはWindows上で、
+展開用のアーカイブにパッケージングすべき</li>
+<li>ファイルの同一性は diff や md5sum などでシステマティックに調べる。
+また、分散バージョン管理システムの利用を検討する
+(Mercurial のおかげで、先祖返りがない)</li>
+</ul>
+<h4 id="%E6%89%8B%E9%A0%86%E6%9B%B8%E4%BD%9C%E6%88%90%E4%B8%8A%E3%81%AE%E6%B3%A8%E6%84%8F">手順書作成上の注意</h4>
+<ul>
+<li>「気を付ける」は「ミス」の予防策にならない。最低チェックシート。可能ならば、システム（仕組み）でミスを検知できるようにすべき</li>
+<li>スクリプトで手順を自動化する時は、スクリプトのレビューも忘れずに</li>
+<li>「該当の」「正しく」「適切に」という単語はダメ。どうすれば「妥当で」「正しく」「適切なのか」判断できるかも手順書に書くべき</li>
+<li>表示される単語、入力する単語をきちんと区別できるようにする（入力文字に網かけ、とか、アンダーラインを付ける）。入力後に応答として期待される文字列の記載も忘れずに</li>
+<li>意識しておくべき「状態(state)」としては「ログイン先サーバ」「ログインユーザ」「カレントディレクトリ」などがあることを意識する。他、オンライン状態/オフライン状態/停止状態などもある。</li>
+<li>状態遷移がわかりにくい時は、手順書のサイドにそれを示す枠を設ける。プロンプト一つ(「$」「#」「C&gt;」「SQL&gt;」)も状態を表す記号だから、決して省かない</li>
+<li>手順書に goto（○○参照）を入れない。上から下へ読んでゆけるようにする。両面印刷は避ける（順番が混乱しがち）。カラー印刷はぜひ！</li>
+</ul>
+<h4 id="%E6%9C%AC%E7%95%AA%E4%BD%9C%E6%A5%AD">本番作業</h4>
+<ul>
+<li>ファイル名補完・ftpのmputやmgetを活用して、ファイル名の誤入力を避ける。</li>
+<li>cp hogehoge hogehoge-20090321 は cp hogehoge{,-20090321} と書くと楽だ。
+<ul>
+<li>I社のすごい人の真似して実践していたら、
+I社のすごくない人に「(わたしが)変なやり方してる」と噂された。</li>
+</ul>
+</li>
+</ul>
+<h4 id="20040421-%E8%BF%BD%E8%A8%98">(2004.04.21 追記)</h4>
+<ul>
+<li>
+<p>「○○なはず」はあくまで「はず」にすぎないので、それが間違いであった時のことも対応可能な範囲で考慮してゆく。言ってみれば、吊り橋を渡るときにそれが丈夫な吊り橋でも、わざわざ時間をかけて渡るべきではない。バンジージャンプ好きはその勇気は遊びだけにとどめるべきだ。** （ただ、お客さんに多重の「念のため」を示すと、こちらの信頼性に疑いをもたれる懸念もあるので、空気読んで、手を明かすかどうか考えてね）</p>
+</li>
+<li>
+<p>うまくレイアウトすると、手順書とWBSとタイムチャートは、一つのファイルにすることが可能だ。専用のツールがあればそちらを使うとよいけど、Excelでもグループ化とフィルター機能をうまく使えば、WBS兼 手順書 兼 タイムチャートが作れる。こうすると、写し忘れ・反映漏れなどを排除できる。</p>
+</li>
+<li>
+<p>エビデンスではない記録はテキストベースでのコピペも残すようにしよう。後々の二次利用ができない。</p>
+</li>
+<li>
+<p>エビデンスとやらは大切だよね。画面キャプチャ、teratermのロギング機能、Linuxの「script」コマンドなどを適宜使おう。時にそれが貴方の無実を証明する（逃げ道を塞ぐこともあるけど、それは素直にお叱りを受けよう)</p>
+</li>
+<li>
+<p>ファイルのパーミッション・所有者が「どうなっているか」「どう変更すべきか」も考えて、展開するユーザ・chmod/chwon の使用、-p オプションの使用を考慮する。</p>
+</li>
+<li>
+<p>画面キャプチャの貼り先はExcelより、Wordpadの方がいい。だって、WordpadのインストールされていないWindowsなんてありえないじゃないか。</p>
+</li>
+<li>
+<p>手順書には、ページ番号、行番号を必ず付ける。そうすれば、今進めている位置の確認を相棒と口頭で行うことが用意だ。</p>
+</li>
+<li>
+<p>手順書には、計画時間、実時間の記入が要求されることが多い。CPU時間のかからないキータイプだけの作業でも、およそ１分/１行は最低かかる。</p>
+</li>
+<li>
+<p>作業の際は、どんどん手順書に、内容の修正や、時刻を書き入れていって、
+終了後にスキャナで取り込んでおく。</p>
+<ul>
+<li>スキャナで取り込む時、元の手順書が両面印刷だと、取り込み作業がたいへん</li>
+</ul>
+</li>
+</ul>
+<p>やっぱり、文言だけじゃ、全然だめだね。図やらサンプルを付けなくちゃ。</p>
+<p>↓コメント感謝です。他の方も何かあればヨロシク</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

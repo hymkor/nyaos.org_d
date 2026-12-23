@@ -1,0 +1,139 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20050206">(2005.02.06)</h2>
+<!-- source: 8223030353e20323e2036392 -->
+<!-- timestamp: 2007-04-10 13:48:35 -->
+<p><a href="http://my.opera.com/community/customize/skins/">
+Opera のスキンを換え</a>てみた。
+<a href="http://my.opera.com/community/customize/skins/comments.pl?t=read&amp;c=20&amp;skinid=2042&amp;s=4">Neo</a>という奴にしたが、なかなか、よろしい。</p>
+<p>当分、これでいこう。</p>
+<h3 id="d-%E3%81%82%E3%82%8B%E6%97%A5%E3%80%81stdin-%E3%82%92%E3%81%B0">[D] ある日、stdin をば</h3>
+<p>“Ｆ”氏のアレを待ちきれないので、
+標準入力向けのコードフィルターを作ろうとした
+（アプローチが正しいとか間違っているとか、
+細かいことは気にしないことにした）。</p>
+<pre><code>import std.stream;
+
+int main(char[][] args){
+    char s;
+    while( stdin.read(s) , s != '\n' ){
+	stdout.printf(&quot;[%02X]&quot;,s);
+    }
+    stdout.printf(&quot;\n&quot;);
+    return 0;
+}
+</code></pre>
+<p>ふむ。</p>
+<pre><code>[d:rmcloned]dmd tststdin.d
+d:\usr\dmd\bin\..\..\dm\bin\link.exe tststdin,,,user32+kernel32/noi;
+[d:rmcloned]tststdin
+hogehoge
+[41AC68][41AC6F][41AC67][41AC65][41AC68][41AC6F][41AC67][41AC65][41AC0D]
+[d:rmcloned]tststdin
+ふむ。
+Error: not enough data in stream
+[d:rmcloned]
+</code></pre>
+<p class="centering block" align="center"> もしかして、最上位ビットが立ってると、EOF 扱いなのか！？ </p>
+もう…やめ！
+<h3 id="%E4%BB%8A%E9%80%B1%E3%81%AE%E3%80%8C%E7%BE%A9%E7%B5%8C%E3%80%8D">今週の「義経」</h3>
+<p>松坂慶子は、何をやらせても、松坂慶子だなぁ。</p>
+<p>それは、シュワルツェネッガーに、
+何をやらせても、シュワルツェネッガーであるが如し。</p>
+<h3 id="%E3%81%8A%E3%81%95%E3%82%93%E3%81%BD-%E4%BB%8A%E6%97%A5%E3%82%82%E3%81%A9%E3%81%93%E3%81%8B%E3%81%A7%E7%97%B4%E8%B2%A1%E3%83%90%E3%83%88%E3%83%AB">[おさんぽ] 今日もどこかで痴財バトル</h3>
+<p>@nifty の迷惑メールブロックって、日本語メールぜんぜん弾かないな…。
+だいぶと学習させてるつもりだったんだが。</p>
+<ul>
+<li><a href="http://1870.hito.thebbs.jp/Patron/1103510211">
+    猫にあわびを食べさせると耳が落ちる</a>
+(<a href="http://www.zianplus.net/cgi-bin/zianews/index.cgi">自動ニュース作成</a>より)
+<br />　ギザ耳猫。かわいそ。
+人間の食べ物を安易にネコにあげるもんぢゃありません。</li>
+<li><a href="http://sky.haun.org/d/?20050204#04-1">
+    特許侵害により一太郎の販売停止破棄を求めた裁判についてのおかしな解釈</a>
+(<a href="http://diary.imou.to/~AoiMoe/2005.02/early.html#2005.02.04_s02">
+    某日記(最新の5日間)</a>より)
+<br />　さすが、偉い人は目の付けどころがシャープだな、松下ぢゃなくて
+（座蒲団、みんな持ってちまいな！）。</li>
+<li><a href="http://itpro.nikkeibp.co.jp/free/NT/NEWS/20050203/155693/">
+    リッチ・クライアント開発言語「Curl」の採用企業が増加，
+    Webサービスにも対応予定 : IT Pro ニュース</a>
+(<a href="http://www.rubyist.net/~matz/20050205.html#p02">Matz にっき</a>より)
+<br />　ふむ、マーケティングが積極的だと、企業は採用しやすいところがあるなぁ。
+マネージャは技術者より、よその営業に魅かれやすい？</li>
+<li><a href="http://www.itmedia.co.jp/news/articles/0502/04/news044.html">
+    ITmediaニュース：「株式会社空調服」誕生</a>
+(<a href="http://risky-safety.org/~zinnia/d/2005/02/#20050206-t4-h1-p0">
+Zinnia hacks tomorrow.</a>より)
+<br />　これで、デザインがよければ…。
+あと、空調背広も欲しいなぁ（←クーラーの効いた部屋に入ると死ぬ予感）</li>
+</ul>
+<p><a href="http://www.linux">http://www.linux</a>.<b>or</b>.jp/JM/ を <a href="http://www.linux">http://www.linux</a>.<b>co</b>.jp/JM/
+と間違えて「あれ〜、JM なくなっちゃったよ〜」と困った奴は誰だ！俺だ！</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

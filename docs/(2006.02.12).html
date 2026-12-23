@@ -1,0 +1,281 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20060212">(2006.02.12)</h2>
+<!-- source: 8223030363e20323e2132392 -->
+<!-- timestamp: 2007-04-10 13:49:29 -->
+<h3 id="%E5%90%8D%E8%A8%80">名言</h3>
+<p><a href="http://www.alles.or.jp/~spiegel/200602.html#d11_t2">http://www.alles.or.jp/~spiegel/200602.html#d11_t2</a> より</p>
+<ul>
+<li>「監査が終わった。さあ仕事しよう」</li>
+</ul>
+<h3 id="wifky-%E3%83%87%E3%82%B9%E3%83%88%E3%83%AD%E3%82%A4%E3%83%89%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E3%83%BC">[wifky] デストロイドセキュリティー</h3>
+<p>お手軽な（案３）でいくことにする。
+[1] FTPユーザ ≠ CGI実行(実効)ユーザで、かつ、[2]パスワードを忘れた場合
+設定ファイルを削除してクリアするという逃げ道が使えないという問題があるが、</p>
+<ul>
+<li>一般のホスティングサービスでは、[1] のケースがあまりない</li>
+<li>[1] のケースがあったとしても、業者が、
+CGI生成ファイルをユーザ自身で片付けられない状況に、
+置きっぱなしにするとは思えない
+（ファイルマネージャか何かを用意するはず）</li>
+<li>いざとなったら、パスワードをクリアするツールでも作るさ</li>
+</ul>
+<p>と判断することにした。対応コードも単純なので、
+誰が読んでも分かりやすく、トリッキーでないのも重要。</p>
+<p>なお「設定ファイルのアクセスの際、一瞬だけ見えてしまう」懸念があるのも、
+[1] のケースの時だけ。基本 000 で、アクセス時でも 400 or 600
+(所有者のみ、読み取り可能or読み書き可能)なので、
+FTPユーザ=CGIユーザの場合は、全く問題なし。</p>
+<h3 id="wifky-%E4%BB%95%E6%A7%98%E6%9B%B8-20-%E3%81%9D%E3%81%AE%E4%BA%8C">[wifky] 仕様書 2.0 その二</h3>
+<p>設定ファイルのフォーマットが現状維持になったので、続きをば。</p>
+<h4 id="%E8%A8%AD%E5%AE%9A%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB">設定ファイル</h4>
+<p>ファイル名は 「<code>__0716373777f62746</code>」固定で一つのみ存在する 。
+語源は <code>'__' . unpack('h*','password')</code> の結果だが、
+別にこれでなければいけない合理的な理由は無く、
+何でもよかった（だから、config.cgi という名前にして、
+実行ファイルにしてしまうという案もあったわけである）。</p>
+<ul>
+<li>
+<p>(ファイルの内容)</p>
+<ul>
+<li>= { (変数名) + (TABコード) + (値) + (改行コード) }の繰返し + EOF</li>
+</ul>
+</li>
+<li>
+<p>(変数名)</p>
+<ul>
+<li>= { (非空白文字) } の繰返し</li>
+</ul>
+</li>
+<li>
+<p>(値)</p>
+<ul>
+<li>≪二値の場合≫ 「OK」or「NG」</li>
+<li>≪テキストの場合≫ 設定テキストそのまま。ただし、
+キャレット(<code>^</code>) ⇒ <code>^y</code> ,
+改行コード(LF) ⇒ <code>^n</code> ,
+復帰コード(CR) ⇒ <code>^r</code> ,
+タブコード(TAB) ⇒ <code>^t</code>
+と置換されている。</li>
+</ul>
+</li>
+<li>
+<p>本ファイルのみ、パーミッション(セキュリティー)の配慮が必要</p>
+</li>
+<li>
+<p>定義行の順は何でもよし。</p>
+</li>
+<li>
+<p>設定未定義の解釈は、設定内容ごとに解釈</p>
+</li>
+<li>
+<p>変数名には、名前空間は特に設けていない。</p>
+</li>
+<li>
+<p>利用している変数としては下記がある(全てではない)</p>
+<table>
+<thead>
+<tr>
+<th>変数名</th>
+<th>型</th>
+<th>値</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>crypt</code></td>
+<td>テキスト</td>
+<td>crypt(〜,'wk') で暗号化したパスワード</td>
+</tr>
+<tr>
+<td><code>sitename</code></td>
+<td>テキスト</td>
+<td>サイト名(EUC)</td>
+</tr>
+<tr>
+<td><code>locallink</code></td>
+<td>二値</td>
+<td>file:// のリンクを有効にするか</td>
+</tr>
+<tr>
+<td><code>CSS</code></td>
+<td>テキスト</td>
+<td>CSS のページ名</td>
+</tr>
+<tr>
+<td><code>sectionmark</code></td>
+<td>テキスト</td>
+<td>標題先頭のマーク</td>
+</tr>
+<tr>
+<td><code>target</code></td>
+<td>テキスト</td>
+<td>外部リンクへの target 属性</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+<h5 id="%E4%BD%99%E8%AB%87">余談</h5>
+<ul>
+<li>CGI実行ファイルにしてしまう案では、各行先頭に「#」を入れ、
+先頭に「#!/usr/bin/perl」「exit 1;」という二行を挿入するというのもあった。</li>
+<li>二値の表現は「OK」「NG」より「1」「0」の方がよかった。
+何故なら Perl の場合、&quot;0&quot;、空文字、undef を偽ととるから。
+Ruby の場合、&quot;0&quot; も真になるはずだから、関係ない
+（気にする意味はない＝現仕様のままでよい）</li>
+</ul>
+<h3 id="%E3%83%97%E3%83%A9%E3%82%B0%E3%82%A4%E3%83%B3%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB">&lt;プラグインファイル</h3>
+<ul>
+<li>拡張子 .pl (だが、Ruby なら .rb でしょう)</li>
+<li>プラグインファイルの有効・無効は管理しない。
+ワークディレクトリに置くだけで、即、有効になる。</li>
+<li>記述内容は別途(プラグインI/F)説明する。</li>
+</ul>
+<h4 id="%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E6%9C%AC%E4%BD%93">スクリプトファイル本体</h4>
+<ul>
+<li>どんな名前にユーザが rename してもよいようにする。
+<ul>
+<li>$0 を元にスクリプトファイル名・ワークディレクトリ名を生成させる。</li>
+<li>スクリプトファイル名を直書きするのは、署名欄のみ</li>
+</ul>
+</li>
+</ul>
+<p>以上で、物理設計（ファイル構造）終了ですが、何か？</p>
+<p>次回から、アプリケーションのインターフェイス設計といきますか。</p>
+<h3 id="%E3%83%96%E3%83%A9%E3%82%A6%E3%82%B6%E8%B5%B7%E5%8B%95%E4%B8%8D%E5%85%B7%E5%90%88">ブラウザ起動不具合</h3>
+<p>DesktopSidebar や Thunderbird でリンクをクリックしても、
+ブラウザが起動しないという問題に長年苦しんできたのだが
+（Windows を再インストールしろよ！）、どうやら、原因は
+「<a href="http://sleipnirfaq.hp.infoseek.co.jp/inst.html#uninst">
+標準のブラウザを Sleipnir に指定したまま Sleipnir を削除する</a>」
+ということをやってしまった為のようだ。</p>
+<p class="centering block" align="center"> こりゃ、うっかりだ。\<\<
+<p>上リンクにあるように：</p>
+<ol>
+<li>Sleipnir を再インストール</li>
+<li>Sleipnir 上で、Sleipnir を標準ブラウザに指定して、Sleipnir 終了。</li>
+<li>Sleipnir 上で、Sleipnir を標準ブラウザから外して、Sleipnir 終了。</li>
+<li>IE 上で、IE を標準ブラウザに指定する。</li>
+</ol>
+<p>という手順をとった。</p>
+<p>ところが、IE をさらに起動しても、
+「IE を標準のブラウザにしますか？」という問い合わせが出てこない。
+でも、DesktopSidebar や Thunderbird のリンクをクリックすると、
+Firefox が起動するようになったので、まぁ、直ったということだな。
+よし！</p>
+<p>おかげで、Thunderbird が理想の RSS のリーダっぽくなってきた予感。
+簡易html表示は Thunderbird で、フル表示として Firefox が起動できる
+（ワンクリックが必要で、外部で表示されるけど）。</p>
+<p>未読管理できる Windows 用RSSクライアントを渡り歩いてきたけど、
+一番しっくりくる感じだ。うん、いいぞ。</p>
+<h3 id="%E8%AB%B8%E6%82%AA%E3%81%AE%E6%A0%B9%E6%BA%90%E3%81%AF-excel-%E3%81%A8-notes-%E3%81%AA%E3%81%AE%E3%81%8B%EF%BC%81%EF%BC%9F">諸悪の根源は Excel と Notes なのか！？</h3>
+<p>いや、違う。ツールの責任ではない。運用が悪いのである。</p>
+<p>Excel は本来表計算用のツールだから、
+１ファイルだけで閉じた情報までしか管理できない。
+多人数で管理し、動的に変化し続ける情報をこれを管理しようというのは、
+（VBA を駆使するすれば可能かもしれないが）狂気の沙汰だ。
+その効率は紙運用なみに落ちてしまう。</p>
+<p>それを無理に行おうというのは、結局のところ、
+プログラム能力のない管理職の人が自分の理解できる領域で、
+情報を管理する枠組みを考えようとするからではないかと想像する。</p>
+<p>まぁ、実際全てをそういった Excel 運用など出来ないわけなので、
+大規模情報を「誰でも」管理できるツールが登場する。
+それがグループウェアというものだ。
+こいつをうまく運用するのが正しい姿です。
+<strong>そうですね、ジョドー</strong></p>
+<p>うちの会社の場合、グループウェアとして古来から LotusNotes を
+使っているわけだが</p>
+<ul>
+<li>ソフトとして遅い（検索とかすると、お茶が飲める時がある）</li>
+<li>てっとり早いセキュリティー対策＋ライセンス料節約の為に、
+全ての要員に Notes アカウントを提供していない。</li>
+<li>昔は新人研修に Notes 管理があったらしいが、
+８年前から止めてしまったため、
+本格的に活用できる技術者がいない。
+巷にも情報溢れてないし。</li>
+<li>去年か一昨年くらいから、ウェブベースのグループウェアへの移行を
+アナウンスしているが、要件をクリアできないとかで、激しく凍結気味。</li>
+</ul>
+<p>てな理由で活用しにくくなっている。</p>
+<p>まぁ、こんな環境だからこそ、社内ウェブ立てて、勝手にいろいろやるのに
+よい土壌ができていると言えるかもしれぬ。</p>
+<h3 id="0xccnethttp0xccnetblogarchives000101html%E3%81%A3%E3%81%A6"><a href="http://0xcc.net/blog/archives/000101.html">0xcc.net</a>って</h3>
+<p>そうか！「いやなネット」→ 187 + net → 0xBB …</p>
+<p>&gt;&gt; あれぇ？ &lt;&lt;</p>
+<p>「cc が既に C Compiler に使われてたから、dd にした」
+というdd コマンドの故事にちなんで…かと思ったが、
+0xbb.net は別に取得されていない模様。</p>
+<h3 id="heading">[</h3>
+<p>    アメリカに住んでいるのですが、「÷」マークを見たことがありません。](<a href="http://www.hatena.ne.jp/1139720943">http://www.hatena.ne.jp/1139720943</a>)</p>
+<p>そんなこと、わしは 20年も前から</p>
+<p>&gt;&gt; 学研まんが秘密シリーズ「記号・単位のひみつ」</p>
+で知ってたぜ！（当然ながら絶版っぽい）</p>
+<h1 id="%E3%81%A7%E3%82%82%E3%80%81%E6%97%A5%E3%83%BB%E7%B1%B3%E3%83%BB%E8%8B%B1%E3%81%A7%E3%81%97%E3%81%8B%E4%BD%BF%E3%81%A3%E3%81%A6%E3%81%AA%E3%81%84%E3%81%A8%E6%9B%B8%E3%81%84%E3%81%A6%E3%81%82%E3%81%A3%E3%81%9F%E3%82%88%E3%81%86%E3%81%AA%E2%80%A6">でも、日・米・英でしか使ってないと書いてあったような…</h1>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

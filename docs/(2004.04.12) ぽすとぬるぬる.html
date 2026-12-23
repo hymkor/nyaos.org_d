@@ -1,0 +1,215 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20040412-%E3%81%BD%E3%81%99%E3%81%A8%E3%81%AC%E3%82%8B%E3%81%AC%E3%82%8B">(2004.04.12) ぽすとぬるぬる</h2>
+<!-- source: 8223030343e20343e2132392023e18db3e18993e188a3e18ca3e28b83e18ca3e28b8 -->
+<!-- timestamp: 2007-07-29 22:49:53 -->
+<h3 id="%E3%81%8A%E3%81%95%E3%82%8F%E3%81%8C%E3%81%9B">おさわがせ</h3>
+<p>昨日はお騒がせしました。
+Ruby で、tdiary に記事を up するスクリプトを書いていたのです。</p>
+<p>何をしたいかというと、vim で tdiary のテキストを編集することを
+tdiary.vim とは別のアプローチで考えていました。
+つまり、Ruby スクリプトから、vim を呼び出し、終了後、
+一時ファイルの内容をサーバに POST すると。
+これなら vim に限らず、任意のエディタで実現可能です。</p>
+<p>で、結果はというと、append はうまくいくのに、replace が
+うまくいかない。なんでだろう。
+replace のはずなのに、append されてしまう上、
+何故か一行目がだんだん削れてゆくという謎の現象。
+う〜ん、何が悪いんだろう。
+<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></p>
+<p>また、来週末がんばってみよう。</p>
+<h3 id="%E5%8D%8A%E6%97%A5%E4%BC%91%E3%81%BF">半日休み</h3>
+<p>胸あたりが痛くて、息苦しいので、<strike>半日休み</strike>一日休み。</p>
+<p>いつもは土曜いっぱいで何とかおさまっているのに、今回のは長いな。</p>
+<p>そろそろ、息の根が止まりそうな悪寒。</p>
+<h3 id="%E3%81%AC%E3%82%8B%E3%81%BDhttpdhatenanejpunosearchdiaryword2a5bnull5d"><a href="http://d.hatena.ne.jp/uno/searchdiary?word=%2a%5bnull%5d">ぬるぽ</a></h3>
+<p>つまりだ、NULL を使ったら、ガッとハタかれると(違)</p>
+<p>冗談はおいといて、C言語に触れ始めて間もないころ、
+NULL というものを知って「お、こりゃ、たいしたアイデアだな」
+と実は関心したもんだった。</p>
+<p>当時は 8bit だったんで(歳がばれるな)、
+$0000〜$FFFF 全ての値はアドレスとして取り得ると思い込んでいた
+(8bit だけどアドレス空間は 16bit)。
+が、よくよく考えると、$0000 なんていうアドレスはシステム等で
+使っているはずなので、ユーザ変数向けに使われることは有り得ない。
+これをフラグとして使うとは、考えたもんだなーと。</p>
+<p>オブジェクトとか構造体とかを使わないで、
+関数が戻すべき値が無いことを示そうとすると、
+値自体とフラグの両方を渡さねばならない。
+これは結構なコストだ。
+でも、無効な時って、そもそも値自体はないんだから、
+値自体をフラグにしたら、戻す値が一つになって、実装は非常に簡単になる。
+なんて、合理的な考えだ。
+つまり、NULL というものは、実行コスト至上主義の上では、正義だったわけだ。</p>
+<p>ところが時代は変わった（ような雰囲気だ[笑]）。
+実行コストは最重要課題ではなく、それよりも、
+オブジェクトのモデリングという観点から、NULL 改め null の
+<sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup>使用が、
+自然か不自然かを考えるべき時が到来したようだ。</p>
+<p>と大袈裟に言ってみたが、正直、よー分かっとらんので（こら）、
+この
+<a href="http://d.hatena.ne.jp/uno/searchdiary?word=%2a%5bnull%5d">
+一連の議論/考察</a>
+を<strike>ストーカーして</strike>追いかけて勉強することにしよう。</p>
+<h3 id="%E3%81%9D%E3%81%86%E3%81%84%E3%81%88%E3%81%B0-c-%E3%81%A7%E3%81%AF">そういえば C++ では</h3>
+<p>コンストラクタで戻り値を返すことができないから、</p>
+<pre><code>    Hogehoge foo(&quot;bar&quot;);
+    if( foo.ng() ){
+	/* エラー処理 */
+    }
+</code></pre>
+<p>みたいなことを「やむをえず」やっていたなぁ。
+確かに</p>
+<pre><code>    Hogehoge *foo = open_HogeHoge(&quot;bar&quot;)
+    if( foo == NULL ){
+	/* エラー処理 */
+    }
+</code></pre>
+<p>よりは読みやすかったような気がしないでもなかったなぁ。</p>
+<h3 id="%E6%83%85%E7%B7%92%E4%B8%8D%E5%AE%89%E5%AE%9A">情緒不安定</h3>
+<p>気をまぎらわすべく  網の上を徘徊しずるも
+<br>　我が動悸、一向におさまる様子にあらず</p>
+<p>(訳) キョロキョロしても、胸のドキドキ止まらない</p>
+<p>がー、何書いてんだ。</p>
+<ul>
+<li><a href="http://www.hirokiazuma.com/archives/000076.html">
+    hirokiazuma.com/blog: はてな引っ越し</a>
+(<a href="http://amrita.s14.xrea.com/d/?date=20040412#p06">
+圏外からのひとこと(2004-04-12)</a>より)</li>
+<li><a href="http://ellington.gel.sfc.keio.ac.jp/nsly/mt/ns/2004_04_10.html">network styly :: April 10, 2004 Archives</a>
+(<a href="http://www.otsune.com/diary/2004/04/11.html#200404112">
+void GraphicWizardsLair( void ); //</a>より)
+<ul>
+<li>今回の、はてな引越し騒動(笑)の一部始終(?)がリポートされてます。
+しかし、ハイエース1台で全サーバを「一度に」移転したんかい!</li>
+<li>それにしても、ベンチャーって何となくいいね。
+1年くらい無給料でも全然かまわないから、
+今の会社やめて参加したいよ。
+どっかの野望家の人、声かけてくれないかな…。
+<sup id="fnref:3"><a href="#fn:3" class="footnote-ref" role="doc-noteref">3</a></sup></li>
+</ul>
+</li>
+<li>[/.jp] <a href="http://slashdot.jp/article.pl?sid=04/04/12/0235215&amp;topic=106">
+    生まれ変わるOS/2，eComStation1.2は年内リリースか</a>
+<ul>
+<li>OS/2 の残党の一人
+<sup id="fnref:4"><a href="#fn:4" class="footnote-ref" role="doc-noteref">4</a></sup>
+としては、一応気になるところ。</li>
+</ul>
+</li>
+<li>gekka blog にて <a href="http://ore.to/~gekka/000031.html">
+    「ネットの文章がつまらないのは、つっこみをされないことを
+第一に意識した文章が多いからだ、と考えています</a>
+(<a href="http://amrita.s14.xrea.com/d/?date=20040412#p08">
+圏外からのひとこと(2004-04-12)</a>より)
+<ul>
+<li>うっ。人につっこまれないうちに、自分でつっこんで、完結してしまうワシ。</li>
+</ul>
+</li>
+<li>[糞ボルト＠落描道場]
+<a href="http://www108.sakura.ne.jp/~fun_bolt/bbsnote.cgi?fc=repost&amp;l=1338">
+    白の騎士 ガムダムダ物語 2</a>
+<ul>
+<li>シャア専用赤いＡＴ恰好イイ！</li>
+</ul>
+</li>
+</ul>
+<p>&lt;&lt; null に関する <a href="http://arton.no-ip.info/diary/20040407.html#p02">arton さんの見解 (1)</a>
+<a href="http://arton.no-ip.info/diary/20040408.html#p01"> (2)</a> &gt;&gt;</p>
+<p>参考になる。Lisp の nil は null と違い、false の意味もあると。
+Ruby では nil は null っぽいですな。</p>
+<p>ところで、個人的には C++ で、不定ポインター用として
+マクロ NULL ではなく、予約語として null を設置してほしかったと考えている。</p>
+<p>C++ では void * から任意の型のポインターへの変換が暗黙には行われなくなった。
+そのため、NULL に変わって、任意の型へのポインターとみなされる値として
+「0」が用意された。
+0 が整数 0 であるか、ポインター 0 であるかは、文脈が決定する(っぽい)。</p>
+<p>ところが 0 というのは、人間にとって、ポインターであることが分かりにくい。
+また互換性も考慮した結果、NULL の定義を改め、
+「<code>#define NULL 0</code>」 とされた。
+その結果として、C で include された時と、C++ から include された時で、
+内容を変えるような定義がされるに至ったと思われる。</p>
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>無論、posttdiary.rb は参考にしてるんですが、どうも append だけっぽい&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:2">
+<p>NULL と null を一応使い分けているのに注意&#160;<a href="#fnref:2" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:3">
+<p>と行動力のない人は誰もが考える…&#160;<a href="#fnref:3" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:4">
+<p>それがたとえ Virtual PC 内であったとしても!&#160;<a href="#fnref:4" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

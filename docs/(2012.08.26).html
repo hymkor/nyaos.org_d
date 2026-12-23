@@ -1,0 +1,176 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20120826">(2012.08.26)</h2>
+<!-- source: 8223031323e20383e2236392 -->
+<!-- timestamp: 2012-08-26 23:07:59 -->
+<h3 id="%E7%B5%B6%E8%B3%9B%E3%83%8B%E3%83%BC%E3%83%88%E4%B8%AD">絶賛ニート中</h3>
+<p>時間だけはたっぷりあるのだから、何かすればいいのだけれども、
+ただでさえ暑い上に、頭痛がひどかったりして、
+何も行動を起こせない俺ガイル。</p>
+<p><del>wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup> の行指向への改造とか、
+プログラミングのネタはいくらでもあるんだけどねー
+<em>(ちなみに本体の改造は済んでいる。あとは「にっきプラグイン」の対応だけ)</em></p>
+<p>毎日、twitter と動画ばかり見ている。
+いい加減、「韓国」「武雄市長」「原発」ネタは飽きたよ、パトラッシュ…</p>
+<h3 id="%E3%81%AF%E3%81%A6%E3%81%AA%E3%83%96%E3%83%83%E3%82%AF%E3%83%9E%E3%83%BC%E3%82%AF%E3%81%AE%E3%83%96%E3%83%A9%E3%82%A6%E3%82%B6%E6%8B%A1%E5%BC%B5%E6%A9%9F%E8%83%BD%E3%81%A3%E3%81%A6%E3%80%81%E9%80%90%E6%AC%A1-url-%E9%80%81%E3%81%A3%E3%81%A6%E3%81%9D%E3%81%86%E3%81%A0%E3%81%91%E3%81%A9%E3%80%81%E5%A4%A7%E4%B8%88%E5%A4%AB%E3%81%8B%EF%BC%9F">はてなブックマークのブラウザ拡張機能って、逐次 URL 送ってそうだけど、大丈夫か？</h3>
+<p>「はてなブックマーク GoogleChrome 拡張」ってのを使っている。
+これ、今見ているページがどれくらいブックマークされているか、
+自分が既にブックマークしているかを、次のように表示してくれる。</p>
+<p><img src="%282012.08.26%29.files/20120826_hatebu.png" alt="20120826_hatebu.png" /></p>
+<p>が、これって、よく考えると、被ブックマーク状況を照会するために、
+毎回ページを遷移する度に URL をはてなに送信してるんだよなー。
+もしかして、悪名高き「Tポイントツールバー」と同じではないのか？</p>
+<p>暇なので、anhttpd のプロキシーを通してみた。</p>
+<ul>
+<li>http なサイトについては、api.b.st-hatena.com に逐次送信してるみたい。</li>
+</ul>
+<pre><code>127.0.0.1 - - [26/Aug/2012:18:24:49 +0900] &quot;GET http://api.b.st-hatena.com/entry.count?url=http%3A%2F%2Fnyaos.org%2Fd%2Findex.cgi%3Fp%3D%25282012.08.26%2529&amp;_=1345973089706 HTTP/1.1&quot;  200 220
+</code></pre>
+<ul>
+<li>https なサイトについては、[B!]ボタンを押さない限り、URL が送られない模様
+<ul>
+<li>確かにボタン部分にブックマーク数とか、ブックマーク済みマークとか出ない</li>
+<li>ボタンを押すと当然ながら送られる</li>
+</ul>
+</li>
+</ul>
+<p>ということで実害は無いようだが、それでもなお自分はブラウザ拡張を外してブックマークレットにした。</p>
+<ul>
+<li>https がついているページが除外されるとはいえ、やっぱり URL が毎度送られるのはキモチ悪い</li>
+<li>回線が細いので、無駄な通信の削減したい</li>
+<li>ブラウザ拡張は意外と使いにくい
+<em>(ページの一部をクリックすると、ブックマーク画面がすぐ閉じてしまう)</em></li>
+<li>IETab と相性が悪い</li>
+</ul>
+<p>まぁ、仕方ないね</p>
+<h4 id="%E5%8F%82%E8%80%83">参考</h4>
+<ul>
+<li><a href="http://matome.naver.jp/odai/2134459757479493601">『Tポイントツールバー』はお持ちですか？高木浩光先生の怒涛のRTで知るその問題点 - NAVER まとめ</a></li>
+<li><a href="http://kirik.tea-nifty.com/diary/2012/08/tby-ccc-6acb.html">Tポイントツールバー（by CCCとオプト）が悪質すぎてむしろ爽快: やまもといちろうBLOG（ブログ）</a></li>
+<li><a href="http://takagi-hiromitsu.jp/diary/20120818.html">高木浩光＠自宅の日記 - Tポイント曰く「あらかじめご了承ください」</a></li>
+</ul>
+<h3 id="%E3%83%8B%E3%82%B3%E3%83%8B%E3%82%B3%E5%8B%95%E7%94%BB-%E3%81%A8-gigazine-%E3%81%A8-twitter-%E3%81%AF%E7%88%86%E7%99%BA%E3%81%99%E3%81%B9%E3%81%8D">ニコニコ動画 と GIGAZINE と Twitter は爆発すべき</h3>
+<h4 id="%E3%83%8B%E3%82%B3%E3%83%8B%E3%82%B3%E5%8B%95%E7%94%BB">ニコニコ動画</h4>
+<ul>
+<li>なぜ、Chrome に対応しない。
+<ul>
+<li>原宿ビューアで動画を表示しようとすると、ローカルストレージにアクセスできないとか言って、コメントできなかったり、NG設定が効かなかったりする。</li>
+<li>Chrome の内蔵フラッシュのバグなのか、そうなのか？</li>
+</ul>
+</li>
+<li>原宿ビューアで皆満足しているのに、何故、Zeroビューアに移行させようとする。
+<ul>
+<li>バージョンアップする度に改悪していく様は、Firefox や Windows、Microsoft Office、twitter を見ているようだ。</li>
+</ul>
+</li>
+</ul>
+<p>できれば、ニコニコ以外に似たような動画サイトが立ち上がればいいのになー。
+もし、ニコニコ動画が「テロップ状のコメント表示」について特許を取っていたら、
+絶望的だが。</p>
+<p>ちなみに、自分はプレミアム会員で、ニワンゴに月500円支払ってるので、
+文句言う資格はあると思います。</p>
+<h4 id="gigazine-%E3%81%AF%E2%80%A6">GIGAZINE は…</h4>
+<p>数ある「2ちゃんねる まとめサイト」と違い、
+きちんと自前で記事を起こしているので、好感を持っていたのだが…</p>
+<ul>
+<li><a href="http://cedec.cesa.or.jp/2012/coverage_regulation.html">一部メディアにおけるCEDEC取材規程違反の報道記事について | CEDEC 2012 | Computer Entertainment Developers Conference</a></li>
+<li><a href="http://togetter.com/li/360285">全文起こしの件に関しまして - Togetter</a></li>
+<li><a href="http://nlab.itmedia.co.jp/nl/articles/1208/24/news131.html">CESAがGIGAZINEに警告　CEDEC取材ルール守らず - ねとらぼ</a></li>
+</ul>
+<p>警告を受けてもなお、以下のような、講演内容全文を記事に起こし続ける GIGAZINE は、一度爆発した方がいいのではないだろうか</p>
+<ul>
+<li>郷田ほづみが声優と音響監督という2方向から見た音響制作の現場を語る</li>
+<li>ドラゴンクエストXは「世界は一つ」を実現するためにどのようなサーバ構成にしているのか？</li>
+<li>高木浩光による怒濤の講演「ゲーム業界におけるプライバシー保護」がすごいことに</li>
+<li>「日本人の男は9割9分ロリコンなんですよ」と語る「もしドラ」作者の岩崎夏海、その徹底したミリオンセラーを狙うための秘訣とは？</li>
+</ul>
+<p>コンプライアンスも糞もねーな</p>
+<h4 id="twitter-%E3%82%82%E7%88%86%E7%99%BA%E3%81%97%E3%81%A6%E3%81%84%E3%81%84%E3%82%93%E3%81%98%E3%82%83%E3%81%AA%E3%82%A4%E3%82%AB%EF%BC%9F">Twitter も爆発していいんじゃなイカ？</h4>
+<ul>
+<li>http を付けなくても、強制的に URL「らしき文字列」まで、短縮URL にするのは勘弁してほしい。
+<ul>
+<li>ちょっと前まで <code>'nyaos.org'</code> とシングルクォートを付ければ回避できたのに、
+最近はそれさえ効かなくなった</li>
+</ul>
+</li>
+<li><a href="http://jp.blogherald.com/2012/08/21/twitters-screwing-over-3rd-party-apps/">Twitter、第三者アプリを締め出す | ブログヘラルド</a></li>
+</ul>
+<p>Tween みたいなクライアントがあれば、Wassar とかに移行してもいいかなと思ってたんだが</p>
+<p>＿人人人人人人人人人人＿<br />
+＞　<a href="http://b.hatena.ne.jp/entry/wassr.jp/help/closing">突然のWassar終了</a>　＜<br />
+￣^Y^Y^Y^Y^Y^Y^Y^Y^￣</p>
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

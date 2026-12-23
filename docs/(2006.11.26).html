@@ -1,0 +1,251 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20061126">(2006.11.26)</h2>
+<!-- source: 8223030363e21313e2236392 -->
+<!-- timestamp: 2007-04-10 13:50:17 -->
+<ul>
+<li>動悸や胃の痛みは治まったのだが… 今度は「腰」が痛い。</li>
+</ul>
+<p class="centering block" align="center"> ほんとに、そうもろもろ、だめぽ \<\<
+<ul>
+<li>
+<p>ヤッターキングはよく見ると、6本の手足がある。奴は哺乳類ぢゃない！
+<br /><em>(注意：そりゃ、メカですから)</em></p>
+</li>
+<li>
+<p>そろそろ、77777 ですね。みなさん、気にせず、行きましょう！</p>
+</li>
+<li>
+<p>改めてリストにしてみると、今月後半は、
+すごい勢いで lolipop.jp のサーバが壊れてる。
+ほんと、大丈夫だろうか。</p>
+<table>
+<thead>
+<tr>
+<th>日付</th>
+<th>サーバ</th>
+<th>結末</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2006/11/26</td>
+<td>sv145</td>
+<td><strong>完全ロスト</strong></td>
+</tr>
+<tr>
+<td>2006/11/24</td>
+<td>sv260</td>
+<td><strong>完全ロスト</strong></td>
+</tr>
+<tr>
+<td>2006/11/23</td>
+<td>sv116</td>
+<td>復旧</td>
+</tr>
+<tr>
+<td>2006/11/21</td>
+<td>sv218</td>
+<td><strong>完全ロスト</strong></td>
+</tr>
+<tr>
+<td>2006/11/20</td>
+<td>sv220</td>
+<td><strong>一部ロスト</strong></td>
+</tr>
+<tr>
+<td>2006/11/10</td>
+<td>Lolipop00(ブログ)</td>
+<td>復旧</td>
+</tr>
+<tr>
+<td>2006/11/10</td>
+<td>sv155</td>
+<td>復旧</td>
+</tr>
+<tr>
+<td>2006/11/09</td>
+<td>sv84(メール)</td>
+<td>復旧</td>
+</tr>
+<tr>
+<td>2006/11/08</td>
+<td>sv253</td>
+<td>復旧</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>大丈夫ぢゃなさそうなので、今後は更新の度に
+バックアップとっといた方がよさそうだね。。
+なんとか自動化させたいもんだが、
+常時稼働してるサーバって、持って無いのよね…。
+（会社にはあるけれども、Firewall の中だから FTP が通じぬ…
+あ、get はいけるかな？）</p>
+</li>
+<li>
+<p>lolipop の件で気付いたが、最近は、障害情報なども RSS 配信されているのね。
+これはたすかる。
+<a href="http://support.nifty.com/support/index.htm?career">nifty の障害情報</a>
+と
+<a href="http://lolipop.jp/?mode=info&amp;state=obsta">lolipop の障害情報</a>
+の双方を Livedoor Reader に登録しておく。
+この辺、当然の義務であろうとは思うけど、
+きちんとやっていて、利便性も配慮しているのは、
+評価しておかないといけないと思う。
+<br />
+<big>だって、Yahoo!BB みたいに RSS 配信やってないところもあるんだから。</big>
+<br />(かわりに、アンテナに登録した)</p>
+</li>
+</ul>
+<h3 id="%E5%AE%89%E5%85%A8%E3%81%AA%E3%82%B9%E3%83%88%E3%83%AC%E3%83%BC%E3%82%B8%E9%A0%98%E5%9F%9F%E3%81%8C%E6%AC%B2%E3%81%97%E3%81%84%EF%BC%8Fnifty-%E3%81%AE%E3%83%A1%E3%83%AB%E3%82%AD%E3%83%A3%E3%83%93%E3%82%92-webdav-%E3%81%A7%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9%E3%81%99%E3%82%8B">安全なストレージ領域が欲しい／@nifty のメルキャビを WebDAV でアクセスする</h3>
+<h4 id="%E3%81%93%E3%82%8C%E3%81%BE%E3%81%A7%E3%81%AE%E3%81%82%E3%82%89%E3%81%99%E3%81%98">これまでのあらすじ</h4>
+<p>lolipop の障害発生率の高さにショックを受けて以来、
+耐障害性の高いストレージを装備したホスティングサービスを求める旅が始まった。</p>
+<h4 id="%E3%81%9F%E3%81%A9%E3%82%8A%E3%81%A4%E3%81%84%E3%81%9F%E3%81%AE%E3%81%AF-nifty">たどりついたのは @nifty</h4>
+<p>@nifty は社会人になって以来、ずっと利用してきたインターネット接続
+サービスプロバイダーである。
+世間では、ココログのレスポンスダウンで評判を落としていたこともあったが、
+8年近く使ってきて、別段事故になかったこともあり、わたしは結構信用している。
+んなもんだから、わたしの公式のメールアドレスは未だに 〜＠nifty.com である。</p>
+<p>ということで、対象として @nifty の新しいホスティングサービス：
+<a href="http://lacoocan.nifty.com/">LaCoocan</a> が挙がるのも必然であろう。</p>
+<h4 id="%E8%AA%BF%E6%9F%BB%E7%B5%90%E6%9E%9C">調査結果</h4>
+<ul>
+<li>Perl,Ruby,PHP 完備。ただし、Python はナシ</li>
+<li>ドメインはヨソ管理はダメ。
+「ドメイン＠nifty」(317円/月)管理のみ → ちと高い</li>
+<li>データの保全についての記載は今のところ見付けられず。
+ただし、ネットワークドライブ連携に使っている「マイキャビ」サービスでは、
+<a href="http://www.nifty.com/cabinet/faq.htm#04_01">システムの二重化やバックアップを
+     行っていることを FAQ でうたって</a>いる</li>
+</ul>
+<p>うーん、ちょっと、きついかな。とびつくことはできないな。</p>
+<h4 id="%E3%83%9E%E3%82%A4%E3%82%AD%E3%83%A3%E3%83%93%E3%82%92%E8%A6%8B%E7%9B%B4%E3%81%99">マイキャビを見直す</h4>
+<p>LaCoocan は断念することにしたが、ストレージサービス「マイキャビ」は、
+これはこれで信頼性が高そうで、別用途にでも使う価値がありそうだ。</p>
+<p>今までも、ウェブメール機能の付属機能(メルキャビ)で、
+ファイルのアップロード/ダウンロードをやったことはある。
+でも、いちいちブラウザでやるのは面倒なので、
+スクリプトとかで、うｐ出来たらいいなぁと思い始めた。</p>
+<p>ということで、当初の目的を忘れて、調べ始めたオレガイル。</p>
+<h4 id="%E3%83%9E%E3%82%A4%E3%82%AD%E3%83%A3%E3%83%93%E3%81%AF-webdav-%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%A6%E3%81%84%E3%82%8B">マイキャビは WebDAV を使っている</h4>
+<p><a href="http://www.nifty.com/cabinet/faq.htm#02_04">マイキャビの Q&amp;A</a> によると：</p>
+<blockquote>
+<p>WebDAVに対応していないファイアウォールでは、ネットワークドライブを使えない場合があります
+&gt;&gt; つまり、WebDAV を使ってるということですね &lt;&lt;</p>
+</blockquote>
+<p>Internet Explorer に専用プラグイン入れさせることから、
+独自のAPIを使ってるのかと思えば、
+既存の規格化されたプロトコルを使っていたわけだ。
+つまり、スクリプトでアクセスするのは、html をパースするとか、
+強引なことをせずとも可能ということだ。</p>
+<p>&lt;&lt;&lt;マイキャビの WebDAV の URL は <a href="http://cabdav.nifty.com/cabinet/%3E%3E%3E">http://cabdav.nifty.com/cabinet/&gt;&gt;&gt;</a></p>
+<p>「WebDAV nifty」で検索してみたところ、MacOSX で奮闘されている方のページを発見：</p>
+<ul>
+<li><a href="http://tbboy.cocolog-nifty.com/tbboys_room/2005/11/webdav_8d5b.html">
+    TBBOY'S ROOM: マイキャビをwebdavで接続地獄</a></li>
+</ul>
+<p>これによると「http://cabdav.nifty.com/cabinet/」という URL らしい。キタ――。</p>
+<p>&lt;&lt;&lt;【副産物情報】「マイキャビ」は XP 以降でない Windows でも、
+Windows Explorer でアクセスはできる&gt;&gt;&gt;</p>
+<p>単純に「WebDAV」で検索した時、トップに出てくる
+「<a href="http://www.atmarkit.co.jp/flinux/special/webdav/webdav01a.html">
+@IT：次世代プロトコルWebDAVの可能性</a>」 の
+<a href="http://www.atmarkit.co.jp/flinux/special/webdav/webdav02b.html">中編</a>に、
+“WebDAV のクライアントとして、Windows 9x や Windows 2000 の
+Webフォルダ機能が使える”とある。</p>
+<p>ということで、エクスプローラーで <a href="http://cabdav.nifty.com/cabinet/">http://cabdav.nifty.com/cabinet/</a>
+という“ネットワークプレース”を作成してみたところ、
+素の WindowsXP で使えてしまった
+(本来は、上にも書いたように、IE用専用のプラグインを導入して、
+ドライブレターにドライブを割当てる)。ただし：</p>
+<ul>
+<li>ドライブレターは駄目っぽい。</li>
+<li>ローカル⇔リモート間の「カット＆ペースト」は、移動元が消えず、コピーとなっている。</li>
+<li>日本語名のファイルは、ローカル ⇔ リモート間のコピーはできるが、
+リモート上のフォルダー間のコピー/移動はできない。</li>
+</ul>
+<p><a href="https://www.nifty.com/cabinet/help/drive/index.htm">
+nifty 側の利用条件</a>に「ご利用の環境がWindows XPかつ、
+Internet Explorer 6.0以上の場合は、
+マイキャビをネットワークドライブとしてご利用いただくことができます」とあるが、
+この調子だと、制限付きで Windows9x〜2000 でもいける「はず」ということだ。
+（試していないけど → 会社でやってみよ）</p>
+<h4 id="%E4%B8%80%E6%96%B9%E3%80%81python-%E3%81%AE-webdav-%E3%83%A9%E3%82%A4%E3%83%96%E3%83%A9%E3%83%AA">一方、Python の WebDAV ライブラリ</h4>
+<p><a href="http://www.lyra.org/greg/python/">http://www.lyra.org/greg/python/</a> にある davlib.py がいけそう。
+Python の標準添付ライブラリ httplib.py を書いた方のものらしい。
+同ページの qp_xml.py と davlib.py をダウンロードしてみた。</p>
+<p>&gt;&gt; ドキュメントがねぇ </p>
+せめて、英語ドキュメントでもあれば…
+コンストラクタを作るところまでは出来たが、ファイルの一覧を取る方法が分からん。</p>
+<p>ここまで来て、もう夜もかなり遅くなってきた。今日のところは諦めた。
+まぁ、ちょっと収穫もあったし、よしとするか。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

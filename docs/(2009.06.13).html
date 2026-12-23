@@ -1,0 +1,127 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20090613">(2009.06.13)</h2>
+<!-- source: 8223030393e20363e2133392 -->
+<!-- timestamp: 2009-06-14 01:26:39 -->
+<h3 id="oluacle-%E3%82%92%E3%83%99%E3%82%AF%E3%82%BF%E3%83%BC%E3%81%AB%E6%8A%95%E7%A8%BF%E3%81%97%E3%81%9F%E3%82%8A">oluacle をベクターに投稿したり</h3>
+<p>ビジネスの Oracle カテゴリなので、
+一応、Oracle ユーザの目には触れることだろう
+(また処理されてないので公開はされてない)。
+これで、一定の要望が発生したら、開発を再開しよう。</p>
+<p>oluacle の README.TXT は w3m でウェブページをテキスト化してさっくり作ったのだが、
+作者の連絡先が書いてなかった。
+ベクターにある<a href="http://hp.vector.co.jp/authors/VA009797/">作者ページ</a>も、
+以前、コンテンツを削除してしまったため、空の状態だ。</p>
+<p>おかげで
+<a href="http://www.kmc.gr.jp/">KMC</a>からの
+<a href="http://www.kmc.gr.jp/members.html">メンバーページリンク集(OB)</a>
+からも棚卸しの際に削除されてしまったよ、とほほ (再リンク依頼出そうかな…)</p>
+<p>ということで、一枚ものの<a href="http://hp.vector.co.jp/authors/VA009797/">ナビページ</a>を作成した。</p>
+<h3 id="%E7%A4%BE%E5%86%85%E5%8B%89%E5%BC%B7%E4%BC%9A%E3%81%A8%E3%83%A2%E3%83%81">社内勉強会とモチ</h3>
+<ul>
+<li>社内勉強会を開いた
+<ul>
+<li>身内ばかりだが、10名くらい来てくれた</li>
+<li>自分のより良い方法の提案とか、批判等
+フィードバックがあまりないのは寂しいなと思った</li>
+</ul>
+</li>
+<li>上司面談で言ってみた
+<ul>
+<li>「事前に教育チームと相談したのか？」
+<ul>
+<li>上の教育施策を報知するだけで、他に活動している様子が無いチームなので、
+相談しても意味が無いと思っていた。</li>
+</ul>
+</li>
+<li>「身内しか集まらなかったのは、ニーズがなかったからではないのか？」</li>
+<li>「ニーズの無いところに勉強会やって、フィードバックが無いとか嘆く。
+それはお前の独り相撲ではないのか？」
+<ul>
+<li>寂しいというレベルであって、嘆いていたわけではないのだが</li>
+<li>「フィードバックを返せる人を育てたい」と前向きに言ったつもりだったんだが</li>
+</ul>
+</li>
+<li>「そもそも、お前は表現力がない。あれば社内論文、通っていたはずだ」</li>
+</ul>
+</li>
+</ul>
+<p>言われていることは、基本的に正しいと思う。
+でも、怒られるのは嫌なので、今後は社内で開くのはやめとくことにする。</p>
+<h3 id="cygwin-%E3%81%A6%E3%81%A3%E3%81%A8%E3%82%8A%E3%81%B0%E3%82%84%E3%81%8F%E3%80%81%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88%E3%81%8B%E3%82%89%E7%B3%9Eexcel%E3%82%B7%E3%83%BC%E3%83%88%E3%81%AB%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92%E8%B2%BC%E3%82%8A%E4%BB%98%E3%81%91%E3%82%8B">[Cygwin] てっとりばやく、スクリプトから糞Excelシートにデータを貼り付ける</h3>
+<p>作業実績を <a href="http://www.mozilla-japan.org/projects/calendar/sunbird/">Mozilla Sunbird</a>でつけたのはいいけど、これをチーム指定の Excel シートに書き写すの面倒だなぁ。ここは、スクリプトでやるか！</p>
+<p>こういう時、ハイテクを駆使して、Ruby とか Perl,Python の win32***
+などのライブラリを使うとカッコイイけど、若干大層だ。
+かといって、CSV形式で保存して、それを Excel でロードというのは面倒くさい。</p>
+<p>てっとりばやいのは、TSV形式(Tab Separated Value:CSV のタブコード版みたいなもん)で標準出力に出力して、それを Cygwin の putclip コマンドでWindows のクリップボードにコピー。Excel 上で Ctrl-V でペーストすることだと思う。
+間違ったら、Ctrl-Z で UNDO できるしね。</p>
+<pre><code>$ python ics2csv.py 20090606 &lt; hayama.ics | putclip.exe
+</code></pre>
+<p>Cygwinはクリップボードとか、レジストリとか操作する機能が意外と充実してて、こういう時、重宝するぜ。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

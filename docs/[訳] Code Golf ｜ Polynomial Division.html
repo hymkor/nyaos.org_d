@@ -1,0 +1,200 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="%E8%A8%B3-code-golf-%EF%BD%9C-polynomial-division">[訳] Code Golf ｜ Polynomial Division</h2>
+<!-- source: b58e8a3bd50234f646560274f6c66602c70205f6c697e6f6d69616c602449667963796f6e6 -->
+<!-- timestamp: 2007-04-10 13:51:53 -->
+<ul>
+<li><a href="http://codegolf.com/polynomial-division">Code Golf | Polynomial Division</a></li>
+</ul>
+<p>だって、数学好きなんだもん。</p>
+<h3 id="%E5%95%8F">問</h3>
+<p>多項式は、有限の定数・変数が
+足し算・引き算・掛け算・非負の指数
+だけを用いて、結合された式である。
+(葉山注：「(raising to a power)」が未訳)</p>
+<p>今回の挑戦において、変数一つしか使わない。それは常に x である。
+一変数だけの多項式の例としては：</p>
+<pre><code>     2
+    x +x+4
+</code></pre>
+<p>そして</p>
+<pre><code>     11    9    3
+    x  -27x +12x -1
+</code></pre>
+<p>貴殿のコードは二つの多項式を取得し、一方でもう一方を割って、結果を表示する。</p>
+<p>多項式にすいての割り算を評価する方法はたくさんある。
+これらのリンク先を読むことをお薦めする。</p>
+<ul>
+<li><a href="http://en.wikipedia.org/wiki/Polynomial_long_division">Polynomial Long Division</a>, Wikipedia.</li>
+<li><a href="http://www.purplemath.com/modules/polydiv2.htm">Polynomial Long Division</a>, Purplemath.</li>
+<li><a href="http://www.wtamu.edu/academic/anns/mps/math/mathlab/int_algebra/int_alg_tut35_div.htm">Dividing Polynomials</a>, West Texas University Intermediate Algebra.</li>
+</ul>
+<h3 id="%E8%A9%B3%E7%B4%B0">詳細</h3>
+<ul>
+<li>貴殿のコードは標準入力から二つの多項式を得るので、最初のもの(被除数)を二番目のもの(除数)で割り、結果の多項式(商)を標準出力に表示する。</li>
+<li>コードが受け取る入力は、3行になる。</li>
+</ul>
+<pre><code>    被除数
+    ------
+     除数
+</code></pre>
+<ul>
+<li>
+<p>長い方に対して短かい方が中央になるようにパディングする意味で、
+各行は頭に空白が入っているかもしれない。
+各行末は改行で終わっている。</p>
+</li>
+<li>
+<p>除数×商は正確に、被除数に一致する。余りについては心配する必要はない。</p>
+</li>
+<li>
+<p>各多項式は、1個以上の「項」からなる。
+各項は、次のように整形されている。</p>
+</li>
+</ul>
+<pre><code>    ±a*x^b
+</code></pre>
+<p>すなわち</p>
+<ul>
+<li>± - 符号。+ あるいは - のいずれか</li>
+<li><strong>a</strong> - 項の係数。被除数は -100〜100の範囲(境界含む)の係数を持ちうる。
+除数(ならびに出力される商)は、-20〜20の範囲(境界含む)の係数を持ちうる。</li>
+<li><strong>b</strong> - 項の指数。被除数は、0〜100 の範囲(境界含む)の指数を持ちうる。
+除数(ならびに出力される商)は、0〜50の範囲(境界含む)の指数を持ちうる。</li>
+</ul>
+<p>各項の整形を治めるルールも追加されている</p>
+<ul>
+<li>係数が 1 の時、それを含める必要はない。すなわち</li>
+</ul>
+<pre><code>    +1*x^3
+</code></pre>
+<p>のかわりに</p>
+<pre><code>    +x^3
+</code></pre>
+<ul>
+<li>項の指数が 1 の時、それを含める必要はない。すなわち</li>
+</ul>
+<pre><code>    +2*x^1
+</code></pre>
+<p>のかわりに</p>
+<pre><code>    +2*x
+</code></pre>
+<ul>
+<li>項の指数が 0 の時、変数も指数も含めない。</li>
+</ul>
+<pre><code>    +7*x^0
+</code></pre>
+<p>のかわりに</p>
+<pre><code>    +7
+</code></pre>
+<p>各項は空白なしに、互いの直後に、各項の指数の高いもの順で配置されることで連結される。</p>
+<pre><code>    3*x^11+11*x^3-x+1
+</code></pre>
+<p>多項式の第一項が正の時は、最初の + は上の例のように省かれる。
+それゆえ、こちらの例は妥当な入力である。
+もっとより多くについては以下の「例」のセクション参照のこと。</p>
+<pre><code>    x^3-12*x^2+81
+    -------------
+	 x-3
+</code></pre>
+<pre><code>       x^4-1
+    -----------
+    x^3-x^2+x-1
+</code></pre>
+<pre><code>    -180*x^70+144*x^67-380*x^65+304*x^62-54*x^54-114*x^49
+    -----------------------------------------------------
+		   -20*x^26+16*x^23-6*x^10
+</code></pre>
+<ul>
+<li>
+<p>除算結果(商)は、上記の各項の整形ルールならびに先行する + を略するという上記のルールに従うこと。
+出力の末尾の空白は無視される。</p>
+</li>
+<li>
+<p>貴殿のコードは 7回試される。
+成功とみなされるには、 7つのテスト全てにおいて、正確な結果を出力する必要がある。</p>
+</li>
+</ul>
+<h3 id="%E4%BE%8B">例</h3>
+<p>貴殿のコードは 7 回試される。
+最初の4回のテストは常に同じである。
+以下のリンクをクリックすると、入力と正解の出力を入ることができる。</p>
+<ul>
+<li><a href="http://codegolf.com/competition/run/23/1">Run 1</a></li>
+<li><a href="http://codegolf.com/competition/run/23/2">Run 2</a></li>
+<li><a href="http://codegolf.com/competition/run/23/3">Run 3</a></li>
+<li><a href="http://codegolf.com/competition/run/23/4">Run 4</a></li>
+</ul>
+<p>5,6,7回目のテストは、各回ごとに違っている。
+<a href="http://codegolf.com/competition/run/23/5">入力の例</a>参照のこと。
+ページをリロードすれば、より多くのランダムな例を見ることができる。</p>
+<h3 id="%E8%AC%9D%E8%BE%9E">謝辞</h3>
+<p>このチャレンジについて、提案・登録をしてくれた、
+(コードゴルフID)Flagitious に感謝する。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

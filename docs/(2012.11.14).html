@@ -1,0 +1,145 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20121114">(2012.11.14)</h2>
+<!-- source: 8223031323e21313e2134392 -->
+<!-- timestamp: 2012-11-14 15:06:58 -->
+<h3 id="dark-souls-%E6%B7%B1%E6%B7%B5%E3%81%AE%E4%B8%BB%E3%83%9E%E3%83%8C%E3%82%B9%E3%81%AB%E5%8B%9D%E3%81%A6%E3%81%BE%E3%81%9B%E3%82%93%EF%BC%81">[DARK SOULS] 深淵の主マヌスに勝てません！</h3>
+<p>半分くらいは削れるんですけどね。</p>
+<ul>
+<li>銀騎士の槍+5</li>
+<li>大鷲の楯+14</li>
+<li>銀騎士の鎧一式 + 母の仮面</li>
+<li><a href="http://w.livedoor.jp/project_dark/d/%ce%d0%b2%d6%a4%ce%bb%d8%ce%d8">緑花の指輪</a></li>
+<li>寵愛と加護の指輪</li>
+</ul>
+<p>スタミナ回復速度を十分に速くすれば、マヌスの攻撃は普通に受けきれますし、
+たまに5連発も、ゆっくり後退すれば、何とか耐えきれます。
+5連発の直後は大きく隙が出来るので、そこでエスト瓶が飲めます。</p>
+<p class="centering block" align="center"> ただ、闇魔法が辛い </p>
+体力が7割になったところから、闇魔法を使ってくるのですが、
+エスト瓶と闇魔法防御機能のある「[銀のペンダント](http://w.livedoor.jp/project_dark/d/%b6%e4%a4%ce%a5%da%a5%f3%a5%c0%a5%f3%a5%c8)」の切り替えが難しいです
+(間に合わなかったりする)。
+<p>また、闇魔法でも「<a href="http://w.livedoor.jp/project_dark/d/%b0%c7%a4%ce%c8%f4%cb%f7">闇の飛沫</a>」
+については銀のペンダントが間に合わないので、
+楯で受ける方が安全なんだけど、近すぎると受け切ることができず、
+hpが十分にある時でも一瞬で沈められてしまいます。</p>
+<p>難儀ですなぁ。また明日がんばろう。</p>
+<hr />
+<p>そういえば、友人の <a href="http://www.nicovideo.jp/user/787415">future君</a>が昨日くらいから
+DLC版のダークソウルをニコニコで生放送始めたみたいです
+(普段は Starcraft2 やったはります)。
+よかったら、みなさん一緒に見て、チャチャを入れましょう。</p>
+<ul>
+<li><a href="http://com.nicovideo.jp/community/co1266758">未来創世記-ニコニコミュニティ</a></li>
+</ul>
+<h3 id="%E7%8C%AB%E3%81%A7%E3%82%82%E4%BD%9C%E3%82%8C%E3%82%8B-wifky-%E3%83%97%E3%83%A9%E3%82%B0%E3%82%A4%E3%83%B3">猫でも作れる wifky プラグイン</h3>
+<p>最近、作ってくれる人もいなくなったので、ちょっと講座を書いてみよう。</p>
+<p>たとえば <code>((～))</code> という形式のコマンド。
+これを追加するのはとても簡単です。</p>
+<pre><code>package wifky::red;
+
+$::inline_plugin{'red'} = sub {
+     my ($req,@args)=@_;
+     return '&lt;span style=&quot;color:red&quot;&gt;'.join(' ',@args).'&lt;/span&gt;';
+};
+</code></pre>
+<p>以上のようなコードを例えば red.pl などという名前で保存して、
+ワークディレクトリ( (CGI名).d なり (CGI名).dat のこと)の直下に置けば Ok です。</p>
+<p>使う時は <code>((red 赤く表示したい文字列))</code> みたいにします。</p>
+<p><code>%::inline_plugin</code> は、コマンド名とコマンドを実行する関数への参照をリンクするハッシュです。
+関数の戻り値は、そのままブラウザに出力される HTML文字列となります。
+関数のパラメータは、<code>$_[0]</code> が複数のコマンド間で共有する情報を保持するハッシュへの参照、
+<code>$_[1～]</code> 以降にコマンドのパラメータです。</p>
+<p><code>$_[0]</code> は、だいたい次のような感じで使ってます。</p>
+<ul>
+<li><code>$_[0]-\&gt;{argv}</code>
+<ul>
+<li>ほぼ <code>join(' ',@_[1..-1])</code> と同じ。ただし、パラメータの区切りは正しく設定されている</li>
+</ul>
+</li>
+<li><code>@{$_[0]-\&gt;{footnotes}}</code>
+<ul>
+<li>脚注情報</li>
+</ul>
+</li>
+<li><code>$_[0]-\&gt;{title}</code>
+<ul>
+<li>ページ名</li>
+</ul>
+</li>
+<li><code>%{$_[0]-\&gt;{attachment}}</code>
+<ul>
+<li>添付ファイル情報。値として <code>{ name=\&gt;&quot;名前&quot; , url=\&gt;&quot;URL&quot; , tag=\&gt;&quot;HTMLとして参照するタグ&quot; }</code> が入っている。</li>
+</ul>
+</li>
+</ul>
+<p>まぁ、わたし自身もあとどんな使い方してるか、ほとんど覚えてませんけどね!
+(つまり、スルーしても問題なし)</p>
+<p>では！</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

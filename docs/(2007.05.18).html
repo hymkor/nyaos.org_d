@@ -1,0 +1,298 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20070518">(2007.05.18)</h2>
+<!-- source: 8223030373e20353e2138392 -->
+<!-- timestamp: 2007-05-19 09:07:21 -->
+<ul>
+<li>
+<p>今週一週間はずっとエネルギーゲージが最低。ほんと、だめだめぷぅ。</p>
+</li>
+<li>
+<p>ここ２回ばかり、トマトしるこは超展開。目が離せないぜ（見てるのかよ）</p>
+</li>
+</ul>
+<h3 id="pythonruby-win32ole-%E3%82%84%E3%82%89-win32com-%E3%82%84%E3%82%89">[python][ruby] win32ole やら win32com やら</h3>
+<p>Ruby の場合、OLE を操るためのモジュール win32ole が
+Cygwin版でも標準装備されている。</p>
+<p>「バッテリ内蔵」が売りの Python に同等のモジュール(win32com)が
+添付されていないのは、やっぱり「環境依存」だからかのー。</p>
+<p>そういうポリシーの徹底は立派じゃが、人が離れる一因でもあるかも。
+インストールめんどくさいのー。</p>
+<h4 id="%E3%81%9B%E3%81%A3%E3%81%8B%E3%81%8F%E3%81%AA%E3%81%AE%E3%81%A7%E3%80%81%E4%BB%8A%E9%80%B1%E3%81%8C%E3%82%93%E3%81%B0%E3%81%A3%E3%81%9F%E6%99%82%E3%81%AE%E3%83%A1%E3%83%A2">せっかくなので、今週がんばった時のメモ</h4>
+<ul>
+<li>
+<p>出でよ、Excel</p>
+<ul>
+<li><code>excel = WIN32OLE.new('Excel.Application')</code></li>
+</ul>
+</li>
+<li>
+<p>Excel の OLE を可視化</p>
+<ul>
+<li><code>excel.visible = true</code></li>
+</ul>
+</li>
+<li>
+<p>既存ファイル(ブック)のオープン</p>
+<ul>
+<li><code>book = excel.Workbooks.Open(絶対パス)</code></li>
+</ul>
+</li>
+<li>
+<p>新規ブックの作成</p>
+<ul>
+<li><code>book = excel.Workbooks.Add()</code></li>
+</ul>
+</li>
+<li>
+<p>ワークシート選択</p>
+<ul>
+<li><code>sheet = book.worksheets(シート位置)</code></li>
+</ul>
+</li>
+<li>
+<p>そのセル全部</p>
+<ul>
+<li><code>cells = sheet.cells</code></li>
+</ul>
+</li>
+<li>
+<p>あるセルのテキスト</p>
+<ul>
+<li><code>cells.Item(行位置,桁位置).value</code></li>
+</ul>
+</li>
+<li>
+<p>セルの背景色</p>
+<ul>
+<li><code>cells.Item(行位置,桁位置).interior.colorIndex</code></li>
+</ul>
+</li>
+<li>
+<p>罫線の太さ</p>
+<ul>
+<li><code>cells.Item(行位置,桁位置).borders.Item(罫線の位置).weight</code></li>
+</ul>
+</li>
+<li>
+<p>○○位置は、1から始まる。</p>
+</li>
+<li>
+<p>罫線は太さ以外にも要素があって、誤った属性に誤った定数を代入すると、
+エラーになってハマる(それはおまえだけじゃ！)</p>
+</li>
+</ul>
+<h4 id="%E3%82%88%E3%81%8F%E8%80%83%E3%81%88%E3%81%9F%E3%82%89%E3%80%81%E6%A9%9F%E5%AF%86%E8%A6%81%E7%B4%A0%E5%90%AB%E3%82%93%E3%81%A7%E3%81%AA%E3%81%84%E3%81%8B%E3%82%89%E3%80%81%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88%E3%81%9C%E3%82%93%E3%81%B6%E5%BC%B5%E3%82%8A%E3%81%A4%E3%81%91%E3%81%A1%E3%81%BE%E3%81%A3%E3%81%9F%E6%96%B9%E3%81%8C%E6%97%A9%E3%81%84%E3%81%AA">よく考えたら、機密要素含んでないから、スクリプトぜんぶ張りつけちまった方が早いな</h4>
+<ul>
+<li>ER図を作るための部品(箱)を生成するスクリプト</li>
+<li>本当は、SI Object Browser など、専用のツールを使うべきなんだけど、
+客先なんで、ライセンス上の問題もあって、IN も OUT もベタな Excel にしている。</li>
+<li>ソースは、DB のスキーマ一覧(TABLE_NAMEとCOLUMN_NAME)をだだっと並べた Excel データ</li>
+<li>一部、パクリあり。どこだか気付いた人も、できたら笑って許して</li>
+</ul>
+<pre><code>#!/usr/bin/ruby -Ks
+
+require 'win32ole'
+
+# カラム位置定数
+
+COL_TABLE_TYPE=2  # … &quot;T&quot; ならトランザクション系 , &quot;M&quot; ならマスター系
+COL_TABLE_NAME=3  # … テーブル名
+COL_COLUMN_NAME=4 # … カラム名
+LIN_BODY_TOP=4    # … 4行目から本文。3行目まではヘッダ。
+
+# パス名変換関数
+def getAbsolutePath(filename)
+   fso = WIN32OLE.new('Scripting.FileSystemObject')
+   return fso.GetAbsolutePathName(filename)
+end
+
+# WIN32OLE ロード
+excel = WIN32OLE.new('Excel.Application')
+excel.visible = true
+
+
+### ARGV で与えられた Excel シートを読む ###
+
+table_list = []
+table_hash = {}
+table_cnt  = { &quot;T&quot; =&gt; 0 , &quot;M&quot; =&gt; 0 }
+begin
+    ARGV.each do |fn|
+        fullpath = getAbsolutePath(fn)
+        book     = excel.Workbooks.Open(fullpath)
+        sheet    = book.worksheets(1)
+        cells    = sheet.cells
+
+        lineno = LIN_BODY_TOP
+        while (tn = cells.Item(lineno,COL_TABLE_NAME).value)
+            cn = cells.Item(lineno,COL_COLUMN_NAME).value
+            if table_hash.include?(tn) then
+                table = table_hash[tn]
+                table &lt;&lt; { :name =&gt; cn }
+            else
+                tt = cells.Item(lineno,COL_TABLE_TYPE).value
+                id = sprintf(&quot;%s%03d&quot;,tt,(table_cnt[ tt ] += 1) )
+                if tn =~ /テーブル/ then
+                    nickname = tn 
+                else
+                    nickname = tn + &quot;テーブル&quot;
+                end
+                table = [ { 
+                            :name =&gt; cn ,
+                            :table_name =&gt; tn ,
+                            :id =&gt; id ,
+                            :table_nickname =&gt; nickname
+                        } ]
+                table_hash[ tn ] = table
+                table_list &lt;&lt; table
+            end
+            lineno += 1
+        end
+    end
+ensure
+    excel.Quit()
+end
+
+### テキストファイルへリポート出力(開発/Debug用) ###
+def report_to_text(fd)
+    table_list.each do |table|
+        fd.printf &quot;%s,%s\n&quot;,table[0][:id],table[0][:table_name]
+        cid=0
+        table.each do |column|
+            cid+=1
+            fd.printf &quot;%d,%s\n&quot;,cid,column[:name]
+        end
+        print &quot;\n&quot;
+    end
+end
+
+### Excel 帳票へリポート出力 ###
+
+excel = WIN32OLE.new('Excel.Application')
+begin
+    excel.visible = true
+    book  = excel.Workbooks.Add()
+    sheet = book.worksheets(1)
+    cells = sheet.cells
+
+    module B 
+    end
+
+    borders = cells.Item(1,1).borders
+    WIN32OLE.const_load(borders,B)
+
+    def setB(cells,y,x,t,r,b,l)
+        cells.Item(y,x).borders.Item(B::XlEdgeLeft).weight   = l if l
+        cells.Item(y,x).borders.Item(B::XlEdgeRight).weight  = r if r
+        cells.Item(y,x).borders.Item(B::XlEdgeTop).weight    = t if t
+        cells.Item(y,x).borders.Item(B::XlEdgeBottom).weight = b if b
+    end
+
+    D = B::XlMedium
+    T = B::XlThin
+    HEADER_COLOR = 4
+
+    line=1
+    table_list.each do |table|
+        line += 1
+        cells.Item(line,1).value = table[0][:id]
+        setB( cells, line,1 , D , nil , T , D ); # [
+        cells.Item(line,1).interior.colorIndex = HEADER_COLOR
+
+        cells.Item(line,2).value = table[0][:table_nickname]
+        setB( cells, line,2 , D , D , T , nil ); # ]
+        cells.Item(line,2).interior.colorIndex = HEADER_COLOR
+        cid=0
+        table.each do |column|
+            line+=1
+            cid+=1
+            cells.Item(line,1).value = &quot;%s&quot; % cid
+            setB( cells , line, 1, nil , nil , nil , D );
+            cells.Item(line,2).value = column[:name]
+            setB( cells , line, 2 , nil , D , nil , nil );
+        end
+        line += 1
+        setB( cells , line, 1 , D , nil , nil , nil ); # └
+        setB( cells , line, 2 , D , nil , nil , nil ); # ┘
+    end
+ensure
+    ### ユーザに目視で結果を確認してもらうため、
+    ### Excel を敢えて終了させない。
+    # excel.Quit()
+end
+</code></pre>
+<h4 id="%E5%8F%82%E8%80%83">参考</h4>
+<ul>
+<li><a href="http://jp.rubyist.net/magazine/?0003-Win32OLE">
+    Rubyist Magazine - Win32OLE 活用法 【第 1 回】 Win32OLE ことはじめ</a></li>
+<li><a href="http://jp.rubyist.net/magazine/?0004-Win32OLE">
+    Rubyist Magazine - Win32OLE 活用法 【第 2 回】 Excel</a></li>
+</ul>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

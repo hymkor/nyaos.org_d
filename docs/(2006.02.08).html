@@ -1,0 +1,128 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20060208">(2006.02.08)</h2>
+<!-- source: 8223030363e20323e2038392 -->
+<!-- timestamp: 2007-04-10 13:49:28 -->
+<h3 id="%E9%80%86%E8%A5%B2%E3%81%AE-xkeymacs">逆襲の XKeymacs</h3>
+<p><a href="%282006.01.28%29.html">(2006.01.28)</a> に
+<a href="http://www.cam.hi-ho.ne.jp/oishi/">XKeymacs</a> にトライして、
+「自分には向かない」と結論つけてしまったのだけれども</p>
+<ul>
+<li>ALTIME と併用する</li>
+<li>標準は off にしておいて、必要なアプリケーションのみ on にする</li>
+</ul>
+<p>というような使い方をすれば、ゴッツいい感じなのに気がついた。
+Excel , LotusNotes , EdMax で、Ctrl-F/B/N/P で操作できるのは
+かなりいい感じですわ、ほんま。</p>
+<p>ただ、</p>
+<ul>
+<li>ALTIME , SKKIME , XKeymacs と、異なるキー操作拡張ソフトを併用していること
+(SKKIME は IME だけれども)</li>
+<li>スクリーンエディタ系の画面でも Emacs バインドの操作が使えると、
+正直、vi の手が混乱してくること</li>
+</ul>
+<p>が問題かな…。</p>
+<p>まぁ、これで Thunderbird の利用も視野に入ってきた！ これ、</p>
+<ul>
+<li>外部エディタ利用プラグイン External Editor がある</li>
+<li>(タグ分類に近い形である)検索フォルダが使える</li>
+</ul>
+<p>ということで最近導入を検討していたのですが、
+External Editor が一度本体もろとも落ちてしまい、
+ガクガクブルブルだったのでした。
+でも、検索フォルダだけでも結構な魅力だったんですよ。</p>
+<h3 id="wifky-%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E3%83%BC%E3%82%BE%E3%83%BC%E3%83%B3%E3%82%A6%E3%83%AB%E3%83%95">[wifky] セキュリティーゾーンウルフ</h3>
+<p>wifky には、パスワードを含んだ設定ファイルが見えてしまうという
+問題が前からあったわけなのですが、正直「まぁ、暗号化してるからいいかな」
+等と練乳のように甘い考えをしていました。
+が、改めて人から御指摘をいただくと、
+「こりゃ、やっぱやばいよな」と急に危機感を抱き始めるわけで、
+そんな今日このごろ、皆様、いかがお過しでしょうか？</p>
+<p>で、どうしたもんかなといろいろ検討やらご意見を募った結果：</p>
+<ol>
+<li>.htaccess を置く</li>
+<li>ディレクトリのパーミッションを変える</li>
+</ol>
+<p>などの案をいただいたものの、</p>
+<ul>
+<li>プロバイダーによっては、ドットで始まるファイル名は禁止されている。</li>
+<li>CGI行ユーザと FTPユーザが同じ場合と異る場合、
+双方ともに問題なく動作させるように作るには検証が難しい</li>
+<li>インストール時の手作業が増えるのは極力避けたい</li>
+</ul>
+<p>ということから、上記二案は却下とはいかないものの、保留とさせていただいた。</p>
+<p>んで、今、注目しているのは
+「<a href="http://www.amazon.co.jp/exec/obidos/ASIN/4797324759/">Perl/CGI職人気質</a>」
+という本に書いてあった手法で「設定ファイルの拡張子を .cgi にしちまう」
+という技。
+実行ファイル扱いされるので、中身がそのまま表示されることが無いことを利用する。
+「ええんか、それ？」という感じではありますが、
+正直、かなり前向きに検討中（つーか、もうテスト中）。</p>
+<p>どんなもんですかいのー。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

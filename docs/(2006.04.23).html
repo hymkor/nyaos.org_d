@@ -1,0 +1,125 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20060423">(2006.04.23)</h2>
+<!-- source: 8223030363e20343e2233392 -->
+<!-- timestamp: 2007-04-10 13:49:40 -->
+<ul>
+<li>Google Reeder のウェブページへの Share 機能が IE で機能しないのは、
+当ページが UTF8 でないからという可能性が高いことが判明した。==よって、やめ。
+HTMLタグで「ここだけ UTF8 だお」と明示できるもんでもあれば話は別だが。==
+<ul>
+<li>⇒ &lt;script&gt;タグの中に charset=&quot;utf-8&quot; と書くと、うまいこといった！
+でも、IE の場合、サイドバーに入れるには IEサイズがでけぇ。。</li>
+</ul>
+</li>
+</ul>
+<h3 id="%E4%BB%8A%E6%B5%81%E8%A1%8C%E3%82%8A%E3%81%AE%E6%88%90%E6%9E%9C%E4%B8%BB%E7%BE%A9%E3%81%AE%E3%81%9B%E3%81%84%E3%81%8B%EF%BC%81">今流行りの成果主義のせいか！</h3>
+<p class="centering block" align="center"> この俺がこんなにしんどいのは！\<\<
+<p>成果主義なんて、飾りです。えらい人にはそれが分からんのです。</p>
+<p>実のところ、信頼されている/実力のある人間ほど、いっぱい仕事を呼びよせて、
+忙しくて時間がねぇ！という実態になりがちなので、
+素直に従来型の時間比例の残業代でも、結構適性な評価/報酬になると思うのだが。</p>
+<p>&gt;&gt; だけど、わしには残業代がでない </p>
+昇格しても何もいいこと無いじゃないか。賞与の基本額も変わるのは、冬からという話だし。
+しかも、山歩きみたいな研修も受けんといかんという話ですよ。ここは小学校ですか！
+Yes, we are!</p>
+<ul>
+<li>人が人を評価しようだなんて、おこがましいとは思わんかね(本間丈太郎先生 談)</li>
+<li>本当に適性な評価を行うのであれば、はてな式の PageRank 型評価しかないと思う。</li>
+</ul>
+<h3 id="%E3%81%AF%E3%81%A6%E3%83%96%E3%82%92-wifky-%E3%81%AB-include-%E3%81%99%E3%82%8B">はてブを wifky に include する</h3>
+<ul>
+<li><a href="http://www.moondakota.com/archives/2004/09/23/rss_javascript.html#more">moondakota:RSS FeedをJavascriptでウェブページに表示</a></li>
+</ul>
+<p>こちらで提供されている RSS Feed を JavaScript 化してくれるサービスを利用して、
+wifky に、自分のはてブを表示させることができました。</p>
+<p>プラグインのコードは、こんな感じ(ちょっとカスタマイズの余地入れてたりして)：</p>
+<pre><code>$inline_plugin{'hatebu2js'} = sub {
+    my ($session,$num,$titlelen,$desclen) = @_;
+    my  $account='zetamatta';
+    $num      ||=  3;
+    $titlelen ||= 40;
+    $desclen  ||= 40;
+
+qq{&lt;script language=&quot;JavaScript&quot; src=&quot;http://www.moondakota.com/feed/generate.ph
+p?src=http%3A%2F%2Fb.hatena.ne.jp%2F${account}%2Frss&amp;chan=y&amp;num=${num}&amp;tit=${tit
+lelen}&amp;desc=${desclen}&amp;date=n&amp;targ=n&amp;oe=EUC-JP&quot; type=&quot;text/javascript&quot;&gt;&lt;/script&gt;
+&lt;noscript&gt;
+&lt;a href=&quot;http://www.moondakota.com/feed/generate.php?src=http%3A%2F%2Fb.hatena.n
+e.jp%2F${zetamatta}%2Frss&amp;chan=y&amp;num=${num}&amp;tit=${titlelen}&amp;desc=${desclen}&amp;date
+=n&amp;targ=n&amp;oe=EUC-JP&amp;html=y&quot;&gt;see. RSS Feed&lt;/a&gt;
+&lt;/noscript&gt;};
+};
+</code></pre>
+<p>でも、少々の負荷でもどうってことない Google と違い、
+個人でされているサービスなので、当サイトに組み込むのは見送りました。
+というのも、表示に時間がかかったり、表示されないことがあるというのもありますし、
+何より、迷惑をかけると申しわけないですから</p>
+<p>こら、そこ、迷惑がかかるほどのページビューじゃないとか言わない！</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20100105">(2010.01.05)</h2>
+<!-- source: 8223031303e20313e2035392 -->
+<!-- timestamp: 2010-01-06 23:59:45 -->
+<h3 id="lua-%E6%8C%BF%E5%85%A5%E3%82%BD%E3%83%BC%E3%83%88">[Lua] 挿入ソート</h3>
+<p><a href="http://gauc.no-ip.org/awk-users-jp/blis.cgi/DoukakuAWK_249">AWK Users JP :: 挿入ソート</a>にインスパイアーされて、Lua で挿入ソートを…</p>
+<pre><code>#!/usr/bin/lua
+
+function insert_sort(arr)
+    for i=2,#arr do
+        local j=i
+        while j&gt;1 and arr[j-1]&gt;arr[j] do
+            arr[j-1],arr[j] = arr[j],arr[j-1]
+            j = j - 1
+        end
+    end
+
+end
+
+line = {}
+for L in io.lines() do
+    table.insert(line,tonumber(L))
+end
+
+insert_sort(line)
+for i=1,#line do
+    print(line[i])
+end
+</code></pre>
+<p>hi_saito さんの AWK プログラムをそのままコンバートしただけなんだけれども</p>
+<ul>
+<li>table.sort があるとか、野暮なことは言わない約束で (それ言っちゃえば、最近の AWK だって、sort あったよね)</li>
+<li>Lua は文字列と数値を区別するので、明示的に tonumber で配列に読み込む必要がある。</li>
+<li>変数の入れ換えは Perl 風に出来るので、一時変数は不要だった。</li>
+<li>#演算子で、配列の最大値が得られるので、カウントループは要らんかった。</li>
+<li>j-- とか書けないのが、ちょっと悔しい。せめて、j -= 1 が欲しい。</li>
+<li>ここまで作るので満足して、ベンチするまでに、やる気が枯渇してしまった。</li>
+</ul>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

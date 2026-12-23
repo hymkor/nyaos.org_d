@@ -1,0 +1,215 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20090523">(2009.05.23)</h2>
+<!-- source: 8223030393e20353e2233392 -->
+<!-- timestamp: 2009-05-23 12:10:23 -->
+<h3 id="luaoracle-lua-for-oracleoluacle%E3%82%92%E4%BD%9C%E3%81%A3%E3%81%A6%E3%81%BF%E3%82%88%E3%81%86%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88-%E7%B6%9A%E3%81%8D">[Lua][Oracle] Lua for Oracle(oluacle)を作ってみようプロジェクト 続き</h3>
+<p>最近、にっきを更新してないのは、全てこれのせいです。</p>
+<p>Oracle Call Interface がいい感じに落し穴を用意してくれるので、
+いろいろとたまらんのではありますが、幸いなんとか1日くらいで這い出せてます。
+が、それがかえってよくないのかもwww</p>
+<h4 id="%E9%80%B2%E6%8D%97">進捗</h4>
+<ul>
+<li>INSERT , UPDATE , COMMIT , ROLLBACK も出来るようになった</li>
+<li>SELECT して得たレコードセットのカラムは、
+rs[1]、rs[&quot;COLUMNNAME&quot;]、rs.COLUMNNAME、
+どの方法でもアクセスできるようにした。
+<ul>
+<li>そのくせ、バインド変数はまだ名前=値で指定できない
+(変数の登場順に並べる)</li>
+</ul>
+</li>
+<li>日時型(DATE)を SELECT できるようになった。
+<ul>
+<li>でも、INSERT/UPDATE では、まだ使えないという。</li>
+<li>もちろん、TO_DATE とか使って、文字列経由にすれば問題はない。</li>
+</ul>
+</li>
+<li>Ruby/OCI8 をリスペクトして、名前を変更
+<ul>
+<li>connect → new</li>
+<li>query → exec</li>
+</ul>
+</li>
+</ul>
+<h4 id="%E4%BB%8A%E9%80%B1%E3%81%AE%E8%90%BD%E3%81%97%E7%A9%B4">今週の落し穴</h4>
+<ul>
+<li>何故か、文字列は bind できるのに、数値を bind できないという不具合に
+4時間くらい悩む
+<ul>
+<li>bind されたオブジェクトは、少なくとも execute が完了するまでは、
+生きていなくてはいけないのに、普通に auto 変数のアドレスを渡していた罠
+相手は int なんだから、その場でコピーしてくれよ！</li>
+</ul>
+</li>
+<li>Oracle は日時型がたくさんあって、ややこしいぜよ
+<ul>
+<li>3時間くらい悩んだ</li>
+<li>Oracle 本体の型と、それの C言語バインドの型ってあるよね。</li>
+<li>あと、それらを区別するための定数があるんだけれども、
+未だに、SQLT_DAT と SQLT_DATE と SQLT_ODT の区別が付かないんだ。</li>
+</ul>
+</li>
+</ul>
+<h4 id="%E5%A4%A2%E3%81%8C%E3%81%B2%E3%82%8D%E3%81%8C%E3%82%8A%E3%82%93%E3%81%90">夢がひろがりんぐ</h4>
+<ul>
+<li>OCI の環境オブジェクトは、Luaのレジストリテーブルに
+登録した方がいいのかなぁ
+(そうしとくと、マルチスレッドとか出来るのかもしれんが)</li>
+<li>バインド変数の名前指定</li>
+<li>もう少し DATE 型のサポートを手厚く。INSERT する時に、
+TO_DATE を使わないでいいように。
+<ul>
+<li>「TIMESTAMP型は？」― はいはい</li>
+</ul>
+</li>
+<li>デバッグモードのメッセージを整理(多過ぎて読めない)</li>
+<li>発行した SQL のロギング機能とかいいかもしれない。</li>
+</ul>
+<h4 id="%E4%BB%8A%E3%81%AF%E3%81%93%E3%82%8C%E3%81%8F%E3%82%89%E3%81%84%E5%8B%95%E3%81%8F%E3%81%A8%E3%81%84%E3%81%86%E3%82%B5%E3%83%B3%E3%83%97%E3%83%AB">今はこれくらい動くというサンプル</h4>
+<p>長いので、Livedoor Reader お使いの方は「j」とか「s」
+で飛ばしちゃっていいです。</p>
+<pre><code>local conn=olua.new(&quot;HR&quot;,&quot;HR&quot;,&quot;XE&quot;);
+
+function select(conn)
+    for rows in conn:exec(&quot;select * from foo&quot;) do
+        print( (&quot;%d: %s %04d/%02d/%02d %02d:%02d:%02d&quot;)
+                :format(rows.SERIAL , rows.USAGE , 
+                        rows.STAMP.year , rows.STAMP.month , rows.STAMP.day ,
+                        rows.STAMP.hour , rows.STAMP.min   , rows.STAMP.sec ) )
+    end
+end
+
+function insert(conn)
+    local list = {
+        &quot;dog&quot; , &quot;cat&quot; , &quot;lion&quot; , &quot;tiger&quot; , &quot;apple&quot; , &quot;wood&quot;
+    }
+    local count=0
+    for row in conn:exec(&quot;select count(*) from foo&quot;) do
+        count = row[1]
+    end
+    for i,animal in ipairs(list) do
+        conn:exec(&quot;insert into foo values(:1,:2,sysdate)&quot; , i+count , animal )
+    end
+end
+
+insert(conn)
+print(&quot;--- before rollback ---&quot;)
+select(conn)
+conn:rollback()
+print(&quot;--- after rollback ---&quot;)
+select(conn)
+
+print(&quot;\n=== retry insert ===&quot;)
+insert(conn)
+insert(conn)
+select(conn)
+print(&quot;--- before commit ---&quot;)
+conn:commit()
+print(&quot;--- after commit ---&quot;)
+select(conn)
+</code></pre>
+<pre><code>$ ./olua.exe test2.lua
+--- before rollback ---
+1: dog 2009/05/23 11:20:37
+2: cat 2009/05/23 11:20:38
+3: lion 2009/05/23 11:20:38
+4: tiger 2009/05/23 11:20:38
+5: apple 2009/05/23 11:20:38
+6: wood 2009/05/23 11:20:38
+--- after rollback ---
+
+=== retry insert ===
+1: dog 2009/05/23 11:20:39
+2: cat 2009/05/23 11:20:39
+3: lion 2009/05/23 11:20:39
+4: tiger 2009/05/23 11:20:39
+5: apple 2009/05/23 11:20:39
+6: wood 2009/05/23 11:20:39
+7: dog 2009/05/23 11:20:39
+8: cat 2009/05/23 11:20:39
+9: lion 2009/05/23 11:20:39
+10: tiger 2009/05/23 11:20:39
+11: apple 2009/05/23 11:20:39
+12: wood 2009/05/23 11:20:39
+--- before commit ---
+--- after commit ---
+1: dog 2009/05/23 11:20:39
+2: cat 2009/05/23 11:20:39
+3: lion 2009/05/23 11:20:39
+4: tiger 2009/05/23 11:20:39
+5: apple 2009/05/23 11:20:39
+6: wood 2009/05/23 11:20:39
+7: dog 2009/05/23 11:20:39
+8: cat 2009/05/23 11:20:39
+9: lion 2009/05/23 11:20:39
+10: tiger 2009/05/23 11:20:39
+11: apple 2009/05/23 11:20:39
+</code></pre>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

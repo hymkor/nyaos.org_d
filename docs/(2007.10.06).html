@@ -1,0 +1,143 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20071006">(2007.10.06)</h2>
+<!-- source: 8223030373e21303e2036392 -->
+<!-- timestamp: 2011-02-12 21:14:52 -->
+<h3 id="pin-prelude-to-the-onetime-bookmark">[Pin] Prelude to the Onetime Bookmark</h3>
+<p>Pin! を作る上で通った過程を振りかえって、
+あるべき順序を考えてみた。
+多分、それほど間違ちゃあいないはず。</p>
+<ol>
+<li>まずはグダグダなコードでもいいので、動くものを作る</li>
+<li>データの参照系を表示できるようにする。
+<ul>
+<li>装飾などは一切省く。「変動要素」のみ表示するようにする。</li>
+<li>データが「空」でも、それなりに何か表示できるようにしておく。
+そうしておくと「仮実行」が出来るので、コーディングミスを早期に駆逐できる。</li>
+</ul>
+</li>
+<li>次に、データを登録する機能をつける。
+そうすると、一応、それなりに回って使えるようになるので、
+以降の作業がとても楽しくなる。
+参照系のバグも合わせて出てくるので、がんばろう。</li>
+<li>調子にのって、他の機能もつけてゆくが、
+ここでそろそろ「今のコード」に関して、そろそろ気持ち悪く思わなくてはいけない。</li>
+<li>コードをリファインする。
+* <strong>リファインできるのは、今のうち</strong>。</li>
+<li>現存のコードを残しつつ、将来置き換えようというコードをちょっと足す。</li>
+<li>足したコードを、可能な限り、少しずつ、現存コードをリプレースする。
+ここで、リプレースに失敗すると一気にウンザリするので、
+小まめなリプレースの度に単体テストを繰り返し、
+未テストなコードの範囲を極力搾り、確実なコードを残すようにする。</li>
+<li>思ったようなクラス構造になったら、感動に打ち震える。遠慮はいらない。おらおら</li>
+<li>気持ちが落ちついてきたら、
+そのフレームワークの元で、コードを追加する。
+* 暫しの間陶酔するがよろしい。</li>
+<li>が、目が覚めて絶望するのは時間の問題なので、
+その前にコードを書いてはテストを繰り返す。</li>
+<li>一通りの機能が揃ってくると、今度は公開したくなってくる。</li>
+<li>セキュリティー的なところ・安全面をチェックする。
+<ul>
+<li>ここでシクジルと信用を無くすので、細心の注意を払う。</li>
+</ul>
+</li>
+<li>勇気を出して、公開してみる
+<ul>
+<li>反響の無さに絶望する。まぁ、有名人でもなければ、
+宣伝に手間暇をかけないと、どんなソフトもそんなもんです。</li>
+<li>逆に言うと、改良するなら、今のうち。ユーザがそれなりにつくと、
+互換性・安全性などへの配慮でがんじがらめになって、
+だんだんしんどくなってくる。</li>
+</ul>
+</li>
+<li>(互換性)：(機能強化)：(コードの美しさ)、
+この３つを同時に満たすのは極めて難しい。</li>
+<li>ユーザがほとんどいないうちは、まだ互換性をナイガシロに出来たりするので（コラコラ）、
+イノベーションを行いやすいが、
+ユーザが見えてくると、互換性を維持するためのコードのために、
+だんだんコードは見苦しいものになる。</li>
+<li>そんなわけで、この時点で絶望するのは、まだ早いわけだ。</li>
+</ol>
+<p>互換性の縛りによるコードのガンジガラメをいかに避けられるかは：</p>
+<ul>
+<li>言語の性能（敢えて機能とは言わん、性能と言おう）</li>
+<li>プログラマーのセンス・経験値</li>
+<li>すばらしい標準ライブラリ</li>
+</ul>
+<p>にかかっていると思う。ただ、仕事と違って</p>
+<ul>
+<li>手段(言語)の選択の権限</li>
+<li>リファインの機会</li>
+</ul>
+<p>があるのはいいな。やっぱり。</p>
+<p>ちなみに、今は Pin! は一回置いといて、Pin! で作ったクラスや関数を使って、
+別のウェブアプリを作り始めたりなんかして。
+リファインの時、汎用的なところ、アプリ固有のところをうまく分けておくと、
+似たようなもんを作る時とても楽ですな。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

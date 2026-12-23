@@ -1,0 +1,164 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20070929">(2007.09.29)</h2>
+<!-- source: 8223030373e20393e2239392 -->
+<!-- timestamp: 2011-02-12 21:36:03 -->
+<h3 id="python-shelve-%E3%81%8B%E3%82%89-pickle-%E3%81%AB%E7%A7%BB%E8%A1%8C%E3%81%99%E3%82%8B%E3%81%9E%E3%80%81%E7%A7%BB%E8%A1%8C%E3%81%99%E3%82%8B%E3%81%9E%E3%80%81%E7%A7%BB%E8%A1%8C%E3%81%99%E3%82%8B%E3%81%9E">[Python] shelve から pickle に移行するぞ、移行するぞ、移行するぞ</h3>
+<p>shelve モジュールを使うと、OS 備え付けの dbm データベースが使われる。
+が、某レンタルサーバでは、どうもこれが古くて、
+Python 的に非推奨な組み合せになっている可能性が出てきた。
+(推測だけどね)</p>
+<p>ということで、pickle + 素のファイルでデータを保存するようにしてみた。</p>
+<p>移行手順：</p>
+<pre><code>$ python
+&gt;&gt;&gt; import shelve,pickle
+&gt;&gt;&gt; S=dict(shelve.open(&quot;iyahaya&quot;,&quot;r&quot;))
+&gt;&gt;&gt; pickle.dump(S,file(&quot;iyahaya.p&quot;,&quot;w&quot;))
+&gt;&gt;&gt; exit()
+</code></pre>
+<p>なんて簡単なんだ。</p>
+<pre><code>-rwxr-xr-x   1 hayama なし 24576 Sep 29 06:09 iyahaya
+-rwxr-xr-x   1 hayama なし  1826 Sep 29 06:10 iyahaya.p
+</code></pre>
+<p>ううむ、サイズが全然違うな。</p>
+<p>中身を cat したところ ^@ が無いだけで、だいたいは似たようなもののようだ。
+が、以前壊れた時は、DB に依存した辞書のキー部分が壊れていたので、
+一応、今回のリプレースには意味があるはずだ…きっと。</p>
+<h3 id="lightweight-language-ahp">Lightweight Language AHP</h3>
+<ul>
+<li><a href="http://dame.dyndns.org/misc/llahp/">Lightweight Language AHP</a></li>
+</ul>
+<p>をやってみた。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>言語</th>
+<th>実行速度<br>0.12%</th>
+<th>開発環境<br>0.12%</th>
+<th>記述性<br>0.48%</th>
+<th>変態性 <br>0.28%</th>
+<th>総合</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1st.</td>
+<td>Python</td>
+<td>5.78%</td>
+<td>3.04%</td>
+<td>17.83%</td>
+<td>5.07%</td>
+<td>31.71%</td>
+</tr>
+<tr>
+<td>2nd.</td>
+<td>Ruby</td>
+<td>1.11%</td>
+<td>3.04%</td>
+<td>17.83%</td>
+<td>8.78%</td>
+<td>30.76%</td>
+</tr>
+<tr>
+<td>3rd.</td>
+<td>Perl</td>
+<td>3.34%</td>
+<td>3.04%</td>
+<td>7.82%</td>
+<td>8.78%</td>
+<td>22.98%</td>
+</tr>
+<tr>
+<td>4th.</td>
+<td>PHP</td>
+<td>1.93%</td>
+<td>3.04%</td>
+<td>4.51%</td>
+<td>5.07%</td>
+<td>14.55%</td>
+</tr>
+</tbody>
+</table>
+<p>そりゃ、今一番贔屓している言語がトップに来るだろうと思った。</p>
+<h3 id="%E3%83%8B%E3%82%B3%E3%83%8B%E3%82%B3%E5%8B%95%E7%94%BB%E3%81%AE%E7%94%BB%E9%9D%A2%E3%82%B5%E3%82%A4%E3%82%BA%E3%81%8C%E6%8A%9C%E7%BE%A4%E3%81%99%E3%81%8E%E3%81%A6%E3%80%81%E3%82%B9%E3%83%BC%E3%83%91%E3%83%BC%E3%83%91%E3%83%A9%E3%83%AC%E3%83%AB%E5%A0%95%E8%90%BD%E3%83%AD%E3%83%BC%E3%83%89">ニコニコ動画の画面サイズが抜群すぎて、スーパーパラレル堕落ロード</h3>
+<ul>
+<li>画面のおよそ左に動画画面</li>
+<li>右側に TeraTerm</li>
+</ul>
+<p>を配置して、コード書きながら、ニコニコ動画
+(ちょっと右切れるけどね)</p>
+<p>さらに TeraTerm の中は Cygterm + screen で、</p>
+<ul>
+<li>w3m + jvim で、にっき書き</li>
+<li>コーディング</li>
+</ul>
+<p>を Ctrl + ] キーのスイッチ切り替え。</p>
+<p class="centering block" align="center"> ThinkPad だと TrackPoint だから、手首動かす必要すらないという。</p>
+これは、もう駄目かもしれんね。</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

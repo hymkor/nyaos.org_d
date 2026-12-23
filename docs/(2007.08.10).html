@@ -1,0 +1,148 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20070810">(2007.08.10)</h2>
+<!-- source: 8223030373e20383e2130392 -->
+<!-- timestamp: 2011-02-07 21:05:56 -->
+<ul>
+<li>
+<p>獣王星を最初から見直し中。
+いい話だ。ＴＶ放映中は、途中パラパラしか見られなかったのでなー。
+どうも、こういう
+「本来いた場所から落とされ（理由はどうであれ）元いた場所へ戻ろう」
+「いざ、元いた場所に帰ってきたら、それまでの常識が覆される」
+というデザインパターンは、定番だけど魅かれるものがある。</p>
+</li>
+<li>
+<p>なんだか、気がつけば、西部戦線へは(しばらくは)20% だけ参加ということになった。
+残り 80% は、東部戦線に復帰という風に、
+帰国してきた直属の上司が調整してくれたようだ。
+が、西部戦線はますます混迷の度合を深めつつある。
+東部の案件 0.6人月をさっさと片付けて復帰せねば。</p>
+</li>
+<li>
+<p>健康診断：62.4kg。
+標準体重が 66.1kg であることを考えると、まぁ、それなんて、スマートポインタ。
+昔は 70kg 越えてたんだが。</p>
+</li>
+</ul>
+<hr />
+<p>顧客の価値観に完全に取り込まれてしまうというのは、本当に危険なことだと思う。
+それは下手をすると隷属化への道であり、
+単なるリソースだけでなく、自分の管理下にある人物を(悪い意味での)
+人柱として差出すことになりかねない。</p>
+<p>だから、時には、自分達を守るために、顧客に死んでもらう――表現が悪いな――
+ご苦労願うことも必要なわけである。そうしないと、自分が本来守るべき人々が、
+死体と化してしまうことも多々あるわけである。</p>
+<p>こういったことは、頭で理解するのは容易いし、
+みんな分かっているつもりにはなっている。
+が、いざ、周辺を取り囲まれてしまうと、
+「染まってしまうのである」。
+で、気がつくと、顧客の単なる御用聞きと化してしまうわ、
+身内からの人望を失なうわで、「惨々な状態」になっている。
+しかも、さらに悪いことに、本人はかなりの割合で気付いていないことが多い。
+何といっても、洗脳されているんだからネ。</p>
+<p>人の上に立つ身であり、かつ、
+客先常駐、あるいはそれに近い勤務をとっている人は
+気をつけていただきたい。</p>
+<h3 id="perl-perl-%E3%81%A7%E6%89%8B%E8%BB%BD%E3%81%AB%E3%82%A4%E3%82%BF%E3%83%AC%E3%83%BC%E3%82%BF%E3%81%A3%E3%81%BD%E3%81%84%E3%81%93%E3%81%A8%E3%82%92%E3%82%84%E3%82%8A%E3%81%9F%E3%81%84%E3%82%93%E3%81%A0%E3%81%8C">[Perl] Perl で手軽にイタレータっぽいことをやりたいんだが</h3>
+<p>$sar というオブジェクトは、内部の time というメンバに
+ハッシュをかかえておりまして、それを一つ一つ、呼び出し元に提供する
+メソッド each を用意したいわけだ。</p>
+<pre><code>$sar-&gt;each( sub{
+    my ($time,$p)=@_;
+    # 中略
+} );
+
+# 中略
+package Sar;
+
+sub each{
+    my ($this,$yield)=@_;
+    foreach my $time ( sort keys %{$this-&gt;{time}} ){
+        $yield-&gt;( $time , $this-&gt;{time}-&gt;{ $time } );
+    }
+}
+</code></pre>
+<p>うぅむ、呼出し元にて丸括弧の中に中括弧があるのが、みっともないなぁ。
+もっと美しい書き方は無いものか。で、dankogai氏のページを見た：
+<a href="http://blog.livedoor.jp/dankogai/archives/50720533.html">404 Blog Not Found:perl
+- for(1..1e10) と Iterator</a></p>
+<pre><code>my $next=$sar-&gt;each();
+while( defined(my $info=$next-&gt;()) ){
+    # 中略 #
+}
+</code></pre>
+<p>こっちの方が「格好いい」んだけれども、
+「馬鹿には分からないコード」になってしまっている。</p>
+<p>一般に、会社で書くコードは、スーパープログラマでない人も
+理解できる範疇の技術で書かないといけないという暗黙の取り決めがあったりする
+（と私は考えている…が、結構破っている――時間優先という大義の下に）。</p>
+<p>このコード自体はログ(というか sar の出力なんだが)を解析する
+ツールの一部なんで破棄しちゃっても構わないのだけれどね。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

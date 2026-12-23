@@ -1,0 +1,242 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20100402">(2010.04.02)</h2>
+<!-- source: 8223031303e20343e2032392 -->
+<!-- timestamp: 2010-04-07 05:01:05 -->
+<h3 id="%E3%83%8D%E3%82%A4%E3%83%86%E3%82%A3%E3%83%96%E7%B3%BB%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89%E3%83%A9%E3%82%A4%E3%83%B3%E3%82%82%E6%95%B4%E3%81%A3%E3%81%9F%E3%81%93%E3%81%A8%E3%81%A0%E3%81%97%E3%81%A8%E3%81%84%E3%81%86%E3%81%93%E3%81%A8%E3%81%A7%E3%80%81cygwin-%E3%82%92%E5%86%8D%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB%E3%81%97%E3%81%A6%E3%81%BF%E3%82%8B%E3%81%AE%E5%B7%BB">ネイティブ系コマンドラインも整ったことだしということで、Cygwin を再インストールしてみるの巻</h3>
+<ul>
+<li>他のマシンから無理矢理コピーしたり</li>
+<li>setup.exe を起動する OS のユーザが変わったり</li>
+<li>Cygwin 1.5 → 1.7 のバージョンアップなどを経たり</li>
+</ul>
+<p>そんなことを経た結果 Cygwin 内のパッケージデータベースの整合性？がおかしくなってきた。</p>
+<p>そんなところで、
+<a href="%282010.03.30%29#p1.html">我が NYAOS の例のバグが取れて</a>、ネイティブ系コマンドラインで
+かなりイケるようになり、しばらく Cygwin がなくても支障ないと思われたので、
+ここいらで全て再インストールしてみた。</p>
+<h4 id="%E3%81%BE%E3%81%9C%E3%80%81%E3%81%BE%E3%81%A0-cygwin-%E3%81%AA%E3%81%AE%E3%81%8B">まぜ、まだ Cygwin なのか</h4>
+<p>やはり、Cygwin でないと…というものもある。</p>
+<ul>
+<li>ssh</li>
+</ul>
+<p>単に ssh 接続するだけであれば、ターミナルソフトウェアだけで足りる話だが、
+ssh 経由のリモートコマンドの入出力をローカルとつなげるといった高度なことを
+やろうと行う場合、Cygwin の ssh でないと困る。</p>
+<ul>
+<li>w3m</li>
+</ul>
+<p>Cygwin 版しか無いから仕方がない。
+Terminfo ではなく、Termcap を使ってるので、そちらのインストールも忘れずに。
+w3m は酔狂な人間のブラウザかと誤解されがちだが、
+「長文を書くためのブラウザ」としては、なかなか安定感があって使いやすい。
+(任意のエディタで書けることが大きい)</p>
+<p>あと、だいたいレガシーなツールは、Cygwin しか無いことが多いよね！
+それにシンボリックリンクとか、いかにも UNIX 的なことをやろうとした時、
+Cygwin の出番となる。</p>
+<hr />
+<p>もちろん、coLinux や仮想環境に Linux を導入すれば済む話ではあるが、
+この程度の用途に使うのは牛刀で鶏を割くというものだろう。</p>
+<h4 id="%E3%82%A2%E3%83%B3%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB%E3%81%AE%E4%BB%95%E6%96%B9">アンインストールの仕方</h4>
+<p>「<a href="http://www.amy.hi-ho.ne.jp/tachibana/cygwin/uninstall.html">Are You Cygwin Tonight? - uninstall</a>」を見ながらアンインストールした。</p>
+<ul>
+<li>ファイル・レジストリを削除する前に、サービスを停止・削除しなさいっと。</li>
+<li>パッケージ内容を控えようと、setup.ini をとっといたんだけど、結局使わなかった。
+入れたのはいいけど、もはや、使わんかったパッケージがワンサカあったからね。
+(パッケージの棚卸しという意味では良かったと言えよう)</li>
+<li>~/.ssh の避難を忘れるな！</li>
+<li>「rm -rf」で消せなくなるので、エクスプローラか CMD.EXE の「rmdir /s」で消そう。</li>
+</ul>
+<p>インストールは、いつも通り
+<a href="http://cygwin.com/setup.exe">setup.exe</a> で。
+とりあえず、以下といったところを追加。
+もう X とか、巨大系は入れない。</p>
+<ul>
+<li>
+<p>OpenSSH</p>
+</li>
+<li>
+<p>Python</p>
+<ul>
+<li>Mercurial</li>
+<li>feedparser</li>
+</ul>
+</li>
+<li>
+<p>Perl</p>
+</li>
+<li>
+<p>Lua</p>
+</li>
+<li>
+<p>Ruby</p>
+</li>
+<li>
+<p>vim</p>
+</li>
+<li>
+<p>w3m</p>
+</li>
+<li>
+<p>termcap (← w3m しか使ってねーんじゃねーの？)</p>
+</li>
+<li>
+<p>(追記@2010.04.07)</p>
+<ul>
+<li>RCS</li>
+<li>w32api: Win32 API header and library impot files</li>
+<li>perl-libwin32: Perl module for using the Win32 API</li>
+<li>make</li>
+</ul>
+</li>
+</ul>
+<h4 id="cygwin-%E3%81%AE%E5%9B%B0%E3%81%A3%E3%81%9F%E7%82%B9">Cygwin の困った点</h4>
+<p>それでも、やっぱり、Cygwin には困った点が多い。</p>
+<ul>
+<li>パッケージのバージョンが古い
+<ul>
+<li>特に Python が致命的。2.6 ではなく、未だ 2.5 というバージョンが入っている。
+SAKURA Internet でさえ、FreeBSD 7.1 と一緒に 2.6.2 が入っているというのに！
+<ul>
+<li>Python の 3.x系列でも 2.x系列でも動作するスクリプトを書こうとすると、
+2.5 ではかなり辛い。2.6 は 3.0 からのバックポートがいろいろ含まれているので、
+是非利用したい。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>パッケージが壊れていた
+<ul>
+<li>Python 2.5 早期の時に pysqlite3 が組み込まれていなかった事をを私は忘れない (ネチネチ)</li>
+</ul>
+</li>
+<li>COM オートメーション機能が仕える言語が少ない
+<ul>
+<li>Cygwin では Ruby だけ。他の言語も拡張パッケージという形で提供されているが、
+それが仇になって、Cygwin版には適用できないことが多い。</li>
+</ul>
+</li>
+<li>そもそも、無いものも多い。
+<ul>
+<li>PostgreSQL はあるけど、MySQL は無いね！
+Lua も無かったけど、最近入った。よかったよかった。</li>
+</ul>
+</li>
+<li>将来が不安
+<ul>
+<li><a href="http://redmine.ruby-lang.org/wiki/1/SupportedPlatformsJa">
+    Ruby 1.9 では Cygwin 環境は Perhaps</a>:
+「たぶん動くと思うが、公式にはサポートしていない。
+この環境でエラーがあってもリリースを妨げない」だそうです。</li>
+</ul>
+</li>
+</ul>
+<h4 id="%E3%83%8D%E3%82%A4%E3%83%86%E3%82%A3%E3%83%96%E7%B3%BB%E3%81%A8cygwin%E7%92%B0%E5%A2%83%E3%81%AE%E5%85%B1%E5%AD%98%E3%81%AE%E5%B7%A5%E5%A4%AB">ネイティブ系とCygwin環境の共存の工夫</h4>
+<p>ドットファイルを Mercurial で同期することにした。</p>
+<pre><code>(1)【自宅】Cygwin環境
+        C:\Cygwin\home\hayama
+        (/home/hayama)
+            ↓↑
+(2)【自宅】Native環境
+        C:\Documents and Settings\hayama
+        (/cygdrive/c/Documents and Settings/hayama)
+            ↓↑
+(3) http://某サイト
+            ↓↑
+(4)【会社】Native環境
+        C:\Documents and Settings\hayama 
+        (/cygdrive/c/Documents and Settings/hayama)
+            ↓↑
+(5)【会社】Cygwin環境
+        C:\Cygwin\home\hayama 
+        (/home/hayama)
+</code></pre>
+<p>まぁ、環境変数 HOME を定義して、ネイティブ環境・Cygwin環境を
+共通化してもよかったんだけど、Cygwin の方は一旦消すので、
+今回は敢えて分けてみた。</p>
+<p>なお、同期させるのは、今のところ、これくらい。</p>
+<pre><code>$ hg locate
+.bashrc
+.gvimrc
+.hgignore
+.vimrc
+vimfiles/plugin/skk.vim
+vimfiles/syntax/wifky.vim
+</code></pre>
+<p>vim の拡張ファイルは、vim のアプリケーションの方ではなく、
+ユーザ設定の方に置いておいた方が楽なんで…。</p>
+<p>ネイティブ版(kaoriya版) のユーザの runtimepath は ~/vimfiles/ だが、
+Cygwin版は ~/.vim/ なので「<code>cd ~ ; ln -s vimfiles .vim</code>」でリンクさせるべし。
+(これは vim の中で <code>set runtimepath</code> で確認できる )</p>
+<p>あと、_nya も足したいところだが、これはあまり会社と自宅で共通しているところが
+少ないので(必須なところは、本体付属の奴にくっつけてるし)</p>
+<h4 id="%E7%B5%90">結</h4>
+<p><a href="%282009.12.19%29#p1.html">前にも書いた</a>けど、Cygwin のニーズは今後ますます
+微妙になってゆくことであろう。そんな中、我々はいったいどうすればよいか。
+今後の動向は見逃せなくもない！</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

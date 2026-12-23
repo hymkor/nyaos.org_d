@@ -1,0 +1,140 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20090604">(2009.06.04)</h2>
+<!-- source: 8223030393e20363e2034392 -->
+<!-- timestamp: 2009-06-04 23:59:59 -->
+<h3 id="lua-%E3%81%93%E3%81%AE%E4%B8%96%E3%81%A7%E6%9C%80%E3%82%82%E5%BD%B9%E3%81%AB%E7%AB%8B%E3%81%9F%E3%81%AA%E3%81%84%E9%96%A2%E6%95%B0">[Lua] この世で最も役に立たない関数</h3>
+<ul>
+<li><a href="http://labaq.com/archives/51206442.html">らばQ:「え？なに？なんなの？」この世で最も役に立たないマシンが完成していた（動画）</a></li>
+<li><a href="http://blog.livedoor.jp/dankogai/archives/51219921.html">404 Blog Not Found:js/scheme/perl/ruby/C - この世で最も役に立たない関数</a></li>
+<li><a href="http://d.hatena.ne.jp/takkkun/20090603/1243976972">&quot;この世で最も役に立たない関数&quot;をRubyのメソッドで - make for h @ppy_things;</a> (Ruby,Python)</li>
+<li><a href="http://emasaka.blog65.fc2.com/blog-entry-620.html">本を読む シェルスクリプトで自殺関数</a> (bash)</li>
+</ul>
+<p>スイッチを On にすると、Off にする機械のプログラム版をみなさんお作りあそばしているので、自分も心のリハビリを兼ねて、Lua で try してみる</p>
+<pre><code>count=0
+function pointless()
+    count = count + 1
+    print(&quot;Turning off myself&quot;,count)
+    pointless = nil
+end
+
+pointless()
+pointless()
+</code></pre>
+<p>これはちゃんと動く(標準出力・標準エラー出力のバッファフラッシュのタイミングの差で、前後関係が変な出力なのは御容赦)</p>
+<pre><code>C:\cygwin\usr\local\bin\lua.exe: pointless.lua:9: attempt to call global 'pointless' (a nil value)
+stack traceback:
+	pointless.lua:9: in main chunk
+	[C]: ?
+Turning off myself	1
+</code></pre>
+<p>だが、関数を local 化すると、名前空間から消えるから、さすがに無理。</p>
+<pre><code>count=0
+local pointless=function()
+    count = count + 1
+    print(&quot;Turning off myself&quot;,count)
+    pointless = nil
+end
+
+pointless()
+pointless()
+</code></pre>
+<pre><code>Turning off myself	1
+Turning off myself	2
+</code></pre>
+<h3 id="%E3%81%8D%E3%82%93%E3%81%8D%E3%82%87%E3%81%86">きんきょう</h3>
+<p>「いいものを作れば多くの人に使ってもらえる」ってのは誤りで、
+「多くの人に使ってもらえるから、いいもの」なんですねぇ。
+言葉は昔からよく聞きますが、最近になってようやく実感した気がします。</p>
+<hr />
+<p>ここ最近、台帳記入ばかりやってるような気がします。</p>
+<ol>
+<li>Mozilla Sunbird で、15分単位の勤務状況を記録する。
+<ul>
+<li>少々のズレはいいが、忘れてはいけないので、だいたい二時間起きにやる</li>
+</ul>
+</li>
+<li>その日の終わりに、これを以下に転記
+<ul>
+<li>チーム規定の保守実績台帳(Excel)</li>
+<li>各案件毎に設けられた保守実績台帳(Excel)</li>
+<li>LotusNotesの勤怠実績入力</li>
+</ul>
+</li>
+</ol>
+<p>うざいなーと思ってたんですが、慣れるとそうでもありませんね。
+昔はルーチンワークなんて馬鹿みたいに思えて、
+とてもやってられなかったものですが。</p>
+<p>で、ふと見返したんですよ。
+気がつくと、今月って、会社では一度もコードの読み書きしてないんです。
+驚きました。</p>
+<p>いや、サーバには触りますよ。設定見たりね。
+でも、プログラムコードは読んでいない。
+これで技術者とか言うんだから(ry</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

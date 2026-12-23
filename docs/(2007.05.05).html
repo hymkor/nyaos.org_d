@@ -1,0 +1,195 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20070505">(2007.05.05)</h2>
+<!-- source: 8223030373e20353e2035392 -->
+<!-- timestamp: 2007-05-06 00:03:25 -->
+<h3 id="wifky-%E3%81%94%E3%81%A1%E3%82%83%E3%81%94%E3%81%A1%E3%82%83%E3%81%84%E3%81%98%E3%82%8A%E3%83%BC%E3%81%AE">[wifky] ごちゃごちゃいじりーの</h3>
+<p>まだ、何もリリースしてませんけどね。</p>
+<h4 id="%E3%81%AB%E3%81%A3%E3%81%8D%E3%83%97%E3%83%A9%E3%82%B0%E3%82%A4%E3%83%B3%E3%81%AE%E3%83%AA%E3%83%95%E3%82%A1%E3%83%A9%E3%83%BC%E3%81%AE%E3%83%90%E3%82%B0%E3%82%92%E4%BF%AE%E6%AD%A3">にっきプラグインのリファラーのバグを修正</h4>
+<p>実は、最初期バージョンから引きずっているバグです。</p>
+<p>フッタなどに配置し、複数回 <code>((referer))</code> が呼ばれると、
+リファラーをダブルカウントして表示してしまいます。</p>
+<p>が、記録するわけではないので、他のページから遷移してきた
+「その時」だけ +1 されて見えるだけです。
+（リロードすると、二回目以降の余分なカウントは消えてしまう）</p>
+<h4 id="webchain2-%E3%83%97%E3%83%A9%E3%82%B0%E3%82%A4%E3%83%B3">WebChain/2 プラグイン</h4>
+<p>上記のバグは、WebChain/2 プラグインを作ってる時に発見しました。
+欲しい人は、<a href="%282007.05.05%29.files/webchain2.pl">こちら</a>から、どうぞ。</p>
+<p>といっても、OS/2 ユーザで wifky を使っているという人間は、
+私だけのような気がしますが。</p>
+<p>ちなみに、WebChain/2 とは、OS/2 残党部隊の Web-Ring なのですが、
+その鎖はかなり切れつつあって、なかなか辛いものがあります。
+かく言うわたし自身もしばらく切ってしまっていた時期がありました
+（すみません）。</p>
+<p>肝心のリンクの置き場所ですが、nyaos.org トップから、
+nyaos.org/d へ移動しました（理由は後述）。</p>
+<h4 id="%E5%86%85%E9%83%A8%E4%BB%95%E6%A7%98%E3%82%92%E5%A4%89%E6%9B%B4%E3%81%97%E3%81%9F%E3%82%8A%E3%80%81%E6%88%BB%E3%81%97%E3%81%9F%E3%82%8A">内部仕様を変更したり、戻したり</h4>
+<p>添付ファイルをアップロードさせた時の、%::form へのファイル名設定の仕様は</p>
+<pre><code>    $::form{〜} = データ本体;
+    $::form{〜.filename} = ファイル名;
+    $::fomr{〜.type} = コンテントタイプ;
+</code></pre>
+<p>というものになっていたのですが、どうも今一感があったため</p>
+<pre><code>    $::form{〜} = { 
+        body=&gt; データ本体 ,
+        filename =&gt; ファイル名
+    };
+</code></pre>
+<p>と一度変更しました。</p>
+<p class="centering block" align="center"> が、結局、その日のうちに戻してしまいました。 </p>
+プラグインマネージャ(pluginmgr.pl)が動かなくなってしまったのです。
+<p>pluginmgr.pl 自体を改修することも考えましたが…
+以下の点について無視することはできませんでした。</p>
+<ul>
+<li>今回の一連の改修は「理解しにくい妙な内部仕様を排除しよう」
+というつもりで行っているが、
+旧仕様はそう異常に理解しにくいというわけではない。。</li>
+<li>nikky.pl や pluginmgr.pl など、利用者が多く、かつ、
+wifky.pl 内部にまでかなり踏み込んだプラグインである。
+これらには外部のプラグイン開発者のリファレンス的な役割もあり、
+その互換性は合理的でない理由で安易に崩すべきでない。</li>
+</ul>
+<p>この結果、一連の作業が無駄になってしまったかというとそういうわけでもなく、
+その過程で関連コードをリファインし、無駄コードを削ることができましたので、
+それなりの見返りがあったように思います。</p>
+<h4 id="%E7%94%BB%E9%9D%A2%E6%A7%8B%E6%88%90%E3%82%92%E7%B5%B1%E4%B8%80">画面構成を統一</h4>
+<p>ちょっとバラバラ気味だったのですが：</p>
+<ul>
+<li>閲覧時(ユーザモード)の画面構成(<code>\&amp;print_header( userheader=\&gt;1 )</code> )
+<ul>
+<li>ヘッダ・サイドバー・フッタなどを表示する</li>
+</ul>
+</li>
+<li>編集時(システムモード)の画面構成(<code>\&amp;print_header()</code>)
+<ul>
+<li>サイドバー・フッタは表示しない。</li>
+<li>ヘッダは Header の内容ではなく、
+<code>&lt;div class=&quot;Header&quot;&gt;((menubar))!!!! タイトル&lt;/div&gt;</code>
+を表示する。</li>
+</ul>
+</li>
+</ul>
+<p>という形で統一できるよう、ヘッダ・フッタ表示関係の関数のパラメータを整備しました。</p>
+<p>が、一部プラグインと足並みが揃っておらず、
+プラグインマネージャ表示時に、タイトルが二重表示されたりしてしまっています。
+（が、これはそれほど大きい問題ではないと考えています）</p>
+<h3 id="%E3%82%B5%E3%82%A4%E3%83%88%E5%86%8D%E7%B7%A8">サイト再編</h3>
+<p>hp.vector.co.jp と homepage.nifty.com には、もう何もありません。</p>
+<p>偉い人の言うことには、<strong>ウェブにおいては URL の同一性の維持が最も重要</strong>
+ということであり、ベクターにウェブページを設けて以来、これまでその原則を
+頑なに守ってきたのですが：</p>
+<ul>
+<li>こちらからのリンクはどんどんデッドリンクになってゆくのに、
+自サイトだけ URL を維持するのは馬鹿馬鹿しい。</li>
+<li>nyaos.org に主軸を移して、もう３年も経つのだから、
+わたくしのメインがここであるということは、
+分かって欲しい人達には殆ど伝わっていると思われる。</li>
+<li>サイトが分散していると、運用の手間が馬鹿にならない。</li>
+<li>SAKURA Internet は、申し分ない環境なので、もうここから再度移転することは考えにくい。</li>
+</ul>
+<p>ということで、それぞれ
+<a href="http://nyaos.org/VA009797/">http://nyaos.org/VA009797/</a> , <a href="http://nyaos.org/homepage/">http://nyaos.org/homepage/</a>
+に移転させてしまいました。</p>
+<p>ついでに、http://nyaos.org/ と <a href="http://www.nyaos.org/">http://www.nyaos.org/</a> が区別つかない点については
+区別させること自体を諦めて、内容的には統一することにしました。
+新トップには、旧http://www.nyaos.org (==http://nyaos.org/p/nya/ )、
+すなわち、Nihongo Yet Another OSes Shell のホームページを据えることとしました。</p>
+<p>一見、おかしな配置ですが：</p>
+<ul>
+<li><strong>表向き</strong> nyaos.org は Nihongo Yet Another OSes Shell のためのドメインであること</li>
+<li>旧http://nyaos.org/ の内容は、にっきのサイドバーとほとんど重複していること</li>
+<li>個人ページは陰のページなので、トップから辿れない方が逆によいこと</li>
+<li><em>昔の</em> namazu.org と高林さんの個人ページも似たような構成だったので、
+真似てみたかったこと</li>
+</ul>
+<p>などの理由があります。</p>
+<h3 id="%E3%81%AB%E3%81%A3%E3%81%8D">にっき</h3>
+<ul>
+<li>
+<p>敬語体で書いてみると、まるで別人が書いたような印象があるな。</p>
+</li>
+<li>
+<p>口語体で書いてみますと、まるで別人が書いたような印象がありますね。</p>
+</li>
+<li>
+<p>にっきプラグインの新機能：
+「(yyyy.mm.dd)以外のページも RSS に流す」を<strong>うっかりと有効</strong>にしてしまったため、
+サイドバーの内容を RSS に流してしまった。いっけなーい、てへっ。</p>
+</li>
+<li>
+<p>そういえば、こゐふき、最近、来んのー。
+と思ったら、実行属性付けるの忘れてた。</p>
+</li>
+<li>
+<p>cowifky.cgi って、Encode.pm を使ってるけど、
+よく考えたら、わざわざ UTF-8 → EUC-JP 変換せずとも、
+そのまま、HTMLの実体参照(っていうのかな「&amp;#…;」という奴)に直せばいいんだよね。</p>
+</li>
+</ul>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

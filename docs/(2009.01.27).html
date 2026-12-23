@@ -1,0 +1,142 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20090127">(2009.01.27)</h2>
+<!-- source: 8223030393e20313e2237392 -->
+<!-- timestamp: 2009-01-27 23:02:10 -->
+<h3 id="%E7%B6%9A%E3%83%BB%E9%96%8B%E7%99%BA%E3%81%8A%E3%82%8C%E3%81%8A%E3%82%8C%E3%83%9D%E3%83%AA%E3%82%B7%E3%83%BC%E9%9B%86">続・開発おれおれポリシー集</h3>
+<ul>
+<li>前回：<a href="%282009.01.26%29#p2.html">[C][sh] 開発おれおれポリシー集 [チラシの裏]</a></li>
+</ul>
+<h4 id="c-%E9%96%A2%E6%95%B0%E3%81%AE%E3%83%91%E3%83%A9%E3%83%A1%E3%83%BC%E3%82%BF%E3%81%AE%E6%95%B0%E3%82%92%E5%A4%89%E3%81%88%E3%82%8B%E6%99%82%E3%81%AF%E3%80%81%E3%82%B3%E3%82%A2%E5%85%B1%E9%80%9A%E3%81%AE%E4%BA%92%E6%8F%9B%E3%83%90%E3%83%BC%E3%82%B8%E3%83%A7%E3%83%B3%E3%82%92%E7%94%A8%E6%84%8F%E3%81%9B%E3%82%88">[C] 関数のパラメータの数を変える時は、コア共通の互換バージョンを用意せよ</h4>
+<p>関数のパラメータを増やす場合、合わせて呼び出し元も増やしてやる必要がある。</p>
+<p>が、既に稼働している大規模システムの場合、漏れが非常に恐しい。
+ヘッダファイルの更新漏れがあった場合など、即 Segmentation Fault になる。</p>
+<p>それゆえ、パラメータを増やす場合は、新旧二つのバージョンを用意して、
+コアだけを共通化させると安全だ。</p>
+<pre><code>int foo2(int x,int y,int *z) /* 多機能にした結果、パラメータが増えた新関数 */
+{
+    ;
+}
+
+int foo(int x,int y) /* 従来と互換性のある関数 */
+{
+    return foo2(x,y,NULL); /* デフォルト値を付けて、新関数を呼び出してやる */
+}
+</code></pre>
+<p>ただし、C++ の場合、type safe linkage(だっけ?)とデフォルト引数があるため、
+こんなことをする必要はない。</p>
+<pre><code>int foo(int x,int y,int *z=NULL)
+{
+    ;
+}
+</code></pre>
+<p>で十分だ、こんちくしょう。
+仮にヘッダファイルが間違っていても、リンク時にエラーになるから、
+漏れはすぐ発覚する。ぐぬぬぬ。</p>
+<h4 id="oracle-%E5%85%A8%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%E5%85%B1%E9%80%9A%E3%82%AB%E3%83%A9%E3%83%A0%E3%81%AF%E4%B8%BB%E3%82%AD%E3%83%BC%E3%81%AE%E7%9B%B4%E5%BE%8C%E3%81%AB%E7%BD%AE%E3%81%91%EF%BC%81">[Oracle] 全テーブル共通カラムは主キーの直後に置け！</h4>
+<p>設計ポリシーで全テーブルで設置しているようなカラム、
+たとえば「削除フラグ」などは、主キーの直後におくとよい。</p>
+<pre><code>product_id      varchar2(8) not null, --- 製品ID(主キー) ---
+delete_flg      char(1) not null,     --- 削除フラグ(共通カラム) ---
+success_number  number(3), --- 良品数 ---
+failure_number  number(3), --- 不良数 ---
+</code></pre>
+<p>逆に、共通カラムを末尾などに置くと決めてしまうと、
+あとあと、テーブルにカラムを追加する時に
+見苦しくなってしまう。元のテーブルが次のような構成だとして</p>
+<pre><code>product_id      varchar2(8) not null, --- 製品ID(主キー) ---
+success_number  number(3), --- 良品数 ---
+failure_number  number(3), --- 不良数 ---
+delete_flg      char(1) not null,     --- 削除フラグ(共通カラム) ---
+</code></pre>
+<p>「ALTER TABLE ～ ADD COLUMN 」でカラムを追加すると：</p>
+<pre><code>product_id      varchar2(8) not null, --- 製品ID(主キー) ---
+success_number  number(3), --- 良品数 ---
+failure_number  number(3), --- 不良数 ---
+delete_flg      char(1) not null,     --- 削除フラグ(共通カラム) ---
+warning_number  number(3), --- 要注意製品数 ---
+</code></pre>
+<p>ふむ、みっともない。</p>
+<p>これを避けるには、テーブルを作り直せばよいが、
+そうすると、データのバックアップ・リストアを発生し、
+テーブルに紐ついた設定(他のユーザへのアクセス権限とか)も初期化され、
+再設定が必要となる。トラブルの元凶だからけだ。</p>
+<p>一方、共通カラムを主キーの直後におくと、ALTER TABLE しても</p>
+<pre><code>product_id      varchar2(8) not null, --- 製品ID(主キー) ---
+delete_flg      char(1) not null,     --- 削除フラグ(共通カラム) ---
+success_number  number(3), --- 良品数 ---
+failure_number  number(3), --- 不良数 ---
+warning_number  number(3), --- 要注意製品数 ---
+</code></pre>
+<p><strong>ふつくしい</strong>。さらに、delete_flg を目印にしておけば、
+ぱっと見るだけで、どのテーブルでもどこまが主キーかがすぐ分かる。</p>
+<p>実は、これはまだ実践してないのだが、
+もし DB 設計を一からできるチャンスがあれば、
+やってみたいと思っているアイデアである。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

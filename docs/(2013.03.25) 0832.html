@@ -1,0 +1,118 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20130325-0832">(2013.03.25) 0832</h2>
+<!-- source: 8223031333e20333e22353920203833323 -->
+<!-- timestamp: 2013-03-25 08:58:46 -->
+<h3 id="%E3%82%A2%E3%83%AB%E3%83%90%E3%83%A0%E4%BD%9C%E6%88%90%E6%94%AF%E6%8F%B4%E3%83%84%E3%83%BC%E3%83%AB">アルバム作成支援ツール</h3>
+<p>携帯のカメラで撮影する写真は、だいたい 480×854pixels なんで、
+にっきの載せる時は長さ半分、面積1/4にしてます。</p>
+<p>変換は、ImageMagick を使って、以下のようなスクリプトでやってます。
+nyaos のスクリプトなので、拡張子は .ny ですが、これ多分、普通のバッチファイルでも実現できそうですね。</p>
+<pre><code>$ type thumbnail.ny
+mkdir m
+foreach i 2*.JPG
+    echo $i to m/m$i
+    convert -rotate 270 -resize &quot;50%x50%&quot; $i m/m$i
+end
+
+foreach i t2*.JPG
+    echo $i to m/${i/t/m}
+    convert -resize &quot;50%x50%&quot; $i m/${i/t/m}
+end
+</code></pre>
+<p>こいつは</p>
+<ul>
+<li>2で始まるファイルは、左に90度回転させて、1/4 にする</li>
+<li>tで始まるファイルは、そのまま 1/4 にする</li>
+</ul>
+<p>というルールになってます。携帯で撮る時は、だいたい横長で撮ろうとしているから、
+右90度回転していることの方が多いんです。
+なので、回転してないファイルだけ、リネームして頭に「縦」を意味する「t」をファイル名につけるようにしてます。</p>
+<p>で、今までは、エクスプローラーの縮小表示で、いちいちリネームしてたんですが、
+いい加減めんどくさい。
+ということで、会社で .net を勉強したことでもありますし、
+リネームツールを作ってみました。</p>
+<p><img src="%282013.03.25%29%200832.files/sendToRename-20130325a.PNG" alt="sendToRename-20130325a.PNG" />
+「送るメニュー」(%USERPROFILE%\SendTo)に、
+<a href="https://bitbucket.org/zetamatta/sendtorename/downloads">sendToRename.exe</a> を置いてもらって、
+ファイル名を送ってもらうと、
+こんな感じにリストがでます。
+で、一番下にあるテキストボックスのところにリネームする名前を書いてもらって
+(「%」部分が旧のファイル名の置換される)、
+「Rename」ボタンを押すと…</p>
+<p><img src="%282013.03.25%29%200832.files/sendToRename-20130325b.PNG" alt="sendToRename-20130325b.PNG" />
+こないな感じでリネームしていいかというダイアログがでます。
+OK を押すとリネームされます。</p>
+<p>この手のツールは巷にあふれていると思いますが、まぁ、勉強題材ということで。
+しかし、まぁ、結構、さくっと出来ますなぁ。
+あ、.Net Framework 3.5 ということで。</p>
+<p>しかし、こんなリネームツールなんかよりは、画像を複数選んで、
+回転・縮小までやってくれた方がいいよねぇ。
+まぁ、作るより探した方が早いんだろうけど</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

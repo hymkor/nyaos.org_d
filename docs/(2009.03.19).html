@@ -1,0 +1,110 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20090319">(2009.03.19)</h2>
+<!-- source: 8223030393e20333e2139392 -->
+<!-- timestamp: 2009-03-19 13:04:10 -->
+<h3 id="lua-%E3%80%8Cuse-strict%E3%80%8D%E7%9B%B8%E5%BD%93%E3%81%AE%E3%81%93%E3%81%A8%E3%81%8C%E5%87%BA%E6%9D%A5%E3%81%9F">[Lua] 「use strict;」相当のことが出来た!</h3>
+<pre><code>$ cat strict.lua
+local strict={
+    __newindex = function(t,i,v)
+        error(&quot;** you can not assign global variable '&quot;..i..&quot;' **&quot;)
+    end
+}
+setmetatable(_G,strict)
+
+--- Test ---
+
+local foo=&quot;use local variable:OK&quot;
+print(foo)
+
+bar=&quot;use global variable&quot;
+print(bar)
+
+$ lua strict.lua
+use local variable:OK
+lua: strict.lua:3: ** you can not assign global variable 'bar' **
+stack traceback:
+        [C]: in function 'error'
+        strict.lua:3: in function &lt;strict.lua:2&gt;
+        strict.lua:13: in main chunk
+        [C]: ?
+</code></pre>
+<p>書籍を買ったカイがあったというものだ。</p>
+<p>メタテーブルを使えばいいのかなとは想像してたんだけれども、
+メタテーブルの設定の仕方が間違ってて、
+できないものと思ってしまっていたのでした。</p>
+<p>これで、一応「不用意にグローバル変数を使うことを警告させる」
+という要件を満たせたわけだ。
+でも、Perl の<code>use strict;</code> と全く同じというわけではないことに注意。</p>
+<p>上は動的な監査なので、チェックできるのはあくまで動いたコード限定となる。
+Perl の <code>use strict;</code> の場合、静的に監査するので、
+起動時に即エラーにしてくれるという違いがある。
+まぁ、Lua には、グローバル変数のフルパスみたいなものはないし、
+そこまで望むのは酷というものだろう。これで十分だ。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

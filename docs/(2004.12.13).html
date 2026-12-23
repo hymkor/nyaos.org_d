@@ -1,0 +1,142 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20041213">(2004.12.13)</h2>
+<!-- source: 8223030343e21323e2133392 -->
+<!-- timestamp: 2007-04-10 13:48:25 -->
+<h3 id="cd-r-%E3%81%AE%E3%82%A4%E3%83%A1%E3%83%BC%E3%82%B8%E3%82%92%E6%8C%81%E3%81%A1%E5%B8%B0%E3%82%8A%E3%81%9F%E3%81%84%E3%81%AE%E3%81%89">CD-R のイメージを持ち帰りたいのぉ</h3>
+<p>CD-R の無い環境で、CD-ROM のコピーを持ち帰りたいという難儀な要求に遭遇。
+ググってみると、
+<a href="http://www.geocities.co.jp/SiliconValley-Cupertino/9630/install_hd.html">
+Cygwin の dd で iso イメージを取る</a>という方法があるようだ。
+試しにやってみた。</p>
+<pre><code>    [hayama@YUKIKAZE home]$ mount -b //./E: /dev/cdrom
+    mount: warning - /dev/cdrom does not exist.
+    [hayama@YUKIKAZE home]$ dd if=/dev/cdrom of=sample.iso
+    読み込んだブロック数は 1408964+0
+    書き込んだブロック数は 1408964+0
+    [hayama@YUKIKAZE home]$ mount
+    C:\PROGRA~1\HOLON\XONWIN~1\bin on /usr/bin type system (binmode)
+    C:\PROGRA~1\HOLON\XONWIN~1\lib on /usr/lib type system (binmode)
+    C:\PROGRA~1\HOLON\XONWIN~1 on / type system (binmode)
+    \\.\E: on /dev/cdrom type system (binmode)
+    c: on /cygdrive/c type user (binmode,exec)
+    d: on /cygdrive/d type user (binmode,exec)
+    e: on /cygdrive/e type user (binmode,exec)
+    [hayama@YUKIKAZE home]$ umount /dev/cdrom
+</code></pre>
+<p>さて、iso イメージらしきものは出来たが、これを焼く方法が手元にねぇ！
+せめて、iso イメージをファイルシステムとして
+mount できる方法があればいいのだが、ググって出てくるのは</p>
+<pre><code>    mount -t iso9660 -o ro,loop=/dev/loop0 cdimage.iso /mnt/cdrom
+</code></pre>
+<p>ばかり。だが、これは Cygwin では使えないようだ。
+素直にファイルとして、コピーしてきた方がよいのかのぉ。</p>
+<h3 id="%E3%81%A8%E3%81%93%E3%82%8D%E3%81%A7-dd-%E3%81%A3%E3%81%A6">ところで dd って</h3>
+<p>ぱっと見、オプションが少ない。
+少ないだけでなく、機能が時代遅れなものばかりだ。
+EBCDIC と ASCII の相互変換なんか使うかい？</p>
+<p>今となっては、左から右へ、データを流し込むことくらいにしか使わんのかのぅ。</p>
+<h3 id="gnu-readline">GNU readline</h3>
+<p><a href="http://sacral.c.u-tokyo.ac.jp/~nameda/mainte.html">
+とあるページ</a>の中で、readline の利用例を偶然目にした。</p>
+<p>あー、readline ライブラリでは、入力文字列は readline 関数内で、
+勝手にヒストリ登録されないのか…。
+呼び出し元で、明示的に<code>add_history(&quot;〜&quot;)</code>しないといけなかったのか。</p>
+<p class="centering block" align="center"> 目から鱗 </p>
+別にそれがすごいというわけではないけど、
+<ul>
+<li>スクリプトの中身はヒストリに記録されない。</li>
+<li>ヒストリには「!*」などのヒストリマクロを展開した後の文字列が登録される</li>
+</ul>
+<p>などといった挙動が、何故そうなったかの理由をようやく理解できたよ。</p>
+<p>実を言うと、NYAOS でこれを再現しようとして、
+かなり、不自然なコードになっていた。
+一旦、クラス内で登録された奴を取り出して、また収納するとかね。</p>
+<p>もうね、阿呆かと、馬鹿かと。</p>
+<ul>
+<li><a href="http://www.vc-net.ne.jp/~momo/hou2-1.htm">
+    警察官の職質テクニック＆それの回避法</a>
+(<a href="http://planet-d.hp.infoseek.co.jp/">電脳遊星D</a>より)
+<ul>
+<li>駄目でもともとぉぉお！</li>
+</ul>
+</li>
+<li><a href="http://www.radiumsoftware.com/0412.html#041207">
+    たいせつなメッセージ、伝わらないメッセージ</a>
+(<a href="http://www.hyuki.com/tf/20041208083117.html">textfile.org</a>より)
+<ul>
+<li>あるある。【重要】っていう標題は使われすぎだし、
+伝え方を工夫しないと、簡単に埋もれてしまうんですわなー。</li>
+<li>それはともかく、人がメールを読み逃すと怒るくせに、
+こっちには「メールだと流れてしまうから、Word でドキュメントを
+書いてくれ」というのは工夫という以前にずるいと思いまーす＞主査！</li>
+</ul>
+</li>
+</ul>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20100717">(2010.07.17)</h2>
+<!-- source: 8223031303e20373e2137392 -->
+<!-- timestamp: 2010-07-18 16:06:05 -->
+<h3 id="%E6%9D%B1%E4%BA%AC%E9%80%B2%E5%87%BA%E4%B8%80%E5%91%A8%E5%B9%B4%E8%A8%98%E5%BF%B5-nyaos-300-0-%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9">東京進出一周年記念 NYAOS 3.0.0_0 リリース</h3>
+<p>ちょうど<a href="%282009.07.17%29.html">昨年の本日</a>、東京へ越してきたのでありました。
+もう一年経つんですね。自分的には、かつてなくシンドイ一年でした。</p>
+<p>また、せっかく本場に来たのだから、もっと勉強会とか、
+いろいろと出席すべきところ、生来の出不精ゆえ、
+大阪に居た頃と変わらぬヒキコモリっぷり。
+お笑いくださいませませ。</p>
+<hr />
+<p>さて、それに合わせたわけではあるのですが、
+NYAOS 3.0.0_0 正式版をリリースいたします。</p>
+<ul>
+<li><a href="http://nyaos.org/index.cgi?p=NYAOS+3000">NYAOS.ORG - NYAOS 3000</a>
+<ul>
+<li><a href="http://nyaos.org/index.cgi?p=NYAOS+3000;f=nyaos-3.0.0_0-win.zip">nyaos-3.0.0_0-win.zip</a></li>
+<li><a href="http://nyaos.org/index.cgi?p=NYAOS+3000;f=nyaos-3.0.0_0-os2.zip">nyaos-3.0.0_0-os2.zip</a></li>
+<li><a href="http://nyaos.org/index.cgi?p=NYAOS+3000;f=nyaos-3.0.0_0-src.zip">nyaos-3.0.0_0-src.zip</a></li>
+</ul>
+</li>
+</ul>
+<p>変更点は次のとおり</p>
+<ul>
+<li>コマンド解釈の優先度を<br />
+　　エイリアス→内蔵コマンド→Luaコマンド2(nyaos.command2)<br />
+　　→Luaコマンド1(nyaos.command)→関数→外部コマンド<br />
+から<br />
+　　エイリアス→関数→Luaコマンド2(nyaos.command2)<br />
+　　→Luaコマンド1(nyaos.command)→内蔵コマンド→外部コマンド<br />
+に変更した。</li>
+</ul>
+<p>これにより「<strong>cd した後、すぐ ls する</strong>」ようにするには
+「<code>cd{ __cd__ $1 ; ls }</code>」と定義するだけでよくなります。</p>
+<ul>
+<li>「<code>関数名{}↓</code>」で、関数を削除できるようにした。</li>
+</ul>
+<p>関数を削除する手段が今までなかったため、空関数の定義をもって、関数を削除するようにしました。</p>
+<ul>
+<li>Lua関数追加：nyaos.stat , nyaos.filefind , nyaos.mkdir , nyaos.rmdir</li>
+</ul>
+<p>元々の Lua に欠けているファイルI/O関係の関数を追加しました。
+これでやろうと思えば、Lua で自前の cp や mv など作成できるはずです。</p>
+<hr />
+<p>以上の変更をもって、とりあえず、一旦 NYAOS は安定バージョンへ移行し、
+3.0.* 系列は基本的に不具合修正のみとします。
+今後、開発版は 3.1.* と称し、積極的な機能拡張はこちらにて行ってゆく予定です。
+(要は wifky と同じようなバージョンアップの仕方をしてゆくっていうわけです)</p>
+<p>というわけで、今後とも、わたくし共々 Nihongo Yet Another Open Shell をよろしくお願い致します。</p>
+<h3 id="%E3%82%AD%E3%83%BC%E3%83%90%E3%82%A4%E3%83%B3%E3%83%89%E3%81%AE%E8%8B%A6%E6%82%A9-%E3%80%90%E8%A7%A3%E6%B1%BA%E7%B7%A8%E3%80%91">キーバインドの苦悩 【解決編】</h3>
+<ul>
+<li><a href="%282010.04.28%29#p1.html">キーバインドの苦悩</a>(2010.04.28)</li>
+</ul>
+<p>で問題となった事象：</p>
+<blockquote>
+<p>xkeymacs で vim でキー変更を無効にしている時に、
+vim から(キーバインド変更が有効になっている)別のアプリにフォーカスを移動すると、
+戻してもキー変更が有効のままになってしまう。</p>
+</blockquote>
+<p>という件だが、解決法が分かった。
+「CMD.EXE もキー変更の無効の対象とする」ことで回避できることが判明した。</p>
+<p>ckw 上で vim を起動しても回避はできていたけど、ckw が若干混迷気味だったので、
+とりあえず、ckw 抜きでも解決できることが分かったのでよしとしよう。</p>
+<p>ちなみに、ワタシ個人はさほど ckw 依存はなく、
+ウインドウサイズもそれほど変更しないし、
+コピペもプロパティーの「簡易編集ON」で満足するレベルなのですよ。</p>
+<ul>
+<li>追記(2010.07.18)
+<ul>
+<li>再発したわけじゃないけど、いつの間にか、有効になってる現象が発症したので、
+やはり、ckw に頼ることにした。</li>
+</ul>
+</li>
+</ul>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

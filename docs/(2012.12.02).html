@@ -1,0 +1,91 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20121202">(2012.12.02)</h2>
+<!-- source: 8223031323e21323e2032392 -->
+<!-- timestamp: 2012-12-02 02:56:50 -->
+<h3 id="%E3%83%90%E3%82%A4%E3%83%88%E5%88%97%E3%81%A7%E3%82%82%E6%AD%A3%E8%A6%8F%E8%A1%A8%E7%8F%BE%E3%81%8C%E4%BD%BF%E3%81%88%E3%82%8B%E3%82%93%E3%81%A0%E3%81%AD%E3%81%87-python3">バイト列でも正規表現が使えるんだねぇ #python3</h3>
+<p>出来ないかと思ってたけど、bytesリテラルという表現がある以上、
+文字列的な表現も想定しているわけで、実際できた。</p>
+<p>UTF-8文字列を URL に使うような %nn 形式に変換する処理を書いてみた(Cygwin)</p>
+<pre><code>hayama@LENOVO-055B9A2D ~/src/t
+$ cat foo.py
+#!/usr/bin/env python3
+import re
+
+bstr = bytes(&quot;AあIいUうEえOおKAかKIきKUくKEけKOこ&quot;,&quot;utf8&quot;)
+bstr = re.sub(b&quot;[^a-zA-Z0-9]&quot;,
+            lambda m:bytes(&quot;%{0:2X}&quot;.format(m.group(0)[0]),&quot;ascii&quot;),
+            bstr )
+print( bstr.decode(&quot;ascii&quot;) )
+
+hayama@LENOVO-055B9A2D ~/src/t
+$ python3 foo.py
+A%E3%81%82I%E3%81%84U%E3%81%86E%E3%81%88O%E3%81%8AKA%E3%81%8BKI%E3%81%8DKU%E3%81%8FKE%E3%81%91KO%E3%81%93
+</code></pre>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

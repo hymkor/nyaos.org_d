@@ -1,0 +1,168 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20130113">(2013.01.13)</h2>
+<!-- source: 8223031333e20313e2133392 -->
+<!-- timestamp: 2013-01-14 01:33:50 -->
+<h3 id="nyaos-%E3%82%92%E3%83%A6%E3%83%8B%E3%82%B3%E3%83%BC%E3%83%89%E5%AF%BE%E5%BF%9C%E3%81%95%E3%81%9B%E3%82%88%E3%81%86%E3%81%A8%E7%94%BB%E7%AD%96%E3%81%97%E3%81%9F%E3%81%8C%E3%80%81%E3%81%A0%E3%82%81%E3%81%A0%E3%81%93%E3%82%8A%E3%82%83">NYAOS をユニコード対応させようと画策したが、だめだこりゃ</h3>
+<p>内部文字列の文字コードを wchar_t なり、unsigned long なりにするのは、根性さえあれば出来るんですよ。
+問題は入力キーの取得と表示だったり。</p>
+<h4 id="%E5%85%A5%E5%8A%9B%E3%82%AD%E3%83%BC%E3%81%AE%E5%8F%96%E5%BE%97">入力キーの取得</h4>
+<p>結論から言うと、いけそうな雰囲気。</p>
+<p>昔、NYAOS で 0xE0 から始まる漢字が入力できないという問題がありまして、
+原因はコントロールコードのプリフィックスに 0xE0 が使われていたからという。</p>
+<p>で、その時にいただいた「<a href="http://d.hatena.ne.jp/lukewarm/20091204#p2">0xE0対策版 getch</a>」が、
+ありがたいことにワイドキャラクター対応だったので「#define BUILD_FOR_WCHAR」して試してみました。</p>
+<pre><code>#define TEST
+#define BUILD_FOR_WCHAR
+
+/*
+  getch_msvc.c
+   :(中略…ちゅうか、元記事のコードと同じ)
+*/
+#ifdef TEST
+
+void putchw_(int k)
+{
+    wchar_t utf16[]={ k , 0 };
+    char mbcs[10];
+
+    int len=WideCharToMultiByte(
+            CP_THREAD_ACP,0,utf16,1,mbcs,sizeof(mbcs),NULL,NULL);
+    for(int i=0;i&lt;len;i++)
+        printf(&quot;%02X,&quot;,mbcs[i] &amp; 0xFF );
+
+    fwrite(mbcs,len,stdout);
+    for(int i=0;i&lt;len;i++)
+        putc(mbcs[i],stdout);
+}
+
+int
+main(int argc, char **argv)
+{
+  int k;
+  
+  for(;;) {
+#ifdef BUILD_FOR_WCHAR
+    k = getwch_replacement_for_msvc();
+    putchw_( k );
+    printf(&quot;=0x%x\n&quot;, k);
+#else
+    k = getch_replacement_for_msvc();
+    printf(&quot;0x%x&quot;, k);
+    if (k &gt;=20 &amp;&amp; k &lt;= 0x7e) printf(&quot; (%c)&quot;, k);
+    printf(&quot;\n&quot;);
+#endif
+    if (k == -1 || k == 0x1b) break;
+  }
+  return 0;
+}
+
+#endif
+</code></pre>
+<pre><code>$ .\getch_msvc.exe
+61,a=0x61
+69,i=0x69
+75,u=0x75
+65,e=0x65
+6F,o=0x6f
+82,A0,あ=0x3042
+82,A2,い=0x3044
+82,A4,う=0x3046
+82,A6,え=0x3048
+82,A8,お=0x304a
+1B,=0x1b
+</code></pre>
+<p>順に「ANSIコンバートした16進数(ShiftJIS)」「入力した文字」「16進ユニコード(UTF16)」。
+うん、読める、読めるよ、ララァ。</p>
+<h4 id="%E3%83%A6%E3%83%8B%E3%82%B3%E3%83%BC%E3%83%89%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%E3%81%AE%E8%A1%A8%E7%A4%BA">ユニコードテキストの表示</h4>
+<p>上の結果はCP932(ShiftJIS) のコマンドプロンプトで実行した結果。
+これが UTF8 のコマンドプロンプトでもうまく動作せにゃ意味がない。
+つーことでやってみました。</p>
+<ul>
+<li>コマンドプロンプトを UTF8 化するには「chcp 65001」を実行すればよい。</li>
+<li><strong>だが、「chcp 65001」の元では、IME が起動しない。</strong></li>
+<li>コピペでなら、ユニコードを貼り付けることは可能(正しい UTF16 コードが取得できていた)</li>
+<li>だが、UTF8コードを表示することができない。
+<ul>
+<li>WideCharToMultiByte の第一引数を CP_ACP にしていると、日本語が「?」(0x3F)になってしまう。</li>
+<li>ならばということで第一引数を CP_UTF8 にすると、正しい UTF8 になる、やったね！ が、いざ表示すると、漢字1文字が英語圏のグラフィック文字3つに化けてしまう。</li>
+<li>Cygwin とかで予め作っておいた UTF8 テキストファイルを type しても化ける。</li>
+</ul>
+</li>
+</ul>
+<p>ググってみると、レジストリでコードページ 65001 にフォントを設定すればいいという記事が幾つか見付かる。
+が、ワタシの手元の XP マシンでは相変らず化け化け状態。
+なんか、<a href="http://www.kantenna.com/info/2011/09/cmdexe.php">バグっぽい制約</a>もあるようです。うーむ。</p>
+<h4 id="%E8%BF%BD%E8%A8%98">追記</h4>
+<p>まぁ、なんで「だめ」かというと、コードページ 65001 以外であれば、
+元々の NYAOS で問題なく動く「はず」なんですよ。
+そもそもが DBCS(Double Bytes Charactor System)対応なので。</p>
+<p>が、コードページ 65001 の UTF-8 は DBCS ではないのですよ。
+だから、65001 で動作しないと、ユニコード対応の意味がないと。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

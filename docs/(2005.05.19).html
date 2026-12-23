@@ -1,0 +1,135 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20050519">(2005.05.19)</h2>
+<!-- source: 8223030353e20353e2139392 -->
+<!-- timestamp: 2007-04-10 13:48:47 -->
+<h3 id="%E6%A8%A1%E6%A7%98%E6%9B%BF%E3%81%88">模様替え</h3>
+<p>wifky で、CSS をウェブ経由で編集できるようになったので、
+いろいろ変更していたら、だんだん面白くなってきてしまった。</p>
+<p>というわけで「にっき」もちょっとだけ模様替え。</p>
+<p>Firefox 拡張の丸角をつい使ってしまった。
+IE ではカクカクだというに。
+まぁ、よいではないか。</p>
+<h3 id="nyaos-%E7%AB%AF%E6%9C%AB%E3%82%A8%E3%83%9F%E3%83%A5%E3%83%AC%E3%83%BC%E3%82%BF-ckhttpwwwgeocitiesjpcygwin-ck">[NYAOS] 端末エミュレータ <a href="http://www.geocities.jp/cygwin_ck/">ck</a></h3>
+<p>気がつくと、ckw という CMD.EXE 向けバージョンまで出ている。
+驚いたことに NYACUS まで動作可能なようだ。</p>
+<p>NYACUS は残念ながら、Windows のコンソールに依存する API を
+使いまくりなので（排除したいとは思っている）、
+標準のコマンドプロンプト以外で動作するのは
+難しい（つーか無理）であろうと思っていたのだが…</p>
+<p class="centering block" align="center"> ck の作者は化け物か（誉め言葉） </p>
+そう池田秀一氏の声で言いたいものだ。
+<p>なお、NYAOS-I は、XFree86 for OS/2 の xterm や
+telnet 経由でも動作できるので、やろうと思えば、
+NYACUS でも、普通の端末でも動作するように出来るはず。
+それができないのは、単に調査に要する根性が枯渇しているだけでありまして…
+ネックはキー入力と、パイプラインの自前化なんだよなー。</p>
+<h3 id="jpx0020-x0020%E8%A4%87%E6%95%B0%E3%81%AEwiki%E3%82%AF%E3%83%AD%E3%83%BC%E3%83%B3%E3%81%AE%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E6%B7%BB%E4%BB%98%E6%A9%9F%E8%83%BD%E3%81%ABxss%E3%81%AA%E8%84%86%E5%BC%B1%E6%80%A7httpslashdotjpsecurity050519088246shtmltopic16"><a href="http://slashdot.jp/security/05/05/19/088246.shtml?topic=16">/.jp - 複数のWikiクローンのファイル添付機能にXSSな脆弱性</a></h3>
+<p>げげっ！ wifky も至急確認せねば。
+一応、添付ファイルの拡張子を確認して、Content-Type を</p>
+<table>
+<thead>
+<tr>
+<th>拡張子</th>
+<th>Content-Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>.gif</td>
+<td>image/gif</td>
+</tr>
+<tr>
+<td>.jpg</td>
+<td>image/jpeg</td>
+</tr>
+<tr>
+<td>.png</td>
+<td>image/png</td>
+</tr>
+<tr>
+<td>.pdf</td>
+<td>application/pdf</td>
+</tr>
+<tr>
+<td>それ以外</td>
+<td>application/octet-stream</td>
+</tr>
+</tbody>
+</table>
+<p>と固定で出力するようにしている。でも、</p>
+<blockquote>
+<p>　 IEだとContent-typeではなくファイルの中身を見て
+　 判断しますから、添付を使わないが正しいかと．</p>
+</blockquote>
+<p>という話もあるから、対応としては、まだ不十分と考えられる。
+まぁ、wifky って、ほんど、ホームページ作成支援ツールだから、
+パスワードさえ設定しておけば、気にせんでいいという説もある
+（その考えが死を招くよ、どこまでも）</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

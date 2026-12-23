@@ -1,0 +1,178 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20070406">(2007.04.06)</h2>
+<!-- source: 8223030373e20343e2036392 -->
+<!-- timestamp: 2007-04-10 19:43:49 -->
+<ul>
+<li>
+<p>勉強会なんて、好きでやるもんだ。
+上からノルマ課せられたりしてやるようなもんじゃない。
+ほっといてくれ。</p>
+</li>
+<li>
+<p>問題を現地に全て任せっぱなしにするんだったら、
+社屋なんて要らないぢゃん。捨てちゃえ捨てちゃえ。
+そしたら、単価も下って、顧客も株主も喜ぶんじゃねーの。</p>
+</li>
+<li>
+<p>[wifky] ふと、<code>== (1) =={ (2) }</code> という文法を思いついた。
+<code>&lt;del&gt;(1)&lt;/del&gt;&lt;ins&gt;(2)&lt;/ins&gt;</code> に置換されるというものだ。
+ほんと、中括弧好きだな＞わし</p>
+</li>
+<li>
+<p>そうそう中括弧好きなんだよ、中括弧。
+Ruby とか Python とかに手を出しつつも、
+結局、Perl とか awk に帰ってくるのも、
+やっぱり中括弧のせい？</p>
+</li>
+</ul>
+<h3 id="nyaos-%E3%81%8C%E7%AD%94%E3%81%88%E3%82%8B%E2%80%95%E2%80%95%E3%81%A9%E3%81%86%E3%81%97%E3%81%A6-fork-%E3%81%A8-exec-%E3%81%AF%E5%88%A5%E3%80%85%E3%81%AA%E3%81%AE%E3%81%8B">NYAOS が答える――どうして fork と exec は別々なのか</h3>
+<p><a href="http://memo.wnishida.com/?date=20070325#p01">Why fork and exec are separated?</a>
+より：</p>
+<blockquote>
+<p>私の出した結論は「答えはシェルの実装にあり」というものでした。
+　fork と exec に隠された意味とその使いこなしは、
+　シェルを自作して初めて理解し、会得することができます</p>
+</blockquote>
+<p class="centering block" align="center"> いや、言われてみれば、まったくもってそのとおりかも </p>
+> fork なしでは、sh のような『正しいパイプライン』が
+> うまく実装できないんですよ。
+その昔、[Nihongo&#x0020;Yet&#x0020;Another&#x0020;OSes&#x0020;Shell](http://www.nyaos.org/)という、
+Windows・OS/2系 OS の コマンドラインシェルを開発していた私は、
+無謀にも Cygwin/bash に対し、対抗意識を持っており、
+何とかして連結されたプロセスが並列に動くパイプラインを
+実現しようと執念を燃やしていた。
+<p>が、結局のところ、どうやっても、完全な形にはならず、
+NYAOS は CMD.EXE にパイプライン処理を委託する方式を
+捨て去ることができずに終わったのは、苦々しい思い出である。</p>
+<p>例えば、A | B | C というパイプラインを実現するとする。
+fork が使える場合は</p>
+<ol>
+<li>A | B 用のパイプライン X を作成</li>
+<li>B | C 用のパイプライン Y を作成</li>
+<li>fork して A 用のプロセス a を作る</li>
+<li>fork して B 用のプロセス b を作る</li>
+<li>fork して C 用のプロセス c を作る</li>
+<li>プロセス a は
+<ul>
+<li>X の output側を標準出力に dup する</li>
+</ul>
+</li>
+<li>プロセス b は
+<ul>
+<li>X の input 側を標準入力に dup し、</li>
+<li>Y の output 側を標準出力に dup する</li>
+</ul>
+</li>
+<li>プロセス c は
+<ul>
+<li>Y の input 側を標準入力に dup する。</li>
+</ul>
+</li>
+<li>プロセス a は A を exec</li>
+<li>プロセス b は B を exec</li>
+<li>プロセス c は C を exec</li>
+</ol>
+<p>というような流れになる。(close処理は省略している)</p>
+<p>さて、ここで問題です。fork なしで以上を行う場合、
+dup 処理は、どの「プログラム」「モジュール」がやるのでしょう。
+そう、ユーザプログラムで行うわけではないので、
+シェルの方で行なわなくてはならないのだ。</p>
+<p>ところが、シェルのプロセスは一つ。
+そうすると、各プロセスのスタート前に実行する dup 処理が
+見事にバッティングする。どうすりゃいいんだ！
+一時的に dup し、spawn した後、元に戻す？ あまりにも汚なすぎる…</p>
+<p>もちろん、CMD.EXE は何らかの方法で実現しているわけだから、
+決して不可能な話ではない。
+だが、ソースが公開されているわけでもないし(公開されているのは全て fork 前提)、
+Win32 の API についても不案内な私である。
+ましてや、ユーザがそういう(下手すると互換性を損ないかねない)
+方式を別に望んでいるわけでもないとなると、
+そこには断念という選択しか残されていなかった。</p>
+<p>NYAOS の開発が事実上クローズしてしまった一因として、
+そういう絶望もあったのですよ。</p>
+<h4 id="%E5%8F%82%E8%80%83">参考</h4>
+<ul>
+<li><a href="http://www.kt.rim.or.jp/~kbk/zakkicho/07/zakkicho0704.html#D20070403-5">
+  ときどきの雑記帖 リターンズ 2007年4月 -
+  なぜUNIXではプロセス生成するときにfork→execという手順を取るのか</a></li>
+<li><a href="http://arton.no-ip.info/diary/20070405.html#p01">
+   L'eclat des jours(2007-04-05)
+ - なんでだろう</a></li>
+</ul>
+<h4 id="%E3%81%9D%E3%81%AE%E5%BE%8C%E3%81%AE%E8%A8%98%E4%BA%8B%E8%BF%BD%E8%A8%98">その後の記事(追記)</h4>
+<ul>
+<li>(2007.04.10) <a href="http://d.hatena.ne.jp/umtech/20070409#p3">
+   HAGEDASU - fork やら exec やら</a></li>
+<li>(2007.04.10) <a href="http://arton.no-ip.info/diary/20070410.html#p01">
+   L'eclat des jours(2007-04-10) - fork&amp;exec</a></li>
+<li>(2007.04.10) <a href="http://www.bsddiary.net/d/200704.html#10">
+   BSD Diary Version 0.8091 - fork &amp; exec!! の巻</a></li>
+</ul>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

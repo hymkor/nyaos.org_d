@@ -1,0 +1,157 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20121014">(2012.10.14)</h2>
+<!-- source: 8223031323e21303e2134392 -->
+<!-- timestamp: 2012-10-14 20:25:46 -->
+<h3 id="%E3%83%A1%E3%83%A2cmdexe-%E3%83%90%E3%83%83%E3%82%AF%E3%82%AF%E3%82%A9%E3%83%BC%E3%83%88%E7%9A%84%E3%81%AA%E3%82%A2%E3%83%AC">[メモ][CMD.EXE] バッククォート的なアレ</h3>
+<p>WindowsXPのCMD.EXEでバッククォート的なことは、for文で出来る。</p>
+<p>nyados.cpp から「<code>#define VER &quot;3.3.4_0&quot;</code>」という行のバージョン文字列を取得するには</p>
+<pre><code>@echo off
+for /F &quot;tokens=3&quot; %%s in ('findstr /R /C:&quot;#define VER &quot; nyados.cpp') do (
+    echo %%~s
+)
+</code></pre>
+<pre><code>$ ./mkpack_.cmd
+3.3.4_0
+</code></pre>
+<p>で出来る。オプションについての詳しい解説は「for /?」「findstr /?」で確認可能
+(なので、敢えて書かない)。</p>
+<p>OS/2 の for は、以上の拡張には対応していない模様。
+よって、nyaos のビルドスクリプトには使えなさげ。とほほ</p>
+<h3 id="lua-%E3%82%BD%E3%83%BC%E3%82%B9%E3%81%8B%E3%82%89%E3%81%AE%E3%83%90%E3%83%BC%E3%82%B8%E3%83%A7%E3%83%B3%E6%96%87%E5%AD%97%E5%88%97%E3%81%AE%E6%8A%BD%E5%87%BA">[Lua] ソースからのバージョン文字列の抽出</h3>
+<pre><code>lua -e &quot;for line in io.lines('nyados.cpp') do local m=line:match('#define VER \034([^\034]+)\034');if m then print(m) end end&quot;
+</code></pre>
+<p>nyaos のビルドの過程で、Lua の実行ファイルが得られるので、
+OS/2 ならまだこっちの方が使えるか。</p>
+<h3 id="lua-%E3%81%AA%E3%82%93%E3%81%A8%E3%81%AA%E3%81%8F%E4%BD%9C%E3%81%A3%E3%81%9F%E3%80%81nyaos%E9%85%8D%E5%B8%83%E3%83%91%E3%83%83%E3%82%B1%E3%83%BC%E3%82%B8%E4%BD%9C%E6%88%90%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88">[Lua] なんとなく作った、NYAOS配布パッケージ作成スクリプト</h3>
+<p>awk で出来ることは、だいたい Pure な Lua でも出来る。
+まぁ、冗長にはなるけどね。</p>
+<pre><code>local dir={}
+local fd=io.popen('cmd /c \034dir /b\034','r')
+for line in fd:lines() do
+    line = string.gsub(line,'%s*$','')
+    dir[line] = true
+end
+io.close(fd)
+
+for line in io.lines('nyados.cpp') do
+    local m=string.match(line,'^#define VER \034([^\034]+)\034')
+    if m then
+        local OS=os.getenv('OS')
+        if OS and OS == 'Windows_NT' then
+            OS = 'win'
+        else
+            OS = 'os2'
+        end
+        local binzip = 'nyaos-'..m..'-'..OS..'.zip'
+        if not dir[binzip] then
+            os.execute('zip -9 '..binzip..
+                ' nyaos.exe nyaos_ja.txt nyaos_en.txt _nya')
+            os.execute('attrib +r '..binzip)
+        end
+        local srczip = 'nyaos-'..m..'-src.zip'
+        if not dir[srczip] then
+            os.execute('hg archive -t zip '..srczip)
+            os.execute('attrib +r '..srczip)
+        end
+        os.exit()
+    end
+end
+</code></pre>
+<p>一部、ダブルクォートを \034 と表現しているのは、
+インラインで Lua を書く時の癖みたいなもんです。</p>
+<h3 id="nfutils-%E4%B8%8D%E5%85%B7%E5%90%88%E3%81%AF%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E3%81%97%E3%81%9F%E9%80%94%E7%AB%AF%E3%81%AB%E5%87%BA%E5%A7%8B%E3%82%81%E3%82%8B%E3%82%82%E3%82%93%E3%81%A0%E3%81%AD">[nfutils] 不具合はリリースした途端に出始めるもんだね</h3>
+<p><a href="http://www.nyaos.org/index.cgi?p=NYAOS+3000">nfutils</a> <del>0.1_2</del> ** 0.1_3** を公開しました。</p>
+<ul>
+<li>(0.1_0 → 0.1_1)
+<ul>
+<li>rm: 途中で存在しないファイルがあると、そこで削除を止めてしまわないようにした</li>
+</ul>
+</li>
+<li>(0.1_1 → 0.1_2)
+<ul>
+<li>rm: READONLY属性のついたファイルを消せなかった問題を修正</li>
+</ul>
+</li>
+<li>(0.1_2 → 0.1_3) <strong>[追記]</strong>
+<ul>
+<li>rm -f 時に READONLY 属性のついたファイルが消せなかった問題を修正</li>
+</ul>
+</li>
+</ul>
+<p>あれですね。原稿を印刷してみて、はじめて誤字脱字に気付くみたいな</p>
+<h3 id="nyaos-334-0-%E3%82%92%E5%85%AC%E9%96%8B%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F">NYAOS 3.3.4_0 を公開しました</h3>
+<p><a href="http://www.nyaos.org/index.cgi?p=NYAOS+3000">http://www.nyaos.org/index.cgi?p=NYAOS+3000</a></p>
+<ul>
+<li>ウインドウタイトルを変更できるようになった(Windowsのみ) (@nocd5 氏コードマージ)</li>
+<li>内蔵 cls コマンド</li>
+<li>カレントディレクトリ=%USERPROFILE% の時に、同じ_nyaを2回読み込まないようにした</li>
+<li>g++ 4.7.0 警告対応</li>
+</ul>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

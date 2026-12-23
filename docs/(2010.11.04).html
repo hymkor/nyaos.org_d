@@ -1,0 +1,128 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20101104">(2010.11.04)</h2>
+<!-- source: 8223031303e21313e2034392 -->
+<!-- timestamp: 2010-11-05 15:17:41 -->
+<h3 id="windows-%E3%81%AE%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89%E3%83%A9%E3%82%A4%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%83%E3%82%AF">Windows のコマンドラインスタック</h3>
+<p>Windows で UNIX的なコマンドライン環境を整える場合、
+だいたい三つの「層」を揃える必要がある。</p>
+<ol>
+<li>ターミナル</li>
+<li>シェル</li>
+<li>諸コマンド(cp とか mv 等のファイル操作系の基本コマンド)</li>
+</ol>
+<p>これらを Windows のコマンドラインスタックと呼びたい。
+ここで強調しておきたいのは、ターミナルとシェルはよく混同されるが、
+別物であるということだね。</p>
+<h4 id="%E3%82%88%E3%81%8F%E3%81%82%E3%82%8B%E8%AA%A4%E8%A7%A3">よくある誤解</h4>
+<p class="centering block" align="center"> NYAOS はターミナルではない！シェル！</p>
+だから、**NYAOS でフォントの種類とかサイズとかコントロールとか出来ません！**
+(要望受けたら、ckw を紹介してるけど)
+<p>Linux だと、この辺：</p>
+<ol>
+<li>ターミナル: xterm 等 (Windows からログインする時は TeraTerm)</li>
+<li>シェル: bash/zsh/tcsh…</li>
+<li>諸コマンド: (GNU) coreutils</li>
+</ol>
+<p>となっていて分かりやすい。</p>
+<h4 id="%E8%91%89%E5%B1%B1%E3%81%AE%E3%82%B9%E3%82%BF%E3%83%83%E3%82%AF">葉山のスタック</h4>
+<p>さて、わたしのコマンドラインスタックはどういう組合せになっているか、紹介したい。</p>
+<p>一つ目:(ネイティブベース)</p>
+<ol>
+<li>ターミナル: <a href="https://github.com/deflis/ckw-mod/downloads">ckw-mod (deflis氏版)</a></li>
+<li>シェル: <a href="http://www.nyaos.org/">NYAOS 3.1</a></li>
+<li>諸コマンド: <a href="http://www.piedey.co.jp/softs/ntuxtl.html">NT版UNIX-like tools</a></li>
+</ol>
+<p>二つ目:(Cygwinベース)</p>
+<ol>
+<li>ターミナル: TeraTerm + CygTerm</li>
+<li>シェル: bash</li>
+<li>諸コマンド: Cygwin (GNU) coreutils</li>
+</ol>
+<p>一つ目はメイン。二つ目は w3m 使う時と、anarchy golf をやる時だけ使うようになった。
+ネイティブベースだと、改行コードが CRLF になって、バイト数的に不利だからね。</p>
+<p>諸コマンドは最近は MinGW+MSYS を使う向きが多いが、
+わたしは UNIX-like tools を愛用している。
+元々は新出尚之先生が DOS 用に開発されたものだが、
+その後、Windows95 向きに VFAT 対応し、
+今では、株式会社ピーデーの川俣晶氏が 32bit Windows システム向けに移植されたものがある。</p>
+<p>UNIXのコードを移植したものもいいのだが、
+DOS時代からスクラッチから作られた奴の方が、
+WindowsのDOS由来のファイルシステムと相性がよいような気がするものでね。
+<br />(そもそも、NYAOS がそうだから)</p>
+<p>さて、Windows でコマンドラインを使ってる「皆さん」のコマンドラインスタックは
+どんな構成だろうか？</p>
+<ul>
+<li>参考
+<ul>
+<li><a href="http://d.hatena.ne.jp/nabnab/20101024">2010-10-24 - nabnabの日記 - ckw+nyaosでwindowsでunixライクな環境を作った</a></li>
+</ul>
+</li>
+</ul>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20040418">(2004.04.18)</h2>
+<!-- source: 8223030343e20343e2138392 -->
+<!-- timestamp: 2007-04-10 13:47:42 -->
+<h3 id="%E3%81%82%E3%83%BC%E6%98%A0%E7%94%BB%E8%A6%8B%E3%81%AB%E3%81%84%E3%81%8D%E3%81%A6%E3%83%BC">あー映画見にいきてー</h3>
+<p>昔はビデオ化されるまで十分待てたのになぁ。
+最近は、<a href="http://www.casshern.com/">
+キャシャーン</a>とか、<a href="http://www.a-seed.jp/">アップルシード</a>
+を見たいってりゃ、ありゃしねぇ。
+原作もんで、かつ出来が良さそうだと、ほんにまぁ。なんつーか。</p>
+<p>野郎ども、わたしを劇場へ連れてって。</p>
+<h3 id="%E3%82%AD%E3%83%BC%E3%82%AB%E3%82%B9%E3%82%BF%E3%83%9E%E3%82%A4%E3%82%BA">キーカスタマイズ</h3>
+<p>NYACUS のキーカスタマイズを拡張して、
+通常時以外のモードに入った時のキーも、
+カスタマイズできるようにした。</p>
+<p>が、そのために作ったキーバインド管理クラスが、今一、よろしくない。
+きちんと機能しているし、うまいこと、マップ部分を外出しするなど、
+うまくできているとは思うんだけど…、その役割がうまく説明しずらい。</p>
+<ul>
+<li>インスタンスは「名前」をもった「機能」を表す。</li>
+<li>インスタンス化された「機能」は、自分が使われる「モード」を知っている。</li>
+<li>インスタンス化された「機能」は、自分がキーに割り当てられた時に、
+何をしたらよいか
+(どこのバインドマップを書き変えればよいか等)
+を知っている(⇒仮想関数)</li>
+<li>クラスメソッドとして、
+キーの名前と機能の名前から、スキャンコード・インスタンスへの
+ポインタを取得するものがある。</li>
+</ul>
+<p>これらの機能によって、ユーザは、その「機能」が、
+どの「モード」で使われるか意識せずに、キーに割りふることができる。
+また、クラス利用側は、自分な好きなバインドマップを
+関数ポインタ配列でも、列挙型配列でも、どちらで用意することもできる。
+ちなみに、モードは</p>
+<ul>
+<li>通常編集時</li>
+<li>逆スクロール時(xscript)</li>
+<li>履歴参照時</li>
+</ul>
+<p>の 3 つある。
+が、そもそも、ユーザがモードを意識しないというのは、
+そんなメリットがあるのだろうか。
+逆に混乱するだけではないのかという気も「完成してから」してきた。</p>
+<p>以上、どうだ、分かるまい(だったら、説明すな!)。
+思うに、説明しずらいということは、クラスのあり方が「歪(いびつ)」
+である可能性が高いということだ。
+さらに検討を重ねた方がよさそうだ。</p>
+<p>でも、こういうクラス設計で悩めるって、
+とても健康的で素敵なことだよね。
+もっとも、きちんとデザインパターンを勉強すりゃ、
+こういう悩みすらないのかもしれない。
+理論に裏づけされたパターンの適用ですむんだろうねぇ。
+今は、直観的な自然さ/不自然さを基準にやってるから、
+非常にムラがある。あー、むらむら。</p>
+<h3 id="%E5%BE%98%E5%BE%8A">徘徊</h3>
+<ul>
+<li><a href="http://www.geocities.co.jp/Hollywood-Spotlight/2422/">
+    中川翔子オフィシャルHP: Strawberytime </a>
+(<a href="http://dayomon.fc2web.com/index.html">それゆけ！！だよもん星</a>より)
+<ul>
+<li>やばい！ やばいよ、スレッガーさん。この「
+<a href="http://www.geocities.co.jp/Hollywood-Spotlight/2422/illust/illust.html">
+落差</a>」は犯罪的だ。だめだ、ファンになってしまふ。
+(← なんか、最近、こういうの多いなぁ。歳とったせいか!?)</li>
+</ul>
+</li>
+<li><a href="http://msdn.microsoft.com/visualc/vctoolkit2003/">Visual C++ Developer Center:
+Microsoft Visual C++ Toolkit 2003 </a>
+(<a href="http://www.t3.rim.or.jp/~raeva/diary/">Good Wrappers For People 
+Who Love Bad Know-How</a>より)
+<ul>
+<li>Q&amp;A より<cite>「The Visual C++ Toolkit is a free edition of
+Microsoft’s professional Visual C++ optimizing compiler
+and standard libraries - the same optimizing compiler
+and standard libraries that ship in Visual Studio .NET 2003
+Professional!」 </cite></li>
+<li>えーと「Visual C++ Toolkit (2003) は、マイクロソフト
+プロフェッショナル Visual C++ 最適化コンパイラと標準ライブラリの
+フリー版です。これらは、Visual Studio.NET 2003 プロフェッショナルに
+搭載されているのと同じものです」でいいのかな？ ほんまかいな。</li>
+</ul>
+</li>
+<li><a href="http://www.nativecs.com/page.en.php?f=data/en/aclview.desc">
+    Native Computer Systems</a>
+(<a href="http://dac.lolipop.jp/blog/archives/000063.html">適宜覚書: setACL</a>より)
+<ul>
+<li>NTFS のアクセス権を GUI で操作するツール ACLView などがダウンロード
+できる。XP HOME エディションなど、ネイティブでアクセス権を操作する
+機能がない環境では重宝しそう(こないだ苦労したし)。
+コマンドラインであれば、XP Home 標準で cacls というツールや
+Cygwin の chmod/chown も利用できるんだけどね。
+(詳細は、<a href="http://dac.lolipop.jp/blog/archives/000063.html">適宜覚書</a>
+が詳しい)</li>
+</ul>
+</li>
+<li><a href="http://www.honet.ne.jp/~tri/program/">プログラムの小ネタ(?)集</a>
+(<a href="http://d.hatena.ne.jp/matsunaga/20040418#p2">はてなダイアリー - ＠ことのはインフォーマル</a>より)
+<ul>
+<li>Windows で Unicode プログラムを書く時のノウハウ。</li>
+</ul>
+</li>
+<li><a href="http://neko.parfe.jp/">ねこまたぎ</a>
+(<a href="http://apollo.u-gakugei.ac.jp/~yoshiki/chalow/">Y's Memo</a>より)
+<ul>
+<li>雑文がすばらしい。ちょっとしたショートショートです。</li>
+</ul>
+</li>
+</ul>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

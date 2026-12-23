@@ -1,0 +1,379 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20090307">(2009.03.07)</h2>
+<!-- source: 8223030393e20333e2037392 -->
+<!-- timestamp: 2009-03-08 02:58:22 -->
+<h3 id="lua-lua-%E3%81%AE%E3%82%A4%E3%82%BF%E3%83%AC%E3%83%BC%E3%82%BF%E3%81%AF%E3%80%81%E3%83%81%E3%83%A7%E3%83%BC%E6%B1%8E%E7%94%A8%E7%9A%84%E3%81%AA%E3%82%93%E3%81%A0%E3%81%91%E3%81%A9%E3%80%81%E4%BB%8A%E4%B8%80%E3%80%81%E5%88%86%E3%81%8B%E3%82%8A%E3%81%AB%E3%81%8F%E3%81%84%E3%81%AA%E3%81%81">[Lua] Lua のイタレータは、チョー汎用的なんだけど、今一、分かりにくいなぁ</h3>
+<p>というか、必要な関数仕様が覚えられないので、ちょっとまとめてみる。</p>
+<h4 id="%E6%B1%8E%E7%94%A8%E7%89%88-%E3%81%AE-for-%E6%96%87%E3%81%AE%E4%BB%95%E6%A7%98">汎用版 の for 文の仕様</h4>
+<pre><code>for p1,p2,p3 in ITERFUNC,TABLE,startP1 do
+    ;
+end
+</code></pre>
+<ul>
+<li>TABLE は<a href="http://sugarpot.sakura.ne.jp/yuno/html/lua51_manual_ja.html">マニュアル</a>
+では「状態」と称しているが、要はテーブル相当のオブジェクト
+(繰り返しの最中に変化しない)</li>
+<li>startP1 は「繰り返し変数：つまり、カウンタなりポインタ」の初期値</li>
+<li>ITERFUNC は次の要素をとってくる関数：イタレータ関数</li>
+</ul>
+<h4 id="%E3%82%A4%E3%82%BF%E3%83%AC%E3%83%BC%E3%82%BF%E9%96%A2%E6%95%B0%E3%81%AE%E4%BB%95%E6%A7%98">イタレータ関数の仕様</h4>
+<pre><code>function ITERFUNC( TABLE , prevP1 )
+    ;
+    return P1,P2,P3…
+end
+</code></pre>
+<ul>
+<li><strong>前のカウンタ(prevP1)から、次のカウンタ「等」を得る関数</strong></li>
+<li>次のカウンタ(P1)だけでなく、値など(P2,P3)も同時に返してもよい</li>
+<li>next っていう標準関数は、この仕様に準拠している</li>
+<li>実は prevP1 とか使わなくてもよい
+<ul>
+<li>ITERFUNC はクロージャーでも構わないから</li>
+</ul>
+</li>
+</ul>
+<h4 id="%E3%82%A4%E3%82%BF%E3%83%AC%E3%83%BC%E3%82%BF%E3%83%93%E3%83%AB%E3%83%80%E3%83%BC%E9%96%A2%E6%95%B0%E3%82%8F%E3%81%97%E3%81%AE%E9%80%A0%E8%AA%9E">イタレータビルダー関数(わしの造語)</h4>
+<ul>
+<li>for文に必要な3パラメータを用意する関数</li>
+<li>pairs,ipars という標準関数は、この仕様に準拠している</li>
+<li>イタレータは、イタレータビルダーが作るクロージャでもよい</li>
+</ul>
+<h4 id="next%E3%82%A4%E3%82%BF%E3%83%AC%E3%83%BC%E3%82%BF-%E3%81%A8-pairs%E3%82%A4%E3%83%86%E3%83%AC%E3%83%BC%E3%82%BF%E3%83%BC%E3%83%93%E3%83%AB%E3%83%80%E3%83%BC-%E3%81%AE%E9%96%A2%E4%BF%82">next(イタレータ) と pairs(イテレータービルダー) の関係</h4>
+<p>「テーブルの全てのキーと値を表示する」という命題を</p>
+<ul>
+<li>pairs で書いてみる</li>
+<li>pairs を使わず、next で等価な表現を書いてみる</li>
+</ul>
+<pre><code>$ cat foo.lua
+
+t={ foo=&quot;ahaha&quot; , bar=&quot;ihihi&quot; , goo=&quot;gogogo&quot; }
+
+print(&quot;pairs(t):&quot;)
+for key,val in pairs(t) do
+    print( &quot;  &quot;..key..&quot;=&gt;&quot;..val )
+end
+
+print(&quot;next,t,nil:&quot;)
+for key,val in next,t,nil do
+    print( &quot;  &quot;..key..&quot;=&gt;&quot;..val )
+end
+
+$ lua foo.lua
+pairs(t):
+  goo=&gt;gogogo
+  bar=&gt;ihihi
+  foo=&gt;ahaha
+next,t,nil:
+  goo=&gt;gogogo
+  bar=&gt;ihihi
+  foo=&gt;ahaha
+</code></pre>
+<h3 id="%E8%A8%80%E8%91%89%E3%81%AF%E5%A4%89%E5%8C%96%E3%81%99%E3%82%8B%E3%80%81%E3%81%88%E3%81%87%E3%80%81%E3%83%95%E3%83%AA%E3%83%BC%E3%83%80%E3%83%A0%E3%81%AB">言葉は変化する、えぇ、フリーダムに</h3>
+<ul>
+<li><a href="http://oku.edu.mie-u.ac.jp/~okumura/blog/node/2371">
+    言葉の乱れ｜Okumura's Blog</a></li>
+<li><a href="http://d.hatena.ne.jp/tetsutalow/20090302#p4">
+    [雑] 言葉の乱れ - 2009-03-02 - Tetsu=TaLowの雑記</a></li>
+</ul>
+<p>まぁ、専門家はどうしても正しい呼び方にこだわりますけど、
+そうでない人は ついつい言葉を、いい易いように省略したり、
+自分の理解が及んでいる既存の言葉に置きかえたりしてしまいますよね。</p>
+<p>わたくしも「ポリ塩化ビニル」以外の合成樹脂の袋が「ビニール袋」と呼ばれるのに、
+日々、違和感を感じていて…おりません、まったくもって。</p>
+<p>ということで、自分の線引きがどの辺か、調べてみませふ。</p>
+<table>
+<thead>
+<tr>
+<th>正しい名称</th>
+<th>誤称</th>
+<th>俺的にどうよ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ポリ袋</td>
+<td>ビニール袋</td>
+<td>SAFE</td>
+</tr>
+<tr>
+<td>ハッシュテーブル</td>
+<td>ハッシュ</td>
+<td>SAFE     <sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></td>
+</tr>
+<tr>
+<td>ウェブ</td>
+<td>インターネット</td>
+<td>OUT</td>
+</tr>
+<tr>
+<td>IPアドレス</td>
+<td>IP</td>
+<td>SAFE</td>
+</tr>
+<tr>
+<td>Wikipedia</td>
+<td>Wiki</td>
+<td>OUT</td>
+</tr>
+<tr>
+<td>http</td>
+<td>httpプロトコル</td>
+<td>SAFE<sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup></td>
+</tr>
+<tr>
+<td>USBメモリー</td>
+<td>USB</td>
+<td>DEADBALL<sup id="fnref:3"><a href="#fn:3" class="footnote-ref" role="doc-noteref">3</a></sup></td>
+</tr>
+<tr>
+<td>ハードディスク</td>
+<td>ハード</td>
+<td>OUT</td>
+</tr>
+<tr>
+<td>携帯電話</td>
+<td>携帯</td>
+<td>SAFE</td>
+</tr>
+<tr>
+<td>携帯電話</td>
+<td>ケータイ</td>
+<td>SAFE</td>
+</tr>
+<tr>
+<td>ウィルス対策ソフト</td>
+<td>ウィルスソフト</td>
+<td>OUT</td>
+</tr>
+<tr>
+<td>Microsoft Word</td>
+<td>ワード</td>
+<td>SAFE</td>
+</tr>
+<tr>
+<td>セキュリティーのための対策</td>
+<td>セキュリティー対策</td>
+<td>SAFE</td>
+</tr>
+<tr>
+<td>セキュリティーホールについての警告</td>
+<td>セキュリティーホールが公開</td>
+<td>OUT</td>
+</tr>
+<tr>
+<td>貴方だけの常識</td>
+<td>常識</td>
+<td>SAFE</td>
+</tr>
+</tbody>
+</table>
+<p>正直、気にならないというと嘘になるんですが、
+言葉の乱れとか言い出すとなんだか年寄く聞こえてしまうので
+ここは目をつぶるのが正解でしょう。</p>
+<h3 id="lua-%E3%81%AA%E3%81%9C%E3%80%81%E3%82%A4%E3%83%86%E3%83%AC%E3%83%BC%E3%82%BF%E9%96%A2%E6%95%B0%E3%81%AE%E4%BB%95%E6%A7%98%E3%81%AF%E3%80%81%E3%81%93%E3%82%93%E3%81%AA%E3%81%AB%E8%A4%87%E9%9B%91%E3%81%AA%E3%81%AE%E3%81%8B%EF%BC%9F">[Lua] なぜ、イテレータ関数の仕様は、こんなに複雑なのか？</h3>
+<p>前のエントリで勉強したのを実践してみようと思う。
+まずは、grep っぽいイテレータを書いてみる。</p>
+<ul>
+<li>配列から指定した条件を満たした要素のみを取り出すイタレータを作成する。</li>
+<li>例では、条件として「200 より上である」というものを与える。</li>
+</ul>
+<p>律義にイテレータの仕様に従って書くと以下のとおりとなる。</p>
+<pre><code>function grep_(status,key)
+    local val
+    repeat
+        key,val = next(status.t , key)
+    until key == nil or status.p(key,val)
+    return key,val
+end
+function grep(proc,table)
+    return grep_,{ t=table , p=proc } , nil
+end
+
+testable = {
+    100,200,300,400
+}
+
+for key,val in grep( function(key,val) return val &gt; 200; end , testable ) do
+    print(key..&quot;=&gt;&quot;..val)
+end
+</code></pre>
+<p>次に、クロージャを駆使して、引数を諸々省略した書き方をしてみる。</p>
+<pre><code>function grep(proc,table)
+    local key,val
+    return function()
+        repeat
+            key,val = next(table,key)
+        until key == nil or proc(key,val)
+        return key,val
+    end
+end
+
+testable = {
+    100,200,300,400
+}
+
+for key,val in grep( function(key,val) return val &gt; 200; end , testable ) do
+    print(key..&quot;=&gt;&quot;..val)
+end
+</code></pre>
+<p>こっちの方が、シンプルで分かりやすい気がする。</p>
+<p>なぜ、標準のイテレータの仕様は、クロージャー前提になっていないのだろうか。</p>
+<ol>
+<li>クロージャーが無い時期に実装された仕様だから</li>
+<li>lua 向けにC言語で実装した関数などでは、クロージャーが使えないから。</li>
+<li>クロージャは遅いのか？</li>
+</ol>
+<p>気になるのは 3. だ。ここはベンチしかあるまい。</p>
+<pre><code>function grep_(status,key)
+    local val
+    repeat
+        key,val = next(status.t , key)
+    until key == nil or status.p(key,val)
+    return key,val
+end
+function grep1(proc,table)
+    return grep_,{ t=table , p=proc } , nil
+end
+
+function grep2(proc,table)
+    local key,val
+    return function()
+        repeat
+            key,val = next(table,key)
+        until key == nil or proc(key,val)
+        return key,val
+    end
+end
+
+---
+
+testable = {}
+for i=1,100000 do
+    testable[i] = i*10
+end
+
+---
+
+for i=1,5 do
+    start=os.clock()
+    for key,val in grep1( function(key,val) return val &gt; 200; end , testable ) do
+    end
+    print(i..&quot;:Standard Iterator Version:&quot;..(os.clock()-start))
+
+    ---
+
+    start=os.clock()
+    for key,val in grep2( function(key,val) return val &gt; 200; end , testable ) do
+    end
+    print(i..&quot;:Iterator with closure Version:&quot;..(os.clock()-start))
+end
+</code></pre>
+<pre><code>$ lua grep12.lua
+1:Standard Iterator Version:0.07
+1:Iterator with closure Version:0.07
+2:Standard Iterator Version:0.09
+2:Iterator with closure Version:0.08
+3:Standard Iterator Version:0.08
+3:Iterator with closure Version:0.07
+4:Standard Iterator Version:0.1
+4:Iterator with closure Version:0.09
+5:Standard Iterator Version:0.101
+5:Iterator with closure Version:0.07
+</code></pre>
+<p>なんと、クロージャーを使ってる方が速いではないか。
+なぜだろうか？</p>
+<ul>
+<li>クロージャを使わないと、パラメータ受渡しは繁雑に感じるが、
+それは実はインタプリタにとっても同様</li>
+<li>クロージャーという仕組みを導入した時点で、
+全ての関数コールに既に一定のコストが積まれてしまっている</li>
+</ul>
+<p>ということかもしれない。つまり、</p>
+<ul>
+<li>元々のイテレータのパラメータは、互換性と、
+C言語で実装する関数のためのもの</li>
+<li>クロージャ便利なんだから、使わにゃ損々！</li>
+</ul>
+<p>と考えてよさそうだ。</p>
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>ハッシュテーブル自体を知らん人が多いので「連想配列」と呼ぶようにしてる&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:2">
+<p>「p」が気になるけどね&#160;<a href="#fnref:2" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:3">
+<p>おいらもうっかり使っちまうんだ&#160;<a href="#fnref:3" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

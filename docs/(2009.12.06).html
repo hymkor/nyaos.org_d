@@ -1,0 +1,104 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20091206">(2009.12.06)</h2>
+<!-- source: 8223030393e21323e2036392 -->
+<!-- timestamp: 2009-12-06 23:01:49 -->
+<h3 id="nyaos-%E3%81%93%E3%81%AE%E9%80%B1%E6%9C%AB%E3%81%AF%E6%8C%AB%E6%8A%98%E3%81%B0%E3%81%8B%E3%82%8A">[NYAOS] この週末は挫折ばかり</h3>
+<h4 id="lua-for-windows-%E3%81%AE%E3%83%A9%E3%82%A4%E3%83%96%E3%83%A9%E3%83%AA%E3%82%92-nyaos-%E3%81%8B%E3%82%89%E4%BD%BF%E3%81%88%E3%82%8B%E3%82%88%E3%81%86%E3%81%AB%E3%81%97%E3%82%88%E3%81%86%E3%81%A8%E3%81%97%E3%81%9F%E3%82%93%E3%81%A0%E3%81%8C">Lua for Windows のライブラリを NYAOS から使えるようにしようとしたんだが</h4>
+<p>Lua for Windows のライブラリが利用している、
+MSVCR80.DLL が読めないからエラーになっている気配がある。</p>
+<p>最近の Windows は、DLL Hell を回避するため、
+Windows ディレクトリ直下ではなく、
+何やらアプリケーションを特定するディレクトリを掘らせて、
+そこに DLL を置かせている模様。</p>
+<p>ということで、Lua for Windows が MSVCR80.DLL をインストールしていても、
+それを利用するダンドリをこっち(NYAOS.EXE)が整えない限り、出来なさげ。</p>
+<p>自前で MSVCR80.DLL を提供しようとすると、ちゃんとしたインストーラーを用意しなくちゃいけないため、それは NYAOS の「実行ファイルおいただけで、おk」というポリシーに反してしまう。<em>(と言えば恰好いいが、やり方が分からないだけだったりして)</em></p>
+<h4 id="%E5%AE%9F%E8%A1%8C%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%81%A8%E5%90%8C%E3%81%98%E3%83%87%E3%82%A3%E3%83%AC%E3%82%AF%E3%83%88%E3%83%AA%E3%81%AB%E3%81%82%E3%82%8B--nya-%E3%82%92%E8%AA%AD%E3%82%93%E3%81%A7%E3%81%8F%E3%82%8C%E3%81%AA%E3%81%84">実行ファイルと同じディレクトリにある _nya を読んでくれない</h4>
+<ul>
+<li>開発者が提供する設定ファイル → 実行ファイルと同じディレクトリにおく</li>
+<li>ユーザ独自のカスタマイズした設定ファイル → %USERPROFILE% 直下におく</li>
+</ul>
+<p>てな感じにしようと思ったんだ。</p>
+<p>でも、MinGW の argv[0] を見たら、<code>&quot;nyaos&quot;</code> しか入ってなかった。</p>
+<ul>
+<li><code>c:\usr\bin\nyaos.exe</code>てな感じのパスで呼び出すと、argv[0] には<code>c:\usr\bin\nyaos.exe</code> って入ってくれている。</li>
+<li>Cygwin の bash から実行すると、<code>nyaos</code> とタイプしただけでも <code>c:\usr\bin\nyaos.exe</code> と入る</li>
+<li>cmd.exe でやってみると、<code>nyaos</code> としか入らない。</li>
+</ul>
+<p>MinGW gcc で生成されるスタートアップルーチンは、bashなど呼び出し元でフルパスの argv[0] を入れることを前提にしているってことですかね。</p>
+<p>何かいい方法はないものかのぉ。</p>
+<ul>
+<li>追記
+<ul>
+<li>解決した! → <a href="http://msdn.microsoft.com/ja-jp/library/cc429127.aspx">GetModuleFileName 関数</a></li>
+</ul>
+</li>
+</ul>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

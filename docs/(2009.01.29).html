@@ -1,0 +1,104 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20090129">(2009.01.29)</h2>
+<!-- source: 8223030393e20313e2239392 -->
+<!-- timestamp: 2009-01-30 07:36:18 -->
+<h3 id="mercurial-null-changeset-%E3%81%AF%E3%81%84%E3%81%84%E3%81%AD">[Mercurial] null ChangeSet はいいね</h3>
+<p>man hg してたら、予約タグとして、tip(=最新リビジョン)の他に、
+null というものがあることを知った。
+どうやら、Revision 0 の親に相当するもので、hg init した直後の状態をさすらしい。</p>
+<p>これを使えば、hg bundle/unbundle だけで、オフライン clone ができるんじゃね？</p>
+<pre><code>$ hg bundle --base null ~/all-changeset.hg
+360 changesets found
+$ cd /tmp/
+$ mkdir cgi-bin
+$ cd cgi-bin
+$ hg init
+$ hg unbundle ~/all-changeset.hg
+adding changesets
+adding manifests
+adding file changes
+added 360 changesets with 390 changes to 29 files
+(run 'hg update' to get a working copy)
+$ hg update
+17 files updated, 0 files merged, 0 files removed, 0 files unresolved
+</code></pre>
+<p>できた。</p>
+<p>でも、よく見ると、hg bundle には --all というオプションがあって、
+どうやら、--base null と等価らしい。あれ？ そんなのあったかな？
+会社のサーバでは hg help bundle は散々見ていたのだが…</p>
+<blockquote>
+<p><a href="http://www.selenic.com/mercurial/wiki/index.cgi/WhatsNew#head-5f0ede9d089a643d2c0295efb5ad598183120ad7">WhatsNew#Version 1.0 - 2008-03-24</a></p>
+<ul>
+<li>bundle: new --all option to bundle the whole repository more easily.</li>
+</ul>
+</blockquote>
+<p>あー、1.0 で追加されたオプションか。そういえば、会社のは 0.9 だったヨ。
+逆に言うと、古いバージョンでも --base null は使えるみたいだね(試した)。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20050618">(2005.06.18)</h2>
+<!-- source: 8223030353e20363e2138392 -->
+<!-- timestamp: 2007-04-10 13:48:50 -->
+<h3 id="wifky-%E3%82%81%E3%81%96%E3%81%9B%E3%80%81%E2%80%9C%E7%B0%A1%E5%8D%98%E3%81%AB%E3%82%AB%E3%83%83%E3%82%B3%E3%82%A4%E3%82%A4www%E3%82%B5%E3%82%A4%E3%83%88%E3%82%92%E4%BD%9C%E3%82%8B%E9%81%93%E5%85%B7%E2%80%9D">[wifky] めざせ、“簡単にカッコイイWWWサイトを作る道具”</h3>
+<p><del>wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup> に
+パスワード設定機能をようやく装備。
+これで「ファイル一個を転送して、パーミッション変更だけで、wiki がすぐ動作！」
+の謡い文句に偽りがなくなった。
+今まで用意していた設定ファイルのパスワードも引き続き使えるが、
+ウェブで設定された方が優先される。</p>
+<p>このパスワード設定機能を作るにあたり、
+当然ながら、新/旧のパスワードを入力するフォーム画面を作らねばならない。
+でも、いちいち、フォームの html をペタペタ print するコードを書くのが
+面倒になってきたので、何かシステマティックにできないかなーと考えた。</p>
+<p>で、とあるハッシュの中に次のような要素を追加すれば、
+それだけで、入力画面が一つポコンと出来るようにした。
+これで表示に必要な分岐コードを書く必要すらない
+(<tt>q=new</tt>というフォーム引数があれば、自動で表示される)</p>
+<pre><code>    &quot;new&quot; =&gt; [
+	&quot;&lt;h1&gt;Create Page&lt;/h1&gt;&quot; ,
+	{ type=&gt;&quot;text&quot;   , name=&gt;&quot;p&quot;  , value=&gt;&quot;&quot; , col=&gt;&quot;40&quot; } ,
+	{ type=&gt;&quot;submit&quot; , name=&gt;&quot;ed&quot; }
+    ],
+</code></pre>
+<p>（当コードには間違いが一箇所あります。どこでしょう）</p>
+<p>この辺、高林さんの <a href="http://namazu.org/~satoru/diary/20040824.html#p01">
+「わびさび HTML 生成でサニタイズを確実に」</a>
+という記事を参考にさせていただいた。
+言語は違うし、私のは本来の主旨から外れる
+<sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup>
+部分的<sup id="fnref:3"><a href="#fn:3" class="footnote-ref" role="doc-noteref">3</a></sup>な応用にすぎないけど、
+(文字列とシンボルと)ハッシュと配列の組み合わせだけで、
+html の構造を表現するというアイデアは刺激があった。</p>
+<p>さて、こんな仕組みを用意したものの、旧来の if で、
+処理を分岐させるコードも未だ満載だ。
+わたしのコードのいかんのは、途中でドンドン方針を変えるから、
+統一性がないこと。いかんこってす。
+1.00 まで、がんばってシェイプアップだ。</p>
+<h3 id="%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%82%B9%E3%83%91%E3%83%A0">コメントスパム</h3>
+<p>非表示モードにしていたから、日記上には現れないけど、
+RSS にはしっかり出ていました。</p>
+<p>表示はされないけど、登録はしっかり出来てしまうんですね〜
+（そりゃ、フォームがあるんだから、あたりまえ）</p>
+<h3 id="%E5%9C%9F%E6%9B%9C%E3%81%AE%E5%8D%88%E5%BE%8C%E3%81%AE%E6%98%BC%E5%AF%9D">土曜の午後の昼寝</h3>
+<p>ようやっと、一週間の疲れが取れた感じだ。
+今週もいろいろと恐しい週であった。</p>
+<p>クビの痛みもだいぶとひいてきて、
+「ふりかえる」こと以外、支障なし。</p>
+<p>夜、外の田んぼから聞こえる蛙の声が心地好。</p>
+<h3 id="windowsxp-%E3%81%AE-lzh-%E6%8B%A1%E5%BC%B5">WindowsXP の LZH 拡張</h3>
+<p>今更なれど、<a href="http://www.vector.co.jp/magazine/spotlight/050530/sl0505301.html">
+Vector の記事</a>を元に WindowsXP の LZH 拡張を導入。</p>
+<p>ダウンロードの際、WindowsXP のライセンス番号を入力せねばならない。
+が、ライセンス番号が書いたシールは、今まさに自分が入力している
+ノートパソコンの裏面に書いてあるではないですか。
+常人であれば、一旦、サスペンドなりしてから、
+裏返して書き写すが、人の道。
+だが、そこを敢えて、PowerOn のまま、浮かした状態で、
+裏を覗き込んで強引に入力。
+案の定、一文字間違え、「あと二回まで」の警告にビビる
+（最近は「ひっくり返して大災害」が流行のようだが、
+そのニーズに答えられないようで、申しわけなく
+／誰も求めていない！）。</p>
+<p>さて、ダウンロードできたファイルは MSI 形式。
+導入は特に難しくなく、あっさり完了。
+ふむ、アイコンは、ZIP 形式と違い、チャックも何もない緑色のフォルダーですか。
+ちょっと個性成分が不足気味ですな。
+が、エクスプローラに内蔵させとるせいか、比較的サクサク開く。ヨシ！</p>
+<p>新規作成で LZH 書庫を作れないのがアレですが、
+自分が作る分では ZIP で問題ないので、まぁ、よし。</p>
+<p>気をよくして、他にもエクスプローラを拡張するソフトは無いのかなと、
+ベクターで検索してみた。ふむ、
+<a href="http://search.vector.co.jp/search?query=%83G%83N%83X%83v%83%8D%81%5B%83%89+%8Ag%92%A3">31件</a>
+。結構ありますな。LZH も純正品でないのはあったんですね（あたりまえ）。</p>
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://hpcgi2.nifty.com/hayamatta/wifky.pl</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:2">
+<p>単品の文字列のところはサニタイズしていない&#160;<a href="#fnref:2" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:3">
+<p>input タグを並びを表現しているだけ&#160;<a href="#fnref:3" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

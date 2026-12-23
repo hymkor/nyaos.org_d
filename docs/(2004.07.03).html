@@ -1,0 +1,193 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20040703">(2004.07.03)</h2>
+<!-- source: 8223030343e20373e2033392 -->
+<!-- timestamp: 2007-04-10 13:47:56 -->
+<h3 id="%E3%81%BC%E3%81%9D-%E8%AA%AD%E8%80%85%E7%96%91%E6%83%91">[ぼそ] 読者疑惑</h3>
+<p>知らないふりして、実は読んでいるのではないかという疑惑
+＞ 後輩“Ｔ”＆“Ｈ”主査。</p>
+<h3 id="%E3%81%8A%E3%81%B9%E3%82%93%E3%81%8D%E3%82%87-w3m-%E3%81%AE%E3%82%A8%E3%83%87%E3%82%A3%E3%82%BF">[おべんきょ] w3m のエディタ</h3>
+<p>w3m での起動するエディターを jvim から gvim にした。
+やはり、通常モードと挿入モードでカーソル形状が変わるのは分かりやすい。</p>
+<p>Cygwin 版を使っている都合、そのままだと、
+パスの表現が /cygdrive/d/… 形式となって、
+gvim で認識してもらえないので、</p>
+<pre><code>    /cygdrive/d/usr/gvim/gvim `cygpath -w %s`
+</code></pre>
+<p>とした。逆クォートが使えるのはありがたい。
+さすが、UNIX互換環境だ。伊達ぢゃないな。</p>
+<h3 id="%E3%81%8A%E3%81%B9%E3%82%93%E3%81%8D%E3%82%87-lpic%E3%83%AC%E3%83%99%E3%83%AB1">[おべんきょ] LPICレベル1</h3>
+<p>受験チケットをもらったので、来週いってくることに。</p>
+<p>さて、いざ教科書を見てみると…、
+ふむ、自分がいかに基礎的なことをおさえていないかを理解した。
+つーか、シェルとかスクリプト方面に偏りすぎ。</p>
+<p>せっかく勉強して忘れちまうと損なので、
+自分のノウハウディレクトリ(~/KnowHow/)に
+メモを書いてゆくことにしよう。</p>
+<h3 id="%E3%81%8A%E3%81%95%E3%82%93%E3%81%BD-%E3%81%B6%E3%82%89%E3%81%B6%E3%82%89">[おさんぽ] ぶらぶら</h3>
+<ul>
+<li>[BOOK] <a href="http://www.amazon.co.jp/exec/obidos/ASIN/4088736311/">
+    DEATH NOTE 2</a>
+<ul>
+<li>Ｌは、故 塩沢兼人氏の声が欲しかった。「ばーん」</li>
+</ul>
+</li>
+<li><a href="http://homepage3.nifty.com/mogami/diary/d0407.html#01t1">
+    「全世界のメールが全て GMAIL になると」</a>
+<ul>
+<li>やぁ、それは、世界中がニフティーになるようなもんですね！</li>
+</ul>
+</li>
+<li><a href="http://www.adnec.com/blog/archives/2004_06_28_231839.html">
+    ヌーベルブログ：51社 国家を凌駕する企業</a>
+(<a href="http://homepage1.nifty.com/maname/log/0406/index.html#0630r1">
+maname house</a>より)
+<ul>
+<li>日本が二位であるということに対し、同じく驚嘆を感じるものの、
+そこでハタと気がついた。日本に必要なのは「日本版レーガン」なのではと。
+まだ自信を失なうのは早くはないかと思った。が、しかし…</li>
+</ul>
+</li>
+<li><del>暗号バッグ</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>
+(<a href="http://www.t3.rim.or.jp/~raeva/diary/?200407a&amp;to=200407012S4#200407012S4">
+Good Wrappers For People Who Love Bad Know-Hows</a>より)
+<ul>
+<li>PGP で挫折した人(=わし)のための、暗号化ツール。
+名前がダサいことと、Windows専用ということ以外、いいかも。</li>
+</ul>
+</li>
+</ul>
+<h3 id="%E3%81%8A%E3%81%B9%E3%82%93%E3%81%8D%E3%82%87-%E3%81%AF%E3%81%A6%E3%81%AA%E3%82%A2%E3%83%B3%E3%83%86%E3%83%8A">[おべんきょ] はてなアンテナ</h3>
+<p>robots.txt を登録して、Google などサーチエンジンから
+見えないようにしたのはいいが、
+はてなアンテナでも、アンテナの持ち主以外からは見えなくなっていた。
+てっきり登録時に警告が出るだけかと思っていたよ。
+（自分は見えていたので気付かなかった）</p>
+<p>ということで、robots.txt を改訂して、明示的に Google やら goo
+を個別に指定するようにした。
+これで、はてなアンテナの利用に支障が出ないはずだ。
+ご迷惑をおかけした＞各位。</p>
+<h3 id="%E3%81%8A%E3%81%B9%E3%82%93%E3%81%8D%E3%82%87-w3m-%E3%81%A8%E3%82%BF%E3%83%96">[おべんきょ] w3m とタブ</h3>
+<p><a href="http://w3m.sourceforge.net/RELNOTE-0.4#tab">w3m でのタブの使い方</a>を理解した。</p>
+<p>&lt;p class=&quot;big&quot;&gt;圧倒的ぢゃないか&lt;/p&gt;</p>
+<p>とりあえず、メモしとこう。</p>
+<table>
+<thead>
+<tr>
+<th>Shift-T</th>
+<th>現在の画面を複製したタブを作成</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ctrl-T</td>
+<td>リンク先を別タブで</td>
+</tr>
+<tr>
+<td>｛</td>
+<td>前のタブへ</td>
+</tr>
+<tr>
+<td>｝</td>
+<td>次のタブへ</td>
+</tr>
+<tr>
+<td>Ctrl-Q</td>
+<td>タブ閉じる</td>
+</tr>
+</tbody>
+</table>
+<p>一年以上前からサポートされていたようですねぇ。</p>
+<p>(<a href="http://slashdot.jp/articles/03/02/24/0411231.shtml?topic=74">スラド</a>より)</p>
+<h3 id="%E3%81%8A%E3%81%95%E3%82%93%E3%81%BD-%E3%81%86%E3%82%8D%E3%81%86%E3%82%8D%E3%81%86%E3%82%8D%E3%81%86%E3%82%8D">[おさんぽ] うろうろうろうろ</h3>
+<ul>
+<li><a href="http://comic6.2ch.net/test/read.cgi/wcomic/1088843638/-100">
+DEATH NOTE セリフ改造スレッド</a>
+(<a href="http://dayomon.fc2web.com/">それゆけ！！だよもん星</a>より)
+<ul>
+<li>参考になる(+1)。<big>（なりません）</big></li>
+</ul>
+</li>
+<li><a href="http://euro2002.hp.infoseek.co.jp/orita_sense07.html">
+    折田先生を讃える会 その七 - サンデー先生</a>
+<ul>
+<li>どうやら、その後も、どんどん折田先生は変身を遂げていらっしゃる様子。
+ということで、讃える会のページをアンテナに入れました。</li>
+</ul>
+</li>
+</ul>
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://cryptobag.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

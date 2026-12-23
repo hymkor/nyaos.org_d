@@ -1,0 +1,185 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20111227">(2011.12.27)</h2>
+<!-- source: 8223031313e21323e2237392 -->
+<!-- timestamp: 2011-12-29 18:15:02 -->
+<h3 id="lua-lua-51%EF%BD%9E52-%E3%81%AE%E9%9D%9E%E4%BA%92%E6%8F%9B%E6%80%A7">[Lua] Lua 5.1～5.2 の非互換性</h3>
+<p><strong>(タイトルを「[Lua] Lua 5.1～5.2 の変更点」から変更しました)</strong></p>
+<p>Lua 5.2 がリリースされた！ でも、Lua 5.1.4 との差が分からない(英語だから)。
+というわけで、Lua マニュアルの <a href="http://www.lua.org/manual/5.2/manual.html#8">8 – Incompatibilities with the Previous Version</a>を超訳してみました。</p>
+<h4 id="81---%E8%A8%80%E8%AA%9E%E3%81%AE%E5%A4%89%E6%9B%B4">8.1 - 言語の変更</h4>
+<ul>
+<li>「環境(environment)」の概念が変更された。
+Lua 関数だけが「環境」を持つ。
+Lua 関数の環境を設定するためには、変数 _ENV か、
+関数 <a href="http://www.lua.org/manual/5.2/manual.html#pdf-load">load</a> を使う。
+<br /><br />
+C関数は、もはや「環境」を持たない。
+C関数数個で共有された状態を維持する必要がある場合、
+共有テーブル(shared table)で、<del>upvalue</del> <strong>上位値</strong> を使う
+(共通 <del>upvalue</del> <strong>上位値</strong>を共有する関数で Cライブラリをオープンするためには、
+<a href="http://www.lua.org/manual/5.2/manual.html#luaL_setfuncs">luaL_setfuncs</a>を使ってもよい)。
+<br /><br />
+userdata(今は「user data」と呼ぶようになっているが)の「環境」を操作するには、
+新関数 <a href="http://www.lua.org/manual/5.2/manual.html#lua_getuservalue">lua_getuservalue</a>
+と <a href="http://www.lua.org/manual/5.2/manual.html#lua_setuservalue">lua_setuservalue</a> を使う
+<br /><br /></li>
+<li>Lua の識別子は、ロケールに依存する文字は使えない。</li>
+<li>ガベージコレクターのステップ実行ないしはフル実行は、
+停止するまで再実行されない。</li>
+<li>weak key を持つ weak table は、短命な(ephemeron)テーブルのように評価されるようになった。</li>
+<li>デバッグフックのイベント「tail」は削除された。
+かわりに、tail の呼び出しは、特別な新イベント tail call を生成するので、
+デバッガは対応するリターンイベントがあることが分かる。</li>
+<li>関数値の等価性が変更された。
+現在、関数定義は新しい値を生成しないかもしれない。
+新関数との識別できる違いが無い場合、前の値が再利用されるかもしれない。</li>
+</ul>
+<p>[訳注] upvalue がよく分かりません。切り上げ？にしては文脈が合わない。そのうち訂正するかも
+<br />[追記] いただいたコメントに従って、upvalue ⇒ 上位値にしました。</p>
+<h4 id="82---%E3%83%A9%E3%82%A4%E3%83%96%E3%83%A9%E3%83%AA%E3%81%AE%E5%A4%89%E6%9B%B4">8.2 - ライブラリの変更</h4>
+<ul>
+<li>関数 module が非推奨になった。通常の Lua コードでモジュールをセットアップするのが簡単だ。
+モジュールは、グローバル変数を設定することを期待されない。</li>
+<li>関数 setfenv と getfenv は「環境」の変更により削除された。</li>
+<li>関数 math.log10 は非推奨になった。かわりに第二引数に 10 を与えた
+<a href="http://www.lua.org/manual/5.2/manual.html#pdf-math.log">math.log</a> を使う</li>
+<li>関数 loadstring は非推奨になった。かわりに load を使う。
+現在、文字列の引数を受け入れるようになっており、厳密に loadstring 相当になっている。</li>
+<li>関数 table.maxn は非推奨になった。本当にそれが必要になった場合は、Lua でそれを書く。</li>
+<li>関数 os.execute は、コマンドが正常終了した時に true 、
+さもなければ nil + エラー情報を返すようになった。</li>
+<li>関数 unpack は table ライブラリに移動したので、
+<a href="http://www.lua.org/manual/5.2/manual.html#pdf-table.unpack">table.unpack</a>
+として呼ばなくてはいけない。</li>
+<li>\0 が通常キャラクターに含めてもよいため、パターンでの文字クラス %z は非推奨になった。</li>
+<li>テーブル package.loaders は package.searchers に改名された。</li>
+<li>Lua バイトコードの検証をもやは行わない。そのため、コードをロードする全ての関数
+(<a href="http://www.lua.org/manual/5.2/manual.html#pdf-load">load</a> と
+<a href="http://www.lua.org/manual/5.2/manual.html#pdf-loadfile">loadfile</a>
+)は、信頼できないバイナリデータを呼ぶ時に潜在的に安全ではない。
+(実際、検証アルゴリズムでの弱点により、それらの関数は既に安全でなくなっている)。
+疑いがある場合、テキストのチャンクのロードを制限するため、それらの関数の
+mode 引数を使う。</li>
+<li>公式配布物の標準パスは、バージョン間で変わるかもしれない。</li>
+</ul>
+<h4 id="83---api-%E3%81%AE%E5%A4%89%E6%9B%B4">8.3 - API の変更</h4>
+<ul>
+<li>擬似インデックス LUA_GLOBALINDEX は削除された。
+registry からグローバル環境を取得しなくてはいけない
+(<a href="http://www.lua.org/manual/5.2/manual.html#4.5">§4.5</a>参照)</li>
+<li>C関数はもはや「環境」を持たないため、擬似インデックス LUA_ENVIRONINDEX と
+関数 lua_getfenv/lua_setfenv は削除された。</li>
+<li>関数 LuaL_register は非推奨となった。
+モジュールは globals を作成しなくなったので、
+<a href="http://www.lua.org/manual/5.2/manual.html#luaL_setfuncs">luaL_setfuncs</a>を使う。
+(モジュールはグローバル変数を設定することはもはや期待されない)</li>
+<li>allocation 関数のosize 引数新規ブロックを作成する時、
+すなわち ptr が NULL (<a href="http://www.lua.org/manual/5.2/manual.html#lua_Alloc">lua_Alloc</a>参照)
+の時、ゼロであってもよい。</li>
+<li>userdata の Finalizer (メタメソッド <code>__gc</code>)は、
+それらが作成された順ではなく、
+ファイナライゼーションでマークされたのと逆順に呼び出される
+(<a href="http://www.lua.org/manual/5.2/manual.html#2.5.1">§2.5.1</a>参照)。
+(ほとんどの userdata は作成されてから即マークされる)
+さらに、メタテーブルは設定された時に <code>__gc</code> フィールドを持っていない場合、
+後から設定された場合でさえ、ファイナライザーは呼ばれない。</li>
+<li>luaL_typeerror は削除された。必要な場合、自分のバージョンを書く。</li>
+<li>関数 lua_cpcall は非推奨となった。
+単純に <a href="http://www.lua.org/manual/5.2/manual.html#lua_pushcfunction">lua_pushfunction</a>で
+関数を push して、<a href="http://www.lua.org/manual/5.2/manual.html#lua_pcall">lua_pcall</a>
+で呼び出すことができる。</li>
+<li>関数 lua_equal と lua_lessthan は非推奨になった。
+かわりに、適切なオプションで <a href="http://www.lua.org/manual/5.2/manual.html#lua_compare">lua_compare</a>
+を使う。</li>
+<li>関数 lua_objlen は <a href="http://www.lua.org/manual/5.2/manual.html#lua_rawlen">lua_rawlen</a> に改名された。</li>
+<li>関数 <a href="http://www.lua.org/manual/5.2/manual.html#lua_load">lua_load</a> は追加パラメータ mode を持った。
+古い振舞いをシミュレートするためには、NULL でとばす。</li>
+<li>関数 <a href="http://www.lua.org/manual/5.2/manual.html#lua_resume">lua_resume</a> は追加パラメータ from
+を持った。古い振舞いをシミュレートするためには NULL でとばす。</li>
+</ul>
+<p>意味も分からず、訳しているところもあるので、そのうち訂正するかも。</p>
+<h3 id="pairs-%E3%81%A8-ipairs-%E3%81%AF%EF%BC%9F">pairs と ipairs は？</h3>
+<p>前どこかの記事で読んだ pairs と ipairs 向けのメタメソッドが非互換性一覧に記述されていない。
+が、マニュアルでは記述されているようだ。</p>
+<h4 id="pairsthttpwwwluaorgmanual52manualhtmlpdf-pairs"><a href="http://www.lua.org/manual/5.2/manual.html#pdf-pairs">pairs(t)</a></h4>
+<blockquote>
+<p>If t has a metamethod <code>__pairs</code>, calls it with t as argument and returns the first three results from the call.
+*</p>
+</blockquote>
+<p>t がメタメソッド <code>__pairs</code> を持っている場合、t を引数に呼び出して、呼び出しからの最初の3つの結果を戻す。(以下略)</p>
+<h4 id="ipairsthttpwwwluaorgmanual52manualhtmlpdf-ipairs"><a href="http://www.lua.org/manual/5.2/manual.html#pdf-ipairs">ipairs(t)</a></h4>
+<blockquote>
+<p>If t has a metamethod <code>__ipairs</code>, calls it with t as argument and returns the first three results from the call.</p>
+</blockquote>
+<p>t がメタメソッド ``__pairs``` を持っている場合、t を引数に呼び出して、呼び出しからの最初の3つの結果を返す。</p>
+<hr />
+<p>「非互換性一覧」に記述されているのは、文字どおり互換性を損ねるような変更だけなのようだ。
+他にも互換性を損ねていない拡張はいろいろありそうだ。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20040228-%E3%82%B9%E3%82%AD%E3%83%AB%E3%83%AC%E3%82%B9%E6%88%A6%E9%97%98%E6%A9%9F">(2004.02.28) スキルレス戦闘機</h2>
+<!-- source: 8223030343e20323e2238392023e289b3e28da3e38ba3e38ca3e289b6e886a9e79896e9af9 -->
+<!-- timestamp: 2007-04-10 13:47:32 -->
+<p>自分の技術力の無さを思い知らされた一日であった…。</p>
+<p>つかれたなぁ。</p>
+<p>翌日(つーか本日だが)は休日出社。つーか、家に帰り損なって、ホテル泊。</p>
+<p>JR に忘れた、かばん、まだ取りにゆけないなぁ。</p>
+<h3 id="mjdiary-stylerbmjstylezip28200402282920%E3%82%B9%E3%82%AD%E3%83%AB%E3%83%AC%E3%82%B9%E6%88%A6%E9%97%98%E6%A9%9Ffilesmjstylezip">mjdiary_style.rb(<a href="%282004.02.28%29%20%E3%82%B9%E3%82%AD%E3%83%AB%E3%83%AC%E3%82%B9%E6%88%A6%E9%97%98%E6%A9%9F.files/mjstyle.zip">mjstyle.zip</a>)</h3>
+<p>先日作って、ドキュメント書かなきゃと書いていた、
+etdiary_style.rb の改造バージョンです。
+体力と時間がなかったので、ソースそのまま。
+オリジナルからのパッチもドキュメントも無し。
+サイテー。</p>
+<p>次のような拡張がされています。</p>
+<h4 id="%E3%82%A2%E3%83%B3%E3%82%AB%E3%83%BC%E3%82%BF%E3%82%B0%E3%82%92%E7%B0%A1%E5%8D%98%E3%81%AB%E6%9B%B8%E3%81%8F%E3%81%93%E3%81%A8%E3%81%8C%E3%81%A7%E3%81%8D%E3%82%8B%E3%80%82">アンカータグを簡単に書くことができる。</h4>
+<p>URL の後に中括弧で囲まれた被アンカー文字列を書くだけで、
+リンクが張れます。</p>
+<pre><code>    http://example.net/index.html{ほげほげ}
+</code></pre>
+<p>⇒
+&lt;a href=&quot;http://example.net/index.html((v quot)) target=&quot;_blank&quot;&gt;ほげほげ&lt;/a&gt;
+(全角失礼)のように置換されます。結果、表示上は
+「<a href="http://example.net/index.html">ほげほげ</a>」のようになります。</p>
+<h4 id="ul%E3%82%BF%E3%82%B0%E3%82%92%E7%B0%A1%E5%8D%98%E3%81%AB%E6%9B%B8%E3%81%91%E3%82%8Bwiki%E9%A2%A8">&lt;ul&gt;タグを簡単に書ける(wiki風)</h4>
+<p>先頭が「*」で始まる段落は、&lt;ul&gt;タグにうまいこと置換されます
+<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>。</p>
+<pre><code>* ひとつ目
+* ふたつ目
+    :: ← 改行させて、1インデント入れる記号
+* みっつ目
+</code></pre>
+<p>⇒</p>
+<ul>
+<li>ひとつ目</li>
+<li>ふたつ目
+<ul>
+<li>← 改行させて、1インデント入れる記号</li>
+</ul>
+</li>
+<li>みっつ目</li>
+</ul>
+<h4 id="ol%E3%82%BF%E3%82%B0%E3%82%92%E2%80%A6">olタグを…</h4>
+<p>先頭が「%」で始まる段落は、&lt;ol&gt;タグに(以下省略)</p>
+<pre><code>% ひとつ目
+% ふたつ目
+    :: ← 改行させて、1インデント入れる記号
+% みっつ目
+</code></pre>
+<p>⇒</p>
+<p>% ひとつ目
+% ふたつ目</p>
+<ul>
+<li>← 改行させて、1インデント入れる記号
+% みっつ目</li>
+</ul>
+<h4 id="dl%E3%82%BF%E3%82%B0%E3%82%92%E2%80%A6">&lt;dl&gt;タグを…</h4>
+<p>先頭が「:」で始まる段落は、&lt;dl&gt;！</p>
+<pre><code>:ひとつ目
+    :: ザク
+:ふたつ目
+    :: グフ
+:みっつ目
+    :: ドム
+</code></pre>
+<p>⇒</p>
+<ul>
+<li>ひとつ目
+<ul>
+<li>ザク</li>
+</ul>
+</li>
+<li>ふたつ目
+<ul>
+<li>グフ</li>
+</ul>
+</li>
+<li>みっつ目
+<ul>
+<li>ドム</li>
+</ul>
+</li>
+</ul>
+<p>wiki と違って別に１行に無理矢理収めなくてはならないとか、そんなことはない。
+改行Ok、どこからでもかかってきなさい(なぜ強気？)</p>
+<p>注意点としては「<code>*</code>」「<code>%</code>」
+「<code>:</code>」「<code>::</code>」の前には空白以外の文字を
+入れないこと。逆にいうと、行の先頭以外のこれらの文字は
+変に機能しないってことですな。</p>
+<p>もともと tDiary を始める前に書いていた、
+高速増殖ログ「もんじょ」は、こういった自分言語を
+スクリプトで変換して html を書いていたわけなんですわ。</p>
+<p>改造しっぱなしで、公開しとかないと怒られそうなので、とりあえず。
+そのうち、きちんと diff とっときます。</p>
+<h3 id="%E3%81%95%E3%82%93%E3%81%BD">さんぽ</h3>
+<ul>
+<li><a href="http://www.atmarkit.co.jp/fwin2k/win2ktips/391cmdreg/cmdreg.html">
+    ＠IT：Windows TIPS -- Tips：コマンド・プロンプトでレジストリを操作する</a>
+(<a href="http://www.otsune.com/diary/2004/02/26.html#200402269">
+    void GraphicWizardsLair( void ); //</a>より)
+<ul>
+<li>φ(。。) XP Home にもあると。</li>
+</ul>
+</li>
+<li><a href="http://d.hatena.ne.jp/habuakihiro/20040227#p4">
+    はぶにっき：主題歌といえば、MIOあらためMIQさんの
+    歌ってるやつはどれもいいですね〜</a>
+<ul>
+<li>あー、名前かえられてたんですかー。知らんかっとたわ。
+一連のやりとりを見るに、80年代のアニメは面白かったなぁとシミジミ。
+家に帰れない時は「炎の宿命」を唄うしか！</li>
+</ul>
+</li>
+<li>[Flash] <a href="http://www.speculararts.com/terrarealm.html/game.html">
+    Terra Realms</a>
+(<a href="http://news.2log.net/hanazuc/archives/blog20040228.html">Not Wild Style</a>より)
+<ul>
+<li>帰ったら、やる！</li>
+</ul>
+</li>
+<li><a href="http://www.yomiuri.co.jp/iryou/life/li360401.htm">
+    家族が　うつ　どう接する？</a>
+(<a href="http://www.henjinkutsu.net/">hjk</a>より)
+<ul>
+<li>φ(。。) そうっとしておいて欲しいんだがなぁ。</li>
+</ul>
+</li>
+</ul>
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>「うまいこと」と書いている時点で、ドキュメントとして終っている…&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

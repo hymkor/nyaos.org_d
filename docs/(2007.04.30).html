@@ -1,0 +1,165 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20070430">(2007.04.30)</h2>
+<!-- source: 8223030373e20343e2330392 -->
+<!-- timestamp: 2007-05-01 23:12:48 -->
+<ul>
+<li>「神が人間を作ったんじゃない、人間が神を作ったんだ」<br />
+「今やテレビこそが、宗教なのさ」<br />
+―― COWBOY BEBOP #23「ブレイン・スクラッチ」より</li>
+</ul>
+<h3 id="ruby-%E3%82%B7%E3%83%B3%E3%83%9C%E3%83%AB%E3%81%A8%E3%81%84%E3%81%86%E3%81%A8%E3%80%81%E8%B1%AA%E5%92%8C%E3%81%A8%E5%AF%BE%E7%AB%8B%E3%81%97%E3%81%A6%E3%81%84%E3%82%8B%E8%AC%8E%E3%81%AE%E7%B5%84%E7%B9%94%EF%BC%88%E9%81%95%E3%81%86%EF%BC%89">[Ruby] シンボルというと、豪和と対立している謎の組織（違う）</h3>
+<p>同僚から、「<code>:symbol =\&gt; value</code>」について質問された。
+<code>=\&gt;</code> についての回答はハッシュのキーと値をつなげる記号と言えば楽なのだが、
+シンボルについては難しい。
+文字列と同じなのだが、どう違うか、そのメリットの説明が難しい。</p>
+<ul>
+<li>インタプリタの名前解決の仕組みを使うので処理が早い</li>
+<li>引用符2個書かねばならないところを : 1個で済むので楽</li>
+</ul>
+<p>などあると思うのだが、ピンとくるだろうか。
+もっといい説明があればいいのだが。</p>
+<p>このシンボルという奴は、Ruby 特有のもので、Python には存在しない。
+Perl にはベアワードというのがあるが、これは単に
+限定された条件でのみ引用符を省略できるというケースで、
+実態は文字列と大差ない。</p>
+<ul>
+<li>(2007.05.01) 追記
+<ul>
+<li><a href="http://mono.kmc.gr.jp/~yhara/d/?date=20070501">いい説明</a>を教えていただいた。
+「C言語のenum的な用途に使う」というのがピンときやすくていいかもしれない。
+感謝！</li>
+</ul>
+</li>
+</ul>
+<h3 id="python-python-%E3%81%A7%E3%81%AE%E3%82%BD%E3%82%B1%E3%83%83%E3%83%88">[python] Python でのソケット</h3>
+<pre><code>import socket
+
+s = socket.socket(socket.AF_INET,socket.SOCK_STREAM)
+s.connect(('nyaos.org',80))
+s.send(&quot;GET / http/1.1\n&quot;)
+s.send(&quot;Host: nyaos.org\n&quot;)
+s.send(&quot;Connection: close\n\n&quot;)
+data = s.recv(1024)
+s.close()
+print data
+</code></pre>
+<p>クライアントを書く分には思ったよりも簡単だった。
+定番の socket オブジェクトの引数を覚えなくちゃいけないのが、アレだけど。
+<em>(httplib があるとか言わないように。http は例で使ってるだけだから)</em></p>
+<p>ただ、やっぱり、Perl や Ruby の方がお手軽であるのは否めない。
+ソケットオブジェクト作成とコネクション張りを1行で書けし、
+ソケットオブジェクトが普通のファイルハンドルのように使えるからね。</p>
+<h4 id="perl">Perl</h4>
+<pre><code>use IO::Socket;
+
+my $s = IO::Socket::INET-&gt;new(PeerHost=&gt;'nyaos.org',PeerPort=```0,Proto=\&gt;'TCP');
+$s-\&gt;print(&quot;GET / http/1.1\n&quot;);
+$s-\&gt;print(&quot;Host: nyaos.org\n&quot;);
+$s-\&gt;print(&quot;Connection: close\n\n&quot;);
+while( \&lt;$s\&gt; ){
+    print $_;
+}
+$s-\&gt;close();
+\&gt;8
+
+#### Ruby
+
+</code></pre>
+<p>require 'socket'</p>
+<p>s = TCPSocket.new('nyaos.org',80)
+s.print &quot;GET / http/1.1\n&quot;
+s.print &quot;Host: nyaos.org\n&quot;
+s.print &quot;Connection: close\n\n&quot;
+while s.gets
+print $_
+end
+s.close</p>
+<pre><code>
+なんだかんだ言って、Ruby が一番手軽だよなぁ。
+…いや、待て、奴を忘れていた。
+
+#### gawk
+
+</code></pre>
+<p>BEGIN{
+s = &quot;/inet/tcp/0/nyaos.org/80&quot;
+print &quot;GET / http/1.1&quot;    |&amp; s
+print &quot;Host: nyaos.org&quot;   |&amp; s
+print &quot;Connection: close&quot; |&amp; s
+print &quot;&quot; |&amp; s
+while( s |&amp; getline ){
+print $0
+}
+close(s)
+}</p>
+<pre><code>
+gawk も、これで、あと Oracle 接続くらいできれば完璧なんだが…
+</code></pre>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

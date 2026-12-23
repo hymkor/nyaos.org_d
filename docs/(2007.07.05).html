@@ -1,0 +1,147 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20070705">(2007.07.05)</h2>
+<!-- source: 8223030373e20373e2035392 -->
+<!-- timestamp: 2007-07-06 02:01:05 -->
+<ul>
+<li>
+<p>ウインドウズのネットワークプレイスの追加で、
+「<code>ftp://ユーザ名@IPアドレス</code>」という URL を登録すると、
+SAMBA なしでも、ファイル共有気分。</p>
+</li>
+<li>
+<p>うちの職場って、VBA でツールを書く人は多いけど、
+Perl とか、スクリプト言語でツールを書く人間がほとんどいない。
+だから、わたしのやり方はいつも部門スタンダードから外れてしまう。
+困ったもんだね。</p>
+</li>
+<li>
+<p><strong>前の上司</strong>は、ある時は困った兄貴であり(褒め言葉)、
+てきとうなことやると本当にそれで大丈夫か(こっちに)確認をとってくれ、
+かつ、こちらが仕事を進めやすいよう雑務をひきうけてくれるという、
+<strong>信頼がおける仕事仲間</strong>であった。
+引き離されてみると、ほんと実感するな。</p>
+</li>
+</ul>
+<h3 id="%E5%88%9D%E3%82%81%E3%81%A6%E3%81%AE-aix">初めての AIX</h3>
+<p>これで、HP/UX,Solaris,AIX と代表的な UNIX を一通り触ったことになるのかな。
+(多分、これも UNIX だぞと言い出す御仁がいそうだが)</p>
+<ul>
+<li>Perl 5.8 があった。gawk はなかった。でも、nawk があった。それだけで、御の字。</li>
+<li>cc に PATH が通ってなかったのでビビったが、妙な /usr/vac?/bin に入ってた。</li>
+<li>ksh の使い勝手は想定の範囲内だったが、
+bash しか知らない後輩はストレスたまりまくりの様子。修行が足りんな。
+一応、<code>set -o emacs</code> を <code>.profile</code>にはセットしておいてやったのだが。</li>
+<li>compress しか無いことを想定して .Z 形式でアーカイブを持っていったが、
+gzip もしっかりあったし、bzip2 まであった。</li>
+<li>一番ストレスになったのが、実は tar だったとは。
+<code>gzip -dc 〜 | tar</code> や <code>tar cvf - | gzip \&gt; </code>は予想以上にウザい。
+なくなってわかる -z オプションは長い友達。</li>
+</ul>
+<h3 id="%E3%82%B5%E3%83%BC%E3%83%90%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E3%81%AF%E3%80%81%E3%82%BF%E3%82%A4%E3%83%A0%E3%83%88%E3%83%A9%E3%82%A4%E3%83%A4%E3%83%AB%E3%81%A7%E3%82%84%E3%82%8B%E3%82%82%E3%81%AE%E3%81%98%E3%82%83%E3%81%AA%E3%81%84">サーバセットアップは、タイムトライヤルでやるものじゃない</h3>
+<p>タイムトライヤル的にやる時は、事前準備に本番の所要時間の倍以上はかけるもんだ。
+が、今回はなんもしとらん。ぶっつけ本番。
+それなのに、マネージャー連中には進捗ばっかり聞かれ、
+あっち先やれ、こっち先やれと、ふりまわされる。</p>
+<p class="centering block" align="center"> ほんといや </p>
+彼らは、わたしの中では徐々に仕事仲間というより敵になりつつある。
+なぜなら、両立できぬことを平気で要求してくるからだ。
+<ul>
+<li>労働協定にひっかかるから早く帰りなさい(でも、締切り遅れちゃだめ)</li>
+<li>悩まずに早く決めてしまいなさい
+(どっちを選んでもよい二択で悩んでるわけじゃないんだって)</li>
+</ul>
+<p>分かってんのかね？</p>
+<p>案件を経験するたびに、次はもっとダンドリよくやろう、
+次はもっとスマートにやろうと心に誓う。
+だが、年々、仕事の要領についての改善速度をはるかに上回る速度で、
+周辺の条件が悪化し、無理矢理スケジュールでボロボロな導入を余儀なくされる。</p>
+<p>今回、最悪なのは、スケジュールが工数に裏付けされてひかれたものではなく、
+最初に締切りありきでやっていること。だから、そもそも現実的でない。
+いやいや開発とちゃんと相談した？ 無理やり書かせたんやろ、この線表！
+幾ら 5,6画面程度でも、先週外部設計FIXで翌週末に<em>1st</em>リリースなんて、
+普通ありえん。</p>
+<p>結果として、実際に開発をする人向けの説明がホント疎かになってる。
+これでちゃんと作るなんて、エスパーでないと無理だよ。
+まぁ、ベテランは結構経験値で補完できるが、それでも、
+今回のシステムって、スーパーな仕様があるから、カバーにも限界がある。</p>
+<p>また工数をちょっとでも浮かそうとした施策が、
+ことごとく裏目に出ているのも特徴的だ。</p>
+<ul>
+<li>他所のチームから拝借してきたライブラリを大活用
+<br /> → 使い慣れていないライブラリの利用を強いられ、開発者結構混乱</li>
+<li>遅れた分をカバーすべく、システムの7割くらいをオフショアへ出す。
+<br /> → 海外へ出す場合はしっかりとした設計で出さないと、
+どういうものが帰ってくるか分からないという。
+身内だけで作ってる分でさえ、上のような状態なのに、
+ほんとにそんなの出来るのか？
+単にスケジュールを厳しくしてるだけではないのか？</li>
+</ul>
+<p>もう知らん！</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20050116">(2005.01.16)</h2>
+<!-- source: 8223030353e20313e2136392 -->
+<!-- timestamp: 2007-04-10 13:48:31 -->
+<h3 id="%E3%83%91%E3%83%BC%E3%83%95%E3%82%A7%E3%82%AF%E3%83%88%E3%83%80%E3%82%A6%E3%83%B3">パーフェクトダウン</h3>
+<p>ただでさえ体力落ちて、ふらふらなところ、</p>
+<p class="centering block" align="center"> ふとんをけっとばして寝てしまった \<\<
+<p>毛布が残っていたのが幸いだが…、
+結果、完全に風邪引きました。
+ががー</p>
+<ul>
+<li><a href="http://sheepman.parfait.ne.jp/20050111.html#p03">
+    ゲーム脳っていうのは頭が良いってことなんだ</a>
+(<a href="http://www.ku3g.org/negi/diary/?20050115#200501152">ねぎ式</a>より)
+<br />　なるほど、脳に関するオームの法則か。説得力ある説明だ。
+<br />　熟練度が上がる
+⇔ 脳の中で「判断のショートカット」がたくさん作られている
+⇔ ショートカット = 近道を通っているから、所要エネルギーが少なくてすむ。</li>
+<li><a href="http://www.kbstyle.net/guchi/?date=20050101#p06">
+    愚痴口: 船舶油濁損害賠償保障法</a>
+<br />　すばらしい法律を作ったものだ。
+まぁ、確かに金も無いのに、勝手に沈没されては困るからな…。
+あ、金さんはいたか。</li>
+<li><a href="http://tabesugi.net/memo/cur/cur.html#160314">
+    tabesugi.net: NY の老舗プロバイダ panix.com がハイジャックされた</a>
+<br />　ドメインがハイジャックされ、メールが全て偽メールサーバへ
+奪われてしまっているそうな。なんと恐しい。
+どうも、<a href="http://it.slashdot.org/comments.pl?sid=136218&amp;cid=11377840"> 
+    オーストラリアのレジストラーが悪さしたか、襲われたような雰囲気</a>
+（被害者なんだか、加害者なんだか、よく分からん）。</li>
+</ul>
+<h3 id="rmclone-written-with-d">rmclone written with D</h3>
+<p>昔、OS/2 で重複ファイルを検出・削除する
+<a href="http://hp.vector.co.jp/authors/VA009797/warp/ell.html#rmclone">
+rmclone</a> というプログラムを書いたことがあり、
+<a href="http://nyaos.org/d/?date=20050114#p04">
+Windows 版を作ろうとして投げ出したと書いた</a>わけだが、
+勉強がてら、Ｄ言語で書いてみた。</p>
+<pre><code>import std.file;
+import std.stream;
+import std.string;
+
+void eachfile( char[] dirname , void delegate(char[] path) func ){
+    char[][] list=listdir(dirname);
+    foreach( char[] name ; list ){
+	char[] path = dirname ~ std.path.sep ~ name;
+	func(path);
+	if( isdir(path) )
+	    eachfile( path , func );
+    }
+}
+
+void main(char[][] args ){
+    char map[char[]][];
+
+    stdout.writef(&quot;@echo off\n\n&quot;);
+    foreach(char[] nm ; args[1..length] ){
+	eachfile( nm , delegate(char[] path){
+	    ulong size=getSize( path );
+	    if( size == 0 || isdir(path) ){
+		// stdout.writef( &quot;[0] %s\n\n&quot; , path );
+	    }else{
+		char[] key=format(&quot;%s-%d&quot;,std.path.getBaseName( path ) , size ) ;
+		if( key in map ){
+		    stdout.writef( &quot;rem %s\ndel %s\n\n&quot;, map[key] , path );
+		}else{
+		    map[ key ] = path;
+		}
+	    }
+	});
+    }
+}
+</code></pre>
+<p>いちいち、削除していいか確認するプロンプト出すのが面倒なので、
+バッチファイル形式で標準出力に吐かせるようにした。
+ファイルにリダイレクトさせて、エディタで編集して、CMD.EXE で実行すりゃ、
+十分実用になる（はず）。</p>
+<p>&gt;&gt; あ、パスの中の空白文字、考慮してなかったわ &lt;&lt;</p>
+<p>（言うまでもないが、当プログラムのせいで、えらいことなっても、わしは知らん）</p>
+<p>それにしても、かなり短かく書けてビックリ。いいぞ、この言語。
+ソースコード量がスクリプト言語なみだ。
+バイナリサイズは 112 KB とそれなりだが。</p>
+<p>delegate (クロージャ/イタレータ)・連想配列が気軽に使えるのは、
+本当にいいなぁ。正直、もう、C++ 出来んわ。</p>
+<p>&gt;&gt; 早く 1.00 になってくれ！ &lt;&lt;</p>
+<h3 id="%E5%A4%A7%E6%B2%B3%E3%83%89%E3%83%A9%E3%83%9E%E3%80%8C%E7%BE%A9%E7%B5%8C%E3%80%8Dhttpwwwnhkorjpsendaitopnewsyoshitune"><a href="http://www.nhk.or.jp/sendai/top/news/yoshitune/">大河ドラマ「義経」</a></h3>
+<p>自称大河ドラマファンとしては、一応、欠かさず見ております。</p>
+<p>今のところの感想は「堅い作りでヨシ！」。
+妙なことをせず、脇をイメージを外さないベテランで固めて、
+堅実な作り方をしており、安心して視聴できます。</p>
+<p>&gt;&gt; 今のところは </p>
+北条時宗の例もあるからなぁ。
+あれも最初は渡辺謙で素晴しかったんだ、最初は。
+中盤からの腐女子な展開が作品全体を台無しにした、
+まこと悲しい物語でございました。
+悲劇が繰り返されぬことを望む。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

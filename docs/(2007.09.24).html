@@ -1,0 +1,166 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20070924">(2007.09.24)</h2>
+<!-- source: 8223030373e20393e2234392 -->
+<!-- timestamp: 2011-02-08 22:46:57 -->
+<h3 id="python-%E5%85%AC%E9%96%8B%E3%81%99%E3%82%8B%E3%81%AE%E3%81%AF%E6%97%A9%E3%81%8B%E3%81%A3%E3%81%9F%E3%82%89%E3%81%97%E3%81%84">[python] 公開するのは早かったらしい</h3>
+<p>Onetime Bookmark を先程このエントリで公開したんだけれども、
+公開した途端に、わたし自身ブックマークファイルが壊れてしまった。</p>
+<p>ということで、ちょっと取下げ。まだ、時期尚早であったか。</p>
+<h3 id="python-%E7%A0%B4%E6%90%8D%E3%81%97%E3%81%9F%E6%B0%B8%E7%B6%9A%E5%8C%96%E3%82%AA%E3%83%96%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E3%81%AE%E5%BE%A9%E6%97%A7">[python] 破損した永続化オブジェクトの復旧</h3>
+<p>20個ばかりの読みかけエントリがなくなってしまった。
+あきらめがつく数ではあるけれども、
+壊れたDBファイルをテキストエディタで直接開いてみると、
+URL とタイトルの文字列が素で見えるではないか。</p>
+<pre><code>^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@
+^@^@^@^@&lt;FA&gt;^O^@^P&lt;F6&gt;^O^@^P^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@(lp1
+(S'http://ascii.jp/elem/000/000/066/66796/'
+S'\xe4\xb9\x9d\xe9\xbe\x8d\xe5\x9f\x8e\xe3\x81\xa7\xe7\x94\x9f\xe6\xb4\xbb\xe3\x80\x81\xe6
+\x97\xa5\xe6\x9c\xac\xe3\x81\xa7\xe5\xbc\x95\xe3\x81\x8d\xe3\x81\x93\xe3\x82\x82\xe3\x82\x
+8a\xe3\x80\x81\xe8\xad\xb0\xe5\x93\xa1\xe3\x81\xab\xe3\x81\xaa\xe3\x81\xa3\xe3\x81\x9f\xe2
+\x80\x9c\xe9\xa3\x9b\xe3\x81\xb3\xe5\x9c\xb0\xe7\x94\xb7\xe2\x80\x9d'
+tp2
+a(S'http://mao.s151.xrea.com/tumbrowser/index08.html'
+S'\xe3\x81\x9f\xe3\x82\x93\xe3\x81\xb6\xe3\x82\x89\xe3\x81\x86\xe3\x81\x96'
+tp3
+a(S'http://d.hatena.ne.jp/kotorikotoriko/20070917/1190001758'
+S'\xe3\x83\x8e\xe3\x83\x83\xe3\x83\x95\xef\xbc\x81 - \xe8\xa9\xa6\xe3\x81\x97\xe3\x81\xab\
+xe4\xbd\x9c\xe3\x81\xa3\xe3\x81\xa6\xe3\x81\xbf\xe3\x81\xbe\xe3\x81\x97\xe3\x81\x9f!'
+tp4
+
+</code></pre>
+<p>単なるペーストなので分かりにくいが、</p>
+<ul>
+<li>^@ は less コマンドによるバイナリコード表現</li>
+<li>\xNN はバイナリコードではなく「\」「x」「N」「N」という純粋な4つの文字の羅列</li>
+</ul>
+<p>となっている。つまり、肝心のデータは結構 ASCII 化されているのだ。</p>
+<p class="centering block" align="center"> これはモッタイナイ \<\<
+<p>というわけで、復旧してみた。</p>
+<p>なお、これは FreeBSD + Python 2.4 + bsddb の DB ファイルなので、
+あまりどこでも応用が効くわけでもないと思う。</p>
+<ol>
+<li>DB ファイルのオリジナルをバックアップする(あたりまえ)</li>
+<li>バイナリエディタで、DBファイルを直接開く。</li>
+<li>このあたりの造詣は浅いので、とりあえず、ベクターのバイナリエディタ一覧の
+トップにあった、<a href="http://www.vector.co.jp/soft/dl/win95/util/se079072.html">Stirling</a>というツールを使ってみる</li>
+<li>先頭や末尾、項目と項目の間にある巨大なバイナリコード(ひらたく言うと \0)を
+全てカットする。</li>
+<li>実はこれだけで後は全てテキストコードになってたりする
+(1オブジェクトの中の属性は改行コードで区切られていたりする)ので、
+以後はテキストエディタで編集する。</li>
+<li>オリジナルの型に合わせて、S とか tp とかの型文字が
+項目の前に書いてあるし、文字列については親切にも前後に引用符まで
+ついてあったりするので、エディタの置換機能を駆使して、
+がんばって Python のソースコードに置き換える。</li>
+</ol>
+<p>以下が努力の結晶</p>
+<pre><code>S=[
+(
+'http://ascii.jp/elem/000/000/066/66796/' ,
+'\xe4\xb9\x9d\xe9\xbe\x8d\xe5\x9f\x8e\xe3\x81\xa7\xe7\x94\x9f\xe6\xb4\xbb\xe3\x80\x81\xe6\
+x97\xa5\xe6\x9c\xac\xe3\x81\xa7\xe5\xbc\x95\xe3\x81\x8d\xe3\x81\x93\xe3\x82\x82\xe3\x82\x8
+a\xe3\x80\x81\xe8\xad\xb0\xe5\x93\xa1\xe3\x81\xab\xe3\x81\xaa\xe3\x81\xa3\xe3\x81\x9f\xe2\
+x80\x9c\xe9\xa3\x9b\xe3\x81\xb3\xe5\x9c\xb0\xe7\x94\xb7\xe2\x80\x9d' ,
+) , (
+'http://mao.s151.xrea.com/tumbrowser/index08.html' ,
+'\xe3\x81\x9f\xe3\x82\x93\xe3\x81\xb6\xe3\x82\x89\xe3\x81\x86\xe3\x81\x96' ,
+) , (
+:(省略)
+</code></pre>
+<p>recover.py などとリネームして、普通に実行できたらしめたもの。
+あとは、</p>
+<pre><code>R=shelve.open(&quot;recover&quot;)
+R[&quot;entry&quot;] = S
+R.close()
+</code></pre>
+<p>などとして、再度 DB ファイルに出力すれば、これ、そのまま使えるアルヨ。</p>
+<hr />
+<p>しかし、書込みが衝突するような使用はしていないんだがなー。
+こういう時、堅牢な RDBMS はいいなと思う。</p>
+<p>まずは、実際に書込みを実行するトランザクションを短くして、
+ロック関係をしっかり実装しよう。</p>
+<h3 id="golfpython-ieee754---%E6%9C%80%E5%BE%8C%E3%81%AE%E3%82%B8%E3%82%BF%E3%83%90%E3%82%BF">[golf][Python] ieee754 - 最後のジタバタ</h3>
+<ul>
+<li><a href="http://golf.shinh.org/p.rb?ieee754">ieee754</a></li>
+</ul>
+<p><a href="%282007.09.16%29#p1.html">yowa さんからヒント</a>をもらって、
+extended のみ埋め込みで解決したんだけれども、
+それでも、692 bytes と全言語中「最低」という、
+他の Python ユーザから石を投げられるような成績となってしまった。
+データを bzip2 圧縮したりと、だいぶとがんばってんだけどねぇ。
+(でも、base64 によるテキスト化で膨れるから、効果は半減しがち)</p>
+<p>で、締切りまで、1時間ちょっとに迫ってきたので、</p>
+<p>&gt;&gt; いっそのこと、ぜんぶ埋め込みにしちまえ～ </p>
+と、ギリギリのところでジタバタしてみた。
+ロジックが減る分だいぶと短かくなるかな?と思ったが、
+結果は 676 bytes。</p>
+<p>「やった、18bytes 減った」というべきか、
+「なんだ、18bytes だけか」とガックシするべきか。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

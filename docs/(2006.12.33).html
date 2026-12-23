@@ -1,0 +1,190 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20061233">(2006.12.33)</h2>
+<!-- source: 8223030363e21323e2333392 -->
+<!-- timestamp: 2007-04-10 13:50:26 -->
+<h3 id="excel-%E3%81%A7%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC">Excel でスクリプトレビュー</h3>
+<p>日頃、メンテナンスにおいては、作業時間が限られているため、
+スクリプトを用意して、手作業を極力廃することになる。
+が、完全自動というのは、スクリプトを用意すること自体の工数が
+膨らんでしまうし、例外などを完璧にカバーしきれない怖れもある。</p>
+<p>それゆえ、エラーになってもすぐストップできるよう、
+数行しかないスクリプトを多数用意して、
+それらを逐次コマンドラインから呼び出してゆく…
+というようなやり方が多くなる。</p>
+<p>そうして作られた諸スクリプトは、
+チームリーダー・プロジェクトマネージャーにレビューしてもらうため、
+印刷することになるのだが、何も考えずに用意すると、
+「ちょっとしか書かれていない印刷物」を「多数」作ってしまい、
+「環境に厳しいエンジニア」と社内で高く認知されてしまう。
+これは出来れば避けたいところだ。</p>
+<p>そこで、今回のメンテにおいては、試験的に次のような Excelシートで、
+スクリプトの「原本」を書いてみた。</p>
+<p><img src="%282006.12.33%29.files/Excel%E3%81%A7%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC.png" alt="Excelでスクリプトレビュー.png" /></p>
+<p>A列目がスクリプトの通し番号,B列目がスクリプトファイル名,C列目が行番号,
+E列がスクリプトの各行で、D列はその行の意味を示す。
+これで一覧性はバッチリ、アホでも分かるというものだ。</p>
+<p>さて、本番のスクリプトは、このシートの E 列をコピーして、B列にあるファイル名にペーストすればいい。が、原本を変更する度にコピペするのはたいへんだ。
+ということで、このシートから各スクリプトを生成する
+スクリプトを JScript を書いてみた。</p>
+<pre><code>var remheader = { &quot;&quot;:&quot;&quot; , &quot;.sh&quot;:&quot;# &quot; , &quot;.sql&quot;:&quot;rem &quot; };
+
+/* Excel ファイルのフルパス名を第一引数から取り出す */
+if( WScript.Arguments.Count() &lt;= 0 ){
+    WScript.Echo( &quot;Usage: cscript //nologo mkscript.js XLSFILENAME&quot; );
+    WScript.Quit();
+}
+
+var xlsfn = WScript.Arguments(0).replace(&quot;/&quot;,&quot;\\&quot;);
+if( xlsfn.substring(0,1) != &quot;\\&quot; ){
+    var objWshShell = new ActiveXObject(&quot;WScript.Shell&quot;);
+    xlsfn = objWshShell.CurrentDirectory + &quot;\\&quot; + xlsfn ;
+}
+
+/* Excel オブジェクトを作成する */
+var xls = GetObject( xlsfn );
+var sheet = xls.Sheets(&quot;Scripts&quot;);
+
+/* シートの内容を読み取り、
+ *    スクリプト名 → スクリプトの内容
+ * という形式のハッシュを作成する。
+ */
+var script_collection={};
+var script;
+var script_nm=&quot;&quot;;
+var suffix=&quot;&quot;;
+
+for( lnum = 2 ; (script = sheet.Cells(lnum,5).Value) != undefined ; ++lnum ){
+    if( script.substring( script.length-1 ) != &quot;\n&quot; ){
+	script += &quot;\n&quot;;
+    }
+    script += &quot;\n&quot;;
+
+    var nm1 = sheet.Cells(lnum,2).Value ;
+    if( nm1 != undefined  &amp;&amp;  nm1 != &quot;&quot; ){
+	if( sheet.Cells(lnum,1).Value &lt; 0 ){
+	    script_nm=&quot;&quot;;
+	    suffix = &quot;&quot;;
+	}else{
+	    WScript.Echo(&quot;Read: &quot; + nm1 )
+	    script_nm=nm1;
+	    suffix = nm1.substring( nm1.indexOf(&quot;.&quot;) );
+	}
+	script_collection[ script_nm ] = &quot;&quot;
+    }
+    if( suffix != undefined &amp;&amp; script_nm != &quot;&quot; &amp;&amp; suffix in remheader ){
+	script = remheader[suffix] +
+	         (sheet.Cells(lnum,4).Value).replace(&quot;\n&quot;,&quot;&quot;) + 
+	         &quot;\n&quot; +
+	         script ;
+    }
+    script_collection[ script_nm ] += script;
+}
+xls.close();
+xls = null;
+
+/* スクリプトをファイルとして出力する */
+var fsobj=new ActiveXObject(&quot;Scripting.FileSystemObject&quot;);
+
+for( var fname in script_collection ){
+    if( fname != &quot;&quot; ){
+	WScript.Echo(&quot;Write: &quot; + fname );
+	var fp = fsobj.CreateTextFile( fname , true , false );
+	fp.Write( script_collection[fname] );
+	fp.Close();
+    }
+}
+</code></pre>
+<p><code>cscript mkscript.js 手順書.xls</code> とすると、
+手順書.xls 内のシート「Script」の中のセルを読み取って、
+記載のスクリプトを自動で作成してくれる。
+しかも、D列をコメント出力までしてくれる。
+さすが俺。でもね…書いてみてから、気がついた：</p>
+<p class="centering block" align="center"> こんなことする奴ぁ、馬鹿です \<\<
+<p>スクリプトはコンパイルなしにサクっと実行できるのがメリットなんだから、
+こんな原本を Office で書くみたいなことをするのは長所を殺すだけだ。
+しかも、これ、偉いさんウケばかり考えた、
+プログラミング素人が考えたネタっぽくて、我ながら厨くさく感じた。</p>
+<p>まぁ、逆にスクリプトを読んで、
+報告用のExcel シートを出力するようにしたらマシかもしれないが、
+それはそれで、原本のファイル数が多くなるので、
+管理がめんどそうだ。</p>
+<hr />
+<p>ところで、プログラミング言語のソースってのは、
+一枚板の textarea で表現できうるものばかりで、
+言語の統合環境といえば、予約語の色を変えるといった修飾で表現される程度の
+ものだけだと思う(その手の統合環境はあまり使ったことがないので、
+そうではないのかもしれないが)</p>
+<p>上のようなことをやっていて気がついたのだけれども、
+もっと表計算ソフト状の統合環境で、
+列に意味を持たせるようなことをやってもおもしろいかもしれないね。
+Python のインデント ⇒ その統合環境の列みたいな感じで。</p>
+<p>&gt;&gt; と、また馬鹿なことを言ってみる </p>
+が、まぁ、いいじゃないか、年末年始なんだから</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

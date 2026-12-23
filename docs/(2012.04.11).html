@@ -1,0 +1,153 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20120411">(2012.04.11)</h2>
+<!-- source: 8223031323e20343e2131392 -->
+<!-- timestamp: 2012-04-12 00:08:51 -->
+<h3 id="%E5%83%8D%E3%81%8D%E3%81%9F%E3%81%8F%E3%81%AA%E3%81%84%E3%81%A7%E3%81%94%E3%81%96%E3%82%8B">働きたくないでござる</h3>
+<p>まぁ、世の中、人が働く理由というのは様々ある。
+金・自己実現…。だが、おいらは違う。
+おいらが働く理由…それは</p>
+<p class="centering block" align="center"> 世間体だっ！ \<\<
+<p>実際、いつまでも家でブラブラしてるわけにもいきませんからねぇ
+(正直、平日、外出すると、人目がやたら気になる)。</p>
+<p>多分、来週くらいから、某社へ勤務し始めると思います。<strong>往復4時間かけて</strong></p>
+<p>&gt;&gt; こ、交通費が！！
+<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup> </p>
+それはともかくとして、懸念というか心配事ありまして、
+その勤務先の仕事なんですが、ベース技術が WindowsServer なんですよね。
+あっしは今までもっぱら Linux とか HP/UX とか UN*X 系ばかりやってきたんで、
+基本知識ゼロなんですよ。
+もちろん、職務経歴書の方にはちゃんとそれは書いていて、
+それでもいいというんだから仕方ない。
+まぁ、使い物にならないようだったら首を切ってもらえばいいだろう。
+当面の間は派遣社員なんだし。</p>
+<h3 id="nyaos-%E3%83%97%E3%83%AD%E3%83%91%E3%83%86%E3%82%A3%E3%83%BC%E3%81%A8%E3%83%A1%E3%82%BD%E3%83%83%E3%83%89%E3%81%AE%E5%8C%BA%E5%88%A5%E3%81%AF%E3%81%A9%E3%81%86%E3%81%99%E3%82%8C%E3%81%B0%E3%81%84%E3%81%84%E3%82%93%E3%81%A0%E3%82%8D%E3%81%86">[NYAOS] プロパティーとメソッドの区別はどうすればいいんだろう</h3>
+<p>NYAOSのCOM で</p>
+<pre><code>local http=nyaos.create_object(&quot;Microsoft.XMLHTTP&quot;)
+http:open(&quot;GET&quot;,&quot;http://www.yahoo.co.jp/&quot;,false)
+http:send(&quot;&quot;)
+print(http.ResponseText)
+</code></pre>
+<p>で、4行目で画面に「userdata」が表示されているっていう問題があるんですが、
+これ、どうも、ResponseText をプロパティーではなく、
+メソッドと解釈してしまってるためのようなんですよ。</p>
+<p>COM のメソッド呼び出し or プロパティー参照/設定は次のように行っています。</p>
+<ol>
+<li>COM オブジェクトを作成する
+<ol>
+<li>CLSIDFromProgID関数で、名前の文字列から CLSID を取得する</li>
+<li>CLSID より CoCreateInstance関数でインスタンスを作成する
+(IDispatch型のハンドルが得られる)</li>
+</ol>
+</li>
+<li>メンバー(メソッド or プロパティー)を呼び出す
+<ol>
+<li>GetIDsOfNames を呼び出して、メンバー名の文字列から DISPID を取得する</li>
+<li>DISPID より Invoke 関数を呼び出して、
+メソッドを呼ぶ or プロパティーを参照する or プロパティーを設定する。</li>
+</ol>
+</li>
+</ol>
+<p>ここでですね、GetIDsOfNames の段階で、
+そのメンバー名はメソッドかプロパティーか分からないという問題があります。
+Invoke 関数では、メソッドとして使うか、プロパティーとして使うかどうかというのは、
+Invoke 関数のパラメーターで指定するようになっていて、呼び出し側が明示しなくちゃいけないんです。</p>
+<p>ただし、その明示の仕方自体は DISPATCH_METHOD | DISPATCH_PROPERTYGET 、
+つまり「メソッドならメソッドとしてプロパティー取得ならプロパティー取得でお願いします」
+という風な指定は可能です。</p>
+<p>それなら問題は無いじゃないかと言われそうです。Ruby ならそうなんですが、
+Lua はそうもいかないんです。
+Ruby の場合、foo.ahaha という書き方は ahaha というメソッド呼び出しとも、
+ahaha というプロパティー参照ともインタープリタは解釈してくれます。</p>
+<p>ところが Lua の場合、foo.ahaha と書いても、
+Lua インタプリタはメソッド呼び出しとは解釈してくれません。
+foo の中の ahaha というメンバーを参照しているだけと解釈します。
+メソッドならば後に丸括弧を書けば関数呼び出しに変換できるのですが、
+プロパティーの場合にメンバーをプロパティーの値(文字列・数値)
+に変換するタイミングが無いのです。</p>
+<p>なので、NYAOSのLuaでは、どうしたかというと、foo.ahaha と参照された時点で、
+まず試しにプロパティー参照として解釈して Invoke(… http.ResponseText ) と呼び出し、
+、成功したらそのままプロパティーの内容を戻り値とします。
+逆に失敗したらメソッド参照と解釈し、
+メソッド情報を保持した userdata を戻り値としたわけです。</p>
+<p>つまり、http.ResponseText の場合、本来ならば ResponseText のプロパティーの値を返すべきところなのですが、それが失敗したため ResponseText というメソッド情報の userdata が戻ってきているようなのです。
+だから、なぜ、このプロパティー参照が失敗したのかを解明しなくちゃならないというわけなんですが…
+うーん。</p>
+<hr />
+<p>しかし、こんな書きようで内容が理解できる人は、Win32 の API について精通している人か、
+あるいはエスパーだと思う。</p>
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>正直、すみません &gt; 会社。本当は会社の近くに引越すべきなんでしょうけど、事情あって実家は離れたくないんですよ&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20100414">(2010.04.14)</h2>
+<!-- source: 8223031303e20343e2134392 -->
+<!-- timestamp: 2010-04-14 20:22:53 -->
+<h3 id="nyaos-292-1-%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E4%B8%8D%E5%85%B7%E5%90%88%E4%BF%AE%E6%AD%A3">[NYAOS] 2.92_1 リリース(不具合修正)</h3>
+<ul>
+<li><a href="http://nyaos.org/index.cgi?p=NYAOS+3000">
+    Nihongo Yet Another OSes Shell / support page - NYAOS 3000</a>
+<ul>
+<li><a href="http://nyaos.org/index.cgi?p=NYAOS+3000;f=nyaos3k-2.92_1-win.zip">
+    nyaos3k-2.92_1-win.zip</a></li>
+<li><a href="http://nyaos.org/index.cgi?p=NYAOS+3000;f=nyaos3k-2.92_1-os2.zip">
+    nyaos3k-2.92_1-os2.zip</a></li>
+<li><a href="http://nyaos.org/index.cgi?p=NYAOS+3000;f=nyaos3k-2.92_1-src.zip">
+    nyaos3k-2.92_1-src.zip</a></li>
+</ul>
+</li>
+</ul>
+<p>コマンドラインフィルターの nyaos.filter が呼ばれないという不具合を修正しました。
+今のところ、あまり使ってる人はいないとは思いますが、
+_nya で定義している関数を使って：</p>
+<pre><code>$ echo %(1+2)
+3
+</code></pre>
+<p>なんてことが出来なくなっていました。すみません。</p>
+<p>以上、よろしくお願い致します。</p>
+<h3 id="cygwin-%E9%80%86%E8%A5%B2%E3%81%AE-cygwin-17-mercurial">[Cygwin] 逆襲の Cygwin 1.7 [Mercurial]</h3>
+<p>今日の発見：</p>
+<p class="centering block" align="center"> Cygwin 1.7 だと、日本語ファイル名が何の問題もなく使えることが多い \<\<
+<pre><code>    $ xz 日本語名のファイル.xls
+</code></pre>
+<p>とやって、普通に「``日本語名のファイル.xls.xz」が出来てしまったのには驚いた。
+ファイル名が UTF-8 にコンバートされてるから、普通の英数字名のファイルと
+同様に扱えるのね。びっくりした。</p>
+<p>ならばと思い、Cygwin版の Mercurial で、同様に日本語名のファイルを登録してみたら、
+これも出来た。すごいすごい。</p>
+<p>では、ネイティブ版はどうか…ちょっとやってみたが…</p>
+<p>&gt;&gt; できなかった &lt;&lt;</p>
+<p>どうもファイルが認識できないっぽい。
+今まで圧勝であったネイティブ版 Mercurial に土がついてしまった！</p>
+<hr />
+<p>というのは半分嘘で、実は拡張機能で出来るっぽい。<code>.hgrc</code> に</p>
+<pre><code>[extensions]
+hgext.win32mbcs=
+</code></pre>
+<p>と書くだけでよろしい。ただ、手放しで喜べるわけではなく、こうやってネイティブ版で登録したファイル名は、Cygwin 版では認識できないようだ(化け化けである)。</p>
+<p>つまり、Mercurial の中で、ファイル名はあくまでバイト列として扱われているのであり、unicode 化して扱うとかはしていないということだ。
+すなわち</p>
+<p>&gt;&gt; 混ぜるな、危険！ </p>
+以上</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

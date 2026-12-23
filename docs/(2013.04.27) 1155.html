@@ -1,0 +1,90 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20130427-1155">(2013.04.27) 1155</h2>
+<!-- source: 8223031333e20343e22373920213135353 -->
+<!-- timestamp: 2013-04-27 13:19:05 -->
+<h3 id="---title-vbnet-%E6%A7%8B%E9%80%A0%E4%BD%93structure%E3%81%AF%E7%88%86%E7%99%BA%E3%81%99%E3%81%B9%E3%81%8D---"><!-- ((title [VB.net] 構造体(Structure)は爆発すべき)) --></h3>
+<p>構造体(Structure)もクラス(Class)みたいなもんだと思って死んだ。</p>
+<h4 id="1-%E3%83%A1%E3%82%BD%E3%83%83%E3%83%89%E3%81%8C%E5%BF%85%E8%A6%81%E3%82%82%E3%81%AA%E3%81%84%E3%83%87%E3%83%BC%E3%82%BF%E3%81%A0%E3%81%8B%E3%82%89%E3%81%A8%E6%80%9D%E3%81%A3%E3%81%A6%E3%80%81%E3%82%AF%E3%83%A9%E3%82%B9%E6%84%9F%E8%A6%9A%E3%81%A7%E6%A7%8B%E9%80%A0%E4%BD%93%E3%81%A7%E5%AE%A3%E8%A8%80%E3%81%97%E3%81%A6%E3%81%97%E3%81%BE%E3%81%A3%E3%81%9F%E3%80%82">(1) メソッドが必要もないデータだからと思って、クラス感覚で構造体で宣言してしまった。</h4>
+<p>構造体は関数にデフォルトで「値渡し」されると知って、
+「あれ、関数内で値を変更したはずなのに消えてる、消えてる…」
+と半日くらい悩む。構造体はデフォルトで参照渡しされないのか。</p>
+<h4 id="2-date%E5%A4%89%E6%95%B0%E3%81%AB%E5%88%9D%E6%9C%9F%E5%80%A4%E3%81%A8%E3%81%97%E3%81%A6-nothing-%E3%82%92%E4%BB%A3%E5%85%A5%E3%81%97%E3%81%A6%E3%80%81%E3%81%AA%E3%81%9C%E3%81%8B-dateminvalue-%E3%81%AB%E3%81%97%E3%81%8B%E3%81%AA%E3%82%89%E3%81%AA%E3%81%84">(2) Date変数に初期値として Nothing を代入して、なぜか Date.MinValue にしかならない</h4>
+<p>うむ、Date型は、クラス(参照)ではなく、構造体(実体)だったのだな…。
+要は Nothing を代入することで、ポインタが NULL になっていたわけじゃなくて、
+構造体の最初のポインタ幅のビットが全てゼロになっていただけなのか。
+半日ほど悩む。</p>
+<h4 id="3-ienumerator-%E5%9E%8B%E3%81%AB-nothing-%E3%82%92%E4%BB%A3%E5%85%A5%E3%81%97%E3%81%A6%E3%80%81isnothing-%E3%81%A7%E6%A4%9C%E5%87%BA%E3%81%A7%E3%81%8D%E3%81%AA%E3%81%84%E3%80%82">(3) IEnumerator 型に Nothing を代入して、IsNothing で検出できない。</h4>
+<p>うむ、Not IsNothing でチェックしているのに「ぬるぽ」になるので、半日ほど悩む。
+これも構造体だったのか。</p>
+<p>「配列」の「配列」を「二次元配列」に見せかけるための Enumerator を作っていたので
+てっきりロジックがどこかおかしいのかと思ってしまったよ。</p>
+<h4 id="%E7%B5%90%E8%AB%96">結論</h4>
+<p>なぜ、Structure など作ったし &gt; Microsoft</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

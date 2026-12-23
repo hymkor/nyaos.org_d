@@ -1,0 +1,196 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20070329">(2007.03.29)</h2>
+<!-- source: 8223030373e20333e2239392 -->
+<!-- timestamp: 2007-04-10 13:50:42 -->
+<h3 id="%E9%83%A8%E9%96%80%E3%81%AE%E8%BA%AB%E5%86%85%E5%90%91%E3%81%91%E3%81%AB%E3%80%81%E7%B4%B0%E3%82%84%E3%81%8B%E3%81%AA-ruby-%E3%81%AE%E5%8B%89%E5%BC%B7%E4%BC%9A%E3%82%92%E9%96%8B%E3%81%84%E3%81%9F">部門の身内向けに、細やかな Ruby の勉強会を開いた</h3>
+<p>過去の黒歴史を御存知の方からは『なんでお前が』と言われそうだが、
+それは下記のような理由による。</p>
+<p>我が職場においては、Perl や Ruby , Python といった Lightweight Language が
+普及しておらず、利用可能言語について、未だ C言語かシェルスクリプトかという、
+極端な二者選択状態になっていた。
+こういった環境では「他の人間がメンテナンスできない」という理由で、
+こちらまで本来使える技術を制限せざるを得なくなってしまう。
+これはまずい。</p>
+<p>ということで、なんとか LL を使ってもらうべきと勉強会を考えた。
+さて、何をすべきか：</p>
+<ul>
+<li>Perl 5.8
+<ul>
+<li>言語機能としては遜色ないものの、Perl-4 的な悪き因習から離れられない人が
+いること、パチモン CGI 言語という言われのない根強い偏見があることから、
+正しい形で普及させるのは困難と判断。また、実際、
+仕様として今の時代に合わない点も多々残っていることも見逃すことができない。</li>
+</ul>
+</li>
+<li>Python
+<ul>
+<li>インデント記法はやはりアレルギーを呼ぶことが懸念される。
+個人的には最近のお気に入り言語だったんだが。</li>
+</ul>
+</li>
+<li>AWK
+<ul>
+<li>Oracle アクセスの手立てが拡張ライブラリとしても無いので、残念ながら論外。
+これも個人的には好きな言語なんだが。</li>
+</ul>
+</li>
+<li>Ruby
+<ul>
+<li>弊社基盤技術センターが RubyOnRails のセミナーをやったりと、
+会社的にも薦めやすい雰囲気ができつつある。
+それに言語仕様として確かに洗練されている。</li>
+</ul>
+</li>
+</ul>
+<p>ということで、気がつくと、Ruby 以外を薦めにくい状況に追い込まれていたのである。
+まぁ、Ruby はマスターしているとは到底言えないものの、
+基礎を教えられる程度には理解しているつもりだし、
+ここは己の事情は二の次とし、職場の皆に貢献できることをすべきであろう。</p>
+<p>さて内容と言うと、文法についての説明はそこそこに、
+どちらかというと、クライアント=サーバシステムでの実践例を示し、
+明日から使えることを重視した。</p>
+<ul>
+<li>特徴
+<ul>
+<li>なぜ Ruby である必要があるか。</li>
+<li>わたしが「Ruby を256倍使うための本 邪道編」とめぐりあった話</li>
+<li>(デモ)win32ole で Excel を操作してみせる</li>
+</ul>
+</li>
+<li>文法の解説
+<ul>
+<li>grep もどきのサンプル</li>
+<li>通信ログ解析</li>
+<li>変数は器ではなく名前であることについて irb で実演。</li>
+</ul>
+</li>
+<li>ネットワーク
+<ul>
+<li>(例)弊社が昔から使っているソケットサーバを Ruby の TCPSocket から呼び出す</li>
+</ul>
+</li>
+<li>イタレータ
+<ul>
+<li>(例)回数繰り返し例</li>
+<li>(例)イタレータでテキストファイルを読み書き</li>
+<li>(例)Oracle OCI8 での DB テーブル読み書き</li>
+</ul>
+</li>
+<li>分散処理
+<ul>
+<li>Net::Telnet と Net::FTP で既存の C 言語モジュールを、
+他サーバで分散処理させるような Ruby の Client を書く</li>
+</ul>
+</li>
+</ul>
+<p>が、ギリギリまで本番モジュールのリリースをやっていたため、
+語り部(かたりべ)が、まさかの遅刻。
+しかも、予約していた会議室が都合で使えないことが判明し、
+急遽場所変更。ダンドリ最低。</p>
+<p>プレゼン内容にも、いろいろ反省点が出る。</p>
+<ul>
+<li>うっかり、正規表現を普通に使ってしまった。
+しかも、若者が理解できないことに、すぐ気がつかなかった。</li>
+<li>うっかり、三項演算子を普通に使ってしまった。
+だが、こちらは A ? B : C は (if A then B else C end) とも書けるんだよーと、
+ちょっとフォロー入れられた。</li>
+<li>実践例を入れたかったため、本番機で使っているスクリプトを引用したが…
+短いと思っても、やはり大きすぎて、説明に用いるサンプルとしては不適切だった。</li>
+<li>例によって脱線しまくり。といっても、<strong>そもそも線路が無いという説もあるが</strong>。</li>
+<li>やはり、全体に詰め込みすぎ。3時間になってしまった。
+<ul>
+<li>でも、イタレータと Oracle アクセスとネットワーク処理だけは、
+どうしても組み込みたかった。</li>
+</ul>
+</li>
+</ul>
+<p>まぁ、理由はシンプルである。こういう資料を作る時：</p>
+<ol>
+<li>まずは、ひたすらネタをいっぱい書く(量をかせぐ)</li>
+<li>次にいらないところを消し、シグナル/ノイズ比を上げる(内容の精度を上げる)</li>
+</ol>
+<p>というステップを踏む。だが、今回、準備に時間がかけられず、
+後者が疎かになってしまったということに尽きる。</p>
+<p>だが、一方で、結構目論見どおりいった点もある：</p>
+<ul>
+<li>win32ole は、最初のツカミには最高。
+Ruby から Excel をコントロールすると、
+「おぉっ」というドヨメキが。</li>
+<li>PowerPoint ばっかりやらず、irb とかでやるデモは結構
+分かりやすいし、臨場感があっていいね（マックのCM調）</li>
+<li>ところどころ設置した笑いのポイントがそれなりにヒットしてよかった。
+「例え話」もうまく使えば、かなり有効。</li>
+</ul>
+<p>結果として「おれでもできるんちゃうか」と皆思ってくれたようである。
+ありがたい話だ。
+まぁ、反面、わたしが Perl とか AWK が使い辛くなってしまって、
+当初の意図と反して、自分の選択肢をかえって狭めてしまったのではないかという
+気がしてきた…が、まぁ、いいか。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

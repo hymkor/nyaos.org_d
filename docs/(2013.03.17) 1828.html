@@ -1,0 +1,97 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20130317-1828">(2013.03.17) 1828</h2>
+<!-- source: 8223031333e20333e21373920213832383 -->
+<!-- timestamp: 2013-03-17 18:36:02 -->
+<h3 id="---title-nyaos-%E3%82%B0%E3%83%AD%E3%83%BC%E3%83%90%E3%83%AB%E3%81%AA%E7%92%B0%E5%A2%83%E5%A4%89%E6%95%B0%E3%81%AE%E6%93%8D%E4%BD%9C-%E5%8F%82%E7%85%A7---"><!-- ((title [NYAOS] グローバルな環境変数の~~操作~~ **参照**)) --></h3>
+<p>NYAOS の中から set 文で環境変数を操作しても、それは今の NYAOS にしか反映されない。
+システム全体に反映させるには、「マイコンピュータ」→「プロパティ」→「詳細設定」
+→「環境変数(N)」を変更することになる。これをスクリプトから出来ないか。</p>
+<ul>
+<li><a href="http://blog.livedoor.jp/akf0/archives/51607997.html">全ては時の中に… : 【VBScript】環境変数の登録</a></li>
+</ul>
+<p>を参考に、NYAOS からグローバルな環境変数を操作してみよう。</p>
+<pre><code>[C:hayama]
+$ type gset.lua
+local shell=nyaos.create_object(&quot;WScript.Shell&quot;)
+local sysEnv=shell:Environment(&quot;System&quot;)
+local path=sysEnv:Item(&quot;PATH&quot;)
+
+print( &quot;PATH=&quot;..path ,type(path) )
+
+-- sysEnv:Item(&quot;PATH&quot;) = sysEnv:Item(&quot;PATH&quot;) .. &quot;;foo&quot;
+[C:hayama]
+$ nyaos gset.lua
+PATH=C:\oraclexe\app\oracle\product\11.2.0\server\bin;;C:\Program Files\ImageMagick-6.7.6-Q16;C:\Perl\site\bin;C:\Perl\bin;%SystemRoot%\system32;%SystemRoot%;%SystemRoot%\System32\Wbem;C:\Program Files\Intel\WiFi\bin\;c:\Program Files\Common Files\Lenovo;C:\Program Files\ThinkPad\ConnectUtilities;C:\Program Files\Lenovo\Client Security Solution;c:\Program Files\Mercurial\;C:\usr\vim73-kaoriya-win32;c:\usr\bin;C:\Program Files\Git\cmd   string
+[C:hayama]
+$
+</code></pre>
+<p>ここで気付いたが、NYAOS ではプロパティーの参照はできても、代入ができないのだ。うーん。
+要対応だなぁ。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

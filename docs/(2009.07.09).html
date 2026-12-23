@@ -1,0 +1,138 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20090709">(2009.07.09)</h2>
+<!-- source: 8223030393e20373e2039392 -->
+<!-- timestamp: 2009-07-12 11:01:18 -->
+<h3 id="%E3%83%A6%E3%83%BC%E3%82%B6%E3%82%A4%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%95%E3%82%A7%E3%82%A4%E3%82%B9%E3%81%AE%E3%82%A2%E3%83%B3%E3%83%81%E3%83%91%E3%82%BF%E3%83%BC%E3%83%B3">ユーザインターフェイスのアンチパターン</h3>
+<p>勉強のため、とあるシステムをデモしてもらったんだけれども、
+なかなか残念なシステムだった。</p>
+<p>だが、そこから、ある種のアンチパターンのようなものが見えたので、
+以下にメモしておく。</p>
+<h4 id="%E5%BF%85%E8%A6%81%E4%BB%A5%E4%B8%8A%E3%81%AB%E3%82%AA%E3%83%AA%E3%82%B8%E3%83%8A%E3%83%ABgui%E9%83%A8%E5%93%81%E3%82%92%E4%BD%9C%E3%82%8B%E3%81%AA">必要以上にオリジナルGUI部品を作るな</h4>
+<p>CSS とかダイナミックHTMLを駆使して、オリジナル GUI 部品を作る。
+だが、オリジナルすぎて使いにくかったり、
+その部品の役割がパッと見で分からないというケースが結構多い。</p>
+<p>GUI 部品は、デフォルトのオーソドックスなものを使うべきである。</p>
+<ul>
+<li>ボタンは普通の &lt;input type=&quot;button&quot;&gt; とかを使え
+<ul>
+<li>それで「あぁ、これは押せばラベルに書いてある機能が動くのだな」と分かる</li>
+</ul>
+</li>
+<li>選択/非選択がトグルで変化するだけで、機能がすぐ動かないようなものは、
+普通にチェックボックスを使え。
+<ul>
+<li>クリックして背景色が変わるとか、演出はいいんだけれども、
+別画面に遷移するんじゃね？とか、知らない人は警戒する</li>
+</ul>
+</li>
+<li>語句の入力は、普通に prompt() 関数使えよ。
+<ul>
+<li>見えにくいところに、こっそりとテキストボックスが出てもなぁ。</li>
+</ul>
+</li>
+</ul>
+<p>いや、もちろん合理的な理由があるなら、オリジナルGUI部品を作るのもいいと思うよ。
+合理的な理由があればね。</p>
+<h4 id="%E3%83%9E%E3%82%A6%E3%82%B9%E3%82%AA%E3%83%BC%E3%83%90%E3%83%BC%E3%81%A0%E3%81%91%E3%81%A7%E5%8B%9D%E6%89%8B%E3%81%AB%E7%94%BB%E9%9D%A2%E3%82%92%E5%8B%95%E3%81%8B%E3%81%99%E3%81%B9%E3%81%8D%E3%81%A7%E3%81%AF%E3%81%AA%E3%81%84">マウスオーバーだけで勝手に画面を動かすべきではない</h4>
+<p class="centering block" align="center"> 驚くじゃないか！ </p>
+いらいらするよ。演出の押売りみたいで、うざいよ！
+<p>＃ あれ、でも、wifky もメニューバーが最近…(ダーン)</p>
+<h4 id="%E7%94%BB%E9%9D%A2%E3%81%AB%E3%81%9F%E3%81%8F%E3%81%95%E3%82%93%E6%83%85%E5%A0%B1%E3%82%92%E5%87%BA%E3%81%99%E3%81%AA">画面にたくさん情報を出すな</h4>
+<p>いろんな意味で、しんどいぞ</p>
+<ul>
+<li>たくさん情報を出すと、画面の占有面積を消費する。
+<ul>
+<li>最大化しないと全部見られないというのは、
+並行でアプリが使えないとか、デメリットが目立ってくる</li>
+</ul>
+</li>
+<li>たくさん情報を出すと、レンダリング時間がかかる。</li>
+<li>たくさん情報を出すと、通信量がかかる。</li>
+<li>たくさん情報を出すと、DBのフェッチ量が増える。</li>
+</ul>
+<p>たくさん情報を出すと遅くなる。ユーザもサーバもしんどいぞ。</p>
+<p>典型的なのはエクスプローラーみたいに、左のペインにツリーを表示するような I/F。
+ツリーが深くなると、あれは相当きついぞ。
+もう深くなるのが分かってるのだったら、
+最初から表示範囲を絞るなり何なりして、負荷を下げんといかんと思う。
+フラットは楽だよ、フラットは。</p>
+<hr />
+<p>最近は、いろいろなツールやライブラリが充実して、
+比較的容易に恰好いい GUI が作れてしまう。
+それゆえ開発者は、ついそういう道具を駆使して
+「すごいだろーこれ」とやってみたくなってしまう。
+GUI といっても、あくまで道具なのであるから、
+見栄えよりも使い勝手を重視すべきなんだよね。
+それを皆つい見失なってしまう。</p>
+<p>また、ユーザ本位と思っていても、要件定義みたいに
+「やること/できることの箇条書き」を作ってしまうと、
+「項目が多い」=「お客さん幸せ」みたいな落し穴にはまってしまう。</p>
+<p>むずかしいよね。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

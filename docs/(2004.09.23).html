@@ -1,0 +1,139 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20040923">(2004.09.23)</h2>
+<!-- source: 8223030343e20393e2233392 -->
+<!-- timestamp: 2007-04-10 13:48:08 -->
+<h3 id="%E3%83%AA%E3%83%A2%E3%83%BC%E3%83%88%E5%AE%9F%E8%A1%8C-%E5%9B%9B%E8%8B%A6%E5%85%AB%E8%8B%A6">リモート実行 四苦八苦</h3>
+<p>Ruby って、いろんなライブラリが標準で付いてきてくれるのが、ありがたい。
+teraterm マクロもどきのことも、Net::Telnet を使えばできてしまうので、
+rsh が使えない環境でも、リモート実行が実現できる。
+ただーし、rsh と違って、肝心の出力の他に余計なノイズを
+取り込みまくりなのが、難点だが。</p>
+<pre><code>#!/usr/bin/ruby
+
+#### rsh もどき                         ####
+#### できるだけ要らぬノイズを省いてみた ####
+
+require 'net/telnet'
+
+telnet = Net::Telnet.new( 'Host'=&gt;'192.168.11.250')
+telnet.login('hayama','XXXXXXXX')
+result = &quot;&quot;
+telnet.cmd('ls'){ |c| result &lt;&lt; c }
+print result.split(&quot;\n&quot;)((lb))1..-2((rb)).join(&quot;\n&quot;) + &quot;\n&quot;
+telnet.close
+</code></pre>
+<p>普通、そういうのは ssh を使うもんだろうと思うんだが、
+どうもパスワード認証の省略設定がうまくできんのだ。
+わたしは言語の修得は比較的は得意だが、設定については全然だめぽ人だ。
+インフラ担当には向いていない。</p>
+<p>それにしても、私は「どうも…できない」というケースが多すぎですなぁ。
+これで、あと「さっぱり分かりません」「初心者です」「だめでした」
+等を並べれば、理想的なんだが。</p>
+<h3 id="%E3%83%88%E3%83%A9%E3%83%83%E3%82%AF%E9%87%8E%E9%83%8E%E3%83%93%E3%83%9B%E3%83%AB%E3%83%80%E3%83%BC">トラック野郎ビホルダー</h3>
+<p>UO で、トラックパッドの左ボタンを痛めてしまったので、
+ゲーム専用の入力機器を GET するため、
+取材班は急遽、天王寺ソフマップへ急行した。</p>
+<p>&lt;%=image(0,'とらっくぼーる') %&gt;</p>
+<p class="centering block" align="center"> また変なものを買ってしまった \<\<
+<p>まぁ、なんだ。いわゆるＹ君が好むところの
+トラックボールと巷で呼ばれんとしているものだ。
+本当はジョイパッドが欲しかったのだが、
+UO で対応している様子はないので、
+マウス互換でありつつ、蒲団の上でも使えるという点を重視したのだ。
+だが…</p>
+<p>&gt;&gt; だめだこりゃ &lt;&lt;</p>
+<p>使ってみると、やはり予想通り、ボールの切り返しがネックになる。
+トラックパッドだと、2回切り返したら、画面の左下隅から右上隅まで移動できるが、
+トラックボールだと、10回近く切り返してやらなくてはいけない。
+これでは、gazer に殺されてしまう。</p>
+<p>慣れの問題か、あるいは設定で何とか出来るのか…。
+みんな、どうしているんだ。</p>
+<h3 id="uo-%E3%81%86%E3%81%89%E3%83%BC%E6%AD%BB%E3%82%93%E3%81%A0">[UO] うぉー死んだ</h3>
+<p>しまった。サーバメンテナンス直前に死んでしまった。
+で、ギリギリのタイミングで復活して、荷物を回収したつもりでいたが、
+次にアクセスしたら、幽霊に戻ってるーーーー</p>
+<p>&gt;&gt; なんでじゃーー </p>
+サーバ側でセーブされた後に復活してしまったのか！
+時間が経ちすぎて、荷物が死体といっしょに腐っちゃったよ。
+うぅ、新居のルーン<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>を失なってしまったよ
+<sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup>。
+うちへ帰れなくないが、かなり面倒い。なんせ、北極だからな。</p>
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>ワープ先を記録した石&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:2">
+<p>パラディソの呪文で利用することが多いので、本に収納してなかった…&#160;<a href="#fnref:2" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

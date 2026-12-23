@@ -1,0 +1,102 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20060624">(2006.06.24)</h2>
+<!-- source: 8223030363e20363e2234392 -->
+<!-- timestamp: 2007-04-10 13:49:49 -->
+<h3 id="opera-9-%E3%81%BE%E3%81%A0%E3%80%81%E4%BD%BF%E3%81%A3%E3%81%A6%E3%81%BE%E3%81%99">Opera 9 まだ、使ってます</h3>
+<ul>
+<li>Livedoor Reader の利用には支障なし。</li>
+<li>Gmail もオケー。</li>
+</ul>
+<p class="centering block" align="center"> 中の人、乙 </p>
+ただ、これは Opera では、Gmail の不便どころを克服しきれないところがあるので、
+もう一歩というところ(Opera のせいじゃないんだけれども)。
+<p>具体的には、テキストエリアが狭くて、フォントが等角でないのが、
+Gmail の困ったところなんだけれども、Firefox なら mozex で回避できる。
+だが、Opera では、やはりテキストエリアで編集するしかない。</p>
+<p>やはり、外部エディターを利用できるようにして欲しいなぁ。</p>
+<h3 id="wifky-%E3%82%AD%E3%83%BC%E3%83%AF%E3%83%BC%E3%83%89%E8%87%AA%E5%8B%95%E3%83%AA%E3%83%B3%E3%82%AF%E6%A9%9F%E8%83%BD">[wifky] キーワード自動リンク機能</h3>
+<p>プロジェクト用 Wiki が混沌と化していて、
+どう再構築すれば一番よいのか、いろいろ検討を重ねている。</p>
+<p>で、その検討結果は出てないんだけれども、一つのあり方として、
+Wikipedia みたいに辞書的なものにしてはどうかなと考えている。
+それを支援するのがキーワード自動リンク機能だ。</p>
+<p>実現は結構簡単。ただ、これって、</p>
+<pre><code>foreach my $word( @symbols ){
+    s/\Q${word}\E/〜/g
+}
+</code></pre>
+<p>みたいに実現しているので、サーバパワーをそこそこ消費するし、
+単語が増えてゆくと、いずれ実用にならなくなってゆくのは目に見えている。
+はてなとか、Wikipedia とか、どうやって克服しているのだろうか。</p>
+<p>ちなみに wifky の奴は、指定した接頭語か接尾語をタイトルに使っていないと
+オートリンク対象の単語にはならない。
+一例として「○○について」というページがあった時のみ、○○を
+オートリンクの単語にするなどがある。結構いいアイデアでしょ？</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20130205">(2013.02.05)</h2>
+<!-- source: 8223031333e20323e2035392 -->
+<!-- timestamp: 2013-02-06 00:32:16 -->
+<h3 id="nyaoslua-%E3%82%B7%E3%83%A7%E3%83%BC%E3%83%88%E3%82%AB%E3%83%83%E3%83%88%E3%82%92%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89%E3%83%A9%E3%82%A4%E3%83%B3%E3%81%8B%E3%82%89%E4%BD%9C%E6%88%90%E3%81%99%E3%82%8B">[NYAOS][Lua] ショートカットをコマンドラインから作成する</h3>
+<p>今、コマンドラインで作成したファイルのショートカットを急にデスクトップに作りたくなっても大丈夫。</p>
+<p>そう、NYAOS ならね</p>
+<p><strong>lnk.lua</strong>:</p>
+<pre><code>function nyaos.command.lnk(src,dst)
+    if not dst then
+        print('Usage: lnk FILENAME SHORTCUT')
+        return 1
+    end
+    local fsObj=nyaos.create_object('Scripting.FileSystemObject')
+    if not string.match(src,'^http://') then
+        src = fsObj:GetAbsolutePathName(src)
+    end
+    dst = fsObj:GetAbsolutePathName(dst)
+    if fsObj:FolderExists(dst) then
+        dst = dst .. '\\' .. fsObj:getFileName(src)
+    end
+    if string.match(src,'^http://') then
+        dst = dst .. '.url'
+    elseif not string.match(dst,'%.lnk$') then
+        dst = dst .. '.lnk'
+    end
+    print('    '..src)
+    print('--&gt; '..dst)
+                                                                  
+    local shell = assert(nyaos.create_object('WScript.Shell'))
+    local shortcut=assert(shell:CreateShortcut(dst))
+    shortcut.TargetPath=src
+    shortcut:Save()
+end
+</code></pre>
+<pre><code>[c:hayama]
+$ source lnk.lua
+lnk.lua reading ....
+[c:hayama]
+$ lnk hoge.txt ~desktop\
+    C:\Documents and Settings\hayama\hoge.txt
+--&gt; C:\Documents and Settings\hayama\デスクトップ\hoge.txt.lnk
+[c:hayama]
+$
+</code></pre>
+<p>標準の _nya に組み込んどこかな</p>
+<h3 id="mercurial-%E3%81%AE%E3%83%AC%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA%E5%88%86%E5%89%B2">Mercurial のレポジトリ分割</h3>
+<ul>
+<li><a href="http://d.hatena.ne.jp/ursm/20080813/1218642833">Mercurial リポジトリを分割する - ursmの日記</a></li>
+</ul>
+<p>convert プラグインは標準装備なので、Mercurial.ini に</p>
+<pre><code>[extensions]
+hgext.convert=
+</code></pre>
+<p>を加えるだけで使えるようだ。</p>
+<p>以下、カレントディレクトリは、基本レポジトリの一つ上のディレクトリから</p>
+<pre><code>$ cat filemap.GGGGGGGG
+include src/GGGGGGGG 
+rename src/GGGGGGGG .
+
+$ hg convert --filemap filemap.GGGGGGGG experimental src/GGGGGGGG 
+
+[C:\home]
+$ type filemap.XXXXXXXX
+include src/exe/XXXXXXXX
+rename src/exe/XXXXXXXX .
+[C:\home]
+$ type filemap.FFFFFFFF
+include src/exe/FFFFFFFF
+rename src/exe/FFFFFFFF .
+
+$ hg convert --filemap filemap.XXXXXXXX experimental src/exe/XXXXXXXX
+
+$ hg convert --filemap filemap.FFFFFFFF experimental src/exe/FFFFFFFF
+</code></pre>
+<ul>
+<li>パスの区切りは、Windows でも「/」を使わなくちゃいけないようだ。</li>
+<li>レポジトリをコンバートするだけなので、ワークファイルを展開するために、hg update が必要みたい。</li>
+<li>実際に打ったコマンドラインを、後から一部伏せ字にしたので、もし動かなくなってたらごめんなさい。</li>
+</ul>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

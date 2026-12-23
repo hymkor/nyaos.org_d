@@ -1,0 +1,112 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20100912">(2010.09.12)</h2>
+<!-- source: 8223031303e20393e2132392 -->
+<!-- timestamp: 2010-09-13 02:06:49 -->
+<h3 id="mercurial-add-tag-%E3%81%95%E3%82%8C%E3%81%9F-changeset-%E3%81%AB%E3%80%81%E5%A4%89%E6%9B%B4%E3%82%92%E5%8A%A0%E3%81%88%E3%81%A6%E3%81%AF%E3%81%84%E3%81%91%E3%81%AA%E3%81%84">[Mercurial] add tag された ChangeSet に、変更を加えてはいけない</h3>
+<p>なぜなら、タグの記録(.hgtag)がある ChangeSet の前に戻ってしまうので、</p>
+<ul>
+<li>タグを付けるという行為を行ったブランチ</li>
+<li>タグを付けられた ChangeSet から修正を加えられたブランチ</li>
+</ul>
+<p>の二つに分かれてしまうからだ。</p>
+<p><img src="%282010.09.12%29.files/%E3%82%BF%E3%82%B0%E3%82%92%E4%BB%98%E3%81%91%E3%81%9FChangeSet%E3%82%92%E4%BF%AE%E6%AD%A3%E3%81%97%E3%81%A6%E3%81%AF%E3%81%84%E3%81%91%E3%81%AA%E3%81%84.png" alt="タグを付けたChangeSetを修正してはいけない.png" /></p>
+<p>上の図で言うと、3.1 系列で、一番下の ChangeSet に「3.1.0_0」というタグを付けた(下から2行目)。
+その後、3.0 系列に対して、いろいろ修正したのはいいが、その変更を3.0に反映させるために、「hg update 3.1.0_0」として 3.1 系列に戻って、そこから修正を加えてしまった(上から3行目)。</p>
+<p>結果として、タグを付ける操作をしたブランチ(黄緑色)と、3.1.0_0 に対して具体的に変更を行ったブランチ(緑色)の二つに分かれてしまった。</p>
+<p>最終的に、.hgtag をマージして統一し(一番上の行)、大きな実害は無いが、
+やはり無用なブランチが出来ると混乱の元になる。今後、気を付けよう。
+(ちなみに、上の図は NYAOS 3.x.0_1 での不具合修正の際の修正履歴です)</p>
+<h3 id="%E3%81%93%E3%81%AE%E9%80%B1%E6%9C%AB">この週末</h3>
+<ul>
+<li><a href="%282010.09.11%29#p1.html">NYAOS 3.1.0_1 と 3.0.0_0 をリリース</a>
+<ul>
+<li>同一の不具合修正。安定版と開発版を作っちゃうと、管理の手間が倍になるね。
+ブランチがややこしくなっちゃったのは<a href="#p1.html">直前のエントリ</a>の通り。</li>
+</ul>
+</li>
+<li>すげー寝た
+<ul>
+<li>土曜の18時前後からの居眠りした結果、次に意識を回復したのは日曜の10時くらいだったような気がする。
+最近、こういうの、多い。</li>
+</ul>
+</li>
+<li>togetter で茂木先生のツイートをまとめたら、すげー PV(1000越え)になった
+<ul>
+<li><a href="http://togetter.com/li/49418">これ</a>と<a href="http://togetter.com/li/49768">これ</a>。
+「人の褌で相撲を取る」とは、まさに此の事だろう。</li>
+</ul>
+</li>
+<li>ついに、テレビ(AQUOS 19インチ)買った
+<ul>
+<li>買い換えたのではなく、買った。つまり、これまで一年テレビ無し生活をしていたのであった。まぁ、見ようと思えば、携帯とかで見られたのだがね。まぁ、感想としては、純粋にNHKを見られるのは、よいことだと思う。</li>
+</ul>
+</li>
+</ul>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

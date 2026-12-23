@@ -1,0 +1,207 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20080106">(2008.01.06)</h2>
+<!-- source: 8223030383e20313e2036392 -->
+<!-- timestamp: 2010-09-26 23:15:15 -->
+<h3 id="os2nyaos-file-applyer%E3%81%A8%E3%83%AF%E3%82%BF%E3%82%B7">[OS/2][nyaos] File Applyerとワタシ</h3>
+<p>♪轟く叫びを耳にして、帰ってしまったぞ?帰ってしまったぞ …じゃなくて：</p>
+<ul>
+<li><a href="http://hp.vector.co.jp/authors/VA016875/try28/try28.html#01-05-1">
+File Applyerとワタシ</a></li>
+</ul>
+<p>OS/2 環境がもやは無くて試せないので、NYAOS 2.* on Windows で、
+ダミーコマンド(fa.cmd)を使っての検証となりますが</p>
+<pre><code>[c:hayama] $ option
+tilde (set)
+nyatype NYACUS
+prompt [$w] $
+history (set)
+uncompletechar ,;=
+backquote 4096
+bracexp (set)
+[c:hayama] $ cat fa.cmd
+@echo off
+echo 1=%1 2=%2 3=%3 4=%4 5=%5 6=%7
+[c:hayama] $ fa *.* [ eautil %a new.ea /s ]
+1=*.* 2=[ 3=eautil 4=%a 5=new.ea 6=]
+</code></pre>
+<p>2.x ではデフォルトでは特に展開などはしないので、そのまま使えるかと思います。
+1.x の仕様は忘却の彼方ですが、確か「%%」が「%」に置換されていたかと思いますので：</p>
+<pre><code>fa *.* [ eautil %%a new.ea /s ]
+</code></pre>
+<p>では駄目でしょうか？( [ ] は別に置換などされていなかったと思うのですが)</p>
+<p>もしかしたら、^% とか % かもしれませんが。</p>
+<hr />
+<p>ちなみに、CMD.EXE の標準機能で</p>
+<pre><code>for %i in (*.*) do echo eautil %i new.ea /s
+</code></pre>
+<p>とかも出来たはずですが、NYAOS 上で使う場合、% を %% か ^% , % に直す必要があるかもしれません。</p>
+<h1 id="foreach-%E3%81%AA%E3%82%93%E3%81%A6%E3%81%84%E3%81%86%E5%86%85%E8%94%B5%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89%E3%82%82%E3%81%82%E3%82%8A%E3%81%BE%E3%81%99%E3%81%91%E3%81%A9%E3%81%AD%E3%80%82">foreach なんていう内蔵コマンドもありますけどね。</h1>
+<h3 id="%E3%83%96%E3%83%AD%E3%82%B0%E3%83%9A%E3%83%83%E3%83%88%E3%81%AB%E6%9C%AA%E3%81%A0%E3%81%AB%E3%80%8C%E9%B9%BF%E3%80%8D%E3%81%8C%E3%81%84%E3%81%AA%E3%81%84%E3%81%AE%E3%81%AB%E7%B5%B6%E6%9C%9B%E3%81%97%E3%81%9F%EF%BC%81">ブログペットに未だに「鹿」がいないのに絶望した！</h3>
+<ul>
+<li><a href="http://www.blogpet.net/">ブログに住み着くかわいいペット : ブログペット</a></li>
+</ul>
+<p>元々アクセス解析の機能とかあったところへ、いつの間にやら、
+RSS リーダーやら、ソーシャルブックマーク機能など、
+ブログを総合的にサポートするサイト化しつつあるではないですか。</p>
+<p>それゆえに、ブログへのアクセスも単純な XMLRPC の1メソッドだけでなくなったのが、
+wifky で「こゐふき」の投稿ができなくなった理由でもある。
+ここんところは、こっちが地道に XMLRPC
+をきちんとサポートしなきゃいかんようですな。とほほ。</p>
+<p>あと、飼えるペットもかなり増えている模様で…
+なまけものから、謎の怪生物、恥ずかしい妖精までいる
+…が、なぜ「(子)?鹿」がいない
+(注意：奈良公園の鹿は wifky の勝手なイメージキャラクターです<img src="%282008.01.06%29.files/%E5%A5%88%E8%89%AF%E9%B9%BF.jpg" alt="これ" />)。</p>
+<p>絶望した！ 地味な鹿は Out of 眼中なブログペットに絶望した！</p>
+<p>今後の改善に期待しよう</p>
+<h3 id="wifky-sourceforgejp%C3%97wifkypl-%E3%81%AE%E8%90%BD%E3%81%97%E7%A9%B4">[wifky] sourceforge.jp×wifky.pl の落し穴</h3>
+<p>sourceforge.jp の上で、テスト用の wifky を立ち上げたはいいが、
+プラグインを設置できない！ よく見ると、wifky.dat が
+CGI実行専用ユーザの所有物として 755 のパーミッションで
+作られてしまっていた…しまった。</p>
+<p>前にやった時は ssh のユーザでmkdir wifky.dat ; chmod g+rwx wifky.dat
+したからなぁ。でも、普通の人だと、そんなことせんぞ。
+これは結構な落し穴かもしれない。</p>
+<p>とりあえず、ディレクトリ・ファイル削除用の簡単な CGI を作って、
+wifky.dat を削除したが、これ恒久対応としてどうするか難題だなぁ。
+0755 でディレクトリを作らせることはできるけど、
+システムによっては、ssh ユーザとグループすら違うユーザで
+suEXEC してる環境もあるだろうしなぁ。
+手順書で「自分で mkdir してください」と書くのが無難か？</p>
+<ul>
+<li>追記
+<ul>
+<li>一応、書いてあったけど、もうちょっと分かりやすく、追記した。
+<strong>ドキュメント重要</strong></li>
+<li>~~
+wifky.sourceforge.jp - [Q] can not access (ワークディレクトリ名) と表示される~~<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+</ul>
+</li>
+</ul>
+<h3 id="%E3%81%8A%E3%82%84%E3%80%8C%E3%81%AF%E3%81%A6%E3%81%AA%E3%83%80%E3%82%A4%E3%82%A2%E3%83%AA%E3%83%BC%E3%80%8D%E3%82%82%E3%80%81%E6%8A%95%E7%A8%BFapi%E3%81%AA%E3%81%8B%E3%81%A3%E3%81%9F%E3%81%AE%E3%81%A7%E3%81%99%E3%81%AD">おや「はてなダイアリー」も、投稿APIなかったのですね</h3>
+<p><a href="http://d.hatena.ne.jp/sshi/20080106/p1">
+Ruby版の「はてなダイアリーライター」リリース</a>
+の記事のリンクをふと辿ってみたところ、
+<a href="http://mono.kmc.gr.jp/%7Eyhara/d/?date=20070205#p01">
+Hpricot というライブラリでHTMLを解析するという記事</a>に行き着いた。
+これを参考にされてるということは、
+「はてな」には、XMLRPC のような API は無いってことか。</p>
+<p>興味がわいて、ちょっとググってみた。</p>
+<ul>
+<li>はてなサポート掲示板 - <a href="http://hatena.g.hatena.ne.jp/bbs/23/?from=1#1192461256%22">ワードからの投稿について - 機能変更、お知らせなど</a></li>
+<li><a href="http://i.hatena.ne.jp/idea/17925">はてなアイデア - Movable TypeのXML-RPC APIのような、外部からエントリーをポストするAPIの実装。</a></li>
+<li><a href="http://i.hatena.ne.jp/idea/1354">はてなアイデア - はてなダイアリーに記事を投稿するAPIがあったらいいんじゃないでしょうか。</a></li>
+<li><a href="http://i.hatena.ne.jp/idea/3482">はてなアイデア - Blog投稿用APIを作って欲しい。ブログペットが投稿できるように。</a></li>
+</ul>
+<p>どれも、2007/11/08 付けで「見送り」になっている。
+「詳しくははてなアイデア日記をご覧ください」とあるので見てみた。</p>
+<ul>
+<li><a href="http://hatena.g.hatena.ne.jp/hatenaidea/20071108/1194510975">「人力検索はてな」カテゴリーで長期間ご要望いただいているアイデアを「他の方法・検討中」に変更しました - はてなアイデア日記 - 機能変更、お知らせなど</a></li>
+</ul>
+<p>何だか分からんが、はてなの中の人が「いっぱいいっぱい」になってるのは分かった！</p>
+<p>サポートの実態を可視化すると言えば聞こえばいいけど、
+スリムなシステムを実装するためには、
+時に要望は容赦なく却下しなきゃいけなかったりする
+（機能たっぷりよりは、サックリ動くシステムの方がいいわけだしね）。
+そういう必要悪さえ見えてしまい、心証を悪くしてしまうリスクを負うわけで、
+中の人はたいへんだなぁと。</p>
+<p>あと、いざ組み込むにしても：</p>
+<ul>
+<li>
+<p>XMLRPC って、一つじゃなくて、いろんな規格の総称だったりするので、
+どれを使うか？ってところから検討</p>
+</li>
+<li>
+<p>セキュリティー的に穴ができないか？SPAM とかの懸念は無いかも検討
+<br>(まぁ、はてダラがある時点で、あんまり関係ねーような気もするが…)</p>
+</li>
+<li>
+<p>API ごとのメソッド数も4?6個ほどあって、それなりにボリュームがある。</p>
+</li>
+<li>
+<p>API なので、ブラウザで手軽にテストといかず、
+投稿ツールを複数使っての動作確認が必要
+<br> → テスト工数爆発</p>
+</li>
+</ul>
+<p>と、まぁ、ちょっと想像しただけでも、たいへんそうだ。
+ワタシだったら、とりあえず5人月は欲しいって言っとくかな。
+（実際はもっと早くできると思うけど、WBS が一階層くらいしかできてなくて、
+作業の全貌が見えてない時は、これくらい余裕をもった工数を言うのがプロ。
+でも、Perl なんだから、意外とお手軽に使える CPAN モジュールがあったりして、
+5人日でできたりした日に面目を潰すのもワタシはプロｗ）</p>
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/cgi-bin/index.cgi?p=%5BQ%5D+can+not+access+%28%A5%EF%A1%BC%A5%AF%A5%C7%A5%A3%A5%EC%A5%AF%A5%C8%A5%EA%CC%BE%29+%A4%C8%C9%BD%BC%A8%A4%B5%A4%EC%A4%EB</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

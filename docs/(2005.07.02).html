@@ -1,0 +1,218 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20050702">(2005.07.02)</h2>
+<!-- source: 8223030353e20373e2032392 -->
+<!-- timestamp: 2007-04-10 13:48:51 -->
+<h3 id="oldtype-">[oldtype] [</h3>
+<p>    paste も行がずれると悲惨](<a href="http://www.tees.ne.jp/~sin-x/200507a.html#0102d">http://www.tees.ne.jp/~sin-x/200507a.html#0102d</a>)</p>
+<p>paste なんて使ったことないので、JM で調べてみた。</p>
+<p><a href="http://www.linux.or.jp/JM/html/gnumaniak/man1/paste.1.html">
+    paste.1 (section 1, GNU_textutils)</a>より</p>
+<blockquote>
+<p>　 paste は与えられたそれぞれの FILE から、
+　 <b>同じ行番号の行</b>を連結して標準出力に書き出す。</p>
+</blockquote>
+<p><a href="http://www.linux.or.jp/JM/html/GNU_textutils/man1/paste.1.html">
+paste.1 (section 1, gnumaniak)</a>より</p>
+<blockquote>
+<p>　 このマニュアルはGNUバージョンのpasteコマンドのものである。
+　 pasteコマンドは複数のファイルから、
+　 <b>互いに一致する行</b>を次々とTABで区切って出力する</p>
+</blockquote>
+<p>よくある同じ名前の違うコマンドなんだろうけれども、全然違うなぁ。
+手元の Cygwin 環境で実験してみた。</p>
+<pre><code>[hayama@YUKIKAZE tmp]$ cat foo
+A
+B
+C
+D
+[hayama@YUKIKAZE tmp]$ cat bar
+D
+C
+B
+A
+[hayama@YUKIKAZE tmp]$ paste foo bar
+A       D
+B       C
+C       B
+D       A
+[hayama@YUKIKAZE tmp]$
+</code></pre>
+<p>一見すると、前者っぽい。
+この程度のものなら、関西awker としては、awk で組まずにはいられない（ぉぃ）</p>
+<pre><code>[hayama@YUKIKAZE tmp]$ cat awkpaste.awk
+#!/usr/bin/gawk -f
+
+{
+    ++counter[FILENAME]
+    buf[ counter[FILENAME] ] = buf[ counter[FILENAME] ] &quot;\t&quot; $0
+}
+END{
+    for( i=1 ; i in buf ; ++i ){
+        print substr(buf[i],2)
+    }
+}
+[hayama@YUKIKAZE tmp]$ cat goo
+W
+X
+Y
+Z
+[hayama@YUKIKAZE tmp]$ ./awkpaste.awk foo bar goo
+A       D       W
+B       C       X
+C       B       Y
+D       A       Z
+[hayama@YUKIKAZE tmp]$
+</code></pre>
+<p>あぁ、歯車を再生産する快楽。背徳感が辛抱たまらん
+（当初の目的を忘れている観が…）</p>
+<h3 id="heading">[</h3>
+<p>    Wikiはグループで使ってこそ意味があるツールですよね。。](<a href="http://homepage1.nifty.com/maname/log/200507.html#012031p5">http://homepage1.nifty.com/maname/log/200507.html#012031p5</a>)</p>
+<p>別にグループで使ってないわけじゃないんですけどね。</p>
+<p>会社では FSWikiLite を使って、保守業務での定型作業とか、
+Ｑ＆Ａとか、トラブルシューティング手順とかを皆で共有してます
+（お前自作の使ってねーのかよ／これとは別の個人用ので使ってます）。
+うちの場合、みんな「自分が書いとけば、書いといた内容が必要になった時、
+自分が呼び出されることなく、各自でやってもらえる」
+というのを期待するので、いい感じで文書が蓄積されていってます
+（とは言え、一番書いているのは、やはり導入・紹介した私ですけど）</p>
+<p>さて、独りWiki の是非は「Excel をワープロ的に使うこと」に似たり、
+というところでしょうか。
+つまり、ツール本来(というか当初)の利用目的から逸脱した使い方を、
+良しとするか、悪しとするか。そういうことではないかと。</p>
+<p>ただ、せっかく便利なツールを「こういう使い方をせねばならない」と
+利用のあり方をせばめてしまうのは、もったいないなーと思います。</p>
+<h3 id="wifky-%E3%80%8C">[wifky] 「~~</h3>
+<pre><code>wifky~~[^4lbf0] は実は wiki ぢゃない」とか言ってみるテスト
+</code></pre>
+<p>ちょっと、脱線しますが、上の話、今の私なら</p>
+<ul>
+<li>~~
+wifky~~<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup> は Wiki 的な性質も持つけど、
+本当は Wiki ぢゃなくて、個人向け書きもの支援ツールだったんですよ</li>
+</ul>
+<p>と宣言してしまうという技が…。
+さすれば、どのような使い方でも「おかしい」と言われる心配なし。
+幸い、名前も Wiki に似てるけれども、Wiki という単語自体は含まれてないし。
+つまり、既存の Wiki の枠組みにこだわる必要もないということですよ。</p>
+<p>そういえば、同じく maname house経由で
+「<a href="http://d.hatena.ne.jp/mutronix/20050630/wikiorblog">
+wikiとblogを両方使うにはどうしたらいいか</a>」という記事が！</p>
+<blockquote>
+<p>　 僕がここで言いたいのは、ストック→フローにするインターフェイスを、
+　 もっとblogらしく整備すると、
+　 個人が書き物をするのに都合のいい仕組みができるんじゃないかなぁ、
+　 ということだ。</p>
+</blockquote>
+<p>参考になる（＋１）</p>
+<h3 id="wifky-wifky-0434lbf2-%E3%81%AB%E3%81%A6-codelscode-%E5%BC%B7%E5%8C%96">[wifky] <del>wifky 0.43</del><sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup> にて <code>((ls))</code> 強化</h3>
+<p>ページ一覧を出力するコマンド <code>((ls))</code> を強化。オプションで</p>
+<ul>
+<li>ソート順で名前順(default)・更新時間順(-t)</li>
+<li>昇順(default)・降順(-r)</li>
+<li>ページ名だけ(default)・更新日時付き(-l)</li>
+<li>全ページ(default)・先頭 N ページのみ(-N)</li>
+</ul>
+<p>を指定できるようになった。
+また、前からだが、* や ? 等のワイルドカードも使えるので、
+これで、かなり柔軟なリストが表示できるようになった。</p>
+<pre><code>    ((ls *[memo]*))
+</code></pre>
+<p>とやれば、タグ [memo] がついているページの一覧が出る。
+また「(2005.01.21) タイトル」てなタイトルのページを
+日記帳として登録してゆけば、</p>
+<pre><code>    ((ls -3 -r (200*)* ))
+</code></pre>
+<p>で新しいものから３回分の日記のタイトルが出る。
+でも、こんなので blog/日記ツールの代わりになるかというと</p>
+<p class="centering block" align="center"> 全く、駄目駄目ぷぅ〜 </p>
+時系列で登録される記事数は莫大であるからして、
+全てのページをフラットで管理する方式には自と限界があるからだ。
+でも、何が足りないのかは、見えてきた。
+<ul>
+<li>複数のページを、昇順あるいは降順で、連結して表示する機能。</li>
+<li>年・月・日といったグループ単位で、ページ群を取り扱う機能。</li>
+<li>そういった機能を特に意識せずに扱えるようなインターフェイス。</li>
+<li>ツッコミ機能（まぁ、これは普通の Wiki ツールでもあるんだが）</li>
+</ul>
+<p>でも、今のところ、そこまでやるつもりなし。
+あくまで「日記帳に使えなくもない」という水準のまま、
+1.0.0 にのぞむ所存。</p>
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://hpcgi2.nifty.com/hayamatta/wifky.pl</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:2">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://hpcgi2.nifty.com/hayamatta/wifky.pl</del>&#160;<a href="#fnref:2" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

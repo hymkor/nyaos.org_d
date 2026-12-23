@@ -1,0 +1,191 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20060528">(2006.05.28)</h2>
+<!-- source: 8223030363e20353e2238392 -->
+<!-- timestamp: 2007-04-10 13:49:46 -->
+<ul>
+<li>
+<p>あ、明日は My birthday じゃないか！ ガクガクブルブル。まだ ++age たくないよぅ。</p>
+</li>
+<li>
+<p>どうも家と駅がやや遠いこともあって、どうも週末ヒキコモリ気味だ。
+疲れが蓄積した週はともかく、ちょっと落ちついた週は、なるべく外出するようにしないとな。</p>
+</li>
+<li>
+<p><a href="http://portal.nifty.com/">@nifty デイリーポータルＺ</a>、RSS 配信されていないので、
+<a href="http://myrss.jp/">My RSS</a>に登録した。
+それで一応読めるんだけど、このサイトって、記事が古くなると、
+フォントサイズを小さくして、下の方に移動するので、
+既読の記事なのに数回登場してしまう。
+やっぱり、直接 RSS 配信して欲しいなぁ。</p>
+<ul>
+<li>→ My RSS.jp の方で、同じ URL を統合するという仕組みを入れてもらうのもイイかもしれない。</li>
+</ul>
+</li>
+<li>
+<p>「ゐふきぃ」とか「にゃあどす」とか「ログストーカー」
+(自作のログ監視メール通知ツール。会社の著作物です)とか、
+実際に、口頭でそう呼ばれると、妙に恥かしいものがありますのぉ。</p>
+</li>
+<li>
+<p>うちのサイトのサイドバーの「はてブ」の引用って、みんな読んでんのかな？</p>
+</li>
+</ul>
+<h3 id="%E4%BF%BA%E6%B5%81-xkeymacshttpwwwcamhi-honejpoishi-%E8%A8%AD%E5%AE%9A%E6%B3%95">俺流 <a href="http://www.cam.hi-ho.ne.jp/oishi/">xkeymacs</a> 設定法</h3>
+<p>キーバインドが合わないというのは非常に不幸なことで、
+便利なアプリケーションが、妙なストレスで今一となってしまいます。
+これは特に UN*X 系環境や DOS に慣れた方などに顕著なことでしょう。</p>
+<p>で、そういう不便を克服すべく、
+「窓使いの憂鬱」などのキーバインド変更ソフトウェアが現れたわけですが、
+Windows登場から比較的年数経ってからの登場であっただけに
+「既に手が半分 Windows バインドになっちゃって、混乱するだけだよ、わぁぁ〜ん」
+「ESC が封じられると、いつも出来た操作が逆に出来なくなったよ〜ん」
+となってしまい、結局、わたくしはアンインストールを繰り返していました。</p>
+<p>ところが、
+<a href="http://d.hatena.ne.jp/naoya/searchdiary?word=xkeymacs&amp;.submit=%B8%A1%BA%F7&amp;type=detail">
+id:naoya 氏が妙に xkeymacs を推したりしている</a>のを見ていると、
+今度はもしかして…という気になってきます。
+ということで、三度目の正直とばかりに再トライしてみました。
+で、試行錯誤の結果、以下のように
+「いきなり全環境のキーバインドを置き変える」のではなく、
+「アプリごとに徐々にキーバインドを移行する」ことにより、
+自分の環境(というか感覚)に定着させてゆくことに成功しました。
+やったね。</p>
+<ul>
+<li>「標準」では「XKeymacs を無効にする」</li>
+<li>アプリ個別の設定で、使うソフト一つ一つについて「独自の設定を使用する」を選択</li>
+<li>各「独自の設定…」では
+<ol>
+<li>「SELECT ALL」で全てにチェックを入れる</li>
+<li>[ESC] [LEFT ALT] のチェックを外す。</li>
+<li>[C-o] は IME の切り替えの方にチェックを入れる。</li>
+</ol>
+</li>
+</ul>
+<p>ESC は何だかんだ言って、キャンセル操作に使うことが多いですし、
+ALT が使えないと、メニューバーの選択もままなりません。
+よって、これは通常の Windows-bind のままにしておいた方がよいでしょう。
+だが、それでは、M-w とか使えないとかいう話もあるかもしれません。</p>
+<p class="centering block" align="center"> C-[ を使え \<\<
+<p>真のタッチタイパーならば、C-[ です。
+「ESC はホームポジションから遠いので駄目」
+というくらいの気概が必要です。</p>
+<p><a href="http://www.cam.hi-ho.ne.jp/oishi/">xkeymacs</a> のよいところは</p>
+<ul>
+<li>Emacs 的なキーバインド向けに特化</li>
+<li>各実行アプリケーション・各キーごとに有効/無効を制御</li>
+</ul>
+<p>できるところでしょう。このおかげで、Emacs バインドに慣れた人間は
+必要最小限の設定で、必要最小限の範囲で利用することができます
+(他のソフトは確認していませんので、xkeymacs だけの特徴ではないとは思いますが)。</p>
+<p>これらのおかげで、ブラウザのテキストエリア編集がストレスなくできるようになり、
+いちいち、外部エディタを開くケースも減りました。
+Excel が Emacs バインドで使えると、ある意味感動ものです。
+XTMemo など、快適に使えるフリーソフトウェアが増えたのも嬉しいですね。</p>
+<p>今後の課題は、併用している ALTIME 無しですますようにすること。
+特にストレスがあるというわけではないのですが、
+さすがに、SKKIME + ALTIME + XKeymacs と 3つもキーボード拡張系ソフトを
+使っていると、ちょっと過剰かなぁという気がしまして…</p>
+<p>というわけで、デフォルトを「無効」から「C-o だけを有効にする」
+などと変えたりしてはいるのですが、
+[変換][無変換] で IME を ON/OFF する癖はなかなか外れません。困ったものだなぁ。</p>
+<p>(追記：xkeymacs の機能で [変換][無変換]に IME をOn/OFFする機能があった模様。
+さらにキーバインドの変更も同様に出来たので、晴れて ALTIME は不要となった)</p>
+<h3 id="%E4%BF%BA%E6%B5%81-xkeymacshttpwwwcamhi-honejpoishi-%E8%A8%AD%E5%AE%9A%E6%B3%95%EF%BC%9A%E8%A3%9C%E8%B6%B3">俺流 <a href="http://www.cam.hi-ho.ne.jp/oishi/">xkeymacs</a> 設定法：補足</h3>
+<p>先のエントリで C-[ 等と書きましが、これじゃあ、Emacs 的表記を知らない人から見ると…</p>
+<p>&gt;&gt; まるで、エンタープライズ号の AA じゃないか &lt;&lt;</p>
+<p>んなーわけない。えーと Ctrl を押しながら [ です。失礼しました。
+これが ESC と同じコードで、たいていの場合、ESC の代替として使えます。
+難点なのは ASCII キーボードと、JISキーボードで押下するキーが違ってしまうということでしょうか。
+(ASCIIキーボードだと P の一つ右、JIS だと二つ右)</p>
+<p>あと、xkeymacs で戸惑ったのが、C-w(Ctrl+w), M-w(Meta+w:ALT-W or ESC-W) で、
+カット or コピーされる範囲は、マウスで選択されている範囲ではないということ。
+あくまで、C-SPACE でマークした箇所から、現在のカーソル位置までのみということですね。</p>
+<p>これ、うっかりすると、テキストを失なってしまう。
+さらに、非 Emacs 的モードも結構利用しているとますます混乱してしまいます。
+これに対する対応策は…カット＆コピーをマウスの右クリックでやるようにしました。
+これだと、モードに関係せず、安全にコピペできます。</p>
+<p>何か本末転倒な気がしないでもありませんが、気にしたら負けだ！</p>
+<h3 id="man-himazine%E2%80%9Cinterface%E2%80%9D%E3%81%AB%E8%BE%BC%E3%82%81%E3%82%89%E3%82%8C%E3%81%9F%E6%84%8F%E5%91%B3">MAN HIMAZINE“INTERFACE”に込められた意味</h3>
+<p>&gt;&gt; 中途半端やなぁぁぁぁ </p>
+という漫才があったっけ。まさに、わたくしはその通り。</p>
+<ul>
+<li>ギーク族にもスーツ族にも成りきれない、中途半端に両方の狭間にいるエンジニア</li>
+<li>オタクにも一般人にも成りきれない、中途半端に両方の狭間にいる怪しい人物</li>
+</ul>
+<p>困ったもんだなぁ。</p>
+<ul>
+<li>双方に接点を持ち、それらを何とか活かして、大成しようと、もがき苦しむ自分がいる。</li>
+<li>双方の価値観に惑わされ、何が重要なのか、見失いそうになる自分がいる。</li>
+<li>ある方面では評価され、ある方面では Out of 眼中とされる自分がいる。</li>
+</ul>
+<p>難儀だなぁ。</p>
+<p>そう、わたしは常に MAN(人)と HIMAZINE (HI-MAZINE:ハイパー魔神共)の狭間(INTERFACE)で、
+ゆれうごく、中途半端な存在なのだ。だから、どうした。どうもしない。いやはや。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

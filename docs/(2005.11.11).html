@@ -1,0 +1,131 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20051111">(2005.11.11)</h2>
+<!-- source: 8223030353e21313e2131392 -->
+<!-- timestamp: 2007-04-10 13:49:17 -->
+<h3 id="%E6%9C%AC%E6%97%A5%E3%80%81%E7%A4%BE%E5%86%85%E3%81%A7%E5%8B%89%E5%BC%B7%E4%BC%9A%E3%82%92%E3%82%84%E3%81%A3%E3%81%9F%E3%82%8F%E3%81%91%E3%81%A0%E3%81%8C">本日、社内で勉強会をやったわけだが</h3>
+<p>事前調査では７名くらい表明があったのに</p>
+<p class="centering block" align="center"> ３人しか来てくれなかったよ \<\<
+<p>いや、むしろ、各自の貴重な時間を割いてまで参加してくれた人が、
+３人もいてくれたと喜ぶべきか（夜神局長風）。</p>
+<p>それにしても、会議室を８人部屋にしといてよかったよ。
+12人部屋とか、50人入れるセミナールームにしてたら、</p>
+<p>&gt;&gt; 今頃、寒さで死んでるとこだった &lt;&lt;</p>
+<p>しかし、なんというか、特別なイベントの無い――普通の日にも関わらず、
+こんな状況では、もはや、今後“ここ”では何回やっても同じなんだろな…
+という気がしました。</p>
+<p>トラブル発生の1,2名はともかく、
+結局、優先順位として高くとらえてもらえてないから、
+業務多忙が“正当”な欠席理由になるわけです。
+欠席した人が悪いというより（個々人の事情は無論理解するところです）、
+出席しずらい状況に年中置かれているのが問題なんでしょうね。
+これは風土だから、もうちょっとや、そっとの努力では、
+変えられないような気がします。まぁ、もっとも、単純に</p>
+<p>&gt;&gt; 講師の人望不足の為 &lt;&lt;</p>
+<p>という可能性も極めて高いわけではありますがｗ</p>
+<p>実際、プレゼンの出来も悪かったし、反省点も多いな。
+とりあえず、次回は 500年後くらいにしようかと思っとります。</p>
+<h3 id="%E8%A1%80%E5%A1%97%E3%82%8C%E3%83%AA%E3%83%BC%E3%83%80">血塗れリーダ</h3>
+<p>SharpReader はサクサク動いて、なかなかよろしい RSS Reader なんだが、
+ＰＣが休止状態から復帰する度に</p>
+<pre><code>Error reading URL: 操作を完了するために十分なスレッドが ThreadPool オブジェクト にありませんでした。 
+Please try to validate this feed. If this feed validates as correct RSS, you can send an error report. 
+</code></pre>
+<p>というメッセージで、ウインドウの中が血塗れになるのは何とかならんのかね
+まぁ、しばらくしてから、リフレッシュすりゃ、直るんだが。</p>
+<h3 id="wifky-%E3%81%97%E3%81%BE%E3%81%A4%E3%81%9F">[wifky] しまつた</h3>
+<p><a href="http://d.hatena.ne.jp/lukewarm/20051111#p2">DOS((vl))OS/2 memo </a>より：</p>
+<blockquote>
+<p>wifky でタイトルに ((...)) を含むページを
+&quot;&quot;内部アンカー変換するにはどうすればいいのだろう
+&gt;&gt; しまった、できない… </p>
+合体不能に陥った、コンバトラーＶと同じくらいピンチだ。</p>
+</blockquote>
+<h4 id="%E8%BF%BD%E8%A8%98">追記</h4>
+<p>アンダーバー付きのページ名でもアンカー変換がおかしくなってしまうことが判明。
+解決へのアプローチとして、</p>
+<ul>
+<li>[〜] の中の文字列は、アンカー変換の際、
+同時に全て %nnn やら &amp;#nnn; に強制エンコードさせてしまう。</li>
+<li>変換のパスの順番を変える。</li>
+</ul>
+<p>のいずれかがある。後者は影響範囲が広いしなー。
+前者は簡単だけど、ちと、何かポリシーとしておかしさのようなものも感じなくもないし。
+よ〜く考えよ。</p>
+<p>ちなみに、現在の変換順序は、下記のとおりになっとります。</p>
+<ol>
+<li>内部アンカー変換</li>
+<li>外部アンカー変換</li>
+<li>添付ファイルアンカー変換</li>
+<li>素タグ変換</li>
+<li>装飾文字変換</li>
+<li>プラグイン呼び出し</li>
+<li>素URL変換</li>
+</ol>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

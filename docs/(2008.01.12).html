@@ -1,0 +1,159 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20080112">(2008.01.12)</h2>
+<!-- source: 8223030383e20313e2132392 -->
+<!-- timestamp: 2010-09-26 23:04:24 -->
+<h3 id="twitter-%E3%82%92%E6%9C%AC%E6%A0%BC%E5%88%A9%E7%94%A8%E3%81%97%E3%81%A0%E3%81%97%E3%81%9F%E3%82%89%E3%80%8C%E6%AF%92%E3%80%8D%E3%81%8C%E5%85%A8%E3%81%A6%E3%81%9D%E3%81%A1%E3%82%89%E3%81%B8%E3%81%84%E3%81%A3%E3%81%A6%E3%81%97%E3%81%BE%E3%81%84%E3%80%81%E5%81%A5%E5%85%A8%E3%81%AA%E3%81%AB%E3%81%A3%E3%81%8D%E3%81%AB%E3%81%AA%E3%82%8A%E3%81%A4%E3%81%A4%E3%81%82%E3%82%8B%E4%BB%B6%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6">twitter を本格利用しだしたら「毒」が全てそちらへいってしまい、健全なにっきになりつつある件について</h3>
+<p>更新率が下がったことも合わせて考慮すると、
+「毒」こそが強力な更新力であると言わざるを得ない。</p>
+<h3 id="wifky-%E3%82%BF%E3%82%B9%E3%82%AF%E7%AE%A1%E7%90%86%E3%83%97%E3%83%A9%E3%82%B0%E3%82%A4%E3%83%B3">[wifky] タスク管理プラグイン</h3>
+<p>こんなの：</p>
+<p><img src="%282008.01.12%29.files/taskbaronwifky.png" alt="taskbaronwifky.png" /></p>
+<pre><code>((taskbar [記録用添付ファイル名]))
+</code></pre>
+<p>前に作った Python によるスタンドアローン版タスク管理CGI：
+<a href="http://forgot.uh-oh.jp/taskbar.cgi">taskbar.py</a>
+の簡易版を wifky のプラグインとして実装してみた。</p>
+<p>あっちはパスワード管理していて完全にクローズドだが、
+こっちは誰にでも中身が見てもらって構わないようなオープンな用途に
+利用できるだろう。</p>
+<ul>
+<li>
+<p>ページが凍結されている時は、管理者のみがタスクを追加/削除できる。</p>
+</li>
+<li>
+<p>ページが凍結されていない時は、誰でもタスクを追加/削除できる。</p>
+</li>
+<li>
+<p>タスクの追加のためのテキストボックスやボタンも消える。</p>
+</li>
+<li>
+<p>タスクのステータスはそのページの添付ファイルに記録する。</p>
+</li>
+<li>
+<p>デフォルトは tasklist.txt というファイル名になる。</p>
+</li>
+<li>
+<p>利用要件：wifky 1.3.1 以降 (@nifty もたぶんいけるはずが、未確認)</p>
+</li>
+</ul>
+<p>現在、当にっきのサイドバーにてテスト中だけど、
+試してみたい人はどうぞ(<a href="%282008.01.12%29.files/taskbar.pl">taskbar.pl</a>)</p>
+<h3 id="mercurial-%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%A6%E3%81%BF%E3%81%9F">Mercurial を使ってみた</h3>
+<p>CVS は知ってるけど、Subversion は知らない俺様が、
+Mercurial(マーキュリアル)なるバージョン管理システムを試してみましたよ。</p>
+<ul>
+<li>
+<p>分散型バージョン管理システム</p>
+</li>
+<li>
+<p>唯一無二のレポジトリがあるのではなく、リモートのレポジトリから
+ローカルのレポジトリへと変更を pull / import などしてゆく方式</p>
+</li>
+<li>
+<p>Cygwin では、Cygwin の setup.exe でインストールできる。</p>
+</li>
+<li>
+<p>Python 製。でも、とても軽い。</p>
+</li>
+<li>
+<p>RCS を彷彿とさせる簡単な構成</p>
+</li>
+<li>
+<p>CVS みたいなレポジトリディレクトリを別途用意する必要はない。</p>
+</li>
+<li>
+<p>RCS みたいに各ワークサブディレクトリに個々にディレクトリがあるわけではない。</p>
+</li>
+<li>
+<p>ワークディレクトリのトップにだけ、レポジトリフォルダ(.hg)を掘る。</p>
+</li>
+<li>
+<p>wifky プラグイン開発には都合がよいね</p>
+</li>
+<li>
+<p><a href="http://www.selenic.com/mercurial/wiki/index.cgi/JapaneseTutorial">
+  チュートリアル</a>にクローン以外のレポジトリを作り方が載ってなかったので、
+どうしたらいいのかと思ったが、単純に hg init . でも良さそう。</p>
+</li>
+<li>
+<p>変更の破棄が簡単にできる(hg revert foo.c)</p>
+</li>
+<li>
+<p>RCS だと「co -p foo.c &gt; foo.c」と、やや危険なことをしなくちゃいけない。</p>
+</li>
+<li>
+<p>日本語(SJIS)を通すには「export HGENCODING=shiftjis」と .bashrc に書く必要があった。</p>
+</li>
+<li>
+<p>同じく、エディタ指定は環境変数 EDITOR で。</p>
+</li>
+</ul>
+<p>いい感じだす。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

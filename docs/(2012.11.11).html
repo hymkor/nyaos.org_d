@@ -1,0 +1,165 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20121111">(2012.11.11)</h2>
+<!-- source: 8223031323e21313e2131392 -->
+<!-- timestamp: 2012-11-12 12:51:22 -->
+<h3 id="%E3%81%8B%E3%81%8A%E3%82%8B%E3%81%8F%E3%82%93%E3%81%AE%E8%B2%B7%E3%81%84%E7%89%A9%E7%9B%B8%E8%AB%87">かおるくんの買い物相談</h3>
+<p>別に必要でもないんだけど、スマホかタブレットが欲しいなぁと思ってるんだけど、
+どうしようか悩んでいる。</p>
+<ul>
+<li>ガラケー持ってるが、これ捨てるの、ちょっともったいない。</li>
+<li>外出先で利用すること、ぶっちゃけ、あんまり多くない。</li>
+<li>家の回線(ADSL)は余り速くなく(0.6MBpsしかねー)、
+かと言って(親の家なので)光のための屋内工事もやりたくないので、
+もしモバイル回線が速ければ、自宅でも利用できたら嬉しいな</li>
+<li>スマホでデザリングをすると電池の減りが速いから余りよくないよと蝉丸Pも言ってた。</li>
+</ul>
+<p>ということは、ガラケーはそのまま使っておいて、
+「モバイルルーター？ + 小さめのタブレット」
+というのがいいのかなという気がしてきた。</p>
+<ul>
+<li>UQWiMAX + Wifi向けiPad-mini</li>
+</ul>
+<p>がいいのかなぁ。<strong>おや、結論が出ているではないか</strong>。
+が、気になることもありまして</p>
+<ul>
+<li>UQWiMAX
+<ul>
+<li>うち周辺は圏内になってる？(→これは何か試用させてもらえる制度があるみたい)</li>
+<li>モバイルルーターは、AC電源につなぎっぱなしで、バッテリ劣化えらいことにならない？</li>
+<li>昨今 LTE とかいう通信方法が主流になりつつあるらしいけど、将来性は大丈夫かい？</li>
+</ul>
+</li>
+<li>iPad-mini
+<ul>
+<li>地図が劣化しているという話を聞くと、Nexus 7 の方がいいんじゃないかという気もしないでもない</li>
+<li>横幅は Nexus 7の方が小さそうなので、そっちの方が持ちやすそうだが、どうだろうか</li>
+</ul>
+</li>
+<li>つーか、ガラケーも電池の劣化がひどいので、変に凝ったことせんと普通に iPhone にした方がいいんじゃね？</li>
+</ul>
+<p>こりゃ、永遠に買わないぞ、こいつ</p>
+<h3 id="c-%E6%BC%A2%E5%AD%97%E3%81%8C%E5%85%A5%E5%8A%9B%E3%81%A7%E3%81%8D%E3%82%93%E3%81%AE%E3%83%BC%E3%82%B3%E3%83%B3%E3%82%BD%E3%83%BC%E3%83%AB">[C#] 漢字が入力できんのー(コンソール)</h3>
+<p>うーん、.NET Framework のコンソールの1文字キー入力は ANK 文字にしか対応してないのかな</p>
+<pre><code>using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+
+namespace netnyaos
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            while (true)
+            {
+                var key = Console.ReadKey(true);
+                if (key.Key == System.ConsoleKey.Escape)
+                {
+                    break;
+                }
+                Console.WriteLine( key.KeyChar );
+            }
+            return;
+        }
+    }
+}
+</code></pre>
+<p>「abcdeあいうえおか」と入力する。</p>
+<pre><code>[c:Release]
+$ netnyaos
+a
+b
+c
+d
+e
+
+?
+?
+
+?
+ア
+
+?
+イ
+
+?
+ウ
+
+?
+エ
+
+
+?
+ォ
+[c:Release]
+</code></pre>
+<p>うーむ、そうは簡単に問屋は卸してくれないか</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

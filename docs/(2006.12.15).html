@@ -1,0 +1,142 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20061215">(2006.12.15)</h2>
+<!-- source: 8223030363e21323e2135392 -->
+<!-- timestamp: 2007-04-10 13:50:21 -->
+<h3 id="%E8%B3%9E%E4%B8%8E%E3%81%8C%E5%87%BA%E3%81%9F%E3%81%A8%E3%81%84%E3%81%86%E5%99%82%E3%81%AA%E3%81%AE%E3%81%A7%E3%80%81%E9%A1%8D%E3%82%92%E7%A2%BA%E3%81%8B%E3%82%81%E3%81%9A%E3%81%AB%E6%95%A3%E8%B2%A1">賞与が出たという噂なので、額を確かめずに散財</h3>
+<ul>
+<li>
+<!-- ((bk1 1928575)) --> - みんなの Python を持ってるのに、つい買ってしまった。
+<p>だって、おもしろそうな小技がたくさん書いてあるんだもんだもん。</p>
+<ul>
+<li>おかげで、CodeGolf-Reverse のコードを 10bytes 減らせました！</li>
+<li>でも、なんで Python なのにネズミなんだ。絶望した！</li>
+<li>三項演算子がなくても and/or で同等のことはできるのねん。</li>
+</ul>
+</li>
+<li>
+<!-- ((bk1 2646258)) --> - 表紙と違って、光るサーベルなんか絶対持ってない。
+<p>そうに決まってる(← まだ前々号の髑髏列車のこと、スネてる)
+<br clear /></p>
+</li>
+<li>
+<!-- ((bk1 2733665)) --> - 紙ブログまたついてきた。お得(嘘)
+</li>
+<li>
+<!-- ((bk1 2724277)) --> , <!-- ((bk1 2724278)) --> - 勢いで買った。あまり後悔していない。
+</li>
+</ul>
+<h3 id="python-%E4%BB%8A%E6%97%A5%E3%82%82%E3%81%A9%E3%81%93%E3%81%8B%E3%81%A7-rubyco-%E3%82%B9%E3%83%88%E3%83%BC%E3%82%AB%E3%83%BC">[python] 今日もどこかで rubyco ストーカー</h3>
+<h4 id="heading">[</h4>
+<p>   rubyco（るびこ）の日記 - String#[]に正規表現を渡す](<a href="http://d.hatena.ne.jp/rubyco/20061211/stringregex">http://d.hatena.ne.jp/rubyco/20061211/stringregex</a>)</p>
+<p>python だと、オーソドックスなやり方しかない。</p>
+<pre><code>&gt;&gt;&gt; import re
+&gt;&gt;&gt; s = &quot;We wish you a Merry Christmas!&quot;
+&gt;&gt;&gt; print re.search(&quot;C\w+mas&quot;,s).group(0)
+Christmas
+</code></pre>
+<p>でも、これでいいと思う。
+「演算子本来の意味を越えた演算子オーバーロードの多用は、
+華麗ではあるが、可読性を失う」
+という原則は、別に C++ に限った話ではない。</p>
+<h4 id="heading-1">[</h4>
+<p>   rubyco（るびこ）の日記 - Net::HTTP](<a href="http://d.hatena.ne.jp/rubyco/20061211/nethttp">http://d.hatena.ne.jp/rubyco/20061211/nethttp</a>)</p>
+<p>こっちもオーソドックスだけど、URL解析をパスしてる分、
+Ruby 版より、若干シンプルかも。</p>
+<pre><code>&gt;&gt;&gt; import urllib
+&gt;&gt;&gt; s = urllib.urlopen(&quot;http://www.hyuki.com/&quot;).read()
+&gt;&gt;&gt; print s
+</code></pre>
+<h4 id="heading-2">[</h4>
+<p>   rubyco（るびこ）の日記 - Marshal](<a href="http://d.hatena.ne.jp/rubyco/20061211/marshal">http://d.hatena.ne.jp/rubyco/20061211/marshal</a>)</p>
+<p>python には同様のモジュールとして pickle がある。</p>
+<pre><code>&gt;&gt;&gt; a = [1, 2, { 'Alice':23, 'Bobby':17 }]
+&gt;&gt;&gt; import pickle
+&gt;&gt;&gt; dumped = pickle.dumps(a)
+&gt;&gt;&gt; print dumped
+(lp0
+I1
+aI2
+a(dp1
+S'Alice'
+p2
+I23
+sS'Bobby'
+p3
+I17
+sa.
+&gt;&gt;&gt; o = pickle.loads(dumped)
+&gt;&gt;&gt; print o
+[1, 2, {'Alice': 23, 'Bobby': 17}]
+</code></pre>
+<p>他、直接ファイルに読み書きする pickle.dump(オブジェクト,ファイルオブジェクト)
+, pickle.load(ファイルオブジェクト)といった関数がある。
+通常は、今回のようにメモリ上に保持するようなことはせず、
+そちらを使うことだろう。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20051206">(2005.12.06)</h2>
+<!-- source: 8223030353e21323e2036392 -->
+<!-- timestamp: 2007-04-10 13:49:21 -->
+<ul>
+<li>
+<p>特急はいいな。とっても快適だ。
+普通列車（各駅停車）を一時間以上乗るのと比べると、
+機動性もパワーも段違いだ！</p>
+</li>
+<li>
+<p>お客さんの承認がいるのに、気軽に設定変えろなんて言うな！</p>
+</li>
+<li>
+<p>==スラッシュドットが、個人の日記の RSS を出して
+くれないのはいけないことだと思います。==
+<br />[追記] 出してた、出してた、あっはっは（←笑ってゴマかすな）</p>
+</li>
+<li>
+<p>開けたら閉める！ つけたら切る！ new したら、delete!</p>
+</li>
+</ul>
+<h3 id="%E3%82%A6%E3%82%A7%E3%83%96%E3%83%A1%E3%83%BC%E3%83%AB%E3%81%AE%E3%83%95%E3%82%A9%E3%83%AB%E3%83%80%E4%B8%8B%E3%81%AB%E3%81%82%E3%82%8B%E3%83%A1%E3%83%BC%E3%83%AB%E3%82%92-pop-%E3%81%99%E3%82%8B">ウェブメールのフォルダ下にあるメールを POP する</h3>
+<p>ウェブメールもよく利用するようになったので、
+メールの自動振分けをするようにしました。
+が、Yahoo の場合、POP されるのは「受信箱」内の
+メールだけであることに気付かず、</p>
+<p class="centering block" align="center"> あぎゃあ！ \<\<
+<p>@nifty だと他のフォルダのメールもちゃんと落としてくれるのに…
+（あ、でも、本当にそうか、自信がなくなってきたヨ）</p>
+<p>ちなみに、なぜ、ウェブメールの利用率が上がったかというと、
+迷惑メールを覚え込ませるのって、ウェブメール画面でないと
+できないからなんですよ。
+あと、でかい添付メールも増えて、出先の AirH&quot; ではキツい時がありますからね。</p>
+<h3 id="heading">[</h3>
+<p>    Common Format and MIME Type for Comma-Separated Values (CSV) Files](<a href="http://www.rfc-editor.org/rfc/rfc4180.txt">http://www.rfc-editor.org/rfc/rfc4180.txt</a>)</p>
+<p>(<a href="http://kitaj.no-ip.com/tdiary/20051205.html#p02">今日のなんでやねん</a>より)</p>
+<p>CSV フォーマットが RFC で定義されたとのこと。めでたい。
+これで「&quot;〜&quot; で囲めば、カンマか改行も要素として含められる」
+というのが当然になったわけなので、
+それを考慮して要素を読む込み分割するコードを書いてみた。
+（多分、既存のライブラリで、そういうのあるんだろうけどね）</p>
+<pre><code>#!/usr/bin/perl
+
+undef $/;
+$_ = &lt;&gt;;
+s/\&quot;(.*?)\&quot;/&quot;\a&quot;.unpack('h*',$&amp;).&quot;\a&quot;/ges;
+foreach( split(/\n/,$_) ){
+    my @F=split(/,/);
+    grep( s/\a(.*?)\a/pack('h*',$1)/ges , @F );
+
+    # sample (print only)
+    print map('['.$_.']',@F),&quot;&lt;LF&gt;\n&quot;;
+}
+</code></pre>
+<p>全行をいきなり１ファイルに読み込むなど、ちょっと富豪すぎるし、
+いろいろ仕様漏れもあるだろうが、気にしない。</p>
+<pre><code>[hayama@YUKIKAZE home]$ perl csv.pl
+hogehoge,&quot;ahaha
+ihihi&quot;,&quot;ufufu,ufufu&quot;
+^D
+[hogehoge][&quot;ahaha
+ihihi&quot;][&quot;ufufu,ufufu&quot;]&lt;LF&gt;
+[hayama@YUKIKAZE home]$
+</code></pre>
+<p>カンマや改行コードなどのような機能文字を無効化するのに、</p>
+<ol>
+<li>無効化したい範囲を <code>unpack('h*',〜)</code> でエンコードして、\a で囲む</li>
+<li>機能文字を解釈する</li>
+<li>解釈後、\a で囲まれた範囲をデコード(<code>pack('h*',〜)</code>) して元に戻す。</li>
+</ol>
+<p>という方法を使った。wifky の <code>```〜```</code> でも使っている。</p>
+<p>なお、wifky ではテキストの中に元から入っている \a は最初に削除しちゃうので、
+これを利用して JavaScript などをテキストに混入しようとしても無駄ですよん。</p>
+<h3 id="%E3%80%8C%E3%83%91%E3%83%83%E3%82%AF%E3%83%9E%E3%83%B3%E3%82%B3%E3%83%AC%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3%E3%80%8D%E3%82%92%E6%89%8B%E3%81%AB%E5%85%A5%E3%82%8C%E3%81%9F">「パックマンコレクション」を手に入れた</h3>
+<p>同梱されているゲームの一つ、
+<a href="http://qtchicks.hp.infoseek.co.jp/namco_pacm.html">
+パックマニア</a>が目当てである。</p>
+<p>&gt;&gt; これはいいものだ </p>
+３Ｄ＋ジャンプという要素が加わるだけで、ここまで変わるものか
+（元のパックマンも十分奥が深いゲームだと思うけれども）。</p>
+<p>これにより、単純にパックマンに有利になるだけかと思いきや、
+面が進むと、ジャンプした途端に回れ右するモンスターもいるので、
+何も考えず飛び越せばいいというものでもない。
+そこは、ジャンプ中の方向転換を駆使というところだが、
+重力に魂を引かれた自称オールドタイプには、ちと辛い。</p>
+<p>しかも、見える範囲も案外狭いので、油断してると、
+いきなり目の前にモンスターが現れるということになる。
+ゲームボーイミクロの十字キーも、このゲームでは辛いな。</p>
+<p>だが、しかし、おもしろいから、ヨシ！</p>
+<p>あと残すは「魔法警備隊ガンホーキ」と「ぐっすんおよよ」だ！
+わしは、あきらめんぞ。シャア！（←謎）</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

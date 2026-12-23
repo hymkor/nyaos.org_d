@@ -1,0 +1,214 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20090919">(2009.09.19)</h2>
+<!-- source: 8223030393e20393e2139392 -->
+<!-- timestamp: 2009-09-20 13:32:41 -->
+<h3 id="vim-gvim-%E3%81%AE%E3%83%87%E3%83%95%E3%82%A9%E3%83%AB%E3%83%88%E3%81%AE%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%82%BB%E3%83%BC%E3%83%96%E5%A0%B4%E6%89%80">[vim] gvim のデフォルトのファイルセーブ場所</h3>
+<p>とりあえずのメモを gvim で書くのだけれども、
+そのファイルをセーブする時：</p>
+<ul>
+<li>カレントディレクトリが gvim の実行ディレクトリ</li>
+<li>~/ が c:\Documents and Settings(ユーザ名) 直下</li>
+</ul>
+<p>になっていて、セーブ場所のディレクトリを
+一々キーボード入力しなくてはいけないのが面倒だった。</p>
+<p>かと言って、gvim アイコンの「作業ディレクトリ」を変えると、
+gvim のアイコンが全て消えてしまう。
+<em>(使ってないけど、見栄えが悪い)</em></p>
+<p>解決法が分かった。</p>
+<ol>
+<li>マイコンピュータのプロパティーで、ユーザ環境変数 VIM
+を gvim の実行ディレクトリ(例: C:\usr\vim71-kaoriya-w32j)</li>
+<li>gvim アイコンの作業ディレクトリを「<code>%USERPROFILE%\デスクトップ</code>」に</li>
+</ol>
+<p>ついでに</p>
+<ul>
+<li>HOME を C:\cygwin\home\hayama</li>
+</ul>
+<p>へしてみた。ぼちぼちである。</p>
+<h4 id="%E8%BF%BD%E8%A8%98">追記</h4>
+<p>あー、Cygwin で Cygwin の vim 使う時、Kaoriya の方の設定を読もうとしてしまうなぁ。これは今一だった。
+ということで、HOME は残して、結局、VIM は消した。</p>
+<p>それに最新の Kaoriya-vim 7.2 では別に VIM と作業ディレクトリ変えても、
+アイコンが消えたりしないではないか…。</p>
+<p>意味がない記事だったでござる。</p>
+<h3 id="lua-lua-%E3%81%A7%E3%83%95%E3%82%A3%E3%83%AB%E3%82%BF%E3%83%BC%E3%82%92%E4%BD%9C%E3%82%8B%E3%81%AE%E3%81%AF%E3%80%8C%E9%9D%A2%E5%80%92%E3%81%8F%E3%81%95%E3%81%8F%E3%81%AA%E3%81%8B%E3%81%A3%E3%81%9F%E3%80%8D">[Lua] Lua でフィルターを作るのは「面倒くさくなかった!」</h3>
+<ul>
+<li><a href="%282009.09.13%29#p1.html">Lua でフィルターを作るのは面倒くさい</a></li>
+</ul>
+<p>元のシーケンス(配列・リスト)との対応が 1:1 でない場合も、
+コルーチンを使えば比較的簡単だった！</p>
+<pre><code>function odd(iter,stat,vars)
+    return coroutine.wrap( function()
+        for key,val in iter,stat,vars do
+            if key % 2 == 0 then
+                coroutine.yield( key,val )
+            end
+        end
+        return nil
+    end )
+end
+for i in odd( ipairs{1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20} ) do
+    print(i)
+end
+</code></pre>
+<pre><code>$ lua filter2.lua
+2
+4
+6
+8
+10
+12
+14
+16
+18
+20
+</code></pre>
+<p>さすがに Python のジェネレータほどお手軽ではないけど、
+妙に悩むことはなくなったな。</p>
+<p>Lua … <a href="http://d.hatena.ne.jp/keyword/%B6%B2%A4%ED%A4%B7%A4%A4%BB%D2">恐ろしい子</a></p>
+<ul>
+<li>参考記事：<a href="http://torus.jp/memo/x200907/lua-coroutine.rd.html">Lua のコルーチンの使い方～基本編～ : torus solutions!</a></li>
+</ul>
+<h3 id="luapython-lua-vs-python">[Lua][Python] Lua vs Python</h3>
+<p>Lua を使うに従って、どうも Python のアンチテーゼのように見えて仕方がない。
+(だから、惚れこんだ…というのもあるのだが)</p>
+<table>
+<thead>
+<tr>
+<th>観点</th>
+<th>Python</th>
+<th>Lua</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>規模</td>
+<td>電池入ってます(All in one)</td>
+<td>インタプリタのみ</td>
+<td>他の言語は「深く考えてないよ」が多い</td>
+</tr>
+<tr>
+<td>ブロック</td>
+<td>インデント</td>
+<td>end 文</td>
+<td>普通のやり方への回帰</td>
+</tr>
+<tr>
+<td>無名関数</td>
+<td>lambda</td>
+<td>function</td>
+<td>普通のやり方への回帰</td>
+</tr>
+<tr>
+<td>ジェネレータ</td>
+<td>専用のyield文</td>
+<td>コルーチンで実現可能</td>
+<td>汎用的な方法へ昇華</td>
+</tr>
+</tbody>
+</table>
+<p>Python は一貫性のある文法を目指しながらも、
+そこそこ破綻している点もあるように思える。
+たとえば：</p>
+<ul>
+<li>イタレータ系のメソッドの命名ルールがバラバラ
+<ul>
+<li>range → xrange , map → itertools.imap , dict.items → dict.iteritems</li>
+</ul>
+</li>
+<li>クラス名が Camel になってたり、そうでなかったり
+<ul>
+<li>Perl もそうだけどね</li>
+</ul>
+</li>
+</ul>
+<p>これらは、 Python 3 でだいたい見直されている。
+おそらくは、いろんな「外部」のライブラリを本体に取り込む過程で、
+排除できなかったのだろう。
+名前変えると互換性が損なわれてしまうからである。
+(その反省があって、PEP があるのではあるが)</p>
+<p>Lua の場合、過去の互換性はメジャーバージョンアップで豪快に捨てているので、
+見直すどころの話じゃないし、そもそも外部ライブラリの取り込みなどしないので、
+こういったジレンマは無さそうだ。</p>
+<p>もっとも、変えていない点もある。</p>
+<ul>
+<li>代入が「式」ではなく「文」
+<ul>
+<li>さらに a += b を廃止しており、Lua は「a = a + b」としか書けない
+<br />ここは Lua … 改悪だろと思わざるをえない。</li>
+</ul>
+</li>
+<li>for ～ in というキーワード</li>
+</ul>
+<p>こういった類似性もあるから、
+逆にアンチテーゼに見えるのかもしれない。
+Ruby vs Python とかだと違いすぎて、そうは見えないのだ。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

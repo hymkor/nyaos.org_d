@@ -1,0 +1,171 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20090201">(2009.02.01)</h2>
+<!-- source: 8223030393e20323e2031392 -->
+<!-- timestamp: 2009-02-02 00:29:56 -->
+<h3 id="ckw-%E3%81%A8%E3%81%8B-nyacus-%E3%81%AE%E3%81%93%E3%81%A8">ckw とか nyacus のこと</h3>
+<p>昔からお馴染の方々にとっちゃあ、わたしは wifky というより、
+NYAOS の作者なんだけれども、その NYAOS(のWindows版nyacus)
+とコンビで利用されている、ターミナルソフトウェア「ckw」の本家が、
+かなり前から消えちゃっている(404)ようだ。</p>
+<p>ちなみに NYAOS(nyacus)はシェルであって、ターミナルソフトウェアじゃないです。
+例えるならば bash に相当するのが NYAOS、
+xterm に相当するのが ckw と思っていただけばよろしい。</p>
+<p>で、その志を継ぐ方々らが、archive.org よりソース・バイナリをサルベージして、
+改造版を配布されている模様。</p>
+<ul>
+<li><a href="http://d.hatena.ne.jp/hideden/20071115/1195229532">
+cmd.exeを超便利にする ckw 0.8.10 を改造した。 - Perlとかmemoとか日記とか。</a></li>
+<li><a href="http://d.hatena.ne.jp/hideden/20071123/1195822428">
+ ckw改造版の修正版とuberboxの修正版と簡易電卓っぽいの。 - Perlとかmemoとか日記とか。</a></li>
+<li><a href="http://d.hatena.ne.jp/s-yata/20080823/1219474577">
+  ckw でプロンプトが消えないとき - やた＠はてな日記</a></li>
+<li><a href="http://blogs.wankuma.com/shuujin/archive/2008/10/15/158825.aspx">ckw 0.8.10 改造版を更に改造した（修正しただけ）</a></li>
+</ul>
+<p>一応、不満どころは解消されているものの、ポータル的な配布サイトが無いのは辛そうですね。とはいえ、継続的なメンテをするのも大変でしょうから、「sourceforge.jp 使えばいいんじゃね！？」などと、安易には言えないんだな、これが。</p>
+<p>とりあえず、わたしが出来ることとして、
+道標がわりに <a href="http://www.nyaos.org">www.nyaos.org</a> に <a href="http://nyaos.org/index.cgi?p=Links">ページ</a>作って、
+そこから上記ページへリンクだけ貼っときました。</p>
+<hr />
+<p>ところで</p>
+<pre><code>あとはnyacusがサイズ変更時にwidthを自動で更新してくれると最高なんだけどなぁ。今度見てみよう。
+</code></pre>
+<p>これは本当はワタシの仕事なんだけど、さて、どうやればいいんだろう。
+とか思っていたら：</p>
+<ul>
+<li><a href="http://d.hatena.ne.jp/hideden/20071125/1196015990">ckw + NYACUS2.22aでサイズ変更時に自動でwidth設定 - Perlとかmemoとか日記とか。</a></li>
+</ul>
+<p class="centering block" align="center"> 既に対応されていた模様 </p>
+だから、サイズ変更をどうやって検知すればいいんだろうと思ってたら、
+プロンプトを出す度に再チェックしているとのこと。なるほど、それで十分ですね。
+<p>さて、残されたワタシの仕事は、これを取り込んで、同一ソースを
+OS/2,DOS でコンパイルしても支障がないようにする…
+ということなんだけれども、今、ビルド環境すらねぇ。</p>
+<p>だめだめぷぅ</p>
+<h3 id="nyaos-%E3%83%93%E3%83%AB%E3%83%89%E7%92%B0%E5%A2%83%E5%BE%A9%E6%97%A7%E4%B8%AD">[NYAOS] ビルド環境復旧中</h3>
+<p>とりあえず、Win32 のビルドくらいはできんといかんので、
+Borland C++ をセットアップしなくては。</p>
+<p>かなり躊躇したのだが、どうしても過去の C Magazine とかの
+CD-ROM が見付からなったので、やむなく、
+<a href="http://update.codegear.com/forms/jp_cpp_download_reg">
+Borland 本家</a>に個人情報を登録して、ゲト。</p>
+<p>一応、コンパイルもすんなり通るので、</p>
+<ul>
+<li><a href="http://d.hatena.ne.jp/hideden/20071125/1196015990">ckw + NYACUS2.22aでサイズ変更時に自動でwidth設定 - Perlとかmemoとか日記とか。</a></li>
+</ul>
+<p>で提供されているパッチを取り込ませていただく。
+''(この記事を書いている最中に hideden さんから了承していただけた!
+これまでのご対応、感謝いたします)''</p>
+<p>cygwin の patch をかけると、修正ソース(3つ)の改行コードが
+すべて LF になってしまって焦るが、
+あわてず vim を立ち上げ、「<code>:set textmode</code>」と入力し、
+改行コードを CRLF に戻す。</p>
+<p>ckw は使ってないので、ウインドウ可変時の問題は確認してないんだけれども、
+ソース見る分では問題あるコードとは思えないし、ぱっと使って見る分でも
+大丈夫なので、そのまま
+<a href="http://nyaos.org/repository/">レポジトリ</a>に commit!。</p>
+<p>さて、ビルドできるだけでは意味がないわけで。これからどうしようか。</p>
+<ul>
+<li>OS/2 版のビルド
+<ul>
+<li>DOS 版のビルドはできたんだけれども、OS/2 版がまだなので、
+そちらをビルドできるようにしなくては</li>
+</ul>
+</li>
+<li>他のコンパイラでビルドできるようにする。
+<ul>
+<li>Borland C++ は今となっては、個人情報を入力しないとゲトできない。
+Digitalmars C++ か、mingw などでコンパイルできるようにする。</li>
+</ul>
+</li>
+<li>ホームディレクトリまわりのデフォルトを変更
+<ul>
+<li>%HOME% が定義されてなかった時、「cd」のパラメータなしで%USERPROFILE%
+に移動するようにするとか。</li>
+</ul>
+</li>
+<li>プロンプトまわりのデフォルトを変更
+<ul>
+<li>Windows はカレントディレクトリが長めになりがちなので、
+Cygwin の bash みたいに、改行を入れるようにするか。</li>
+</ul>
+</li>
+<li>名前変える
+<ul>
+<li>NYAWOS(にゃをす:Nihongo Yet Another WindowsOSes Shell)とかね。
+NYACUS は時間が経つにつれて、正直「今一感」が高まってきた。</li>
+</ul>
+</li>
+<li>バージョンナンバの体系の修正
+<ul>
+<li>次は「<code>2.24_0</code>」「<code>2.30_0</code>」「<code>2.3.0_0</code>」どれがいい？</li>
+</ul>
+</li>
+</ul>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

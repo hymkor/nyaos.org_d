@@ -1,0 +1,177 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20061123">(2006.11.23)</h2>
+<!-- source: 8223030363e21313e2233392 -->
+<!-- timestamp: 2007-04-10 13:50:16 -->
+<h3 id="python-tcpsocket-%E3%82%AF%E3%83%A9%E3%82%B9%E3%82%92%E4%BD%9C%E3%81%A3%E3%81%A6%E3%81%BF%E3%82%8B">[python] TCPSocket クラスを作ってみる</h3>
+<p>Ruby の TCPSocket クラスは、単なるラッパーながらお手軽で羨しいので、
+Python で似たようなものを作れないかと挑戦してみた！</p>
+<pre><code>#!/usr/bin/python
+
+import socket
+
+class TCPSocket :
+    def __init__(self,ip,port):
+        self.socket = socket.socket( socket.AF_INET , socket.SOCK_STREAM )
+        self.socket.connect( (ip , port) )
+        self.fd = self.socket.makefile()
+
+    def close(self):
+        if self.fd :
+            self.fd.close()
+            self.fd = None
+            self.socket.close()
+            self.socket = None
+
+    def write(self,s):
+        self.fd.write(s)
+        self.fd.flush()
+
+    def readline(self):
+        return self.fd.readline()
+
+http = TCPSocket(&quot;www.yahoo.co.jp&quot;,80)
+http.write(&quot;GET / http/1.1\r\n&quot;)
+http.write(&quot;Host: www.yahoo.co.jp\r\n\r\n&quot;)
+line = http.readline()
+while line != &quot;&quot; :
+    print line,
+    line = http.readline()
+
+http.close()
+</code></pre>
+<p>驚愕の事実：</p>
+<p class="centering block" align="center"> Python では、代入は「式」ではなく「文」だった </p>
+つくづく、C言語や Perl までの常識が通用しない言語だ。
+<p>まぁ、上記の場合「while + 代入式」ではなくて
+「for + イタレータ」でやるべきだし、
+他の言語でも代入式を使うと確かにゴチャゴチャになりがちだから、
+言語仕様に入れてないのは、それなりに真っ当な理由があったのだろう。
+思うに**『筋の悪い書き方をすると、自動的にみっともなくなるようになっている』**
+のではなかろうか。</p>
+<p>でも、なんだか、いろいろと、その、ついてくのがアレ。
+例えるなら、パシっとした格好いいスーツの着心地の悪さのような。</p>
+<p>ちなみに、上は習作だから http 書いてるけど、
+Python には標準ライブラリに urllib という良いものがあるから、
+こういうのは一般には必要ではない。
+(うちは、専用のC言語のソケットライブラリがあるので、
+それと通信する仕方を確認したかっただけなのよん)</p>
+<h3 id="%E8%87%AA%E5%88%86%E3%81%AE%E3%82%A2%E3%83%B3%E3%83%86%E3%83%8A%E3%81%AE%E4%BD%8E%E3%81%95%E3%82%92%E6%81%A5%E3%81%98%E3%82%8B%E4%BB%8A%E6%97%A5%E3%81%93%E3%81%AE%E3%81%94%E3%82%8D%E6%B1%97">自分のアンテナの低さを恥じる今日このごろ(汗)</h3>
+<p>「Plagger の人！」とか「シックスアパートの人」とか言われれば、
+「おぉ、あの有名な」とか言って知ったふりができたのになぁ(笑)</p>
+<p>ちなみに、わたしの場合、アンテナが低いというよりは、
+「折れて明後日の方向むいてる」が正しいと思う。</p>
+<p>ところで、せっかくなので、
+<a href="http://www.hsbt.org/diary/20061123.html#p01">アレなエンジニア</a>
+の典型的モデルと照らし合わせてみよう。それ、こんなエスイー：</p>
+<ul>
+<li>エディタ=「RFCは読んでません」でおなじみの秀丸
+<ul>
+<li>Windows でも Linux でも jvim 3.0 でございます。
+vim 7？― あれは、ザクIIIやギラ・ドーガをザクと言うようなもんで、
+もはや、vi と言っていいものやら。
+jvim 3.0 は vi界のハイザックです*(← それ誉めてるのか?)*</li>
+</ul>
+</li>
+<li>Linux=Vine Linux
+<ul>
+<li>いろいろあるのは無論知ってるけど、
+ちゃんと使ってるのは Redhat Linux だけなんですよね。。。</li>
+</ul>
+</li>
+<li>Perl=CGI
+<ul>
+<li>wifky 動かすのに要る奴でしょ(コラ) <em>(正解は Plagger 動かすのに要る奴)</em></li>
+</ul>
+</li>
+<li>RubyやPythonはもちろん知らない
+<ul>
+<li>両方とも、がんばって勉強してますよ。</li>
+</ul>
+</li>
+<li>VSSは知っててもcvsやもちろんSubversionは知らない
+<ul>
+<li>Subversion は名前と評判が高いことしか知らないなぁ。
+<em>(cvs と違って、リネームに支障がないんでしたっけ)</em></li>
+</ul>
+</li>
+<li>半角カナや全角記号をやたらと使う
+<ul>
+<li>日本語文章では、たまに全角括弧使います。それくらいかな。</li>
+</ul>
+</li>
+<li>どうでもいいことに時間をかける
+<ul>
+<li>人生において、どうでもよくないことなんて、ほんのチョッピリしかありませんよ。
+時として、生きてること自体、無駄無駄無駄。無駄だから嫌いなんだ。
+<em>(← このあたり、ちょっとダーク)</em></li>
+</ul>
+</li>
+</ul>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

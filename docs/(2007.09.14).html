@@ -1,0 +1,173 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20070914">(2007.09.14)</h2>
+<!-- source: 8223030373e20393e2134392 -->
+<!-- timestamp: 2011-02-08 23:19:01 -->
+<p>&gt;&gt; 振替休日使って４連休！！！ &lt;&lt;</p>
+<ul>
+<li>
+<p>↑をRSS Reader で読むと、256倍本的デカいセンタリング文字が、
+しょぼしょぼ普通自体になってしまうのが悲しいんデス。
+よい回避法はありませぬか＞諸氏。</p>
+</li>
+<li>
+<p>「ょゎい人」とか言う人は、KMC と何らかのつながりがある人と考えて、よござんすでしょうか？</p>
+</li>
+</ul>
+<h3 id="golf-text-compression">[Golf] Text Compression</h3>
+<p><a href="http://golf.shinh.org/p.rb?Text+Compression">anarchy golf の新ネタ</a>に挑戦。</p>
+<p>長文をいかにして圧縮してプログラム内に保持するかが鍵になっている。</p>
+<p>まず、bash 以外は exec 禁止なので、
+bzip2 をライブラリとして持っている言語でないと勝負にならない(はず)。</p>
+<p>次に圧縮したバイナリコードをプログラムソース内にどうやって保持するか。
+仁義なき Short coding の世界であれば、そのまま素にエンガチョと
+埋め込んでしまうのが正解なのだが…
+文字コードをきちんと認識してくれる言語の場合、それが裏目に出て、
+構文解析エラーになってしまう。</p>
+<p>で、やむをえず、わたしは base64 形式でテキスト化したわけだが…
+結果、5450 bytes.
+だが、Mark Byers 氏は 3960 bytes と
+bzip2 圧縮結果をそのまま埋め込んでも、まだそれより小さいサイズのコードを Up している。</p>
+<p>いったいどうやったんだ。元テキストのあり方に特化した独自圧縮方式か？</p>
+<p>参考：</p>
+<table>
+<thead>
+<tr>
+<th>無圧縮</th>
+<th>9203</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>bzip2圧縮</td>
+<td>3997</td>
+</tr>
+<tr>
+<td>gzip 圧縮</td>
+<td>4276</td>
+</tr>
+</tbody>
+</table>
+<h3 id="wifky-%E3%81%9F%E3%81%A0%E4%BB%8A%E3%80%81%E3%83%9E%E3%82%AF%E3%83%AD%E3%83%97%E3%83%A9%E3%82%B0%E3%82%A4%E3%83%B3-%E3%83%86%E3%82%B9%E3%83%88%E4%B8%AD">[wifky] ただ今、マクロプラグイン テスト中</h3>
+<!-- ((img ごまみるく.jpg 200)) -->
+<p>ただ今、テスト中。</p>
+<p>今まで「素HTMLプラグイン」と読んでいたが、
+パラメータも取れるし、結構高機能になってきたし、
+何より名前がダサいので、この機会に改名。
+でも、スクリプト名はそのまま rawhtml.pl とする。</p>
+<p>新バージョンでは、パラメータが強化される。</p>
+<ul>
+<li>$p
+<ul>
+<li>今表示している物理ページ名(物理的に表示しているページ名)</li>
+</ul>
+</li>
+<li>$P
+<ul>
+<li>今リクエストされているページ名(p=…で指定されたページ名)</li>
+</ul>
+</li>
+<li>$x
+<ul>
+<li>wifky自身のパラメータを含まない GET用URL</li>
+</ul>
+</li>
+<li>$X
+<ul>
+<li>wifky自身のパラメータを含まない POST用URL</li>
+</ul>
+</li>
+</ul>
+<p>また、接尾語として ~ (チルダ)を用意した。
+これを追記すると、パラメータを URL で使えるような形にエンコードする。</p>
+<p>例えば、自前の添付画像表示コマンドを作るには、
+次のようなマクロを定義すればよい。</p>
+<pre><code>&lt;img src=&quot;$x?p=$p~;f=$1~&quot; width=&quot;$2~&quot; height=&quot;$3~&quot; /&gt;
+</code></pre>
+<p>で、実際使う時は、こんな感じ。</p>
+<pre><code>((img ごまみるく.jpg 200))
+</code></pre>
+<p>ただ、残念ながら、添付ファイルが本当にあるかまではチェックできない。
+まぁ、これは、しゃーないと思っていただくしか仕方あるまい。</p>
+<ul>
+<li>(追記)
+<ul>
+<li>公開しました → <del>wifky.sourceforge.jp - (2007.09.15) マクロプラグイン 2.1 を公開しました。</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+</ul>
+</li>
+</ul>
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/cgi-bin/index.cgi?p=%282007.09.15%29+%A5%DE%A5%AF%A5%ED%A5%D7%A5%E9%A5%B0%A5%A4%A5%F3+2.1+%A4%F2%B8%F8%B3%AB%A4%B7%A4%DE%A4%B7%A4%BF%A1%A3</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

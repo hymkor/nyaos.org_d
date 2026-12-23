@@ -1,0 +1,112 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20130325-1059">(2013.03.25) 1059</h2>
+<!-- source: 8223031333e20333e22353920213035393 -->
+<!-- timestamp: 2013-03-25 11:11:03 -->
+<h3 id="---title-nyaos-pairs-%E3%81%AE%E3%81%8B%E3%82%8F%E3%82%8A%E3%81%AB----iter----%E3%82%92%E7%94%A8%E6%84%8F---"><!-- ((title [NYAOS] pairs のかわりに `` __iter__ `` を用意)) --></h3>
+<p>COM オブジェクトでコレクションの列挙を、pairs で出来るようにしていたんだけど、
+pairs って、キーと値のペアを列挙する関数だから、
+値しか返さないコレクションの列挙だと不自然になるんだよな。</p>
+<pre><code>local shell = nyaos.create_object(&quot;WScript.Shell&quot;)
+for e in pairs(shell.SpecialFolders) do
+    print(e)
+end
+</code></pre>
+<p>一つしか返さないのに、どこが「pairs」じゃと。
+そこで、COMオブジェクトには先日の<a href="%282013.03.23%29%200852.html"><em>((null))<em>put</em>((null))</em></a> に倣った名前の、<code>__iter__</code> というメソッド名を用意した。
+(<a href="https://bitbucket.org/zetamatta/nyaos3000/commits/de745b698e8b6f664a52afd9d7b2e8f37aa1f2ed">
+commit - de745b698e8b</a>)</p>
+<pre><code>local shell = nyaos.create_object(&quot;WScript.Shell&quot;)
+for e in shell.SpecialFolders:__iter__() do
+    print(e)
+end
+</code></pre>
+<pre><code>$ nyaos bar.lua
+C:\Documents and Settings\All Users\デスクトップ
+C:\Documents and Settings\All Users\スタート メニュー
+C:\Documents and Settings\All Users\スタート メニュー\プログラム
+C:\Documents and Settings\All Users\スタート メニュー\プログラム\スタートアップ
+C:\Documents and Settings\hayama\デスクトップ
+C:\Documents and Settings\hayama\Application Data
+C:\Documents and Settings\hayama\PrintHood
+C:\Documents and Settings\hayama\Templates
+C:\WINDOWS\Fonts
+C:\Documents and Settings\hayama\NetHood
+C:\Documents and Settings\hayama\デスクトップ
+C:\Documents and Settings\hayama\スタート メニュー
+C:\Documents and Settings\hayama\SendTo
+C:\Documents and Settings\hayama\Recent
+C:\Documents and Settings\hayama\スタート メニュー\プログラム\スタートアップ
+C:\Documents and Settings\hayama\Favorites
+C:\Documents and Settings\hayama\My Documents
+C:\Documents and Settings\hayama\スタート メニュー\プログラム
+</code></pre>
+<p>まぁ、こんなものかな。本当はキー名が取れるのが一番いいんだが。
+あと、<code>__put__</code> もそうだけど、名前は変えた方がいいかもしれないな。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

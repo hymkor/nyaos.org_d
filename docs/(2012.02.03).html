@@ -1,0 +1,103 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20120203">(2012.02.03)</h2>
+<!-- source: 8223031323e20323e2033392 -->
+<!-- timestamp: 2012-02-06 15:03:30 -->
+<h3 id="nyaos-%E3%81%AE%E3%83%80%E3%82%A4%E3%83%8A%E3%83%9F%E3%83%83%E3%82%AF%E3%83%AA%E3%83%B3%E3%82%AF%E7%89%88%E3%82%92%E7%94%A8%E6%84%8F%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F">NYAOS のダイナミックリンク版を用意しました</h3>
+<blockquote>
+<ul>
+<li><a href="http://nocd5.blog59.fc2.com/blog-entry-501.html">nocd5@blog Lua5.2での&quot;multiple Lua VMs detected&quot;の考察</a>
+<ul>
+<li>…&quot;multiple Lua VMs detected&quot;って言われる。</li>
+</ul>
+</li>
+</ul>
+</blockquote>
+<p>NYAOS がスタティックリンクしている Lua と、
+Luaの拡張ライブラリがダイナミックリンクしている Lua へのポインタが違っているのが
+原因で怒られているようなので、
+Lua をダイナミックリンクする NYAOS をビルドしてみました。</p>
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/nyaos3000/downloads/nyaos-3.3.0_2-win-dynamiclink.zip">https://bitbucket.org/zetamatta/nyaos3000/downloads/nyaos-3.3.0_2-win-dynamiclink.zip</a></li>
+</ul>
+<p>本当は、Lua の外部ライブラリを活用できるように、
+ダイナミックリンク版を標準にしたいところなんですが、
+1-ファイルで動作するという利便性を捨てちゃうので、
+ちょっと悩ましいところです。</p>
+<p>単純に lua52.dll を nyaos のパッケージに含めるというので、
+許容してもらえるもんでしょうかねぇ。</p>
+<hr />
+<p>ところで… LuaBinaries for Windows のパッケージですが、
+Lua 5.1 では Visual C++ 8 だったのが、
+5.2 より MingW gcc 4 になったようです
+(<a href="http://luabinaries.sourceforge.net/manual.html#LuaBinariesCompatible">ソース</a>)。
+NYAOS と同じになったので、ありがたいことです。</p>
+<p>他のライブラリも追従してくれると嬉しいんですが。
+(個人的に Luacom を NYAOS から使いたい)</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

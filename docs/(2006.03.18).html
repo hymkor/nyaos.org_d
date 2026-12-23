@@ -1,0 +1,147 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20060318">(2006.03.18)</h2>
+<!-- source: 8223030363e20333e2138392 -->
+<!-- timestamp: 2007-04-10 13:49:34 -->
+<ul>
+<li>
+<p>エマさんは、リック=ディアスに乗ると、必ず壊して帰ってくる。</p>
+</li>
+<li>
+<p>最近の若いもんは、イデオンを知らない（驚愕の事実）</p>
+</li>
+</ul>
+<h3 id="%E8%BF%91%E6%B3%81">近況</h3>
+<p>今週は目が回る思いでした。
+が、なんとか、タスクを消化でき、だいぶと荷が軽くなりましたわ。</p>
+<p>あー、しんどかった。いや、まじで。</p>
+<p>朝から動悸続きはつらいね、ドラえもん。</p>
+<h3 id="%E3%83%AF%E3%83%BC%E3%83%AB%E3%83%89%EF%BC%92%EF%BC%91">ワールド２１</h3>
+<p>ニュートンという人は、万有引力の法則を見出し、
+天体世界と地上世界が同じ法則で動いていることを証明したという。</p>
+<p class="centering block" align="center"> わたしは、営業と開発が別の世界の法則で動いていることを発見した! </p>
+* 会議室予約ＤＢをちゃんと見て、予約して、会議室使ってくれよ…
+    （勉強会用の会議室を横取りされたお…すぐ別の部屋用意してくれたけど）
+* 「開発外」でのお客さんの依頼をホイホイ転送するのは、やめてくれ…
+    （古い端末探しだして、ミドルウェアインストールして…
+	工数かかってる意識ないんだろうなぁ）
+<p>(′_｀)o○（多分、わたしは問題社員になってるんだろうなぁ）</p>
+<h3 id="%E4%B8%96%E7%95%8C%E3%81%AF%E3%81%8A%E3%81%97%E3%81%AA%E3%81%B9%E3%81%A6%EF%BC%91%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB">世界はおしなべて１ファイル</h3>
+<p>わたしは、かつて Solaris/UNIX 世界を学生時代に過し、
+その後、社会人になって、Windows 世界で日常を過すようになった。
+それゆえ、双方の世界について、一応分かったような気でいる。</p>
+<p>学生時代は、研究成果のデータを gawk + Makefile + TeX でリポート化していた。
+現在、それは仕事のデータと Excel という形に変わっている。
+Excel への乗換えは、かなり不本意ではあったが、
+仕事は一人で行うものではないため、
+周辺が使うツールを自分も使うのは、ある意味やむをえなかったし、
+よい勉強になったと思う。</p>
+<p>で、そうして気がついたのは、
+テキストファイルで全てを取り扱うのは、
+全てがオープンで見えるというメリットがあるが、
+それゆえに失う点もあるということだ。</p>
+<p>何がというと、ファイルが分散してしまうという点だ。
+全てが１ファイルに一体化され、そのまま扱えるというのは
+目立たないが、結構なメリットなのである。</p>
+<p>人間というのは、把握できる数には限界がある。
+数が多くなると、把握しきれなくなってしまって、
+ゴミファイルなんだか、必要なファイルかの判断もしくじることがある。
+また、持ち運びの際に、コピー漏れということも発生してしまう。</p>
+<p>それを防ぐという点で関連ファイルを１ファイルにして扱える、
+Excel を始めとするこの手のツールは確かに優れているのだ。
+Excel では：</p>
+<ul>
+<li>ソースデータ</li>
+<li>データ加工手順(プログラム)</li>
+<li>結果イメージ</li>
+</ul>
+<p>全てが一体化されていて、特に手続きなく、変更ができる。
+また、ソース→結果からの流れも不特定多数持たせることができる。</p>
+<p>このメリットに目をつぶって、Excel よりもテキストファイルだと
+断じてしまうのは、浅慮のように思う。</p>
+<p>だが、一方、わたしは、Excel は完璧だというつもりは毛頭ない。
+Excel は比較的小規模なデータをコンパクトに取り扱うには
+非常に便利なツールだ。
+便利であるがゆえに、ある層の方々は万能ツールのように利用しているが、
+それが悲劇を導いているように思う。</p>
+<p>たとえば、複数のユーザ相手に多数のデータを取り扱うのに
+Excel を使うというのは、明らかに向いていない。
+適切な Web アプリなり、グループウェアなどを使うべきだと思う。
+バグ管理に Excel シートをやりとりしている身近を見ると、
+ほんと、身内ながら、アイタタターである。</p>
+<p>何を間違えているかというと、多数の Excel ファイルのやりとりを
+複数の人間の間でやっているということである。
+キーワードは「多数の Excel ファイル」。
+Excel ファイルはたくさん作って、流通させるものではないのだ。
+一つに集中しているからこそ意味がある。</p>
+<p>データというのは簡単に複製が効くが故に、簡単に分散もしてしまう。
+だからこそ、バラバラに分かれてしまわないよう一体化して取り扱い、
+関連性のある情報は近くに集めることが大切なのだ。
+それを忘れてはいけない。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

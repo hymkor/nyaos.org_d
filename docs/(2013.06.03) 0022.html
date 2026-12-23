@@ -1,0 +1,145 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20130603-0022">(2013.06.03) 0022</h2>
+<!-- source: 8223031333e20363e20333920203032323 -->
+<!-- timestamp: 2013-06-03 00:28:00 -->
+<h3 id="---title-golang-%E3%81%A7%E4%B8%80%E6%96%87%E5%AD%97%E3%82%AD%E3%83%BC%E5%85%A5%E5%8A%9B---"><!-- ((title #golang で一文字キー入力)) --></h3>
+<p>ほとんどパクりだけど、でけたような雰囲気</p>
+<pre><code>package main
+
+// https://groups.google.com/forum/?fromgroups#!topic/golang-nuts/EpAiBOX4Ylc
+// https://gist.github.com/tadglines/5565147
+
+/*
+#include &lt;windows.h&gt;
+KEY_EVENT_RECORD* getKeyEvent(struct _INPUT_RECORD *input) {
+	return &amp;(input-&gt;Event.KeyEvent);
+}
+char getAsciiChar(struct _INPUT_RECORD *input) {
+	return input-&gt;Event.KeyEvent.uChar.AsciiChar;
+}
+WCHAR getUnicodeChar(struct _INPUT_RECORD *input) {
+	return input-&gt;Event.KeyEvent.uChar.UnicodeChar;
+}
+*/
+import &quot;C&quot;
+import &quot;fmt&quot;
+
+func main(){
+	handle := C.GetStdHandle( C.STD_INPUT_HANDLE )
+	fmt.Printf(&quot;C.STD_INPUT_HANDLE=%d\n&quot;,handle)
+
+	var buffer [10]C.struct__INPUT_RECORD
+	var numberOfEventsRead C.DWORD
+
+	for {
+		result := C.ReadConsoleInput( handle ,
+							&amp;buffer[0] ,
+							C.DWORD(len(buffer)) ,
+							&amp;numberOfEventsRead )
+
+		fmt.Printf(&quot;result=%d\n&quot;,result)
+		fmt.Printf(&quot;eventRead=%d\n&quot;,numberOfEventsRead)
+		for i:=C.DWORD(0) ; i&lt; numberOfEventsRead ; i++ {
+			if buffer[i].EventType == C.KEY_EVENT &amp;&amp;
+			   (C.getKeyEvent(&amp;buffer[i]).bKeyDown) != C.FALSE {
+				fmt.Printf(&quot;[%d]\n&quot;, C.getAsciiChar(&amp;buffer[i]))
+				return
+			}
+		}
+	}
+}
+</code></pre>
+<pre><code>$ go run ReadConsoleinput.go
+C.STD_INPUT_HANDLE=31
+result=1
+eventRead=1
+result=1
+eventRead=1
+[102]
+</code></pre>
+<ul>
+<li>
+<p>パクリ元</p>
+<ul>
+<li><a href="https://groups.google.com/forum/?fromgroups#!topic/golang-nuts/EpAiBOX4Ylc">https://groups.google.com/forum/?fromgroups#!topic/golang-nuts/EpAiBOX4Ylc</a></li>
+<li><a href="https://gist.github.com/tadglines/5565147">https://gist.github.com/tadglines/5565147</a></li>
+</ul>
+</li>
+<li>
+<p>go は、普通に windows.h を呼べる</p>
+</li>
+<li>
+<p>ただし、ネストされた構造体は、どうもうまくコンバートできないので、一個変換関数を噛ませてやらなくてはいけない。</p>
+</li>
+<li>
+<p>import &quot;C&quot; の直前のコメントに、C言語のコードが書けてしまう。どうやって実現してんだこりゃ？</p>
+</li>
+</ul>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

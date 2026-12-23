@@ -1,0 +1,114 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20080207">(2008.02.07)</h2>
+<!-- source: 8223030383e20323e2037392 -->
+<!-- timestamp: 2010-09-26 23:39:00 -->
+<h3 id="%E3%82%B5%E3%83%BC%E3%83%90%E3%82%92-rhel-as-21-%E3%81%8B%E3%82%89-as-40-%E3%81%AB%E3%83%AA%E3%83%97%E3%83%AC%E3%83%BC%E3%82%B9%E3%81%97%E3%81%9F%E7%B5%90%E6%9E%9C">サーバを RHEL AS 2.1 から AS 4.0 にリプレースした結果</h3>
+<p>FTPデーモンが wu-ftpd から vsftpd に変わった。</p>
+<p>そして、事件はプレテスト中に起きた！</p>
+<ul>
+<li>
+<p>「隊長！FTPクライアントが LIST の応答メッセージを『<strong>226 Transfer complete.</strong>」と決め打ちしているもんで、vsftpdの出す『<strong>226 Directory send OK.</strong>』では端末の PG 更新ができません！」</p>
+</li>
+<li>
+<p>「なにぃぃ、おまえら、<strong>RFC に書いてないとこに依存するんじゃない</strong>。仕方がない<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>、wu-ftpd を導入しよう！」</p>
+</li>
+<li>
+<p>「隊長！ディレクトリのリストにカレントディレクトリ・親ディレクトリが含まれているせいで、エラーになってしまいます」</p>
+</li>
+<li>
+<p>「なにぃぃ、貴様達、<strong>LIST で出るものを『全部』 GET するんじゃない</strong><sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup>。
+しかも、同じバージョンの wu-ftpd なのにどうして挙動が変わるのかどーしても分からんではないか<sup id="fnref:3"><a href="#fn:3" class="footnote-ref" role="doc-noteref">3</a></sup>。えぇい、時間がもったいない。だめもとで、ProFTPD を入れてしまえ！」</p>
+</li>
+<li>
+<p>「隊長！ProFTPD が出してくれるメッセージが『<strong>226 Transfer complete</strong>』です。文末の<strong>ドットが一つ足りません！</strong>」</p>
+</li>
+<li>
+<p>「えぇい、もう手段は選ばん！ ドットの一つや二つ、ソースを直接書き変えてしまえ！ grep '226 Transfer complete' *.c で探すんだ！」</p>
+</li>
+</ul>
+<p>かくして勇者はダークサイド<sup id="fnref:4"><a href="#fn:4" class="footnote-ref" role="doc-noteref">4</a></sup>に堕ち、帝国に平和は戻った。(ダークサイドはいいぞ。技術者の可能性を広げてくれる…ぷしゅ?)</p>
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>本来は端末側PGを改訂すべきだが、数百台もあるので無理なんじゃよ&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:2">
+<p>普通は接頭語とか、拡張子でフィルタリングするよね！&#160;<a href="#fnref:2" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:3">
+<p>いや、Makefile とか設定とか、だいぶといろいろ見たんですけどね&#160;<a href="#fnref:3" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:4">
+<p>オープンソースと言えども、サポートの問題を考えると、ソースを安易に改変することは望ましくない。って言っても、rpm ではなく、tarball から導入してる時点で、もう同じちゃうのという説もあるが(一応、元々導入されている vsftpd を壊さず、いつでも復活できるようにはしているがね…)。良識ある SE は真似しちゃいかん&#160;<a href="#fnref:4" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

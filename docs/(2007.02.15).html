@@ -1,0 +1,119 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20070215">(2007.02.15)</h2>
+<!-- source: 8223030373e20323e2135392 -->
+<!-- timestamp: 2007-04-10 13:50:35 -->
+<ul>
+<li>
+<p>案ずるより産むが易し。なるようになる。なんくるないさぁ</p>
+</li>
+<li>
+<p>あまり気力をふりしぼるものではない。雑巾のように破れるから。
+破れたボロ雑巾は…いろいろ使い勝手があるよ（こら）</p>
+</li>
+<li>
+<p>正直、最近、自分でコードや仕様書をかかず、手配とかダンドリとか調整事ばかりしている。</p>
+</li>
+<li>
+<p>過去1年のアクセス記録を残さないといけないとかいうから、
+そのような awk スクリプトを仕込んでいたら、
+当日から1年前ではなく、前年度の分をまるまる残しておかなくてはいけないと、
+監査のお役人から指摘を受ける。あほか！</p>
+</li>
+<li>
+<p>どうやら、みんな同じ勘違いをしているらしい。
+「みんなが」同じ勘違いをしているというのは、
+ルールの表現が悪いのに他ならない。</p>
+</li>
+<li>
+<p>そもそも、前年1年という時間の設定に、どういう合理的な理由があるのは、
+説明が欲しいもんだ。</p>
+</li>
+<li>
+<p>こういう局所最適化ばかりしてるから、赤に転じるんだよ！！！！</p>
+</li>
+</ul>
+<h3 id="wifky-%E3%83%9F%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3%E3%82%B3%E3%83%B3%E3%83%95%E3%83%AA%E3%82%AF%E3%83%88">[wifky] ミッションコンフリクト</h3>
+<p>現状、コメントを入力すると、本文のタイムスタンプを更新してしまうため、
+本来コンフリクトでないのに、コンフリクト扱いになってしまう。
+これは不便だ。</p>
+<p>なぜ、コメント投稿時に本文のタイムスタンプを更新するコードをわざわざ入れているかというと、
+ページを age ることによって、コメントを投稿されたことを察知しやすくするためだ。</p>
+<p>では、コンフリクトを検出するのに、本文のタイムスタンプの変化ではなく、
+実際の本文自体の変化を見るというのはどうであろうか。
+正直、これは１ファイルをまるまる読み込まなくてはいけないし、
+変更前の本文をずっと HIDDEN で持ち回さなくてはいけない。
+負荷も増えるし、望ましくない。</p>
+<p>一つの案として、ページ代表タイムスタンプみたいなものを導入する。
+これは、本文と全ての添付ファイルの全ての更新日時のうち、
+最も新しい時刻である。
+これはどこかに記録するのではなく、参照時に逐次 max を取ることにより得る。
+ページを時刻順にソートする時は、この時刻を用いるようにすれば、
+コメント投稿時に、本文のタイムスタンプを更新する必要もなくなるというわけだ。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20070715">(2007.07.15)</h2>
+<!-- source: 8223030373e20373e2135392 -->
+<!-- timestamp: 2011-02-07 00:08:10 -->
+<ul>
+<li>
+<p><a href="http://d.hatena.ne.jp/hatenastar/20070715/1184460979">はてなスター日記</a>を見ると、まるで、(企業ではなくて)一介のフリーソフトウェア作者がサポートに応対しているように見えた。善し悪しはともかくとして。</p>
+</li>
+<li>
+<p>Linux/UNIX 開発するのに、ほとんどの人が、Windows の上のエディタで書いて、それを FTP で転送している。SAMBA とかを完備しろって言われればするけど…
+お客さんとこでも、そうするつもりか？
+まったくもって、技術力の底が知れるというものだ。</p>
+</li>
+<li>
+<p>明日は祝日なのに客先</p>
+</li>
+</ul>
+<p>次回も絶望しよう！</p>
+<h3 id="nyaos-alias-%E3%81%8C%E5%8A%B9%E3%81%8B%E3%81%AA%E3%81%84%E3%81%AE%E3%81%AF%E4%BD%95%E6%95%85%E3%81%AA%E3%82%93%E3%81%A0%E3%82%8D%E3%81%86">[nyaos] alias が効かないのは何故なんだろう</h3>
+<p>てっきり、_nya の置き場所が悪いんだろうと思っていたら、
+alias vi=&quot;start gvim $<em>&quot; とか書いていた。
+nyaos 的には alias vi &quot;start gvim $</em>&quot; なのに。</p>
+<p>また、ある時は、Ctrl-O を押して、トグル変換的にファイル名保管ができるのに驚いた。
+どうやら、cygwin + bash ばっかり使っているうちに、
+nyaos/nyacus の仕様をすっかり忘れたようだ。</p>
+<p class="centering block" align="center"> 開発者なのに！ </p>
+これも、Python の win32com が Cygwin をサポートしていないのが、みんな悪いんだ！
+<h3 id="livedoor-reader-%E3%81%AE%E3%83%AC%E3%83%BC%E3%83%88%E3%81%AE%E3%81%A4%E3%81%91%E3%81%8B%E3%81%9F%E3%82%92%E5%A4%89%E3%81%88%E3%82%88%E3%81%86%E3%81%8B%E3%81%A8%E6%80%9D%E3%81%A3%E3%81%9F">livedoor Reader のレートのつけかたを変えようかと思った</h3>
+<ul>
+<li>「流量が激しくて」平日とても読めたものではない Feed</li>
+<li>興味外の記事が多くなってきて、登録解除候補の Feed</li>
+</ul>
+<p>これらを今まで、ともに★ゼロに設定していたが、</p>
+<ul>
+<li>流量が激しい Feed は別に記事がおもしろくないわけではないので、
+興味外のと同じにすると、埋もれる可能性がある。</li>
+<li>★１～３個の区別が結構あいまい(分ける必要ないだろ)</li>
+</ul>
+<p>ということで：</p>
+<ul>
+<li>★０個 ← 興味外の記事が多くなってきて、登録解除候補の Feed
+<br>(登録したての Feed も、たまに混ってしまうが)</li>
+<li>★１個 ← 「流量が激しくて」平日とても読めたものではない Feed</li>
+<li>★２?３個 ← 興味度に応じて設定</li>
+<li>★４個 ← 注目している人</li>
+<li>★５個 ← 実はストーカーしている(嘘)。このクラスにする人は 4,5人程度に抑えている。</li>
+</ul>
+<p>とした。
+みんなは、どんな感じにして使っているのだろうか。</p>
+<h3 id="%E3%81%A9%E3%81%86%E6%9B%B8%E3%81%8F%EF%BC%9A%E3%82%A2%E3%83%AB%E3%83%95%E3%82%A1%E3%83%99%E3%83%83%E3%83%88%E3%81%AE%E7%B9%B0%E3%82%8A%E4%B8%8A%E3%81%8C%E3%82%8A">どう書く：アルファベットの繰り上がり</h3>
+<ul>
+<li><a href="http://ja.doukaku.org/21/">アルファベットの繰り上がり - どう書く？org</a></li>
+</ul>
+<pre><code>#!/usr/bin/python
+
+def a2z(x):
+    (a,b) = divmod(x,26)
+    return ( a2z(a-1) if a &gt; 0 else &quot;&quot;) + ( &quot;%c&quot;%(ord(&quot;A&quot;)+b) )
+
+print &quot;,&quot;.join( a2z(i) for i in range(100) )
+</code></pre>
+<p>実はちょっとカンニングした。
+&quot;Z&quot; の次が &quot;B&quot; になってしまうのを、どうクリアしたもんだか、分からんかったのだ。
+Excel 進法において &quot;A&quot; は、数字の &quot;0&quot; でもあれば &quot;1&quot; でもあるのだ。</p>
+<ul>
+<li>Excel進数の場合
+<ul>
+<li>&quot;Z&quot; → &quot;AA&quot;</li>
+</ul>
+</li>
+<li>10進数の場合
+<ul>
+<li>&quot;9&quot; → &quot;10&quot;</li>
+</ul>
+</li>
+<li>&quot;A&quot;?&quot;Z&quot;を、普通に26進数にバインドしてしまうと
+<ul>
+<li>&quot;Z&quot; → &quot;BA&quot; など(&quot;A&quot;を0とし、&quot;B&quot;を&quot;1&quot;とした場合)</li>
+</ul>
+</li>
+</ul>
+<p>というわけで、似たような方式を取る方の解答を見てみたところ、
+再帰で上位桁の結果を求める時に値から1をひいていた。なるほど。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

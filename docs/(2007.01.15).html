@@ -1,0 +1,141 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20070115">(2007.01.15)</h2>
+<!-- source: 8223030373e20313e2135392 -->
+<!-- timestamp: 2007-04-10 13:50:28 -->
+<ul>
+<li>
+<p>ふむ、一生懸命作ったが、最終的に灰塵と化した。
+<br />
+まぁ、わたしのせいではないので、正直、あまり気にしていない。</p>
+</li>
+<li>
+<p>bk1 からギフト券が来た。<!-- ((amazon 0596526741)) -->の和訳版にでも使うかな。
+<br />(親は通販嫌いだが、500円安くなるとか言えば、
+すんなりと受け取ってくれるだろう)</p>
+</li>
+<li>
+<p>そろそろ、wifky開発版を 1.2 の安定版として、一区切り付けるかな。
+プラグインも、要1.1が多くなってきたしね。</p>
+</li>
+</ul>
+<h3 id="wsh-%E3%82%AF%E3%82%A4%E3%83%83%E3%82%AF%E3%83%AA%E3%83%95%E3%82%A1%E3%83%AC%E3%83%B3%E3%82%B9%E8%B2%B7%E3%81%A3%E3%81%9F">WSH クイックリファレンス買った</h3>
+<p>オイリーの<!-- ((bk1 2722709)) --> を買った。</p>
+<p>WSH については、Microsoft のウェブに一通り載ってるんだけれども、
+ひっじょーに重たくて、読めたもんじゃないので、
+印刷物としてゲットしたわけだ。
+JScript も VBScript ともに記載してあり、
+リファレンスとして、それなりに用に足りそう。</p>
+<p>ただ、JScript に関しては、</p>
+<ul>
+<li><code>new ActiveXObject('〜')</code>が載っていない。(少なくとも索引にはない)
+<ul>
+<li>WScript.CreateObject と同じなんだが、
+HTML Application から WScriptオブジェクトは直接使えないので、
+箱の鍵は箱の中状態になりかねない。まぁ、WSH入門であって、
+HTA入門ではないので、アウトではないが…</li>
+</ul>
+</li>
+<li>Object型をハッシュ(連想配列/辞書)がわりに使えることについて言及がない。
+<ul>
+<li><code>WScript.CreateObject('Scripting.Dictionary')</code> や
+<code>new ActiveXObject('Scripting.Dictionary')</code> より、
+<code>{}</code> の方が手軽だよね！</li>
+</ul>
+</li>
+</ul>
+<p>など、ちょっと気になる点もあった。
+まぁ、JavaScript 使う人だったら、が、まぁ、よし。</p>
+<p>あと、Internet Explorer や Excel とかの COM オブジェクトについて、
+解説があったら最高だったんだけど、それは贅沢かな。</p>
+<h3 id="wifky-%E7%94%BB%E5%83%8F%E6%B7%BB%E4%BB%98%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E5%87%BA%E5%8A%9B%E3%81%AB%E3%83%90%E3%82%B0">[wifky] 画像/添付ファイル出力にバグ?</h3>
+<p>某サイトにて、画像が出力されないという問題が述べられていた。
+まだ、ご本人とアクセスがとれていないが、サイトを見る限り：</p>
+<ul>
+<li>http のヘッダには問題なし。</li>
+<li>wifky の添付ファイル一覧でのサイズ表示では 9453 バイトとあるが、
+最初の数バイトしかダウンロードできていない。</li>
+</ul>
+<p>なんとなく、wifky の不具合のような気がする。
+心当りは無きにしもあらずで、実はファイル出力の際、安直に</p>
+<pre><code>    print &lt;FP&gt;;
+</code></pre>
+<p>などとしているのだ。無論 IN/OUT ともにバイナリモードで行っているが、
+もしかしたら、EOF の検出がおかしくなっている可能性もあろう。
+というわけで</p>
+<pre><code>     my $buf;
+     while( read(FP,$buf,256) &gt; 0 ){
+         print $buf;
+     }
+</code></pre>
+<p>と修正してみた。
+あとは検証のため、問題となっている画像ファイルを待つだけである。
+置き手紙読んでもらえてるかな？</p>
+<p>もし、上記の修正で実際に直れば、久々に安定版(1.0.3)もバージョンアップすることになるだろう。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

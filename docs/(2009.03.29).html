@@ -1,0 +1,180 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20090329">(2009.03.29)</h2>
+<!-- source: 8223030393e20333e2239392 -->
+<!-- timestamp: 2009-03-30 04:12:03 -->
+<h3 id="%E3%83%9E%E3%82%B9%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2%E3%81%AF%E6%88%A6%E8%89%A6%E3%81%A7%E3%81%AF%E3%81%AA%E3%81%8F%E3%80%81%E7%A9%BA%E6%AF%8D%E3%81%A8%E3%81%AA%E3%82%8B%E3%81%B9%E3%81%8D">マスメディアは戦艦ではなく、空母となるべき</h3>
+<p>国民の義務として、景気刺激に貢献すべく、
+定額給付金は<strong>派手に使うべき</strong>でしょう
+(ただし、ギャンブルを除く)。
+ばらまき批判してる暇があったら。</p>
+<p>麻生政権は Best とは言えないまでも、現状それほど Bad でないと考えています。
+「現状」と但書をせざるを得ないのは、マスメディアが漢字ミスばかりで、
+政策について詳しく報道してくれないので、
+適切な判断を下すのが困難であるためです。</p>
+<p>が、それを差し引いたとしても、
+揚げ足取りばかりに終始する野党を支持するのも気が進まず、
+結果として与党(公明党除く)を支持せざるを得ません。</p>
+<hr />
+<p>ネットもマスメディアも本質は変わらないと考えます。
+ただ、規模が違うだけです
+(もっとも細かい分、ネット同志の方が自浄作業が働き易いように思いますが)。
+だが、おそらく最終的にはネットが勝ちます。</p>
+<blockquote>
+<p>ネット：マスメディア≒航空機：巨大戦艦</p>
+</blockquote>
+<p>というアナロジーが適当であれば。</p>
+<p>このままではマスメディアはネットに撃沈されてしまうでしょう。
+それを避けるには、マスメディアは徐々に「戦艦」ではなく
+「空母」へその形を変容させていかねばならないはず。</p>
+<p>「空母になる」とは、戦闘(論評)は航空機(ネット)に任せて、
+正しく間違いのない一次情報を運搬するという
+役割りに徹するということです。</p>
+<p>それを嫌ってネットと対立構図を深めれば、
+マスメディア＝「悪」のレッテルを覆す事ができないまま、
+広告主から見放されてゆくことでしょう。</p>
+<p><strong>いや、それはそれで面白いので、見てみたくはありますが</strong>。</p>
+<h4 id="%E5%8F%82%E8%80%83">参考</h4>
+<ul>
+<li><a href="http://www.yukawanet.com/sunday/2009/03/nhk_2.html">
+   | ＾＾ |秒刊SUNDAY | テレビは『騒音おばさんをおもちゃにした』
+   NHK番組で出演者凍りつく</a></li>
+<li><a href="http://koramu2.blog59.fc2.com/blog-entry-384.html">
+   日本が好きなだけなんだよ
+  「海外メディアから見た日本のマスコミの麻生叩きの異常性」</a></li>
+<li><a href="http://blog.livedoor.jp/dqnplus/archives/1238713.html">
+   痛いニュース(ﾉ∀`):社民・福島みずほ氏「ミサイル、もし人工衛星だったらどうする！」「迎撃で残骸落ちたら市民に被害が！」…野党からも失笑</a></li>
+</ul>
+<h3 id="lua-1-%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E6%8C%81%E3%81%A1%E9%81%8B%E3%81%B3%E7%94%A8-lua-%E3%81%AEwindows%E7%94%A8%E5%AE%9F%E8%A1%8C%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB-luaone-%E3%82%92%E4%BD%9C%E3%81%A3%E3%81%A6%E3%81%BF%E3%81%9F">[Lua] 1-ファイル持ち運び用 Lua のWindows用実行ファイル luaone を作ってみた</h3>
+<p>USBメモリなんかに、スクリプトと共に入れて、持ち運ぶことを想定。</p>
+<h4 id="shebang-%E4%BB%A3%E6%9B%BF%E6%A9%9F%E8%83%BD">shebang 代替機能</h4>
+<p>Windows では #! が使えない。
+拡張子に関連付ければ、lua インタープリタを実行させることもできるが、
+それでは持ち込み先の PC の設定を変えてしまうことになる。</p>
+<p>というわけで、CMD.EXE のバッチファイルの中に</p>
+<pre><code>@luaone &quot;%0&quot; &amp; exit
+
+luaone.chdir(&quot;..&quot;)
+for e in luaone.dir(&quot;.&quot;) do
+    print(e)
+end
+</code></pre>
+<p>みたいな感じで、Lua スクリプト本体を仕込めるようにしてみた。
+具体的には以下の処理をスクリプトを読み込む段階に施した。</p>
+<ul>
+<li>スクリプトの先頭に @ マークがあった場合、その行を無視する
+<ul>
+<li>バッチファイルにとって、@ マークは、本来1行echo off のマーク</li>
+</ul>
+</li>
+<li>スクリプトを環境変数 PATH が指定するディレクトリから検索する</li>
+<li>スクリプトファイル名が存在しない場合、.cmd の拡張子を付けた名前も検索する</li>
+</ul>
+<p>この辺は、jvim の lua 拡張でも経験済みなので、まぁ、すいすいと。
+いや、実はしょうもないところにハマったりしてたけどね。</p>
+<pre><code>    while( c != EOF &amp;&amp; c != '\n' )
+        (void)getc(fp);
+</code></pre>
+<p><strong>なんで俺は getc の帰り値を捨ててるんだよ！</strong></p>
+<h4 id="%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9%E6%A9%9F%E8%83%BD">ファイルシステムアクセス機能</h4>
+<p>Lua Filesystems に比べると、ほんのちょっとだけ。</p>
+<ul>
+<li>luaone.chdir(&quot;ディレクトリ名&quot;)
+<ul>
+<li>カレントディレクトリ移動</li>
+</ul>
+</li>
+<li>luaone.dir(&quot;ディレクトリ名&quot;)
+<ul>
+<li>ディレクトリの中のファイル一覧を返すイテレータを返す</li>
+</ul>
+</li>
+</ul>
+<p>この luaone.dir の実装が意外と面倒であった。
+「ガベコレのタイミングで」opendir した DIR オブジェクトを
+closedir しなくちゃいけないからね。</p>
+<p>C言語からメタテーブル設定したり、ちょっとのつもりが意外とドップリ。
+でも、予想以上にすんなりいきましたよ。これも Lua 本のおかげだ。</p>
+<h4 id="%E3%81%9D%E3%82%93%E3%81%AA%E3%82%8F%E3%81%91%E3%81%A7%E5%87%BA%E6%9D%A5%E3%81%9F%E3%83%90%E3%82%A4%E3%83%8A%E3%83%AA%E3%81%A0%E3%81%8C">そんなわけで出来たバイナリだが</h4>
+<p>これだ！ → <del>luaone-20090330.zip</del><a href="%282009.03.29%29.files/luaone-20090330b.zip">luaone-20090330b.zip</a></p>
+<p>バイナリ同梱なので、多分そのまま動くはずだが
+(DLL も msvcrt.dll,KERNEL32.dll だけでいいはず)、
+ソースからビルドする場合は、mingw が必要。</p>
+<p>展開した出来るディレクトリ luaone/ は、lua-5.1.4/ と同列に配置する。
+lua 本体は <code>make CC=&quot;gcc -mno-cygwin&quot; generic</code> でコンパイルしといてください。</p>
+<ul>
+<li>(追記 for luaone-20090330b.zip)
+<ul>
+<li>引数を受け取る I/F がそもそも無くて「これは使えん状態」だったので、
+急遽追加した。
+スタンドアローン版 lua と同様に、arg というテーブルで受け取れる。</li>
+</ul>
+</li>
+</ul>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

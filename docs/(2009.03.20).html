@@ -1,0 +1,455 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20090320">(2009.03.20)</h2>
+<!-- source: 8223030393e20333e2230392 -->
+<!-- timestamp: 2009-03-20 22:39:05 -->
+<h3 id="%E6%BF%80%E3%81%97%E3%81%8F%E7%96%91%E5%BF%83%E6%9A%97%E9%AC%BC%E3%81%A7%E6%AD%BB%E3%81%AB%E3%81%9D%E3%83%BC%E3%81%A7%E3%81%99">激しく疑心暗鬼で死にそーです</h3>
+<p>要は他人の仕事っぷりが気に入らないんですね、分かります</p>
+<ul>
+<li><strong>仕事が雑！</strong>(速いのはいいんだけどね)
+<ul>
+<li>「直してもらう」のを前提にした作りっぷり</li>
+<li>依頼主の負担を軽くしようという意識なし</li>
+<li>でも、これはきちんとした指示を出さない/叱らないオイラが悪い</li>
+</ul>
+</li>
+<li>名前だけの責任者
+<ul>
+<li>技術力も案件知識も劣る新参者に何をしろと</li>
+<li>経緯を知ろうにも休んでやがる(長期間)。
+信頼性の落ちる情報を渡さざるを得ず、
+俺自身の言葉の信頼も落ちる</li>
+<li>そもそも、権限の範囲が不明瞭だし</li>
+</ul>
+</li>
+<li>きちんと「リソース管理」ができていない
+<ul>
+<li>保持しているはずが、保持している「つもり」になってるだけ。
+<strong>前任者出て来い！</strong>
+つーかそもそも「そういう運用」が認められてるのか、これ？</li>
+</ul>
+</li>
+<li>さらば、親分
+<ul>
+<li>吉宗公徳川宗家の相続にあたり、幕府に殿をとられたと嘆く紀州藩士の心境</li>
+<li>後ろ盾がなくなったから、今後はキツいぞーとみんな言う。
+明る過ぎて、目を背けたくなる未来</li>
+</ul>
+</li>
+<li>苦境を共有できる人がいない
+<ul>
+<li>実は一人いるんだけれども、そやつばかりに愚痴るのもね…</li>
+<li>人が知らないところで、別の仕事とかも結構やらんといかんのよね</li>
+</ul>
+</li>
+</ul>
+<p>いや、自分が悪いのは分かってるんです。分かってるから、辛いんです。
+他人を批判する脳内与党と、自分を否定する脳内野党で、
+脳議会が紛糾。そろそろ解散総選挙といったところです。</p>
+<p>今までがメンバーに恵まれすぎていただけで、甘ったれていただけかもしれませんが。</p>
+<p>利害関係の無い誰かと酒でも飲みにいって、話を聞いてもらえば、
+ちょっとは気分が晴れるのかな</p>
+<h3 id="lua-%E5%9C%B0%E5%91%B3%E3%81%AB%E3%82%B4%E3%83%AB%E3%83%95">[Lua] 地味にゴルフ</h3>
+<ul>
+<li>'''画面の左半分で動画流して、
+右半分のターミナルで(コード)ゴルフするのが、
+正しい堕落人の姿です'''</li>
+</ul>
+<p>というわけで、今日・明日締切りの
+「<a href="http://golf.shinh.org/p.rb?Tak+z+_FIXED_">anarchy golf - Tak z <em>FIXED</em></a>」
+に、Ruby/Perl/Python/Lua/AWK で参戦。</p>
+<ul>
+<li>Perl/Lua のみ暫定一位
+<ul>
+<li>Lua はともかくとして、Perl勢は今手薄か!? 今が勝つチャンス!</li>
+<li>それとも、タイムアウトに阻まれる人が多いのかな…
+でも、すぐ乗り越えられそうな問題だし。</li>
+</ul>
+</li>
+<li>Perl最強伝説
+<ul>
+<li>でも、何故か AWK/Rubyに勝てん。こんなに短いのに！</li>
+</ul>
+</li>
+<li>意外と Lua は不利
+<ul>
+<li>不利
+<ul>
+<li>「return」「function」などのキーワードが長い</li>
+<li>true を 1 へ、false を 0 に自動コンバートしてくれない</li>
+<li>文字列の中で変数を展開できる文法がないとか</li>
+</ul>
+</li>
+<li>有利
+<ul>
+<li>数値と文字列ごっちゃな仕様</li>
+<li>標準入出力が扱いやすい</li>
+</ul>
+</li>
+<li><del>三項演算子</del> <strong>条件演算子</strong>は無いが、and/or が良い代替となる。
+(Ruby と同様に false と nil のみが偽なので、
+Pythonのand/or方式と違い、誤判定が無い)</li>
+</ul>
+</li>
+</ul>
+<p>もう少し奥儀を勉強すれば、短かくなるんだろうか。
+でも、標準ライブラリがほとんどないからなぁ(それがいいんだけどね)</p>
+<h3 id="lua-%E6%96%87%E5%AD%97%E5%88%97%E6%93%8D%E4%BD%9C%E3%81%AE%E6%AF%94%E8%BC%83%E8%A1%A8">[Lua] 文字列操作の比較表</h3>
+<ul>
+<li><a href="http://0xcc.net/blog/archives/000137.html">文字列操作の比較表</a></li>
+</ul>
+<p>Lua 版を作ってみる。未完成だけどね</p>
+<table>
+<thead>
+<tr>
+<th>Ruby (String)</th>
+<th>Lua</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>s = &quot;abc&quot;</td>
+<td>s = &quot;abc&quot;</td>
+</tr>
+<tr>
+<td>s = x + y</td>
+<td>s = x .. y</td>
+</tr>
+<tr>
+<td><code>s == x</code></td>
+<td><code>s == x</code></td>
+</tr>
+<tr>
+<td>s % [x, y] <br /> sprintf(s, x, y)</td>
+<td>s:format(x,y)</td>
+</tr>
+<tr>
+<td>[x, y, z].join(s)</td>
+<td>table.concat({x,y,z},s)</td>
+</tr>
+<tr>
+<td>s.capitalize</td>
+<td>(なし)</td>
+</tr>
+<tr>
+<td>s.capitalize!</td>
+<td>(なし)</td>
+</tr>
+<tr>
+<td>s.center(x)</td>
+<td></td>
+</tr>
+<tr>
+<td>s.chomp</td>
+<td>s:gsub(&quot;\n$&quot;,&quot;&quot;)</td>
+</tr>
+<tr>
+<td>s.chomp!</td>
+<td>(なし)</td>
+</tr>
+<tr>
+<td>s.chop</td>
+<td>s.sub(1,-2))</td>
+</tr>
+<tr>
+<td>s.chop!</td>
+<td>(なし)</td>
+</tr>
+<tr>
+<td>s.clear</td>
+<td>(なし)</td>
+</tr>
+<tr>
+<td>s.concat(x)</td>
+<td>s..x</td>
+</tr>
+<tr>
+<td>s.count(x)</td>
+<td>(なし)</td>
+</tr>
+<tr>
+<td>s.crypt(x)</td>
+<td>(なし)</td>
+</tr>
+<tr>
+<td>s.delete!(x)</td>
+<td>s=s:gsub(x,&quot;&quot;)</td>
+</tr>
+<tr>
+<td>s.downcase</td>
+<td>s.lower()</td>
+</tr>
+<tr>
+<td>s.downcase!</td>
+<td>(なし)</td>
+</tr>
+<tr>
+<td>`` s.each_byte {</td>
+<td>x</td>
+</tr>
+<tr>
+<td>`` s.each_line {</td>
+<td>x</td>
+</tr>
+<tr>
+<td>s.empty?</td>
+<td><code>s==&quot;&quot;</code></td>
+</tr>
+<tr>
+<td>s.end_with?(x)</td>
+<td><code>s:sub(s:len()-x:len(),-1)==x</code></td>
+</tr>
+<tr>
+<td>s.gsub(x, y)</td>
+<td>s:gsub(x,y)</td>
+</tr>
+<tr>
+<td>s.gsub!(x, y)</td>
+<td>(なし)</td>
+</tr>
+<tr>
+<td>s.hex <br /> s.to_i(16)</td>
+<td>0+(&quot;0x&quot;..s)</td>
+</tr>
+<tr>
+<td>s.include?(x)</td>
+<td>s:find(x,1,true)</td>
+</tr>
+<tr>
+<td>s.index(x)</td>
+<td>s:find(x)</td>
+</tr>
+<tr>
+<td>s.insert(i, x)</td>
+<td>s:sub(1,i-1)..x..s:sub(i,-1)</td>
+</tr>
+<tr>
+<td>s.length <br /> s.size</td>
+<td>s:len()</td>
+</tr>
+<tr>
+<td>s.ljust(x)</td>
+<td></td>
+</tr>
+<tr>
+<td>s.lstrip</td>
+<td>g:gsub(&quot;^%s+&quot;,&quot;&quot;)</td>
+</tr>
+<tr>
+<td>s.lstrip!</td>
+<td>(なし)</td>
+</tr>
+<tr>
+<td>s.match(x)<br />x.match(s)</td>
+<td>s:match(x)</td>
+</tr>
+<tr>
+<td>s.next! <br /> s.succ!</td>
+<td>s=s+1</td>
+</tr>
+<tr>
+<td>s.oct <br /> s.to_i(8)</td>
+<td></td>
+</tr>
+<tr>
+<td>s.partition(x)</td>
+<td></td>
+</tr>
+<tr>
+<td>s.replace(x)</td>
+<td></td>
+</tr>
+<tr>
+<td>s.reverse</td>
+<td>s:reverse()</td>
+</tr>
+<tr>
+<td>s.reverse!</td>
+<td>(なし)</td>
+</tr>
+<tr>
+<td>s.rindex(x)</td>
+<td></td>
+</tr>
+<tr>
+<td>s.rjust(x)</td>
+<td></td>
+</tr>
+<tr>
+<td>s.rpartition(x)</td>
+<td></td>
+</tr>
+<tr>
+<td>s.rstrip</td>
+<td>g:gsub(&quot;%s+$&quot;,&quot;&quot;)</td>
+</tr>
+<tr>
+<td>s.rstrip!</td>
+<td>(なし)</td>
+</tr>
+<tr>
+<td>s.scan(x) { ... }</td>
+<td>for e in s:gmatch(x) do ... end</td>
+</tr>
+<tr>
+<td>s[i] <br /> s.slice(i)</td>
+<td>s:sub(i,i)</td>
+</tr>
+<tr>
+<td>s[i..-1] <br /> s.slice(i..-1)</td>
+<td>s:sub(i,s:len())</td>
+</tr>
+<tr>
+<td>s[i, l] <br /> s.slice(i, l)</td>
+<td>s:sub(i,l)</td>
+</tr>
+<tr>
+<td>s[i..j] <br /> s.slice(i..j)</td>
+<td>s:sub(i,j)</td>
+</tr>
+<tr>
+<td>s[i...j] <br />s.slice(i...j)</td>
+<td>s:sub(i,j-1)</td>
+</tr>
+<tr>
+<td>s.split(x)</td>
+<td><strong>(ない!)</strong></td>
+</tr>
+<tr>
+<td>s.start_with?(x)</td>
+<td><code>s:sub(1,x:len())==x</code></td>
+</tr>
+<tr>
+<td>s.strip</td>
+<td>s:gsub(&quot;^%s+&quot;,&quot;&quot;):gsub(&quot;%s+$&quot;,&quot;&quot;)</td>
+</tr>
+<tr>
+<td>s.strip!</td>
+<td>(なし)</td>
+</tr>
+<tr>
+<td>s.sub(x, y)</td>
+<td>s:sub(x,y)</td>
+</tr>
+<tr>
+<td>s.sub!(x, y)</td>
+<td>(なし)</td>
+</tr>
+<tr>
+<td>s.swapcase</td>
+<td>(なし)</td>
+</tr>
+<tr>
+<td>s.to_f</td>
+<td></td>
+</tr>
+<tr>
+<td>s.to_i</td>
+<td></td>
+</tr>
+<tr>
+<td>s.to_s</td>
+<td>tostring(s)</td>
+</tr>
+<tr>
+<td>s.tr!(x, y)</td>
+<td></td>
+</tr>
+<tr>
+<td>s.tr_s!(x, y)</td>
+<td></td>
+</tr>
+<tr>
+<td>s.unpack(x)</td>
+<td></td>
+</tr>
+<tr>
+<td>s.upcase</td>
+<td>s:upper()</td>
+</tr>
+<tr>
+<td>s.upcase!</td>
+<td>(なし)</td>
+</tr>
+<tr>
+<td>Regexp.escape(s) <br />Regexp.quote(s)</td>
+<td>(なし)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Lua の文字列位置は n 文字の場合、0～(n-1)ではなく、1～n で指定する。
+<ul>
+<li>後ろから数えるマイナス指定はあり(-1が最後の文字)</li>
+</ul>
+</li>
+<li>Lua には正規表現は無いが「パターン」という似たものがある。</li>
+<li>Lua は数値・文字列の区別がない。</li>
+</ul>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

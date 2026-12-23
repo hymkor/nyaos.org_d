@@ -1,0 +1,160 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20120412">(2012.04.12)</h2>
+<!-- source: 8223031323e20343e2132392 -->
+<!-- timestamp: 2012-04-12 23:10:49 -->
+<h3 id="nyaos%E3%80%8C%E3%81%93%E3%81%AE%E6%93%8D%E4%BD%9C%E3%82%92%E5%AE%8C%E4%BA%86%E3%81%99%E3%82%8B%E3%81%AE%E3%81%AB%E5%BF%85%E8%A6%81%E3%81%AA%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AF%E3%80%81%E3%81%BE%E3%81%A0%E5%88%A9%E7%94%A8%E3%81%A7%E3%81%8D%E3%81%BE%E3%81%9B%E3%82%93%E3%80%82%E3%80%8D%E3%81%A0%E3%81%A8%E2%80%A6">[NYAOS]「この操作を完了するのに必要なデータは、まだ利用できません。」だと…</h3>
+<p>メソッドとプロパティーの違いだが、結局、呼び出す前に判別するのは諦めた。
+メソッドをプロパティーとして呼び出すと、
+戻り値(HRESULT)として DISP_E_MEMBERNOTFOUN が帰ってくるようだ。
+(つまり、プロパティーとして存在しないことと区別できない)</p>
+<p>一方、例の ResponseText を呼び出してエラーになる場合は
+DISP_E_EXCEPTION が返ってくるようだ。
+この場合、エラー情報を別途得ることができる。</p>
+<p>ということで、エラーメッセージを nyaos.error に代入するようにして、確認してみた。</p>
+<pre><code>[c:nyaos3k]
+$ cat download.lua
+local http=nyaos.create_object(&quot;Microsoft.XMLHTTP&quot;)
+print(&quot;pass1&quot;);
+http:Open(&quot;GET&quot;,&quot;http://www.yahoo.co.jp/&quot;,false)
+print(&quot;pass2&quot;);
+http:Send(&quot;&quot;)
+print(&quot;pass3&quot;);
+print( http.ResponseText )
+print( nyaos.error );
+[c:nyaos3k]
+$ nyaos -f download.lua
+pass1
+pass2
+pass3
+nil
+この操作を完了するのに必要なデータは、まだ利用できません。
+
+[c:nyaos3k]
+$
+</code></pre>
+<p>むむ、エラーメッセージは理解できるが、
+同様の呼び方をしている JScript ではエラーになっていない事実には変わりない。
+何故でしょうなぁ。
+ResponseText を参照する以前のメソッド呼び出しでしくじってるのかなぁ。</p>
+<hr />
+<p>なお、Lua の関数ではエラーの時、「nilとエラーメッセージのペア」を返すのが普通なのに、
+なぜグローバル変数でエラーを返しているかというと、
+テーブル(もしくはテーブル風オブジェクト)の要素参照(<code>__index</code>)では、
+値を一つしか返せないためのようなんですよ。</p>
+<p>また、lua_error で強制エラーを発生するのは、longjmp が呼ばれる都合、
+C++のデストラクタをすっとばしてメモリリークが発生する恐れがあるので、
+なるべく使いたくないんですよ。
+そういうわけで、ダサイけど、仕方がない。</p>
+<h3 id="nyaos-%E8%A7%A3%E6%B1%BA%E7%AF%87">[NYAOS] 解決篇</h3>
+<p>朝の5:30までがんばってしまったが、だいたい解決した。</p>
+<p>http.ResponseText が「この操作を完了するのに必要なデータは、まだ利用できません。」と出るのは、
+Send がメソッドではなく、プロパティーとして解決されていたせいだった。
+Send をプロパティーとして呼び出した時、何故かエラーにならず、成功してしまうようだ。</p>
+<p>で、いろいろ試してみたところ、Send をプロパティーとして取得した時、
+戻り値として「空」(VT_EMPTY)が返っているらしい。
+プロパティーの取得(get)をしているのに空(VT_EMPTY)が返ってくるのはおかしい話なので、
+そういう場合はメソッドがあると判断することにした。</p>
+<p>結果、COMオブジェクト foo のメンバー bar がプロパティーかメソッドかを判断するのは、
+次のようなロジックで行うようにした。</p>
+<ul>
+<li>bar をプロパティー取得として Invoke する。</li>
+<li>エラーが発生した場合
+<ul>
+<li>エラーコード(HRESULT)が DISP_E_MEMBERNOTFOUND か DISP_E_BADPARAMCOUNTの時
+メソッドとしてオブジェクトを生成して、「foo.bar」の値とする。</li>
+<li>それ以外のエラーコードの場合は普通にエラー</li>
+</ul>
+</li>
+<li>エラーが発生しない場合
+<ul>
+<li>戻り値が空(VT_EMPTY)で無い時、プロパティー取得の結果を「foo.bar」の値とする。</li>
+<li>戻り値が空(VT_EMPTY)の時、メソッドとしてオブジェクトを生成して、「foo.bar」の値とする。</li>
+</ul>
+</li>
+</ul>
+<p>途中、エンバグしてしまって、ひどく時間がかかってしまったが、
+これで一応 download.lua も動くようになった。</p>
+<h3 id="nyaos-excel-%E3%82%82%E4%B8%80%E5%BF%9C%E5%91%BC%E3%81%B9%E3%81%9F%E2%80%A6">[NYAOS] Excel も一応呼べた…</h3>
+<p>Amazon で注文した Office 2010 が届いたので、
+「(Rubyの)<a href="http://homepage1.nifty.com/markey/ruby/win32ole/index.html">Win32OLE の製作過程</a>」
+にある Excel サンプルをちょっと簡単にした奴を書いてみた。</p>
+<pre><code>local excel=nyaos.create_object(&quot;Excel.Application&quot;)
+excel.Visible = true
+local workbook = excel.Workbooks.Add
+local worksheet = workbook.Worksheets:Item(1)
+worksheet:Range(&quot;A1&quot;).value = &quot;おれだよおれ&quot;
+</code></pre>
+<p>まぁ、何とか動くんだけど、どうも変なところもあって、
+「Add」はWorkbooksオブジェクトのメソッドのはずだが、
+プロパティーとして動作してしまうのだな。</p>
+<p>プロパティーとして正常動作されてしまうと、
+逆にメソッド的な記述が出来なくなってしまうという…
+なんだかなー。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

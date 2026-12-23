@@ -1,0 +1,123 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20070930">(2007.09.30)</h2>
+<!-- source: 8223030373e20393e2330392 -->
+<!-- timestamp: 2011-02-12 21:27:18 -->
+<h3 id="pin-%E3%81%AB%E3%80%81%E3%81%A1%E3%82%83%E3%82%93%E3%81%A8%E3%81%97%E3%81%9F%E6%96%B0%E8%A6%8F%E3%83%A6%E3%83%BC%E3%82%B6%E3%81%AE%E7%99%BB%E9%8C%B2%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%A8%E3%83%9E%E3%83%8B%E3%83%A5%E3%82%A2%E3%83%AB%E3%82%92%E3%81%8F%E3%81%A3%E3%81%A4%E3%81%91%E3%81%9F">Pin に、ちゃんとした新規ユーザの登録フォームとマニュアルをくっつけた</h3>
+<ul>
+<li><a href="http://nyaos.org/a/pin.cgi">Onetime Bookmark</a></li>
+</ul>
+<p>が、ユーザ名しか登録せん手抜きっぷり。
+個人情報？ イラネイラネ</p>
+<p>マニュアルも wifky で、さくっと。だが、これでいい。
+だいたいの体裁はできた。画像も糞もないけど、実用上は十分。</p>
+<p>しかしながら、実はまだ不具合が二点残っている。
+一部の URL やタイトルが取得できない場合があるのだ。
+(登録前に分かるので、登録された URL がたどれない…ということはない)</p>
+<ul>
+<li>ニコニコ動画のタグ検索の URL</li>
+<li>タイトル中に含まれるオングストロームの文字(A)</li>
+</ul>
+<p>タイトル・URL は</p>
+<ol>
+<li>ブックマークレット(JavaScript)の中の escape 関数で URL に使える文字列にし、</li>
+<li>サイト側確認画面の JavaScript で、 unescape関数を使って、元に戻している。</li>
+</ol>
+<p>escape / unescape を使うと、一旦 UNICODE にされるので、
+文字コードの変換をブラウザに任せることができるんだが…
+いったい何かおかしいのじゃろ。</p>
+<p>JavaScript は今一得意じゃないので、困ったもんだ。</p>
+<h3 id="python-25-%E3%81%A7%E6%A8%99%E6%BA%96%E6%90%AD%E8%BC%89%E3%81%A7%E3%81%82%E3%82%8B%E3%80%8C%E3%81%AF%E3%81%9A%E3%81%AE%E3%80%8Dsqlite-%E3%82%92%E8%87%AA%E5%88%86%E3%81%A7%E5%85%A5%E3%82%8C%E3%81%A6%E3%81%BF%E3%81%9F">[Python] 2.5 で標準搭載である「はずの」SQLite を自分で入れてみた</h3>
+<p>Python 2.5 では標準装備であるはずの SQLite が、
+<strong>Cygwin 環境では</strong>何故かうまく動かない(過去の当「にっき」参照)ので、
+自分で UNIX/Linux用の pysqlite のパッケージを
+とってきてビルドしてみた。</p>
+<pre><code>$ tar zxvf pysqlite-2.3.5.tar.gz
+$ cd pysqlite-2.3.5
+$ python setup.py build
+$ python setup.py install
+$ cd ..
+$ python
+Python 2.5.1 (r251:54863, May 18 2007, 16:56:43)
+[GCC 3.4.4 (cygming special, gdc 0.12, using dmd 0.125)] on cygwin
+Type &quot;help&quot;, &quot;copyright&quot;, &quot;credits&quot; or &quot;license&quot; for more information.
+&gt;&gt;&gt; from pysqlite2 import test
+
+&gt;&gt;&gt; test.test()
+....................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 180 tests in 2.323s
+
+OK
+&gt;&gt;&gt;
+</code></pre>
+<p>なんだ、ちゃんと動いてそうじゃないか。
+別に技術的問題でひっかかっているというわけでもないようだ。</p>
+<p>ならば、いったい何故なんだろう？</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

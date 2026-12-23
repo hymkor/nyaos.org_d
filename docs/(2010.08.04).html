@@ -1,0 +1,99 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20100804">(2010.08.04)</h2>
+<!-- source: 8223031303e20383e2034392 -->
+<!-- timestamp: 2010-08-04 23:05:22 -->
+<h3 id="wifky-%E3%82%BF%E3%82%B0%E6%A9%9F%E8%83%BD%E5%AE%9F%E8%A3%85%E4%B8%AD">[wifky] タグ機能実装中</h3>
+<p>すぐにでも、欲しい人は
+<del>Mercual のレポジトリ</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>
+から直接どうぞ。ページ単位で付けられるだけなので、にっき運用しているサイトだと、
+使いにくいんだけどね。</p>
+<p>wifky は、DB を使わず、全てをファイルシステム、というかファイル名で表現している。
+今回のタグも例外にあらず。紆余曲折あったが、最終的に</p>
+<p>(ページ名のキャラクターコード列※)_00(タグ名のコード列※)</p>
+<p>という形式のファイル名があれば、そのタグがついているという表現となった。
+<br />※「コード列」とは、<code>unpack('h*',元の文字列)</code>で変換される16進数文字列列を示す。</p>
+<p>つまり、タグも名前が \0 で始まる添付ファイルの一種という形式をとったわけだ
+結果、ページにタグを一つ付ける度に、
+長い名前の 0 バイトのファイルが一つ作られることになった。</p>
+<p>たとえば、 タグが4つついたページの場合、合計5のファイルが作成されているということになる。
+そこへ、純粋な添付ファイル、アーカイブファイルなども加わるから、
+もう wifky のワークディレクトリはファイルだらけだ。
+ls したら、もうえらいことになる。</p>
+<p>というわけで、よい子は CGI 作る時でも DB を使いましょう。
+Python は、その点 SQLite3 を標準装備してるから、いいよなー</p>
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://hg.sourceforge.jp/view/wifky/wifky_dev/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20130406-0055">(2013.04.06) 0055</h2>
+<!-- source: 8223031333e20343e20363920203035353 -->
+<!-- timestamp: 2013-04-06 01:43:20 -->
+<h3 id="---title-nyaoslua-windows%E3%81%AE%E3%83%87%E3%83%95%E3%82%A9%E3%83%AB%E3%83%88%E3%81%AE-path-%E3%82%92%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89%E3%83%A9%E3%82%A4%E3%83%B3%E3%81%8B%E3%82%89%E5%A4%89%E6%9B%B4%E3%81%99%E3%82%8B---"><!-- ((title [NYAOS][Lua] Windowsのデフォルトの PATH をコマンドラインから変更する)) --></h3>
+<p>Windowsのデフォルトの PATH を変更するには、
+通常、マイコンピュータ→プロパティ→詳細設定→環境変数→システム環境変数、
+という経路で修正しなくてはいけない。</p>
+<p class="centering block" align="center"> が、これ非常にやり辛い </p>
+環境変数を書くテキストボックス小さいし…
+<p>ということで、コマンドラインから簡単に出来る NYAOS-Lua スクリプトを書いた
+(ソース → <a href="https://bitbucket.org/zetamatta/_nya.d/src/06bd017dc5070a3bfb8978f24808cf2f608fe83d/gpath.lua?at=default">gpath.lua</a>)。
+今回は COM経由で WSH(WindowsScriptingHost)を使っている
+(ので、もしWSHが入っていないと多分動かない)。</p>
+<p>まずは、NYAOS 3.3.7 以降で「<code>source gpath.lua</code>」をしよう。
+で、gpath とだけ打つと、PATH を見易く表示する。</p>
+<pre><code>$ gpath
+Usage:
+  gpath add [POSITION] DIRECTORY
+  gpath del [POSITION]
+  gpath swap POSITION-1 POSITION-2
+
+1       %SystemRoot%\system32
+2       %SystemRoot%
+3       %SystemRoot%\System32\Wbem
+4       C:\Program Files\Intel\WiFi\bin\
+5       c:\Program Files\Common Files\Lenovo
+6       C:\Program Files\ThinkPad\ConnectUtilities
+7       C:\Program Files\Lenovo\Client Security Solution
+8       c:\Program Files\Mercurial\
+9       c:\usr\bin
+10      C:\usr\vim73-kaoriya-win32
+11      C:\WINDOWS\system32\WindowsPowerShell\v1.0
+</code></pre>
+<p>ここで PATH の 2番目の位置にディレクトリを加えたい時は</p>
+<pre><code>$ gpath add 2 C:\Perl\bin
+</code></pre>
+<p>などとすればよい。位置の数値を省略すると、末尾に追加となる。
+よければ、本当に変わったかをマイコンピューターのプロパティーで確認してほしい。
+つまり、<strong>ここで NYAOS を終了させても変更は残るわけだ</strong>。</p>
+<p>逆に PATH から特定ディレクトリを消すには、何番目を消すかを数字で指定して</p>
+<pre><code>$ gpath del 2
+</code></pre>
+<p>などとする。こちらも位置の数値を省略すると、末尾のディレクトリを削除する。</p>
+<p>PATH の順番を変えるには gpath swap だ。</p>
+<pre><code>[C:hayama]
+$ gpath swap 9 10
+[C:hayama]
+$ gpath
+Usage:
+  gpath add [POSITION] DIRECTORY
+  gpath del [POSITION]
+  gpath swap POSITION-1 POSITION-2
+
+1       %SystemRoot%\system32
+2       %SystemRoot%
+3       %SystemRoot%\System32\Wbem
+4       C:\Program Files\Intel\WiFi\bin\
+5       c:\Program Files\Common Files\Lenovo
+6       C:\Program Files\ThinkPad\ConnectUtilities
+7       C:\Program Files\Lenovo\Client Security Solution
+8       c:\Program Files\Mercurial\
+9       C:\usr\vim73-kaoriya-win32
+10      c:\usr\bin
+11      C:\WINDOWS\system32\WindowsPowerShell\v1.0
+[C:hayama]
+$
+</code></pre>
+<p>なお、この変更は「システムのデフォルト」なので、既に起動したプロセスの環境変数PATHには影響しない
+(<strong>gpath を動かした NYAOS 自身の環境変数も変化しない</strong>)。
+そのプロセスを一回終了して、再び起動すると、gpath コマンドで設定したPATHが読み込まれる。</p>
+<p>うん、これで編集しやすくなった。NYAOS の上からなら、ディレクトリ名の補完もできるしね！</p>
+<p>gpath.lua は一応 NYAOS の次のバージョンから標準搭載する予定です。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

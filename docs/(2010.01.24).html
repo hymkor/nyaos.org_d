@@ -1,0 +1,89 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20100124">(2010.01.24)</h2>
+<!-- source: 8223031303e20313e2234392 -->
+<!-- timestamp: 2010-01-26 02:38:59 -->
+<h3 id="%E6%89%8B%E4%BD%9C%E3%82%8A%E6%9C%89%E9%99%90%E7%8A%B6%E6%85%8B%E6%A9%9F%E6%A2%B0%E3%81%A7%E5%AD%97%E5%8F%A5%E8%A7%A3%E6%9E%90">手作り有限状態機械で字句解析</h3>
+<p>新山さんの動画シリーズ。
+まず、screenコマンド×Emacs×Python によるリアルタイムコーディングという点でも参考になるんだけど…</p>
+<ul>
+<li><a href="http://tabesugi.net/video/fsm.html">手作り有限状態機械で字句解析</a></li>
+</ul>
+<p>ふむ、この方法は分かりやすい。次のトークンを読むのに使うメソッドと、読み込み位置の二つを戻り値で戻すのか！</p>
+<p>同じことは巨大な for と if 文でも実現できるけど、メソッドでコードを分割できる分、新山さんの方式の方が分かりやすいな。C++ でも応用が効くし、継承もできる…ということは NYAOS でも使えるか。</p>
+<p>NYAOS では同じ字句解析が何回も登場することが悩みの種だった。これは思わぬ、棚から牡丹餅だったかもしれない。</p>
+<p>しかし、この新山さんの方式は、字句解析を継承可能なクラス化する方式として、実に参考になった。さっそく、C++ で実装したいところだけれども… 頭痛が邪魔をする。わたしは頭痛、胃痛、腹痛、腰痛から逃れられぬ運命なのか…</p>
+<h4 id="%E4%BD%99%E8%AB%87%E3%81%A0%E3%81%91%E3%81%A9">余談だけど</h4>
+<p>個人的には parse1 より next という名前にしたいところ。</p>
+<p>でも、Python 2.x では next というメソッド名はイタレータのために使うことになっていて、この用途には使えない。
+それゆえ、Python 3.x では <code>__next__</code> というメソッド名に改変された。</p>
+<p>Python は、こうやって言語としての整合性を保とうと極力努力しているんだが、外部からのライブラリの流入と、互換性の維持のために一部破綻していて、互換性よりも整合性優先な Lua に見劣るシーンがあったりするのは、仕方がないといえば仕方がないのかな。</p>
+<h4 id="%E3%81%82%E3%81%A3">あっ</h4>
+<p>C++ では二つの引数を返せなかったな。ちょっと一工夫いるか</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20110515">(2011.05.15)</h2>
+<!-- source: 8223031313e20353e2135392 -->
+<!-- timestamp: 2011-05-16 00:28:53 -->
+<h3 id="%E8%92%B2%E7%94%B0%E8%A1%8C%E9%80%B2%E6%9B%B2%E3%83%95%E3%82%A7%E3%82%B9%E3%82%BF">蒲田行進曲フェスタ</h3>
+<p>駅前が妙に賑やかだなと思ったら、標題のようなイベントが催されていた。
+<br /><em>(でも、<a href="http://www.24kamata.or.jp/event_apr.html">ホームページ</a>だと「蒲田行進曲フェスタ」は4月って書いてあるんだよな。もしかして、震災の影響で延期してたのかな)</em></p>
+<p><img src="%282011.05.15%29.files/m2011051515350000.JPG" alt="m2011051515350000.JPG" /></p>
+<p>昨日もやっていたのだが、それにも増して、今日は人出が多い。
+どうやら、キッズダンスコンテストなるものが開かれているらしい。</p>
+<p><img src="%282011.05.15%29.files/m2011051515360000.JPG" alt="m2011051515360000.JPG" /></p>
+<p>そして3,4店ほど出店も。そして</p>
+<p><img src="%282011.05.15%29.files/m2011051515380000.JPG" alt="m2011051515380000.JPG" />
+<img src="%282011.05.15%29.files/m2011051515390000.JPG" alt="m2011051515390000.JPG" />
+<img src="%282011.05.15%29.files/m2011051515400000.JPG" alt="m2011051515400000.JPG" /></p>
+<p class="centering block" align="center"> 豚さんだーーーー \<\<
+<p><a href="http://www.cno.co.jp/">JCN大田</a>の豚さん「トンジロウ」がまた来てた。
+なんか、頭のところがちょっと痛々しく見える。
+もしかして、なでられすぎだろうか。
+皆さん、かわいがるのもホドホドに。</p>
+<h3 id="%E3%82%A2%E3%83%AA%E3%82%B9-%E3%82%A4%E3%83%B3-%E3%83%8A%E3%82%A4%E3%83%88%E3%83%A1%E3%82%A2-%E5%86%8D%E3%81%B3">アリス イン ナイトメア 再び</h3>
+<!-- ((amazon B004ZIONLU)) -->
+<p>&gt;&gt; キタ―――――――― </p>
+かの名作「<!-- ((amazon B0001GF1NE アリス・イン・ナイトメア text)) -->」の続篇キター。
+出す出す詐欺と言われて、もう10年。
+もう出ないと思っていたところへ、ひょっこり見付けてしまった。
+最初「えぇ、もう出てたの？」と思ったけど、
+発売は 7月21日。あと2ヶ月先の話だった。</p>
+<p>旧作は、ハードウェアアクセラレーションのないノートPCでも、
+何とか動いていたんだけれども、
+今度は PC じゃなくて、PS3 版のみ発売だ。
+これは PS3 を買わなくてはいけなくなってしまったぞ。</p>
+<h3 id="wifky-%E3%80%8C%E3%83%84%E3%82%A4%E3%83%BC%E3%83%88%E3%81%AF%E3%81%A6%E3%83%96%E3%83%9E%E3%83%BC%E3%82%AF%E3%80%8D%E3%83%97%E3%83%A9%E3%82%B0%E3%82%A4%E3%83%B3-%E3%81%9F%E3%81%A0%E4%BB%8A%E3%83%86%E3%82%B9%E3%83%88%E4%B8%AD">[wifky] 「ツイート/はてブマーク」プラグイン ただ今テスト中</h3>
+<p>この件名の右に並んでる奴を表示させるプラグインです。一週間くらい、<del>sourceforge</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>(EUC-JPで稼働)と、ここ(UTF-8で稼働)に設置して、様子を見てから公開しようかなと。</p>
+<p>このプラグインは、なかなか難産でして…</p>
+<ul>
+<li>公式ツイートボタンは EUC-JP のタイトルを CGI パラメータで渡すと化ける
+<br /><em>(当然、パーセントでエンコードはしてる)</em></li>
+</ul>
+<p>という問題を綺麗に解決する方法をなかなか思いつかず…。
+今までもEncodeモジュールで EUC-JP⇒UTF-8 変換するとかいろいろ考えた挙句、
+結局 <code>unpack('h*',～)</code> で16進数化したものを p=～ ではなく、
+hp=～ という別のパラメータで渡すようにするという形にしました。
+あまり、複数の URL を同一記事に持たせない方がいいんですけどね。</p>
+<p>あと…</p>
+<ul>
+<li>はてなブックマークも何だか、ボタンの仕様が変わっていたりした</li>
+</ul>
+<p>ので、それにも対応。カウント表示も縦表示・横表示・表示無しを設定画面から、
+ツイート数・ブクマ数ともに変更できるようにした。</p>
+<p>しかし……何かツイートカウント数がおかしいような気がする。
+こういう仕様なのかなぁ。</p>
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/cgi-bin/index.cgi</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

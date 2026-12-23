@@ -1,0 +1,193 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20120218">(2012.02.18)</h2>
+<!-- source: 8223031323e20323e2138392 -->
+<!-- timestamp: 2012-02-19 16:54:31 -->
+<p>働き口が見付かりそうなんだけど、朝が相当早い &amp; まだ働きたくないでござる、
+というわけで今一気持ちが乗らないでござる。</p>
+<h3 id="%E5%8B%89%E5%BC%B7%E3%81%97%E3%81%9F%E3%81%84%E3%82%93%E3%81%A0%E3%81%91%E3%81%A9%E3%80%81%E4%BB%8A%E3%81%84%E3%81%A1%E3%82%84%E3%82%8B%E6%B0%97%E3%81%8C%E8%B5%B7%E3%81%8D%E3%81%AA%E3%81%84%E3%82%82%E3%81%AE">勉強したいんだけど、今いちやる気が起きないもの</h3>
+<h4 id="%E3%83%86%E3%82%B9%E3%83%88%E8%87%AA%E5%8B%95%E5%8C%96">テスト自動化</h4>
+<p>Jenkins とか Hudson とかいうテスト自動化ツールをよく聞く。
+テストを自動化するってのは合理的で、やってみたくはあるんだけれども、
+いろいろ疑問があってですねぇ。</p>
+<ul>
+<li>普通、粒度はどれくらいなの？
+<ul>
+<li>関数単位？モジュール単位？ウェブアクセス単位？</li>
+</ul>
+</li>
+<li>動的にモジュールをロードできるインタープリタ系でないと駄目？
+<ul>
+<li>たとえば、NYAOS は C++ だけど、自動テストは難しいような気がするんだ。</li>
+</ul>
+</li>
+</ul>
+<p>Python だと、Pythonコードの中の組み込みドキュメントの中に、
+テストコードを埋め込めたりして、
+「あぁ、これが自動単体テストなんだな」って分かるんだけどねー。</p>
+<p>これ、一回、誰かとペアプログラミングさせてもらわないと、
+わっかんねーのかなぁ。</p>
+<h4 id="gitgithub">git/github</h4>
+<p>単純に Mercurial/Bitbucket で十分用が足りてるし、
+乗り換えるメリットも見当たらないので、
+やる気が起きないでござる。</p>
+<p>無理矢理、Bitbucket と並行運用すりゃいいのかなぁ。</p>
+<h4 id="eclipse">Eclipse</h4>
+<p>客観的に考えると、エディター+コマンドラインより、統合環境(IDE)の方がいいはずなんだ。
+ただ、重そうなのと、vim とコマンドラインで満足してしまっていて、今一やる気が起きないでござる。</p>
+<h3 id="nyaos-path-%E3%81%AE%E3%80%8C%E6%9C%AB%E5%B0%BE%E3%80%8D%E3%81%AB%E3%83%91%E3%82%B9%E3%82%92%E9%87%8D%E8%A4%87%E3%81%AA%E3%81%8F%E8%BF%BD%E5%8A%A0%E3%81%99%E3%82%8B">[NYAOS] PATH の「末尾」にパスを重複なく追加する</h3>
+<p>NYAOS では、PATH の「先頭」にパスを重複なく追加するには</p>
+<pre><code>  set PATH+=x:\path\to
+</code></pre>
+<p>とすればいいが、PATH の「末尾」にパスを重複なく追加するコマンドがなかった。</p>
+<p>vimscript だと、前者は「<code>^=</code>」、後者は「<code>+=</code>」で二種類あったんだが、
+NYAOS では <code>+=</code> を先頭にくっつける演算子にしてしまったので仕方がない。</p>
+<p>まぁ、普通は <code>+=</code> で十分用が足りるんだけれども、
+NYAOS から Cygwin のコマンドを使う時、
+デフォルトではネイティブのコマンドを使って、
+なかったら Cygwin のコマンドを使いたいという時、困った。</p>
+<p>というわけで、Lua でさくっと書いてみた。</p>
+<pre><code>function nyaos.command.addenv(env,value)
+    local frag={}
+    local uniq={}
+    if not env then
+        print('addenv ENVNAME AddedValue')
+        return
+    end
+    for e in string.gmatch(os.getenv(env),'[^;]+') do
+        local E=string.upper(e)
+        if not uniq[E] then
+            table.insert(frag,e)
+            uniq[E] = true
+            if not value then
+                print(e)
+            end
+        end
+    end
+    if value then
+        if not uniq[string.upper(value)] then
+            table.insert( frag , value )
+        end
+        nyaos.exec('set '..env..'='..table.concat(frag,';'))
+    end
+end
+</code></pre>
+<h4 id="%E4%BD%BF%E3%81%84%E6%96%B9">使い方</h4>
+<p>「<code>source [addenv.lua](%282012.02.18%29.files/addenv.lua)</code>」してから、「<code>addenv PATH c:\cygwin\bin</code>」みたいに使ってください。</p>
+<h3 id="windows-%E3%81%AE-mercurialvim-%E4%BD%BF%E3%81%84%E3%81%8C-git-%E3%82%92%E4%BD%BF%E3%81%84%E5%A7%8B%E3%82%81%E3%81%A6%E3%81%BF%E3%82%8B">Windows の Mercurial/vim 使いが git を使い始めてみる</h3>
+<p>Cygwin のじゃなく、msysgit を使ってみます。</p>
+<h4 id="vim-%E3%81%AE%E8%A8%AD%E5%AE%9A%E3%82%92%E5%A4%89%E6%9B%B4">vim の設定を変更</h4>
+<p><code>~/.vimrc</code> に <code>set autochdir</code> が入っている場合は <code>autochdir</code> を外す
+<br />(<code>autochdir</code> が入っていると <code>git commit</code> が誤動作する)</p>
+<h4 id="%E3%82%B3%E3%83%9F%E3%83%83%E3%83%88%E3%83%AD%E3%82%B0%E3%81%8C%E5%8C%96%E3%81%91%E3%81%A1%E3%82%83%E3%81%86%E3%81%AE%E3%81%A7">コミットログが化けちゃうので</h4>
+<p>エディターに vim を指定して、UTF-8 で開くようにします
+(<a href="https://twitter.com/#!/tkuro11/status/170762369075650561">@tkuro11</a>さん、ご教示感謝)</p>
+<pre><code>set GIT_EDITOR=gvim &quot;+set fenc=utf8&quot;
+</code></pre>
+<p>⇒ <code>~/_nya</code> に追記</p>
+<h4 id="%E3%83%AD%E3%82%B0%E3%81%8C-utf-8-%E3%81%A7%E5%87%BA%E3%81%A1%E3%82%83%E3%81%86">ログが UTF-8 で出ちゃう</h4>
+<p>iconv のフィルターを通すようにします</p>
+<pre><code>set GIT_PAGER=iconv -f UTF-8 -t CP932
+</code></pre>
+<p>⇒ <code>~/_nya</code> に追記</p>
+<h5 id="%E2%80%BB%E8%BF%BD%E8%A8%981">※追記1</h5>
+<p>これやっちゃうと、ShiftJIS ソースをつっこんだ時、git diff でエラーになってしまう模様。だめだこりゃ</p>
+<h5 id="%E2%80%BB%E8%BF%BD%E8%A8%982">※追記2</h5>
+<p><a href="http://www.vector.co.jp/soft/dl/win95/util/se295331.html">Windows版nkf</a>を使って</p>
+<pre><code>set GIT_PAGER=nkf32
+</code></pre>
+<p>として、元の文字コードを自動判断させるようにした結果、一応、問題なく読めるようになりました。</p>
+<h4 id="%E3%82%A8%E3%82%B9%E3%82%B1%E3%83%BC%E3%83%97%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E3%81%AE%E3%82%B4%E3%83%9F%E3%81%8C%E5%87%BA%E3%81%A1%E3%82%83%E3%81%86">エスケープシーケンスのゴミが出ちゃう</h4>
+<p>iconv を通したためですが、どうせ色なんかいらないので、カラー出力を抑制してしまいます。</p>
+<pre><code>git config --global color.ui false
+git config --global color.diff false
+git config --global color.status false
+git config --global color.branch false
+git config --global color.interacive false
+</code></pre>
+<p>⇒ 1回だけ実行すれば、git の設定ファイルに記録される</p>
+<p>本当は <code>color.ui</code> だけで良さそうなものなのですが、
+<code>color.ui</code> だけだと、<code>git log</code> で相変わらず、
+エスケープシーケンスが出ていたので、
+<code>git config -l</code> で出てきたカラーっぽい項目を全て指定してしまいました。</p>
+<h4 id="mercurial-%E3%81%AE%E7%9B%B4%E8%BF%91%E3%81%AE%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%82%92%E7%99%BB%E9%8C%B2">Mercurial の直近のファイルを登録</h4>
+<p>全部移行なんて面倒なだけなので、最新の ChangeLog に登録されたファイルだけ登録します。</p>
+<pre><code>git init
+git add `hg locate | grep .hg`
+git commit
+</code></pre>
+<hr />
+<p>まぁ、今日のところは、こんなところでしょうか。
+もっとよい方法があったら、教えてください &gt;&gt; 皆の衆</p>
+<p>しかし、ここまで手を尽さないと、日本語でログ書けないというのは、ちょっとなぁ…。
+なんか間違えてるのかなぁ。Mercurial だと</p>
+<pre><code>set HGENCODING=cp932
+</code></pre>
+<p>だけで済む話なのに</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

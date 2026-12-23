@@ -1,0 +1,111 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20050709">(2005.07.09)</h2>
+<!-- source: 8223030353e20373e2039392 -->
+<!-- timestamp: 2007-04-10 13:48:53 -->
+<h3 id="wifky-045-%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%EF%BC%9A%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E6%A9%9F%E8%83%BD%E8%A3%85%E5%82%99">[wifky] 0.45 リリース：コメント機能装備!</h3>
+<p>しまった。0.44 を保存しておくのを忘れていた…。</p>
+<p>これまでのバージョンはともかく、当バージョンは、
+結構見知らぬ方もダウンロードしていたりするので、残しておくべきだったのですが、
+いつものように、サーバに UP するバッチで一発で上書きしてしまいました。
+いやはや、今後は、きちんと Makefile を作って、
+バックアップするようにいたします。
+（ちなみに NYAOS は 0.01 以降、全てのバージョンが手元に残っています）</p>
+<p>さて、その 0.44 を上書きした 0.45 ですが、
+ソースは1100 行を越え、さらに肥え太り、
+また、少しシンプルさが失なわれてしまいました。
+ここまで犠牲を払った（笑）追加/修正内容はコメント機能です。</p>
+<p>実装方法としては、某Wiki のように、
+投稿時に本文へコメント内容をマージさせるという方法ではなく、
+外部ファイルの末尾にコメントを追記保存し、
+表示時に展開するという方式になっています。
+この方法は、一回投稿したコメントを後から修正するのが、
+管理者でも大変という短所(長所？)があるのですが、
+反面、作りが簡単であるため、本文を破壊する懸念がありません。
+なお、その外部ファイルは、添付ファイル扱いなので、
+コメント全てを「一掃する」のだけは簡単です（笑）。</p>
+<p>さてさて、そんな内部実装はおいとくとして、これによって
+簡単な「掲示板」「ツッコミ可能日記」を実現できるようになり、
+ちょっとツールの幅が広がりました。
+もちろん、先日、書きました通り、実用的に使うための機能が足りないので、
+専用ツールの足元にも及びませんけれども、
+全くどうしようもない状態に比べると、雲泥の差かと（自画自賛）</p>
+<p>ということで、基本 wiki 機能を満たすのが目標である 1.0 に、
+これで限りなく、近付いたと思います。
+あとは、これを暫し寝かして、バグ出しですね。</p>
+<ul>
+<li>P.S.
+<ul>
+<li>この辺の更新内容の説明とか、wifky 配布ページの方に書いた方が
+いいかなとも思うんですけど、文書生産量一定の法則から考えて、
+下手な戦力分散をすると、こっちの「にっき」が弱体化しそうで、怖いので（笑）</li>
+</ul>
+</li>
+</ul>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

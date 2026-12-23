@@ -1,0 +1,168 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20110131">(2011.01.31)</h2>
+<!-- source: 8223031313e20313e2331392 -->
+<!-- timestamp: 2011-02-01 20:31:16 -->
+<h3 id="nyaos-315-0-%E3%82%92%E5%85%AC%E9%96%8B%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F">NYAOS 3.1.5_0 を公開しました</h3>
+<ul>
+<li><a href="http://www.nyaos.org/index.cgi?p=NYAOS+3000">NYAOS.ORG - NYAOS 3000</a></li>
+</ul>
+<p>変更点</p>
+<ul>
+<li>変数の置換構文 %VAR/FROM/TO% , ${VAR/FROM/TO} サポート</li>
+</ul>
+<p>環境変数 VAR に含まれる文字列 FROM を全て TO
+へ変換した値に置換するという機能です。
+${VAR/FROM/TO}の方はbash などでサポートされている構文ですね。</p>
+<blockquote>
+<p>ImageMagick で、日記に使う写真をコンバートしている時、
+270度回転する写真は、頭に _ を付けてるから、これを m に変えた名前に変えたいなー</p>
+</blockquote>
+<p>と思って実装しました。具体的には</p>
+<pre><code>foreach i _*.jpg
+foreach&gt; convert -rotate 270 -resize &quot;50%x50%&quot; $i ${i/_/m}
+foreach&gt; end
+</code></pre>
+<p>なんて感じに使います。いじょー</p>
+<h3 id="wifky-%E6%9C%80%E8%BF%91%E3%81%AE%E6%96%B0%E6%96%87%E6%B3%95">[wifky] 最近の新文法</h3>
+<blockquote>
+<p><a href="http://twitter.com/#!/temtan/status/31976960825499648">Twitter / @TEM:</a><br />
+wifky の文法パーサを書いてるんだけど、ソースを見たらマニュアルに無い文法（<code>&gt;&gt;{title}</code>の後に<code>{text}</code>を記述できるっぽい）があるっぽくてほかにも無いか見るべきなのだが、perl のソースが読みづらくてやる気が</p>
+</blockquote>
+<p class="centering block" align="center"> ごめんなさい </p>
+洗い出してみると、結構、記述されていない新文法が…
+<h4 id="%E5%BC%95%E7%94%A8">引用</h4>
+<blockquote>
+<p>引用2
+(<code>6&lt;～&gt;9</code> で囲まれる部分が引用とみなされます</p>
+</blockquote>
+<pre><code>6&lt;
+引用2
+(```6&lt;～&gt;9``` で囲まれる部分が引用とみなされます)
+&gt;9
+</code></pre>
+<h4 id="%E5%86%85%E9%83%A8%E3%83%9A%E3%83%BC%E3%82%B8%E3%81%B8%E3%81%AE%E3%82%A8%E3%82%A4%E3%83%AA%E3%82%A2%E3%82%B9%E3%83%AA%E3%83%B3%E3%82%AF">内部ページへのエイリアスリンク</h4>
+<p><a href="CSS.html">内部ページ</a> へのエイリアスリンク</p>
+<pre><code>&gt;&gt;{CSS}{内部ページ} へのエイリアスリンク
+</code></pre>
+<h4 id="%E8%A8%82%E6%AD%A3">訂正</h4>
+<p><del>取り消し</del> <strong>訂正</strong> (← <code>&lt;del&gt;～&lt;/del&gt;&lt;ins&gt;～&lt;/ins&gt;</code>を使用)</p>
+<pre><code>==取り消し=={訂正}
+</code></pre>
+<h4 id="%E5%A4%A7%E3%83%95%E3%82%A9%E3%83%B3%E3%83%88">大フォント</h4>
+<p><big>大フォント</big></p>
+<pre><code>''''大フォント''''
+</code></pre>
+<h4 id="alt%E4%BB%98%E3%81%8D%E3%81%AE%E7%94%BB%E5%83%8F%E3%83%AA%E3%83%B3%E3%82%AF">ALT付きの画像リンク</h4>
+<p><img src="%282011.01.31%29.files/gomamilk.jpg" alt="ごまみるく" /></p>
+<pre><code>&lt;&lt;{gomamilk.jpg}{ごまみるく}
+</code></pre>
+<h4 id="%E3%82%BF%E3%82%B0%E3%81%AE%E3%81%A4%E3%81%84%E3%81%9F%E3%83%9A%E3%83%BC%E3%82%B8%E3%81%AE%E3%81%BF%E3%81%AE%E4%B8%80%E8%A6%A7">タグのついたページのみの一覧</h4>
+<!-- ((ls +NYAOS -5)) -->
+<pre><code>((ls +NYAOS -5))
+</code></pre>
+<h4 id="%E3%81%9D%E3%81%AE%E3%81%BE%E3%81%BE%E4%BD%BF%E3%81%88%E3%82%8B-html-%E3%82%BF%E3%82%B0%E8%BF%BD%E5%8A%A0-%E8%BF%BD%E8%A8%9820110201">そのまま使える HTML タグ追加 (追記@2011.02.01)</h4>
+<ul>
+<li>br</li>
+<li>cite</li>
+<li>code</li>
+<li>del</li>
+<li>dfn</li>
+<li>hr</li>
+<li>ins</li>
+<li>kbd</li>
+<li>q</li>
+<li>s</li>
+<li>samp</li>
+<li>span</li>
+<li>var</li>
+<li>center</li>
+</ul>
+<p>※ blockquote と center はブロック文法扱いなので、段落の先頭と末尾にある時のみ有効</p>
+<h4 id="%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E8%BF%BD%E8%A8%9820110201">コメント(追記@2011.02.01)</h4>
+<pre><code>// … 行頭から始まるスラッシュ二つ
+</code></pre>
+<p>以上、判明した分については、</p>
+<ul>
+<li><del>A single file wiki - wifky! - ◇文法【１】</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><del>A single file wiki - wifky! - ◇文法【２】</del><sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup></li>
+</ul>
+<p>へ反映しました。<code>m(_ _)m</code></p>
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/cgi-bin/index.cgi?p=%A1%FE%CA%B8%CB%A1%A1%DA%A3%B1%A1%DB</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:2">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/cgi-bin/index.cgi?p=%A1%FE%CA%B8%CB%A1%A1%DA%A3%B2%A1%DB</del>&#160;<a href="#fnref:2" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

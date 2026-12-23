@@ -1,0 +1,104 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20040704">(2004.07.04)</h2>
+<!-- source: 8223030343e20373e2034392 -->
+<!-- timestamp: 2007-04-10 13:47:56 -->
+<h3 id="mixijp-%E3%81%A8-rss-%E3%81%A8-opera-75">mixi.jp と RSS と Opera 7.5</h3>
+<p><a href="http://www.mixi.jp/">mixi.jp</a>
+にせっかく入れてもらったというのに、
+ほとんど利用していないのはもったいない限りです。
+せめて「日記」くらいはと思い、当ページを「日記」に登録できないかと、
+Google さんに聞いてみました。</p>
+<ul>
+<li><a href="http://www.sabamiso.net/yoggy/tdiary/?date=20040414#p04">
+    yoggy's diary〜せかいのすみっこから〜(2004-04-14)</a></li>
+</ul>
+<p>どうやら、tDiary のプラグイン output_rdf.rb にパッチをあて、
+mixi でも利用できる項目を用意すればよいようです。ありがたや。</p>
+<p>これで、mixi.jp から日記を参照できるようになったのはよいのですが、
+せっかく RSS の仕組みを入れたので、RSS リーダとやらで、
+きちんと読みたいのが人情です。
+いや、実は、どういうもんか、全然分かっとらんかったんですが。</p>
+<p>ということで、Opera を RSS を読む機能が実装しているという話の 7.5 へ
+バージョンアップしてみました。ふむ、NetNews や E-Mail のように、
+weblog , 日記の標題を管理する仕組みなんですな。なるほど！
+しばらくすると、mixi.jp の方にも、標題リストが出てきました。</p>
+<p class="centering block" align="center"> こいつは、もうすばからしい！[^qvyk0] </p>
+Opera 7.5 自体も、広告スペースが小さくなって、イイ感じです。
+他にもいろいろ機能強化されとるんでしょうが、おいおい試してゆきましょう。
+<h3 id="%E3%81%8A%E3%81%B9%E3%82%93%E3%81%8D%E3%82%87-tac">[おべんきょ] tac</h3>
+<p>cat の逆で、行の順をひっくり返して、出力するコマンドらしい。
+LPI の勉強中に知る。awk で代用するなら、こんな感じか？
+（awk は push も shift も、なかったか）</p>
+<pre><code>    gawk &quot;{ a[NR]=$0 } END{ for(i=NR;i&gt;0;--i){ print a[i] }}&quot;
+</code></pre>
+<p>結構、昔ながらの<strike>しょうもない</strike>便利なコマンドが多いな。
+全てをシェルスクリプトでやっていた時代の名残か。
+今もシェルスクリプトでやっているといえば、やってるけどね。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

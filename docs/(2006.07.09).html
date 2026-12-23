@@ -1,0 +1,162 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20060709">(2006.07.09)</h2>
+<!-- source: 8223030363e20373e2039392 -->
+<!-- timestamp: 2007-04-10 13:49:51 -->
+<h3 id="%E6%88%91%E3%80%85%E3%81%AF%E3%80%81%E7%9A%86%E3%80%81%E5%B1%B1%E5%86%85%E4%B8%80%E8%B1%8A%E3%81%AA%E3%81%AE%E3%81%A0">我々は、皆、山内一豊なのだ</h3>
+<p>槍働きしか出来ぬ山内一豊に、
+技術一本を貫きたい自分の姿を重ねる今日このごろ、
+皆様、いかがお過しですか？</p>
+<p>それはともかく、織田信長〜徳川家康ラインでの大河ドラマの登場人物を考えると、
+結構有名なのに、どのドラマにも常に出ているというわけでもないメンバーが結構いる。
+「秀吉」,「利家とまつ」,「<a href="http://www3.nhk.or.jp/taiga/">功名が辻</a>」だけ
+考えても</p>
+<ul>
+<li>前田利家</li>
+<li>豊臣秀長</li>
+<li>黒田官兵衛</li>
+</ul>
+<p>と言った方々が出たり、出なかったり…というか出てないことが多い。
+竹中半兵衛、石田三成は、ほとんどレギュラーなのに！【←ほんとか？】</p>
+<p class="centering block" align="center"> はっ、ＮＨＫ出演料保存の法則か！ </p>
+そういえば、五藤吉兵衛が死んだ途端に、秀吉の小姓達がたくさん登場してきたなぁ。
+武田鉄矢さんのギャラは、通常の俳優の三倍と見たが、どうだろう【こら】。
+<p>（いや、確かに、実際、すばらしい演技でしたよ、はい）</p>
+<h3 id="%E3%82%BF%E3%82%AA%E3%83%AB%E3%81%AE%E4%B8%80%E7%94%9F">タオルの一生</h3>
+<p><a href="http://risky-safety.org/~zinnia/d/2006/07/#20060709-t2-h2-p0">え</a>、うちは逆だ。</p>
+<ol>
+<li>洗面台の手拭きタオルとしてデビュー</li>
+<li>引退し、石鹸をパートナーに、お風呂場で体洗いタオルとして第二の人生
+<ul>
+<li>(そのタイミングで、後継者の新品タオルが洗面台デビュー)</li>
+</ul>
+</li>
+<li>風呂あがりでは、体拭きタオルとしてソロで活躍</li>
+<li>まだ風呂に入る人がいたら、タオルはお風呂場にリターン。2. へ</li>
+<li>自分が最後の風呂ユーザーだったら、Go to 洗濯機。さらば…タオル、また会う日まで。</li>
+</ol>
+<p>うちは、洗面台のプライオリティーが高いというだけで、
+合理性にかけては勝るとも劣らぬフローのはずですが、
+嫁さんとか貰ったらこうはいかんような気がするので、
+今日のところはこれくらいにしておいてください、
+お願いします。</p>
+<p>しかし、やっぱり、みんな最終プロセスにおいては、
+乾いた(バス)タオルを使いたがるようですなぁ。
+いや、昔は私もバスタオルとか使ってたんですけどね。</p>
+<h3 id="%E3%81%93%E3%81%86%E3%81%84%E3%81%86%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88%E3%81%AF%E9%A7%84%E7%9B%AE%E3%81%A0%E3%82%88%E3%81%AA%E3%81%81">こういうスクリプトは駄目だよなぁ</h3>
+<p>と、大学以来の友人達に言ったら、「これはひどい」と言ってもらえた。わーい。</p>
+<pre><code>#!/bin/bash
+
+toal_program &gt; hoge.txt
+gawk '{ print $2 }' hoge.txt &gt; hoge2.txt
+Error=`grep 'Error' hoge.txt | wc -l`
+if [ $Error -gt 0 ]; then
+    echo &quot;40&quot;
+    exit 1
+fi
+echo &quot;00&quot;
+exit 0
+</code></pre>
+<p>ちなみに、こういうのが………の人々のレベルなのである(伏せ字)。
+I/O の回数が多くてモッタイナイという発想が無いようだ。</p>
+<p>多分、正解は、こんな感じなんじゃなかろーか
+(友人“F”の回答を少し改造)</p>
+<pre><code>#!/bin/bash
+
+toal_program | gawk '
+BEGIN{
+    rv=&quot;00&quot;
+}
+/Error/{
+    rv=&quot;40&quot;
+} 
+{
+    print $2 &gt; &quot;hoge2.txt&quot;
+}
+END{ 
+    print rv
+}'
+</code></pre>
+<p>うっかり、awk厨がはりきると、こうなる。</p>
+<pre><code>#!/bin/gawk -f
+
+BEGIN{
+    rv=&quot;00&quot;
+    while( (&quot;toal_program&quot; | getline) &gt; 0 ){
+        if( /Error/ ){
+            rv=&quot;40&quot;
+        } 
+        print $2 &gt; &quot;hoge2.txt&quot;
+    }
+    print rv
+}
+</code></pre>
+<p>こういうの書くと「他の人がメンテできないから駄目だよなぁ」とか
+思ってしまうワタシは、やっぱり、ここにいるべきじゃないのかなぁ。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

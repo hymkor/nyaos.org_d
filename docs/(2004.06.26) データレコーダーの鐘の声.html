@@ -1,0 +1,229 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20040626-%E3%83%87%E3%83%BC%E3%82%BF%E3%83%AC%E3%82%B3%E3%83%BC%E3%83%80%E3%83%BC%E3%81%AE%E9%90%98%E3%81%AE%E5%A3%B0">(2004.06.26) データレコーダーの鐘の声</h2>
+<!-- source: 8223030343e20363e2236392023e38783e38cb3e28fb3e38ca3e283b3e38cb3e38083e38cb3e18ea9e09893e18ea5e3a0b -->
+<!-- timestamp: 2007-04-10 13:47:54 -->
+<h3 id="%E3%81%BC%E3%81%9D-%E4%B8%80%E7%82%B9%E9%9B%86%E4%B8%AD%E3%81%AE%E6%B3%A2%E7%B4%8B%E7%96%BE%E8%B5%B0">[ぼそ] 一点集中の波紋疾走</h3>
+<ul>
+<li>他をジミーにすれば、一点を極端に目立たせることができる。
+<br />　→ ウェブページでのカラーの使い方</li>
+<li>他のリアリティーを完璧なものとすれば、
+一点のとんでもない設定を無理なく受け入れさせることができる。
+<br />　→ フィクションのあり方</li>
+<li>普段、極めてまじめでいれば、いざ「切れた時」の効果は抜群だ。
+<br />　→ 今後の生活態度</li>
+</ul>
+<h3 id="%E3%82%81%E3%82%82-%E3%81%9F%E3%83%BC">[めも] たー</h3>
+<p>tar も気付かないうちに、バージョンが進んで機能が増えているなー。
+元々、GNU tar はオプションが多いコマンドだから、なかなか分からないよ。</p>
+<ul>
+<li><code>-j</code>
+<ul>
+<li>bzip2 圧縮。他の文字のバージョンもあったような気がするが、
+結局 -j になったのねん。</li>
+</ul>
+</li>
+<li><code>--no-recursion</code>
+<ul>
+<li>ディレクトリを遡らない。手元の純粋Windows版にはなかったが、
+Cygwin や Linux にはあった。ごく最近についた機能か？</li>
+</ul>
+</li>
+<li><code>--remove-files</code>
+<ul>
+<li>元ファイルを消しちゃう。大昔にはなかったような気がする。
+ディレクトリまでは消してくれないので、
+毎回「<code>find . -type d -print | sort -r | xargs rmdir</code>」
+するのが、うざー。</li>
+</ul>
+</li>
+<li><code>--files-from</code>
+<ul>
+<li>ファイルリストをファイルから取得する。ハイフンで標準入力も ok のようだ。
+<code>xargs tar</code>を使うんだったら、
+「<code>--files-from -</code>」した方がよい。
+前者はファイル名の取りこぼしがある。</li>
+</ul>
+</li>
+</ul>
+<p>大量のファイルリストを取り込む場合、tar のようにデフォルトで
+引数で取るのは、取りこぼしがあり、あまりよろしくない。
+ということで、cpio では標準入力から取るようにしたんだろうが、
+オプションがたくさんで今一よく分からん。
+定番オプションは、どういうのが普通なんだろ。</p>
+<p>tar なら、何だかんだ言って「[zj]cvf」「[zj]tvf」「[zj]xvf」だけ
+覚えときゃ、なんとかなるもんなー。</p>
+<h3 id="%E3%81%A8%E3%81%85%E3%83%BC%E3%81%A9%E3%81%85%E3%83%BC">とぅーどぅー</h3>
+<ul>
+<li>英語ドキュメントマダー？</li>
+<li>日本語もドキュメントマダー？
+<br />　⇒ (NYAOS 2.22 は、それでリリースが止まっている)</li>
+</ul>
+<h3 id="%E3%81%8A%E3%81%95%E3%82%93%E3%81%BD-url%E5%8D%A0%E3%81%84httpu-makercom41822html">[おさんぽ] <a href="http://u-maker.com/41822.html">URL占い</a></h3>
+<p><a href="http://sodium.dnsalias.com/sodium/diary/20040624.html#p01">
+sodiumイオンにっき（Reprise）</a>より。
+「http://nyaos.org」でやってみた。</p>
+<blockquote>
+<p>　 はやまかおるさんのサイトは メガヒット サイトです！<br>
+　 <br>
+　 ●あなたのサイトのURLは、メガヒット、
+　 つまり100万アクセス以上のヒットをする可能性が高いURLです。
+　 とはいえ、内容がないとそれもなかなか難しいので、こまめな更新やプロモーションの努力も、
+　 忘れてはいけません。
+　 また大ヒットをしても決して浮かれすぎないよう、日々自制心を養っておきましょう。</p>
+</blockquote>
+<p>URL にスラッシュ一つ加えただけで、
+これが「マニアックサイト」評価になってしまう。
+つまり、そういうもんだ。
+<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></p>
+<ul>
+<li><img src="http://www.tentacle.franken.de/adm3a/adm3a-homekey.jpg" alt="
+    ホームディレクトリの ~ の由来" />
+(<a href="http://www.tees.ne.jp/~sin-x/200406c.html#2501">アキレス亀日記</a>→
+<a href="http://www.bsddiary.net/d/200406.html#25">BSD Diary Version 0.8091</a>より)
+<br />　そうだったのかぁーーーーー。</li>
+<li><a href="http://www.iburiworks.com/jp/products/areaeditor/features.html">
+    AreaEditor</a>
+(<a href="http://www.annie.ne.jp/~hachi/aketekure/diary.shtml">あけてくれ</a>より)
+<br />　IE での TEXTAREA の編集に任意のエディタを利用するためのブリッジ。
+Opera 版/Mozilla版がほすぃ。</li>
+</ul>
+<h3 id="%E3%81%8A%E3%81%95%E3%82%93%E3%81%BD-%E3%83%9D%E3%82%A4%E3%83%9C%E3%82%B9%E3%81%AE%E9%83%A8%E5%B1%8Bhttpwww87sakuranejpt-kunforoom01poibos01html">[おさんぽ] <a href="http://www87.sakura.ne.jp/~t-kun/fo/room01/poibos01.html">ポイボスの部屋</a></h3>
+<p>ふと思いたちて、Google 検索してみたら…
+うひゃぁーーーーー、Windows 版があるではないですか！
+しかも、割れものではなく、製作元から承認をうけて、
+作ったニューバージョンですか！</p>
+<p class="centering block" align="center">続きやるぞ、続きやるぞ、続きやるぞ。\<\<
+<p>バグ(?)で続けられなかった、続きやるぞ！
+ポイボス７聖人の二人までしか集められなかったんだ。
+しかし、背景ストーリーとか余り知らずに、よくやっていたな、当時。</p>
+<p>&gt;&gt;で、やってみた&lt;&lt;</p>
+<p>イメージ、おんなじや。いや、無論、Windows版であるからして、
+メッセージは日本語になってるし、表示も美しい。
+だが、あの効果音は FM-7 版とまったく同じだ。
+敵が二段階でやってくるのも同じだし、逃げる時に方向を指定するのも同じだ！
+やられた時のメッセージも同じだ！(漢字になってるけど)</p>
+<blockquote>
+<p>　 ポイボス７聖人の一人を失った。<br>
+　 輝ける大地…ポイボス…時の神クロノスは、<br>
+　 また彼をものみこむのであろうか…</p>
+</blockquote>
+<p>つーことで、今日は、これをがんばってみるので、
+NYAOS のリリースは期待しないでほしい。</p>
+<h3 id="game-%E7%B6%9A%E3%83%BB%E3%81%BD%E3%81%84%E3%81%BC%E3%81%99">[GAME] 続・ぽいぼす</h3>
+<p>セーブする時、カセットテープの出し入れをしなくていいのは助かるなぁ。
+あれ、同じ場所ばかりにセーブするとテープ痛むからねぇ。
+そういうこと気にしなくていいのは楽だ。</p>
+<p>&gt;&gt;あなた、いつの人ですか</p></p>
+<ul>
+<li>キャラクターがバンバン死ぬゲームだから気をつけないと。
+こまめにセーブできるのは、ほんとありがたい。</li>
+<li>これはいわゆる The Black Onyx と同じ、タコ殴りゲームだ。
+全体攻撃力の何パーセントをどの敵にふるかで戦略が生まれる。
+戦力を集中して、弱そうな奴から各個撃破してゆくところに、
+まさに銀英伝的な赴きがあるというものだ。</li>
+<li>しかし、高山病で一瞬にして全滅というのはちょっとなぁ。</li>
+<li>鉄砲持たせるより、素手で戦わせた方が強い奴がいたり</li>
+<li>一戦目でいきなり仲間が逃亡したり</li>
+<li>しかし、自力の成長があまり感じられないのはレビューの通りかも。</li>
+</ul>
+<p>仲間が適当に6人になったところで、どうすればよいか分からなくなってきた、さて。</p>
+<h4 id="%E9%96%A2%E9%80%A3%E3%83%9A%E3%83%BC%E3%82%B8">関連ページ</h4>
+<ul>
+<li><a href="http://www004.upp.so-net.ne.jp/dragonspit/poibos/poibosplayersforumdescription.htm">みんなのＰＯＩＢＯＳ秘話</a></li>
+</ul>
+<h3 id="%E3%81%BC%E3%81%9D-%E3%82%B9%E3%83%86%E3%83%AB%E3%82%B9%E3%82%B5%E3%82%A4%E3%83%88">[ぼそ] ステルスサイト</h3>
+<p>robots.txt が効いてきたのが、google で検索しても
+本サイトがひっかからなくなった。素晴しい！</p>
+<h3 id="%E3%81%BC%E3%81%9D-%E6%82%AA%E5%A4%A2%E3%80%81%E3%81%82%E3%82%8B%E3%81%84%E3%81%AF%E3%80%81%E3%81%84%E3%81%84%E6%80%9D%E3%81%84%E5%87%BA">[ぼそ] 悪夢、あるいは、いい思い出</h3>
+<p>Ｈ案件もＣ案件も自分が一番理解していたせいか、
+今となってはいい思い出だ。
+JoJo 第三部最終回のように、
+「苦しかったけど、楽しかった」と言える。</p>
+<p>翻って、Ｋ案件は未だ「悪夢」だ。
+いつになったら、美しい思い出になってくれるのだろうか。
+もしかしたら、ずっと悪夢のままかもしれないな。</p>
+<h3 id="%E3%81%8A%E3%81%95%E3%82%93%E3%81%BD-%E3%81%86%E3%82%8D%E3%81%86%E3%82%8D">[おさんぽ] うろうろ</h3>
+<ul>
+<li><a href="http://www5.big.or.jp/~hellcat/news/0406/26a.html">
+    人懐っこい犬が防いだ無差別乱射事件</a>
+<br />　―― <cite>「こんなかわいい犬がいるんだから、
+トロントの人達はよい人達に違いない。
+このままではよい人達を殺してしまう」</cite>
+<br />　この未遂犯をどうしても憎めない！</li>
+</ul>
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>ASCコードの和か何かをキーにして、メッセージ選んでいるんだろうねぇ&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

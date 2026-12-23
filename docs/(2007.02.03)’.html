@@ -1,0 +1,139 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20070203%E2%80%99">(2007.02.03)’</h2>
+<!-- source: 8223030373e20323e20333922e0899 -->
+<!-- timestamp: 2008-05-05 23:01:33 -->
+<ul>
+<li>
+<!-- ((amazon 4086301059)) -->読了。
+<p>えぇ、自堕落なビブリオマニアの真似事をしてますよ。</p>
+<ul>
+<li>ペースが低すぎるので、あくまで真似事の域ですがね。</li>
+<li>今日は、15時間ほど寝たかな？ 人として終わってるかもしれんが、気にしない。</li>
+</ul>
+</li>
+<li>
+<p>nyaos.org の更新期限は 2/18 だそうだ。
+lolipop によると、2/8 までに更新しないと破棄になってしまうそうだ。
+ドメイン欲しい人は、それまでに俺を暗殺しろ！(誰もしないって)</p>
+</li>
+<li>
+<p><a href="http://a.hatena.ne.jp/zetamatta/">アンテナ</a>のトップにも書いてるけど、
+読んでる RSS を
+<a href="http://reader.livedoor.com/public/zetamatta">公開</a>しました。
+でも、自分以外、OPML 形式にエクスポートはできないのね
+(ログイン画面になる)。</p>
+</li>
+</ul>
+<h3 id="livedoor-reader-%E3%80%81%E7%B5%90%E6%A7%8B%E3%81%84%E3%81%91%E3%82%8B%E3%81%91%E3%81%A9">Livedoor Reader 、結構いけるけど</h3>
+<p>面白い記事が多かったら★の数を増やし、
+今一な記事が多かったら★の数を減らすといったことを毎回繰り返してゆくと、
+レート順にソートした時に「いい感じ」になってくるね。
+まぁ、それが狙いの機能なんだろうけれども</p>
+<p>あと：</p>
+<ul>
+<li>フィルター機能
+<ul>
+<li>人のツッコミとか読みたくない時とか</li>
+</ul>
+</li>
+<li>1件だけピンで留めるのではなく「ここ以降は後で読む(未読扱いにする)」機能
+<ul>
+<li>最新から並べるのではなくて、古い順に並べれば大丈夫ぢゃね。</li>
+<li>それが駄目なら、今のフィード読まなかったことにする機能</li>
+</ul>
+</li>
+</ul>
+<p>が、あればいいのになぁ。要望は、どこへ出したらいいんだろ。</p>
+<h3 id="d-%E9%80%A3%E6%83%B3%E9%85%8D%E5%88%97%E5%88%9D%E6%9C%9F%E5%8C%96%E6%A7%8B%E6%96%87">[D] 連想配列初期化構文</h3>
+<ul>
+<li><a href="http://pc10.2ch.net/test/read.cgi/tech/1165621441/">D言語 Part11</a></li>
+</ul>
+<p>より：</p>
+<pre><code>787 Name： デフォルトの名無しさん [sage] Date： 2007/02/02(金) 12:59:11 ID: Be:
+    適当に改造
+
+    template foo(T) { alias T foo; }
+    template foo(T:T[]) { alias T[] foo; }
+    foo!(V)[foo!(K)] AA(K,V,R...)(K key, V value, R rest)
+    {
+    　foo!(V)[foo!(K)] result;
+    　static if(rest.length &gt; 0)
+    　　result = AA(rest);
+    　result[key] = value;
+    　return result;
+    }
+
+    int[char[]] a = AA(&quot;Foo&quot;, 1, &quot;Bar&quot;, 2, &quot;Hoge&quot;, 3); 
+</code></pre>
+<p>ふむぅ。D言語も遂に 1.00 になったが、
+結局、連想配列の初期化構文は設けられなかったのか…。
+バッドノウハウながら、上は貴重なイディオムになりそうだね。
+再帰が、ごっつ深くなりそうだけど。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

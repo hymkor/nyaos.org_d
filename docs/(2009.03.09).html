@@ -1,0 +1,141 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20090309">(2009.03.09)</h2>
+<!-- source: 8223030393e20333e2039392 -->
+<!-- timestamp: 2009-03-10 01:01:33 -->
+<h3 id="wifky-amazon-%E3%83%97%E3%83%A9%E3%82%B0%E3%82%A4%E3%83%B3%E4%B8%8D%E5%85%B7%E5%90%88%E5%AF%BE%E5%BF%9C">[wifky] amazon プラグイン不具合対応</h3>
+<ul>
+<li><del>(2009.03.10) amazonプラグイン 0.6.2 公開</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+</ul>
+<p>出来もせんのに http/1.1 などとリクエストするから、
+分割返信に対応しきれなくなる。
+素直に http/1.0 とリクエストすることで解消。</p>
+<p>やはり、IO::Socket なんかで http を発行せず、
+素直に LWP を使った方がいいのかな。</p>
+<h3 id="lua-%E3%81%AA%E3%81%9C-opendir-%E3%81%AE%E3%82%88%E3%81%86%E3%81%AA%E5%BF%85%E9%A0%88%E3%81%A8%E6%80%9D%E3%82%8F%E3%82%8C%E3%82%8B%E6%A9%9F%E8%83%BD%E3%82%92-lua-%E3%81%8C%E8%A3%85%E5%82%99%E3%81%97%E3%81%A6%E3%81%84%E3%81%AA%E3%81%84%E3%81%8B">[Lua] なぜ opendir のような必須と思われる機能を Lua が装備していないか?</h3>
+<p><a href="http://nyaos.org/index.cgi?p=TEST+VERSION">NYAOS/TEST VERSION-20090304</a>
+を思い返していて気がついたんだけれども、
+ディレクトリにあるファイルリストを呼ぶ処理って、
+OS/コンパイラによって全然違うんだよね。</p>
+<p>大きく分けると</p>
+<ul>
+<li>UNIX系OS → opendir/readdir/closedir系API
+<ul>
+<li>ディレクトリを取る時、ファイル名しか得られない。</li>
+<li>その他の情報は、それぞれのファイルに対して「stat」のシステムコールを
+発行して得る</li>
+</ul>
+</li>
+<li>Windows系OS → findfirst/next系API
+<ul>
+<li>ディレクトリを取る時に、ファイル名・パーミッション・サイズ
+など諸情報がまとめて取れる</li>
+<li>stat 結構遅い</li>
+</ul>
+</li>
+</ul>
+<p>となる。
+Cygwin の ls が遅いのは、本来 findfirst/next で一括で取れる情報を、
+UNIXの真似をして、opendir/readdir/closedir した後に、stat で取り直しているためだ。(二度手間となっている)</p>
+<p>さらに、(opendir/readdir/closedir は、だいたいどこでも統一がとれてるけど)
+findfirst/next についてはコンパイラごとに構造体のメンバやら関数名が
+バラバラなので、いろんなコンパイラに対応すると
+<strong>本当にえらいことになる</strong>。</p>
+<hr />
+<p>思うに、Lua は、そういった環境依存性をとことん嫌って追い出したのでなかろうか。</p>
+<p>確証は無いのだけれども、Lua は ANSI-C に対応しているコンパイラであれば、
+たいていは「make generic」でビルドできるっぽいのだ。
+他のアプリケーションみたいな「./configure」とか必要ないのだ。</p>
+<p>ただ、Linux とか mingw とかでコンパイルする時は、
+「make linux」「make mingw」とかする。
+この時、何が変わるかというと、動的ライブラリのリンク機能とか、その辺みたい
+(他にもあるかもしれないけど調べてない)。</p>
+<p>つまり、Lua は「<strong>本当に</strong>どうしても必要なもの」以外の環境依存部分は、
+言語エンジンとしては不必要なものとして、コードから完全に駆逐したのだ。
+違うか！？</p>
+<p>(さらに、動的リンクが出来ない環境であれば、そういうコードを捨てられるところが素晴らしい)</p>
+<hr />
+<p>Lua の歴史は全然知らんので、以上の推測は「知ってる人なら誰もが知ってる、あたり前のこと」かもしれないし、逆に「完全に的外れ」かもしれない。
+ただ、この Lua のあり方を見ると、
+わたしが開発してきた NYAOS/wifky といったアプリケーションと
+共通する思想 ― Compact and Portable を感じずには要られないのだ。</p>
+<ul>
+<li>Compact - 小さい。それゆえ、持ち運びが容易</li>
+<li>Portable - 移植性がある、どこでも動く</li>
+</ul>
+<p>わたしが Lua に魅かれるのは、そういった理由かもしれない。</p>
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/cgi-bin/index.cgi?p=%282009.03.10%29+amazon%A5%D7%A5%E9%A5%B0%A5%A4%A5%F3+0.6.2+%B8%F8%B3%AB</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

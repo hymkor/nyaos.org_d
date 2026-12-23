@@ -1,0 +1,123 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20140103-1451">(2014.01.03) 1451</h2>
+<!-- source: 8223031343e20313e20333920213435313 -->
+<!-- timestamp: 2014-01-03 18:17:08 -->
+<h3 id="---title-%E4%BB%8A%E5%B9%B4%E3%81%AE%E6%8A%B1%E8%B2%A0---sign-of-nyagos---"><!-- ((title 今年の抱負 - Sign of NYAGOS)) --></h3>
+<ul>
+<li>Mercurial ばかり使わず、git も覚える。</li>
+<li>GO版 NYAOS を形にする。</li>
+</ul>
+<p>GO版NYAOS、コードネーム NYAGOS を github で公開したよー。
+まだ、ライブラリしかないけどな。</p>
+<ul>
+<li><a href="https://github.com/zetamatta/nyagos">https://github.com/zetamatta/nyagos</a></li>
+</ul>
+<p>conio は Getch と Readline を実現するライブラリ。
+文字幅を取得するのに、https://github.com/mattn/go-runewidth を使わせてもらってます。</p>
+<p>Dictionary は連想配列で、キーは大文字・小文字を区別しない文字列、
+値は文字列、に特化してます。
+NYAOS の時に使ってた連想配列はほとんどこのケースで網羅できているので、
+map[string] をラッピングして作りました。</p>
+<p>次は内蔵用 ls を作ろうかと思ってます。
+(これは独立した exe ファイルを先行して作成する予定)</p>
+<hr />
+<p>NYAOS 2～3 の時は、コマンドラインが我慢できない状態だったので、
+とにかく早く使える状態にするというのが念頭にありました。
+そのため、当初、パイプライン処理を任せるために、
+CMD.EXE/command.com を子プロセスとして使う形にするなど、
+手早く作るためにプログラムの構造を歪にしていた面がありました。</p>
+<p>現在は、それなりに使える NYAOS-3000 があるため、急いで作る必要はないと考えています。
+一方で、自分も歳をとり、勢いでプログラミングするパワーがなくなりました。
+どちらかというとモチベーションの維持が課題となっています。
+ですので、急いで完成させるよりは、作りたいところから作るでやっていきたいと考えています。</p>
+<p>具体的には、go と git を勉強しながら</p>
+<hr />
+<p>NYAOS-3000 では、Lua をカスタマイズ言語として採用していました。
+NYAGOS では mruby になるのではないかと思います。というのも</p>
+<ul>
+<li>goがUnicodeを標準にしている都合、UTF-8 と SJIS を共存しなくてはいけない。
+Pure な Lua だと、文字列は純粋なバイト列なので、変換などでいろいろ不都合が発生する可能性がある。</li>
+<li>Luaはメソッドコール演算子「<code>foo:bar(...)</code>」が「<code>foo.bar(foo,...)</code>」
+のエイリアスであるため、COMのプロパティーアクセスの際にいろいろ不都合が発生した。</li>
+<li>NYAOS が <a href="http://www.forest.impress.co.jp/docs/news/20131007_618446.html">Rumix 2 beta</a> に搭載されて、
+「Ruby使いなのに、コマンドラインは Lua でカスタマイズ、ぷぎゃーm9」
+と、ちょっといい思いをさせてもらったので、こちらかも歩み寄りした方がいいかもと思った。</li>
+<li>mruby 搭載アプリケーションとなれば、もっと知名度が上がるかもしれない。</li>
+<li>go から mruby を使うにあたっては、https://github.com/mattn/go-mruby などが既にある。</li>
+</ul>
+<p>mruby はほとんど使ったことがないので、Lua での問題をクリアできるかどうか分からないのですが、
+まぁ、大丈夫でしょう、きっと。</p>
+<p>あ、名前は「Nihongo Yet Another &lt;GO!&gt; Open Shell」にしときます、とりあえず。
+ライセンスは BSDL でいいっすか？</p>
+<hr />
+<p>しかし、go言語は、素のC++と違って、ライブラリがそれなりにそろっているので、開発が楽ですなぁ。
+NYAOS の時は DOS での動作を実現する都合、コンテナライブラリを１から作ってましたが、
+それがないだけでもすばらしい。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

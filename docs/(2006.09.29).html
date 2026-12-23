@@ -1,0 +1,106 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20060929">(2006.09.29)</h2>
+<!-- source: 8223030363e20393e2239392 -->
+<!-- timestamp: 2007-04-10 13:50:06 -->
+<ul>
+<li>
+<p>「誰か教えて」とか書いてあるので、二度ばかりコメント入れたが、反応なし。
+どうやら、相手にしない方がよいタイプのスタンド使いのようだ。</p>
+</li>
+<li>
+<p>「きょうは、ここにくよくよするつもりだった？」
+<br />―― なんという、鋭すぎるツッコミを入れるのだ、こゐふきよ。</p>
+</li>
+<li>
+<p>あの方が、わたしより年下だなんて、信じられない！
+嘘って言ってよ！</p>
+</li>
+<li>
+<p>明日は、<a href="http://xpmaturi-kansai.org/">XP祭り関西2006</a>の日。
+生の&quot;まつもとゆきひろ&quot;氏を拝見できる貴重な機会だ。
+どういう人物なのか、とくと見届けよう。
+なお、今回は、終わり次第、早々に退散つかまつる。
+晩、自宅に新品のY!BBモデムが届くものでね。</p>
+</li>
+</ul>
+<h3 id="%E3%82%BD%E3%82%B1%E3%83%83%E3%83%88%E9%80%9A%E4%BF%A1%E3%81%A7%E3%81%8D%E3%82%8B-gawk-%E3%81%A3%E3%81%A6%E3%80%81xgawk-%E4%BB%A5%E9%99%8D%E3%81%AE%E8%A9%B1%E3%81%8B%E3%81%A8%E6%80%9D%E3%81%A3%E3%81%A6%E3%81%9F%E3%82%89">ソケット通信できる gawk って、xgawk 以降の話かと思ってたら</h3>
+<p><a href="http://gauc.no-ip.org/wiki.cgi/private?page=Blog%2F2006%2D9%2D20">
+Rocco 先生のページ</a>で、
+「xgawk の出番か」というフレーズの「前」に、
+ソケット通信をやってそうなコードが載っていた。
+これは、素の gawk でも出来るってことか？
+確認してみたら、Cygwin や Redhat Linux AS 2.1 等にも入っているような
+素の gawk 3.1 でも使えることが判明。すごいや。</p>
+<p>ということで、<a href="http://gauc.no-ip.org/wiki.cgi?page=%A5%C0%A5%A6%A5%F3%A5%ED%A1%BC%A5%C9%2F%A5%C9%A5%AD%A5%E5%A5%E1%A5%F3%A5%C8">JGAUCのドキュメント</a>を見ながら、一行 wget を書いてみる。</p>
+<p>$ gawk 'BEGIN{ http=&quot;/inet/tcp/0/nyaos.org/http&quot;; print &quot;GET /d/ HTTP/1.1\nHost: nyaos.org\nConnection: close\n&quot; |&amp; http; while( (http |&amp; getline) &gt; 0 ){ print $0 } }'</p>
+<p>こんなに手軽なコードでソケット通信が出来るとは…たいしたもんですねー
+(本当は RS=ORS=&quot;\r\n&quot; すべきみたいだけど、気にしない)。
+こりゃ、当分、gawk で遊べそうだ。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

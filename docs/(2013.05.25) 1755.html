@@ -1,0 +1,142 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20130525-1755">(2013.05.25) 1755</h2>
+<!-- source: 8223031333e20353e22353920213735353 -->
+<!-- timestamp: 2013-05-25 18:27:50 -->
+<h3 id="---title-go%E8%A8%80%E8%AA%9E%E5%8B%89%E5%BC%B7%E4%B8%AD-golang---"><!-- ((title go言語勉強中 #golang)) --></h3>
+<ul>
+<li>中括弧を使うのに、丸括弧を使わない。</li>
+<li>公開シンボルは頭文字を大文字にするというMS臭。</li>
+<li>代入は Pascal風の「<code>:=</code>」<em>(← これは誤解。宣言の省略表記)</em></li>
+<li>日本語コードは UTF8 限定。</li>
+<li>インデントはタブですってば奥様。</li>
+</ul>
+<p>というアレルギー反応をなんとか克服して、
+なんとか go言語を勉強し始めた40歳児教室。</p>
+<p>最近は Windows 用の MSI パッケージが普通にあるのか、うれしいな。
+ま、それはともかく、な、なんとか cat っぽいものが書けたぞ。</p>
+<ul>
+<li><code>type.go</code> :</li>
+</ul>
+<pre><code>package main
+
+import (
+	&quot;bufio&quot;
+	&quot;fmt&quot;
+	&quot;os&quot;
+)
+
+func main(){
+	if len(os.Args) &lt;= 1 {
+		fmt.Printf(&quot;Usage: %s FILENAME\n&quot;,os.Args[0])
+		return
+	}
+	for i:=1 ; i &lt; len(os.Args) ; i++ {
+		fd,err := os.Open(os.Args[1])
+		if err != nil {
+			fmt.Printf(&quot;%s: Can not open\n&quot;,os.Args[1])
+			return
+		}
+
+		reader := bufio.NewReader(fd)
+		for{
+			line , err := reader.ReadString('\n')
+			if err != nil {
+				break
+			}
+			fmt.Print(line)
+		}
+		fd.close()
+	}
+}
+</code></pre>
+<p>'''うぎゃー、vimを4桁タブにしていても、
+ブラウザに貼り付けると8桁タブになってしまう。'''
+やはり、世界は古代よりタブは8桁と決まってるんだよ。
+いつものように空白でインデントすりゃいいんだけど、
+わざわざ「go fmt」とかいう、整形ツールまでついてるしなぁ。
+標準の記法を外れない方がいいだろう。</p>
+<p>それにしても、ドキュメントを見ても、なかなかio.File型？/io.Reader型？/iobuf.Reader型？
+の関連性がうまく結びつかなくて悩んだ。
+やはり、go という名前はググラビリティーが低くて困る。
+というか、世の文書量そのものも多くはなさそうだ。</p>
+<p>さて、このソース「<code>go run type.go</code>」でコンパイル抜きで即動かすこともできるし、
+「<code>go build type.go</code>」で、type.exe という実行ファイルを作成することもできた。
+だが… 1.4MB もあるよ、すごいね、サイズ。objdump してみると</p>
+<pre><code>$ objdump -x type.exe | findstr DLL
+ vma:            Hint    Time      Forward  DLL       First
+        DLL Name: advapi32.dll
+        DLL Name: winmm.dll
+        DLL Name: kernel32.dll
+        DLL Name: ntdll.dll
+</code></pre>
+<p>とシステム標準品の DLL を必要としないようだ。これはこれで単品配布できて嬉しい。</p>
+<p>気が向いたらまた続きやる。
+しかし、テキストファイルを軽く触るのは、やはりスクリプト言語ほど手軽にはいかないなぁ。むむむ。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

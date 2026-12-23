@@ -1,0 +1,207 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20060920">(2006.09.20)</h2>
+<!-- source: 8223030363e20393e2230392 -->
+<!-- timestamp: 2007-04-10 13:50:05 -->
+<ul>
+<li>
+<p>体調不良休み。
+朝から動悸がすると、途端にへこたれてしまう。
+休んでも差し支えないタイミングのはずなので、
+未消化の振替休日を一回使わせていただくことにする。
+しかし、これでも、今年度、有給休暇をまだ1日も使ってないんですぜ。
+(でも、今月1日も休んでいないという人も、この業界珍しくないので、
+この程度では、忙しいうちに入らないのも悲しい事実)</p>
+</li>
+<li>
+<p>心折れるキーワードというものがあるようだ。
+それを思い出すと、ここでがんばろうという気が失せてしまう。
+どこにでも失敗は的確に指摘するけど、
+がんばりはスルーって人っていますよね。
+自分は、なんだかんだ理屈をこねてるけど、
+そういう扱いが自分にはショックだったし、
+屈辱だったのだろうと思う。</p>
+</li>
+<li>
+<p>PACK-ATTACK 39面(RMN)</p>
+</li>
+<li>
+<p>みんなボロクソに言ってるけど、そんなに「<a href="http://internet.watch.impress.co.jp/cda/news/2006/09/19/13335.html">
+  フォクすけ</a>」ダメかなぁ。
+すばらしいとは言えないかもしれないけれど、そんなに悪くないし、
+オタク臭がなくて無難なところだと思う。
+「一般」に受け入れられるには、最大公約数的なデザインやネーミングも
+必要であろう。</p>
+</li>
+<li>
+<p><del>h<!-- -->ttp://wifky.sourceforge.jp</del> へのコメント SPAM が後をたたない。
+NG Words プラグインへのブラックリスト登録をバンバンしているが、
+たまにすり抜けられてしまう。
+日本語が入っていないと NG とか、
+別の方式の SPAM 除けプラグインを作ってみるかな。</p>
+</li>
+</ul>
+<h3 id="wifky-%E3%81%84%E3%81%8B%E3%81%AB%E9%80%9F%E3%81%8F%E3%81%99%E3%82%8B%E3%81%8B">[wifky] いかに速くするか</h3>
+<p>魔がさしたので、ちょっと書いてみる。
+でも、基本だよな、こんなこと。</p>
+<h4 id="io-%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9%E3%81%AE%E5%9B%9E%E6%95%B0%E3%82%92%E6%A5%B5%E5%8A%9B%E5%B0%91%E3%81%AA%E3%81%8F%E3%81%99%E3%82%8B">I/O アクセスの回数を極力少なくする</h4>
+<p>open/read/close、この回数が増えると、遅くなるので、
+I/O アクセスを極力減らす。</p>
+<ul>
+<li>opendir/readdir/closedir で得たファイル一覧等、
+可能なものは配列/ハッシュにキャッシングして使いまわす。</li>
+<li>ページのスペックを得る時、いちいち個々のページファイルを open しない。
+ファイル名だけで、どのページのどの添付ファイルか分かるようにする。</li>
+<li>モジュールを使わない。use strict; use warnings; もテスト時のみ使う。
+<strong>でも、よい子は真似しちゃだめだよ</strong>。</li>
+</ul>
+<p>DB を利用した Wiki の場合、この辺の配慮は一切不要であるのが強い。
+つーか、うらやましい。なんぼでも索引張れて。
+DB を使わない DB エンジニアの苦悩を知れ(苦悩してるのか?)</p>
+<h4 id="%E6%9D%A1%E4%BB%B6%E5%88%86%E5%B2%90%E3%82%92%E6%B8%9B%E3%82%89%E3%81%99">条件分岐を減らす</h4>
+<p>条件分岐は I/O ほどではないが、コストがかかるらしい。
+or や and を駆使して、分岐を減らす。三項演算子が有効かどうかは不明。</p>
+<p>→ 参考：
+<a href="http://www-06.ibm.com/jp/developerworks/linux/041119/j_l-optperl.html">dW : Linux : Perlを最適化する</a></p>
+<h4 id="%E9%85%8D%E5%88%97-vs-%E3%82%B9%E3%82%AB%E3%83%A9%E3%83%BC%E3%81%AE%E6%AF%94%E8%BC%83%E3%81%A7%E3%81%AF%E3%80%81%E6%BC%94%E7%AE%97%E3%81%AF%E3%82%B9%E3%82%AB%E3%83%A9%E3%83%BC%E5%81%B4%E3%81%A7%E8%A1%8C%E3%81%86">配列 vs スカラーの比較では、演算はスカラー側で行う</h4>
+<p>実は、単なるループ最適化。</p>
+<pre><code>my @hitpage=grep( &amp;fname2title($_) eq 'ファイル名' , &amp;directory() );
+</code></pre>
+<p>などということは、決してやらない。</p>
+<pre><code>my $fname=&amp;title2name('ファイル名');
+my @hitpage=grep( $_ eq $fname , &amp;directory() );
+</code></pre>
+<p>こうすれば、変換関数の呼び出しは1回で済む。
+このような変換がしずらい場合(ワイルドカードを含むファイル名抽出など)でも、
+なんとかがんばってスカラー側に演算をたたみこむ。</p>
+<h4 id="%EF%BC%91%E6%96%87%E6%B3%95%E3%81%AE%E5%87%A6%E7%90%86%E3%81%AF%E3%80%81%E6%A5%B5%E5%8A%9B%EF%BC%91%E7%BD%AE%E6%8F%9B%E3%81%A7%E6%B8%88%E3%81%BE%E3%81%99">１文法の処理は、極力１置換で済ます</h4>
+<pre><code>while( $text =~ /文法/ ){
+    my ($pre,$match,$post)=($`,$&amp;,$');
+           ;
+    $match を変換する処理
+           ;
+    $text = &quot;$pre$match$post&quot;;
+}
+</code></pre>
+<p>なんてループしない。正規表現やら、文字列の分割・連結は結構コストがかかるらしい。
+だから</p>
+<pre><code>    $text =~ s/文法/&amp;func($&amp;)/eg;
+</code></pre>
+<p>として func の中でいろいろやるようにする。
+で、この呼び出しも行単位ではなく、段落単位で行い、回数を減らす。
+(本当はページ単位がよいのだが、8&lt;〜&gt;8とかもあるので、
+そうもいかなかったりする)</p>
+<h4 id="%E6%A9%9F%E8%83%BD%E3%82%92%E3%83%90%E3%83%83%E3%82%B5%E3%83%AA%E5%89%8A%E3%82%8B">機能をバッサリ削る</h4>
+<p>履歴機能が無いというのは誰でも知ってると思うが、
+日本語コード変換も一切しないというのも御存知だろうか。
+それゆえ「本体では」jcode.pl , jcode.pm , Encode モジュール、いずれも不要だ。
+だから、SJIS をつっこまれると、えらいことになる（笑）</p>
+<p>でも、そうならないのは、ブラウザが
+「フォームが記述されたページと同じ文字コードで、フォーム情報を送る」
+という動作を、意外ときっちり守ってくれるからだ。
+そうでなくとも、accept-charset を指定しておけば、ほぼ大丈夫のようだ。</p>
+<p>また、これに限らず、常に「執念深く」コードを削る努力をする。
+基本的に、前のバージョンより行数が減らせた時、勝利とする。
+今も本体の不要な機能を削れないかと虎視眈々と軽量化を伺っている。</p>
+<h3 id="wifky-nifty-%E3%81%B8%E3%81%AE%E9%A3%BD%E3%81%8F%E3%81%AA%E3%81%8D%E6%8C%91%E6%88%A6">[wifky] @nifty への飽くなき挑戦</h3>
+<p>amazon プラグイン(未公開)は当初 要Perl 5.8 であったが、
+5.8 を要求する理由であるところの、Encode モジュールの用途は、
+画像の alt 属性に入れるタイトルのコンバートだけである。</p>
+<p>だから、Encode モジュールがロードできない時は、
+真のタイトルは諦めて、代替の語句、たとえば
+「The Bookimage for $itemid on amazon」
+でも入れておくことで妥協できる。
+これで、5.8 である必要はなくなった。</p>
+<p>これと、あとモジュールとして使っているのは、
+amazon から情報を得るためのソケット通信に用いる Socket.pm。
+これは Perl 5.0 以降の標準モジュールらしいので、
+よっぽどの環境でない限りは装備しているはずである。</p>
+<p>だが、世の中、そのよっぽどの環境が存在する。
+@nifty の <a href="http://homepage.nifty.com/">@homepage</a> である
+(注意：<a href="http://lacoocan.nifty.com/">ラクーカン</a>ではない)。
+ここはモジュールが一つもなく、素の /usr/local/bin/perl があるだけ。
+しかも、<a href="http://homepage.nifty.com/cgi/index.htm">
+@nifty:@homepage:自作CGI利用方法</a>によると</p>
+<blockquote>
+<p>外部ホストと直接通信を行うプログラム（socketなど）
+に関しては動作保証いたしておりません。</p>
+</blockquote>
+<p>禁止ではないが、保証されていない。
+ということは、もし使えたら、使っても怒られないということだ。というわけで
+<a href="http://www.tohoho-web.com/wwwperl2.htm#socket">とほほのperl入門</a>
+に記載されていた、モジュールを使わないソケット通信を試してみた。</p>
+<p class="centering block" align="center"> やっぱり、だめぽ </p>
+socket関数の引数は、2,1,0 と 2,2,0 双方を試してみたが、
+出るのは socket error ばかり。
+[
+socket(S,&#x0020;2,&#x0020;2,&#x0020;0);&#x0020;で出来たという証言](http://www.tohoho-web.com/lng/r200005/00050013.htm)もあるんですけどねぇ。
+<p>この結果を踏まえると、トラックバックについても、
+受信は出来ても送信ができないということになる。
+やはり、この辺が限界なんじゃろか。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

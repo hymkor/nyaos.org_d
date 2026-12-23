@@ -1,0 +1,248 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20070331">(2007.03.31)</h2>
+<!-- source: 8223030373e20333e2331392 -->
+<!-- timestamp: 2007-04-10 13:51:44 -->
+<h3 id="%E3%83%A1%E3%83%A2-find-%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E4%B8%80%E9%80%A3%E3%81%AE%E8%AD%B0%E8%AB%96">[メモ] find に関する一連の議論</h3>
+<p>みんな find 好きだなぁ。わしもだけど。
+せっかくなので、スレッド風にまとめてみる。</p>
+<ul>
+<li><a href="http://labs.unoh.net/2007/03/post_78.html">
+  ウノウラボ Unoh Labs: コマンドラインで作業する上で知っておくといいテクニック</a>
+<br />ルートとなる記事。find の活用方法を説く。
+<ul>
+<li><a href="http://blog.livedoor.jp/dankogai/archives/50797631.html">
+   404 Blog Not Found:勝手に添削 - find(1)</a>
+<br />
+「<code>find -exec rm {}</code>」は、rm を何回も呼び出すのでコスト的に不利。
+「<code>|xargs rm</code>」か「<code>| perl -nle unlink</code>」とパイプでつなげるとよい。
+<ul>
+<li><a href="http://68user.blog27.fc2.com/blog-entry-39.html">
+   無精で短気で傲慢なプログラマ | find には sh!</a>
+<br />コストよりも「確実性」を重視し、
+sh に渡すコマンドラインを sed で生成すると良い。
+<ul>
+<li><a href="http://blog.livedoor.jp/dankogai/archives/50797739.html">404 Blog Not Found:あわてるな ディスクはそんなに 速くない</a>
+<br />ファイル数が数万、数十万ともなると、
+そのコストは見過ごせないものとなる。</li>
+</ul>
+</li>
+<li><a href="http://d.hatena.ne.jp/k3c/20070330/p1">18 til i die - findの用法あれこれ</a>
+<br />バックスラッシュによるエスケープではなく、
+シングルクォートの方が分かりやすい。</li>
+<li><a href="http://d.hatena.ne.jp/nak2k/20070330/p1">
+    nak2kのメモ帳 - xargsのオプションって環境によるのね</a>
+<br />xargs って何回も呼ばれるというが、引数は join される
+(ので、そう多くない)</li>
+</ul>
+</li>
+<li><a href="http://www.otsune.com/diary/2007/03/29/1.html#200703291">
+   void GraphicWizardsLair( void ); // いまどきfindとxargsを使う時は-print0と-0を忘れずに</a>
+<br />空白を含むファイルが存在する場合、誤動作が発生しうるので、
+<code>-print0</code> を使うとよい。
+<ul>
+<li><a href="http://ya.maya.st/d/200703c.html#s20070330_1">どさにっき</a>
+<br /> <code>-print0</code> を使うのはよいが、
+NULで終わるのを前提としないコマンドがあることを認識すべき。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>(追記:4/3)
+<a href="http://d.hatena.ne.jp/odz/20070403/1175592254">odz buffer - findのあれとか</a>
+<br />ファイル名に * や ? があって死ぬのが恐いなら xargs に -e オプション</li>
+</ul>
+<p>個人的には、68user さんの考え方を支持したい。
+誤って大切なファイルを損失させるくらいであれば、
+一時の負荷を取るくらいでもよいと思う。
+==出力にワイルドカード文字が含まれると危険という話があるが、</p>
+<ul>
+<li>とか ? とか、そもそもファイル名に含むことができないので、
+心配する必要はないだろう。==
+&lt;INS&gt;(UNIX/Linux では普通に使えました。m(__)m)&lt;/INS&gt;</li>
+</ul>
+<p>もっとも、両立させて</p>
+<pre><code>$ find . -name '*.bak' -print | perl -nle 'print &quot;unlink q($_);&quot;' &gt; go.pl
+$ less go.pl
+$ perl go.pl
+</code></pre>
+<p>という方法もあるが、正直、ここまでするのってもどうかとも思う。
+手の混んだことをすると「策士、策の溺れる」ってことになりかねないからね。</p>
+<p>あと、dankogai氏は何かというと煽り過ぎ &amp; Perlを持ち出し過ぎ。</p>
+<h3 id="livedoor-reader-%E3%81%AB%E3%81%8A%E3%81%84%E3%81%A6%E3%80%8Cfloating-log%E3%80%8D%E3%81%AE%E8%A8%98%E4%BA%8B%E6%9C%AC%E6%96%87%E3%81%B8%E3%81%AE%E3%83%AA%E3%83%B3%E3%82%AF%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%8F%E3%81%AA%E3%81%A3%E3%81%A6%E3%81%84%E3%82%8B%E4%BB%B6%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6">livedoor Reader において「Floating Log」の記事本文へのリンクがおかしくなっている件について</h3>
+<p>livedoor Reader での
+<a href="http://lowlife.jp/mft/weblog/">Floating Log</a>の記事本文へのリンクが
+おかしくなっている。
+「元記事」のリンク先が <code>href=&quot;&quot;</code>、すなわち「空」になっている時があるのだ。
+結果として <code>http://reader.livedoor.com/reader/</code> へ遷移しようとして、
+事実上リロードするので</p>
+<p class="centering block" align="center"> あれ、今、どこまで読んだんだっけ \<\<
+<p>になってしまふ。</p>
+<p><a href="http://www.kt.rim.or.jp/~kbk/zakkicho/07/zakkicho0703.html#D20070328-5">
+ときどきの雑記帖 リターンズ</a>での指摘をきっかけに、
+筆者の Fe<sup>2+</sup>さんが、
+<a href="http://lowlife.jp/mft/stories/25.html">RSS 出力について</a>
+に解説を書いてくださっているようだけれども</p>
+<p>&gt;&gt; 正直、まだ分からない。 &lt;&lt;</p>
+<p>なぜなら、明らかにウェブログ本体の記事だと思われる、
+「<a href="http://lowlife.jp/mft/weblog/2007/03/31.html#P1313">
+NZMATH Development Log</a>」でも同現象が再現しているからだ。
+それに、仮に他所のページへのリンクだったとしても、
+フィードへはそちらへの URL が出力されていなければならないはずで、
+リンク切れになるのはおかしい。
+また、過去のバックナンバーについても一件も出ていないのも、
+どうしてなんだろ。</p>
+<p>実際に RSSフィードの XML ソースを見たところ：</p>
+<pre><code>  :略
+&lt;item&gt;
+&lt;title&gt;…タイトル…&lt;/title&gt;
+&lt;description&gt;…要約…&lt;/description&gt;
+&lt;guid&gt;…URL…&lt;/guid&gt;
+&lt;category domain=&quot;http://lowlife.jp/mft/weblog/&quot;&gt;PyDS&lt;/category&gt;
+&lt;category domain=&quot;http://lowlife.jp/mft/weblog/&quot;&gt;python&lt;/category&gt;
+&lt;ent:cloud ent:href=&quot;http://lowlife.jp/mft/weblog/&quot;&gt;
+&lt;ent:topic ent:id=&quot;PyDS&quot; ent:href=&quot;http://lowlife.jp/mft/weblog/PyDS/&quot;&gt;PyDS&lt;/ent:topic&gt;
+&lt;ent:topic ent:id=&quot;python&quot; ent:href=&quot;http://lowlife.jp/mft/weblog/python/&quot;&gt;python&lt;/ent:topic&gt;
+&lt;/ent:cloud&gt;
+&lt;pubDate&gt;Sat, 31 Mar 2007 13:34:56 GMT&lt;/pubDate&gt;
+&lt;/item&gt;
+   :略
+</code></pre>
+<p>というような形式になっていた。
+URL は guid要素に記載されているようだ。
+「最新WebサービスAPIエクスプローラ Amazon はてな Google Yahoo!」によると、
+guid 要素は isPermalink=&quot;false&quot; という属性がついていなければ
+URL が入るということなので、記載としては全く正しいようだ。
+実際、Firefox の内蔵 RSS Reader だと、
+ちゃんと本文URLを見付けて、本文記事リンクを正しく張れている。</p>
+<p>ただ、URL を示す要素としては別に link要素というのものもあり、
+我が wifky の「にっきプラグイン」もそれを使っているが、
+たいていの RSS Reader で認識してくれる。
+いったいどちらが正しいのだろうか。</p>
+<p>よく分からんので、とりあえず、
+「PyDS RSS guid」でググってみたところ、
+英語圏の PyDS の ML で興味深い記事を見付けた。
+あちらの RSS Reader (Buzz?っていうのかな?)でも同様の現象があったようですな。</p>
+<p><a href="http://www.westfalen.de/pipermail/pyds-dev/2003-October/000400.html">
+[Pyds-dev] Re: Buzz RSS feed</a>：</p>
+<pre><code>Bill - The permalink finding algorithm should look like this:
+
+	if a &lt;guid&gt; element exists and it doesn't have an attribute
+	isPermalink=&quot;false&quot;, use its contents as the link.
+
+	otherwise, use the contents of the &lt;link&gt; element.
+</code></pre>
+<ul>
+<li>訳：永続リンクを見付けるアルゴリズムは、このように見えるべきだ
+<ul>
+<li>guid要素があって、isPermalink=&quot;false&quot; という属性がなければ、
+その中身をリンクとして用いるべきだ。
+さもなければ、link要素の中身を用いるべきだ。</li>
+</ul>
+</li>
+</ul>
+<p>こうする背景としては、link要素には、RSS 0.92 と 2.0 で意味が違っているなど、
+いろいろ問題があるからのようだ。</p>
+<p>えーと、調べ出したらキリがないので、これくらいにしときたいのだが…
+結局、livedoor Reader の方がおかしい…でいいのかな？</p>
+<h4 id="%E8%BF%BD%E8%A8%98">追記</h4>
+<p>livedoor に以下のとおり、問い合わせを投げてみた。回答来るかな！？</p>
+<ul>
+<li>標題
+<ul>
+<li>「元記事」へのリンクが、空になっている時がある</li>
+</ul>
+</li>
+</ul>
+<p>標題のとおり、とあるブログ(<a href="http://lowlife.jp/mft/weblog/">http://lowlife.jp/mft/weblog/</a>)に関して、「元記事」へのリンクが、そのブログ記事の本文リンクではなく、空(0文字)になってしまっている時があります。</p>
+<p>元記事の RSS 出力を確認しましたところ、本文記事の URL が link要素ではなく、guid要素の中のみに記載されていました。</p>
+<p>もし、link要素しか見ないような仕様となっているようであれば、guid要素を参照するようにしていただけないでしょうか。</p>
+<p>真偽についてはよく分からないのですが、その RSS を出力するウェブアプリケーション：PyDS の開発MLの過去の記事を見ると「guid要素があって、isPermalink=&quot;false&quot; という属性がなければ、 その中身をまずリンクとして用いるべきで、さもなければ、link要素の中身を用いるべき」との記述もありました。(<a href="http://www.westfalen.de/pipermail/pyds-dev/2003-October/000400.html">http://www.westfalen.de/pipermail/pyds-dev/2003-October/000400.html</a>)</p>
+<p>おそれいりますが、以上、よろしくお願い致します。</p>
+<h4 id="%E8%BF%BD%E8%A8%98%EF%BC%92%EF%BC%9A%E3%81%AF%E3%81%A6%E3%83%96%E3%81%B8%E3%81%AE%E5%9B%9E%E7%AD%94">追記２：はてブへの回答</h4>
+<blockquote>
+<p>2007年04月01日 poolmmjp livedoorReader, RSS 例えリンクが正しくても
+　 「あれ、今、どこまで読んだんだっけ」
+　 とはなるような気するけど。
+&gt;&gt; あ、間違えた。</p>
+今回症状出た時、寸止め状態で現場を保全して html ソースを確認してたので、
+リンクを辿った時の弊害は、過去のあいまいな記憶を頼りに書いてました。</p>
+</blockquote>
+<p>アンカーには <code>target=&quot;_blank&quot;</code> がついてますから、
+リンク先 URL があってもなくても、livedoor Reader 自体の
+ウインドウはそのまま残ってましたね。</p>
+<p>ただ、リンクが今回のように空だった場合、
+新ウインドウ側で livedoor Reader がリロードされてしまうので、
+旧ウインドウ側の livedoor Reader はサーバから見て古い状態となってしまい、
+使えなくなってしまう…というのが正しい症状でした。</p>
+<p>最初の頃は、別のウインドウに移ったことに気がついてなくて、
+普通の遷移したものだと思い込んでいて、その時の印象が強かったため、
+上記のように書いちゃったのだと思います。
+えーと、とりあえず、すみません。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

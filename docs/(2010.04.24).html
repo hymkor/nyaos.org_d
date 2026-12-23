@@ -1,0 +1,113 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20100424">(2010.04.24)</h2>
+<!-- source: 8223031303e20343e2234392 -->
+<!-- timestamp: 2010-04-25 14:04:54 -->
+<h3 id="nyaos-3000-293-0-%E3%82%92%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F">NYAOS 3000 2.93_0 をリリースしました</h3>
+<ul>
+<li><a href="http://nyaos.org/index.cgi?p=NYAOS+3000">
+    Nihongo Yet Another OSes Shell / support page - NYAOS 3000</a>
+<ul>
+<li><a href="http://nyaos.org/index.cgi?p=NYAOS+3000;f=nyaos3k-2.93_0-win.zip">
+    nyaos3k-2.93_0-win.zip</a></li>
+<li><a href="http://nyaos.org/index.cgi?p=NYAOS+3000;f=nyaos3k-2.93_0-os2.zip">
+    nyaos3k-2.93_0-os2.zip</a></li>
+<li><a href="http://nyaos.org/index.cgi?p=NYAOS+3000;f=nyaos3k-2.93_0-src.zip">
+    nyaos3k-2.93_0-src.zip</a></li>
+</ul>
+</li>
+</ul>
+<p>今回は結構大改変？</p>
+<ul>
+<li>Lua 関数で、ファイル名以外の文字列を補完候補に含められるようにした。</li>
+<li>カラー ls での色の付け方を HIDDEN,SYSTEM を DIRECTORY より優先する
+ようにした</li>
+<li>&amp; で別セッションで実行する時に、&lt;プロセスID&gt;を表示するようにした。</li>
+<li>新アイコンを用意。</li>
+<li>Ctrl-\ で IME の ON/OFF ができるようにした。(Windows のみ)</li>
+<li>内蔵コマンドを介するパイプラインで、一時ファイルを使わないようにした。</li>
+<li>[蟲繕]color-ls のデフォルト配色が、-l の有無で違ってしまう問題を修正</li>
+<li>[蟲繕]リダイレクト失敗の際に、そのままコマンドが実行されてしまう問題を修正</li>
+</ul>
+<p>下記のように Lua 関数を定義すれば、 DNS キャッシュとか、hosts ファイルに
+書かれたホスト名や IP アドレスなども補完することが出来ます。
+(重たそうなので、リアルタイム反映にはしてませんけど)</p>
+<!-- ((ref_text complete_hosts.ny)) -->
+<p>Windows では、コマンドの呼び出しで、spawnvp ではなく、CreateProcess を使うようにしました。これに伴ない、正しいプロセスID の取得や、パイプラインの終了待ちがきちんと出来るようになりました(一時ファイルを作らなくてよくなった)。</p>
+<p>Ctrl-\ については、<a href="http://d.hatena.ne.jp/lukewarm/20091212#p2">lukewam(Sava)さんのコード</a>をそのまま使わせていただいています。ありがとうございます。
+なお「<code>bindkey CTRL_O ime-toggle</code>」とかすれば、別のキーで起動させることもできます。</p>
+<p>アイコンについては、いつまでも NYACUS と同じなのもどうかと思われたので、
+NYACUS の猫を白くして、Lua のマークを入れてます。
+Lua マークは本当は青ですが、背後が黒なので、月らしい黄色で許してくださいということで。</p>
+<p>最後に nyaos.org の<a href="http://nyaos.org/">トップ</a>をリニューアルしました。
+今までは、NYAOS 2.xx シリーズのホームページという位置付けでしたが、
+NYAOS 1.xx , 2.xx , 3000 の総合案内的なページにしました。</p>
+<p>相変わらず、読む人もいないのに英語です。マゾプログラマーだから仕方ない。
+今後とも、よろしくお願いいたします。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

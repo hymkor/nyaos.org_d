@@ -1,0 +1,107 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20060416">(2006.04.16)</h2>
+<!-- source: 8223030363e20343e2136392 -->
+<!-- timestamp: 2007-04-10 13:49:40 -->
+<h3 id="google-reader-%E3%81%AE-share-%E6%A9%9F%E8%83%BD%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%A6%E3%81%BF%E3%81%9F">Google Reader の Share 機能を使ってみた</h3>
+<p>愛用のサーバサイド RSS リーダである Google Reader のShare 機能を使って、★印を付けた記事を当にっきで自動で出るようにした。
+<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></p>
+<p>この手のもの、すなわち外部のサーバ上のテキストを引用する方法として</p>
+<ol>
+<li>&lt;iframe&gt;タグを使って、ブラウザサイドで引用</li>
+<li>&lt;script&gt;タグを使って、ブラウザサイドで引用</li>
+<li>ウェブサービスを使って、サーバサイドで生成</li>
+</ol>
+<p>の三種類がある。このうち、amazon は &lt;iframe&gt;方式/ウェブサービスを提供、hatena は、ウェブサービスのみを提供、Google Reader は &lt;script&gt;方式を提供しているようだ。</p>
+<p>個人的には、ウェブサービスもいいけど、ブラウザサイドでの引用方式の方がありがたいなぁ。というのも、ウェブサービスはどこでも使えるわけじゃない。それなりのライブラリがサーバに入ってなきゃ駄目。それに対し、ブラウザ引用方式は静的HTMLのページでも使えるしね。そして何より、ウェブサービス方式はムツカシイ！（へたれてすみません）。</p>
+<p>高度な技術を使うのもいいけど、簡単な方法で同程度の機能が実現できるのであれば、そっちも合わせて提供して欲しいなぁ。まぁ、確かにウェブサービスだと、いろいろと加工の余地があって、活用しがいがあるだろうけれどもね。</p>
+<p>ということで、hatena におきましては、はてブの「ブラウザサイドでの引用機能実現」を切に願うものであります。</p>
+<h3 id="ie-%E3%81%A7-google-reader-%E3%81%AE-share%E6%A9%9F%E8%83%BD%E3%81%8C%E8%A1%A8%E7%A4%BA%E3%81%95%E3%82%8C%E3%81%AA%E3%81%84%E4%BB%B6">IE で Google Reader の Share機能が表示されない件</h3>
+<p>IE のステータス覧に赤い通行止マークが出ているのでクリックすると、
+「プライバシーの設定に基づいて、Cookie の一部は制限されたかブロックされました」
+とのこと。要は、nyaos.org から google.com に関する Cookie を参照する形になるからってことですね。なるほど。</p>
+<p>でも、こういうのって、すぐ分かりそうな問題だから、すぐ対応されてそうなもんなのに…。設置の仕方が悪いのか、最近 IE のセキュリティーが強化されたのか、どっちだろ。</p>
+<p>確かに、こういうことがあると、何でもサーバサイドで解決した方が「堅い」なぁ。
+ここは、真面目にウェブサービスとやらを勉強するか。</p>
+<ul>
+<li>(2006.04.23) 追記
+<ul>
+<li>原因判明。Cookie のせいではなく、サイトの文字コードの違いだった。当サイトが EUC-JP で記述されているため、引用先の Google の UTF-8 で記述されたスクリプト中のシングルクォートがうまく認識できなかったようである。これは &lt;script charset=&quot;utf-8&quot; …&gt; と書くことにより回避できた。めでたしめでたし！</li>
+</ul>
+</li>
+</ul>
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>追記：と思ったら、IE で表示されない模様。どうも cockie がはじかれて駄目なようで。どうすりゃいいのかな&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20100816">(2010.08.16)</h2>
+<!-- source: 8223031303e20383e2136392 -->
+<!-- timestamp: 2010-08-16 11:24:01 -->
+<h3 id="wifky-%E5%85%AC%E5%BC%8F-tweet-%E3%83%9C%E3%82%BF%E3%83%B3%E3%81%8C%E5%86%85%E9%83%A8%E4%BB%95%E6%A7%98%E7%9A%84%E3%81%AB%E5%BE%AE%E5%A6%99%E3%81%AA%E4%BB%B6%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6">[wifky] 公式 tweet ボタンが内部仕様的に微妙な件について</h3>
+<blockquote>
+<p><a href="http://twitter.com/zetamatta/status/21057089127">@zetamatta</a>
+ほぉ ≫ Twitter公式のツイートボタンがついに登場、誰でも簡単に設置可能 - GIGAZINE <a href="http://t.co/xd3z0DJ">http://t.co/xd3z0DJ</a> via @gigazine</p>
+</blockquote>
+<blockquote>
+<p><a href="http://twitter.com/zetamatta/status/21057165077">@zetamatta</a>
+twitter 公式のツイートボタン。これはそのうち導入せねば / Twitterブログ: ツイートボタンでリンクを簡単に共有しよう <a href="http://htn.to/msPh5g">http://htn.to/msPh5g</a></p>
+</blockquote>
+<blockquote>
+<p><a href="http://twitter.com/zetamatta/status/21099743741">@zetamatta</a>
+どうも、この公式ツイートボタンは EUC-JP のタイトルではうまく動かんような気がしますぞい。どうしたらいいのかな ≫ ツイートボタンでリンクを簡単に共有しよう <a href="http://t.co/zfc00nB">http://t.co/zfc00nB</a> via @twj</p>
+</blockquote>
+<p>最初 UTF-8 化した当ページには簡単に設置できたので嬉しがっていたのだが、
+いざ、EUC-JP 状態の wifky.sourceforge.jp に設置してみたところ、</p>
+<p class="centering block" align="center"> ボタンを押下しても全然ポップアップが出ない！ なんでだ！ \<\<
+<p>なんでだろう。</p>
+<h4 id="%E8%A7%A3%E8%AA%AC">解説</h4>
+<p>ボタンの HTML は以下のような構造となっている。</p>
+<pre><code>&lt;a href=&quot;http://twitter.com/share&quot;
+ class=&quot;twitter-share-button&quot;
+ data-url=&quot;%s&quot;
+ data-text=&quot;%s&quot;
+ data-count=&quot;%s&quot;
+ data-via=&quot;%s&quot;
+ data-lang=&quot;ja&quot;&gt;Tweet&lt;/a&gt;
+ &lt;script type=&quot;text/javascript&quot;
+  src=&quot;http://platform.twitter.com/widgets.js&quot;&gt;&lt;/script&gt;
+</code></pre>
+<p>JavaScript タグの前に a タグがあって、そこに独自の属性がいろいろ足されていて、それはそれで規約違反でどうなのよ状態なのだが、説明しよう</p>
+<ul>
+<li>data-url
+<ul>
+<li>リンク先URL。twitter 側で t.co 形式の短縮 URL に変換して、tweet のドラフトの中に格納される。</li>
+</ul>
+</li>
+<li>data-text
+<ul>
+<li>ページタイトル。tweet のドラフトの中に格納される</li>
+</ul>
+</li>
+<li>data-count
+<ul>
+<li>クリックカウンターの表示位置指定。&quot;vertical&quot;(上に表示),&quot;horizontal&quot;(右に表示),&quot;none&quot;(表示しない)</li>
+</ul>
+</li>
+<li>data-via
+<ul>
+<li>Twitter-ID。「@」マークを付けて、tweet のドラフトの中に格納される。</li>
+</ul>
+</li>
+<li>data-lang
+<ul>
+<li>言語。アイコンが変わるようだ。</li>
+</ul>
+</li>
+</ul>
+<p>ここで、当初、わたしは data-text が EUC-JP だから、ボタンが機能しないと思い込んだ。直接 EUC-JP が入るのは、ここだけだからだ
+(もちろん &amp;→&amp;amp; &lt; → &amp;lt; &gt; → &amp;gt; という変換はかますよ)。
+だが、実際は data-text は EUC-JP のままで構わなかった。おかしいのは data-url の方で、こちらは %xx 形式にエンコードされているにも関わらず、その %xx への変換前の元文字列を UTF-8 にする必要があったのだ。</p>
+<p>&gt;&gt; おかしいだろ、それ！ </p>
+だって、URLそのものは <code>[-:/a-zA-Z'.*_+%]</code> といった文字列だけで構成していて、それはそのまま扱えばよいものを、なぜ、わざわざデコードする！</p>
+<p>あと、URLの中に「+」を書くと誤動作する(そこで URL が切れる)。URL 文字列としては空白は + にするというルール(あるいは慣習)があるのだが、それをちゃんと取り扱えていないように見えるのだ。</p>
+<p>もしかして、```http://`` を含めて全部 %xx 化する必要があるかと思って試してみた。
+結果はポップアップは出てが、短縮されないどころか、http%3A%2F…と続く URL になっていない文字列が表示されただけだった。</p>
+<p>仕方がないので、とりあえず、EUC-JP動作時は「<code>utf8p=</code>」というパラメータを用意して、UTF-8化したページ名を %xx 形式で受渡しするようにしてみた。だが、どう考えても、筋がおかしい。パラメータでテキスト化されたバイナリコードを送る時だってあるだろうに。</p>
+<p>なんというか、twitter社は規格とか標準とか、そういうの分かってるのかなぁ。なんだか疑問に感じてきたぞ。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

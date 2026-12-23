@@ -1,0 +1,216 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20060210">(2006.02.10)</h2>
+<!-- source: 8223030363e20323e2130392 -->
+<!-- timestamp: 2007-04-10 13:49:28 -->
+<ul>
+<li>試練に打ち勝ち、解放感に満ち溢れるかと思いきや、 現実は「冷戦後の米国」が如し。</li>
+</ul>
+<h3 id="%E6%A1%83%E5%9C%92%E3%81%AE%E8%AA%93%E3%81%84">桃園の誓い</h3>
+<ul>
+<li>就業開始30分前に来てなかったら、300円</li>
+<li>5分前に来てなかったら、1000円</li>
+</ul>
+<p>お菓子サーバ用貯金箱に寄付することを誓ってしまった。</p>
+<h3 id="%E8%87%AA%E5%8A%9B%E6%A4%9C%E7%B4%A2%E5%A4%89%E4%BA%BA%E3%81%AF%E3%82%84%E3%81%BE">自力検索変人はやま</h3>
+<blockquote>
+<p>Excel でのキーボード操作で質問があります。
+&quot;&quot;<br /><br />
+&quot;&quot;セルの選択モードから、セル内の編集モードへの移行を
+&quot;&quot;キーボードだけで行うことはできないのでしょうか？
+&quot;&quot;（マウスのクリックが必須？）
+&quot;&quot;<br /><br />
+&quot;&quot;せっかく、xkeymacs でホームポジションに手を置いたまま、
+&quot;&quot;ほとんどの操作ができるようになったのに、
+&quot;&quot;マウスまで手を伸ばすのは非常に不経済です。
+&quot;&quot;<br /><br />
+&quot;&quot;何かよい方法はないでしょうか？
+と「はてな」に聞こうと思ったが、
+その前に試しに Excel のヘルプに聞いてみたら、
+あっさりと分かった。F2 だった。</p>
+</blockquote>
+<p>でも、遠いなぁ。</p>
+<h3 id="wifky-%E6%9F%90%E6%B0%8F%E3%81%AB%E6%8D%A7%E3%81%92%E3%82%8B-wifky-20-%E4%BB%95%E6%A7%98%E6%9B%B8-%E3%81%9D%E3%81%AE%E4%B8%80">[wifky] 某氏に捧げる wifky 2.0 仕様書 その一</h3>
+<p>Ruby 言語での再構築を目指す某氏に捧げる。
+わしは作らんのでよろしく。</p>
+<h4 id="%E6%96%87%E5%AD%97%E3%82%B3%E3%83%BC%E3%83%89">文字コード</h4>
+<p>UTF8 or 日本語EUCのいずれかに統一する（重要 ⇒ 後から変えられない）</p>
+<ul>
+<li>国際化を意識するなら UTF8</li>
+<li>w3m (の古いバージョン?) と携帯を意識するなら日本語EUC</li>
+</ul>
+<p>をチョイス。</p>
+<p>日本語コード変換は「フォームで送信するデータは、
+フォームのあるページと同じ文字コードを使う」
+というブラウザの仕様(?)を信頼し、一切しないことにする。</p>
+<p>そのために：</p>
+<ul>
+<li>http ヘッダへの「<code>Content-type: text/html; charset=(文字コードセット)</code>」</li>
+<li>html ヘッダへの「<code>&lt;meta http-equiv=&quot;Content-Type&quot; content=&quot;text/html; charset=(文字コードセット)&quot;&gt;</code>」</li>
+</ul>
+<p>を必ず出力。これにより、漢字変換ライブラリを不要とする。</p>
+<h5 id="%E3%81%A7%E3%82%82%E3%80%81ruby-%E3%81%AE%E5%A0%B4%E5%90%88">でも、Ruby の場合</h5>
+<p>KConv というライブラリが「標準添付」なので、
+この手の配慮は全く不要だったりなんかして。</p>
+<h4 id="%E7%AE%A1%E7%90%86%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB">管理ファイル</h4>
+<p>wifky で取り扱うファイル(恒久オブジェクト)は下記の通りである。</p>
+<table>
+<thead>
+<tr>
+<th>通称</th>
+<th>設定者</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ページファイル</td>
+<td>CGI生成</td>
+<td>ユーザがタイプしたページ内容をそのまま保持するテキスト</td>
+</tr>
+<tr>
+<td>添付ファイル</td>
+<td>CGI生成</td>
+<td>添付ファイル。ファイル名以外無加工</td>
+</tr>
+<tr>
+<td>設定ファイル</td>
+<td>CGI生成</td>
+<td>1個のみ。変数:値形式で、設定内容を保持</td>
+</tr>
+<tr>
+<td>プラグイン</td>
+<td>FTP設置</td>
+<td>ユーザによりワークディレクトリ(後述)内に設置</td>
+</tr>
+<tr>
+<td>本体スクリプト</td>
+<td>FTP設置</td>
+<td>ユーザにより、任意の CGI 実行可能ディレクトリに配置される。</td>
+</tr>
+</tbody>
+</table>
+<p>本体スクリプトを除き、これら全て、ワークディレクトリに配置する。
+また、これら以外のファイルは、原則作らない。</p>
+<p>プラグインで利用するファイルも、ページファイル、あるいは添付ファイルの形で作成し、
+ブラウザ経由でユーザに変更・削除ができることを保証する。</p>
+<h5 id="%E4%B8%80%E8%A8%80">一言</h5>
+<p>Ruby では「標準」で PStore があるから、ファイル構成とか悩む必要ないんちゃうかなと、
+元も子もないことを言ってみるテスト。</p>
+<h4 id="%E3%83%AF%E3%83%BC%E3%82%AF%E3%83%87%E3%82%A3%E3%83%AC%E3%82%AF%E3%83%88%E3%83%AA">ワークディレクトリ</h4>
+<p>ワークディレクトリは CGI にて、スクリプトファイルのフルパスの拡張子を .d
+に変えたパス名で自動作成する（存在しない場合のみ）。</p>
+<p>なお、作成後はただちにそこへ chdir するため、以後、スクリプト中で
+フルパス指定することはない（これにより、コード量削減削減）。</p>
+<h5 id="%E4%BE%8B">例</h5>
+<ul>
+<li>wifky.pl が /foo/bar/wifky.pl の時、/foo/bar/wifky.d/</li>
+<li>wifky.pl が /var/www/cgi-bin/index.cgi の時 /var/www/cgi-bin/index.d/</li>
+</ul>
+<h5 id="wifky-1-%E3%81%A7%E3%81%AF">wifky 1 では</h5>
+<p>wifky.d ではなく、wifky.dat である。
+.dat ではなく .d にするのは、単にそちらの方が Linux っぽいからである。
+.dat にしたのは若気のいたり（若くないって）</p>
+<h4 id="%E3%83%9A%E3%83%BC%E3%82%B8%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB">ページファイル</h4>
+<p>ファイル名形式：<em>hhhhhhh</em><code>.wik</code></p>
+<ul>
+<li><em>hhhhhhh</em>
+<ul>
+<li>16進 ASCII 化したページ名。perl だと unpack('h*','ページ名) で生成する。</li>
+</ul>
+</li>
+<li><code>.wik</code>
+<ul>
+<li>拡張子（wifky 1 では付けていなかったが、ファイル区別がしにくかったので追加）</li>
+</ul>
+</li>
+</ul>
+<p>ユーザが入力した通りの内容を無加工でファイル化したもの。
+加工は原則表示時に行う。</p>
+<h4 id="%E6%B7%BB%E4%BB%98%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB">添付ファイル</h4>
+<p>ファイル名形式：<em>hhhhhhh</em><code>__</code><em>aaaaaa</em><code>.att</code></p>
+<ul>
+<li><em>hhhhhhh</em>
+<ul>
+<li>16進 ASCII 化したページ名。perl だと unpack('h*',ページ名) で生成する。</li>
+</ul>
+</li>
+<li><em>aaaaaaa</em>
+<ul>
+<li>16進 ASCII 化した添付ファイル名。perl だと unpack('h*',ファイル名) で生成する。</li>
+</ul>
+</li>
+<li><code>.att</code>
+<ul>
+<li>拡張子（wifky 1 では付けていなかったが、ファイル区別がしにくかったので追加）</li>
+</ul>
+</li>
+</ul>
+<p>（続く）</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

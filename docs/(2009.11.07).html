@@ -1,0 +1,116 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20091107">(2009.11.07)</h2>
+<!-- source: 8223030393e21313e2037392 -->
+<!-- timestamp: 2009-11-08 01:37:40 -->
+<h3 id="lua-on-nyaos-%E7%B6%9A%E3%81%8D">Lua on NYAOS 続き</h3>
+<p>いったい、誰が使うというのだっっっ！</p>
+<p>が、まぁ、今そのことは気にせず、とりあえず、
+現在作りかけのバージョンの仕様を公開してみよう。</p>
+<h4 id="nyaos%E5%86%85%E8%94%B5%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89-require">NYAOS内蔵コマンド require</h4>
+<p>パラメータの Lua スクリプトを NYAOS 内蔵の Lua インタプリタで実行する。
+動作としては source に相当する。
+そのスクリプト内では、以下のオブジェクトが使える。</p>
+<h4 id="nyaosalias-%E3%82%A8%E3%82%A4%E3%83%AA%E3%82%A2%E3%82%B9%E5%AE%9A%E7%BE%A9%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB">nyaos.alias (エイリアス定義テーブル)</h4>
+<pre><code>nyaos.alias.rm = &quot;rm -i&quot;
+</code></pre>
+<p>のように、エイリアスを変更できる。
+でも、そんなことが出来ても、実は何も面白くないのは秘密だ。
+あと、偽テーブルなので、
+「<code>for key,val in pair(nyaos.alias)</code>」が使えず、
+かわりに
+「<code>for key,val in nyaos.alias()</code>」を使わなくてはいけない。</p>
+<h4 id="nyaossuffix-%E6%8B%A1%E5%BC%B5%E5%AD%90%E5%AE%9A%E7%BE%A9%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB">nyaos.suffix (拡張子定義テーブル)</h4>
+<p>エイリアスと同じ感じで、拡張子-インタプリター定義を操作可能</p>
+<h4 id="nyaosproperties-%E3%82%AA%E3%83%97%E3%82%B7%E3%83%A7%E3%83%B3%E5%AE%9A%E7%BE%A9%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB">nyaos.properties (オプション定義テーブル)</h4>
+<p>エイリアスと同じ感じで、option 設定を操作可能</p>
+<h4 id="nyaosfilter-%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89%E3%83%A9%E3%82%A4%E3%83%B3%E3%83%95%E3%82%A3%E3%83%AB%E3%82%BF%E3%83%BC">nyaos.filter (コマンドラインフィルター)</h4>
+<p>入力されたコマンドラインを加工する関数を設定できる。</p>
+<pre><code>nyaos.filter = function(cmdline)
+    return &quot;rem &quot;..cmdline
+end
+</code></pre>
+<p>とすると、全ての入力がコメント化され、ユーザは Ctrl-Z するしかなくなる。</p>
+<h4 id="nyaoscommand-%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89%E3%83%A9%E3%82%A4%E3%83%B3%E3%81%8B%E3%82%89%E5%91%BC%E3%81%B3%E5%87%BA%E3%81%9B%E3%82%8Blua%E9%96%A2%E6%95%B0%E5%AE%9A%E7%BE%A9%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB">nyaos.command (コマンドラインから呼び出せるLua関数定義テーブル)</h4>
+<pre><code>nyaos.command.say = function(message)
+     print(message)
+end
+</code></pre>
+<p>とすると、コマンドラインから <code>say ahaha</code> などと、関数コールできる。
+ただし、リダイレクトなどは対応していない。
+(リダイレクト記号も第一引数に含まれてしまう)</p>
+<h4 id="%E3%81%82%E3%81%A8%E3%81%AF%E2%80%A6">あとは…</h4>
+<ul>
+<li>コマンドライン編集部分</li>
+<li>命名をどうするか(今は暫定的に NUA.EXE としてる)</li>
+</ul>
+<p>それにしても、かなり強引な組み込みとなってしまっているなぁ。
+最初から、Lua を組むのを前提にして作ってたら、話は違うんだろうがなぁ。
+ううむ。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

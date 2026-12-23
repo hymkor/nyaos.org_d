@@ -1,0 +1,114 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20110611">(2011.06.11)</h2>
+<!-- source: 8223031313e20363e2131392 -->
+<!-- timestamp: 2011-06-20 00:29:29 -->
+<h3 id="nyaos-317-0-%E3%82%92%E5%85%AC%E9%96%8B%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F">NYAOS 3.1.7_0 を公開しました</h3>
+<h4 id="%E5%A4%89%E6%9B%B4%E7%82%B9">変更点</h4>
+<ul>
+<li>履歴に日時を記録するようにした。</li>
+<li>履歴を保存する際(option savehist ファイル名)、保存済みの履歴と時系列順にマージするようにした。</li>
+</ul>
+<h4 id="%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89">ダウンロード</h4>
+<ul>
+<li><a href="http://www.nyaos.org/index.cgi?p=NYAOS+3000">http://www.nyaos.org/index.cgi?p=NYAOS+3000</a></li>
+</ul>
+<h3 id="vim-72-%E3%81%A7-iso-2022-jp-%E3%81%AE%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%81%8C%E6%AD%A3%E5%B8%B8%E3%81%AB%E9%96%8B%E3%81%91%E3%81%AA%E3%81%84">vim 7.2 で iso-2022-jp のファイルが正常に開けない</h3>
+<p>うちのウェブでベタHTMLを jvim で編集してた頃は、日本語のコードを好んで iso-2022-jp にしていたんだが、そのファイルをレンタルの FreeBSD サーバ上の野良ビルドの vim 7.2 で開くと文字化けする。</p>
+<p>iso-2022-jp を認識するよう、.vimrc には</p>
+<pre><code>set fileencodings=iso-2022-jp,cp932,utf-8
+</code></pre>
+<p>と書いているんだが、</p>
+<pre><code>&lt;H1&gt;ELL と愉快な仲間達&lt;/H1&gt;
+</code></pre>
+<p>が</p>
+<pre><code>&lt;H1&gt;ELL ^[$B$HL{2w$JCg4VC#^[(B&lt;/H1&gt;
+</code></pre>
+<p>と表示されてしまう。</p>
+<p>いろいろ調べてみたところ、環境変数 LANG が定義されていない。
+その結果、vim のデフォルト encoding が latin1 になってしまっていたようだ。
+そうなると 文字コード自体は認識していても、UTF-8 への変換までしてくれないらしい。</p>
+<p>解決法としては</p>
+<ol>
+<li><code>.bashrc</code> の中で <code>export LANG=ja_JP.UTF-8</code></li>
+<li><code>.vimrc</code> の中で <code>set enc=utf8</code></li>
+</ol>
+<p>のいずれかを行えばよいようだ。</p>
+<p>書いてしまえば馬鹿馬鹿しい話だが、問題の切り分けなどで
+2,3時間もかかってしまったのが、もったいない。
+(最初は fileencodings も書いてなかったため、手元の Cygwin 環境・Win32環境でも化けたので、わけがわからなかった)</p>
+<p>まぁ、最終的にはスッキリ分かったのでよいが。</p>
+<ul>
+<li>(2011.06.19) 追記
+<ul>
+<li>上の設定は「<code>set fileencodings=iso-2022-jp,cp932,utf-8</code>」も含めて、消してしまった。単に日本語が含まれていないだけのテキストファイルを開いた場合も、fencがISO-2022-JP になってしまうことが判明したからだ。どうしたもんかなぁ。</li>
+</ul>
+</li>
+</ul>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

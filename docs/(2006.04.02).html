@@ -1,0 +1,157 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20060402">(2006.04.02)</h2>
+<!-- source: 8223030363e20343e2032392 -->
+<!-- timestamp: 2007-04-10 13:49:38 -->
+<ul>
+<li>実は VAIO は、まだ直っていないのだが、
+エイプリルフールとあらば、それどころではなかった。</li>
+</ul>
+<h3 id="google-reader-%E3%81%AB%E7%A7%BB%E8%A1%8C%E3%81%97%E3%81%A6%E3%81%BF%E3%81%9F">Google Reader に移行してみた</h3>
+<p>VAIO が逝ってしまっての最大の損失は
+RSS の巡回先リストが分からなくなってしまったことだ。</p>
+<p class="centering block" align="center"> これは盲点 \<\<
+<p>やはり、サーバサイドプログラマーたるもの、
+何でもサーバサイドで管理すべきと悟るべきか…</p>
+<p>というわけで、サーバサイド RSS リーダーを物色し続けてきたわけであるが、
+どうやら、Google Reader で落ち着きそうだ。
+今、こいつで RSS リストの再建にいそしんでいる。</p>
+<p>&gt;&gt; 客先近くのホテルでな！ </p>
+サクサク動いて、信じらんねー
+いや、Ajax って、そういうもんだと頭では分かってるけど。</p>
+<p>サーバ系リーダって、たいていの場合、
+数件の記事を同じ画面で一度にいきなり表示してしまう。
+これでは未読管理も糞もない。
+一記事ずつ、ページをめくるように見せて、
+読んでる記事、読んでない記事を分けて欲しいんだが、
+そういうことができるリーダーというと、
+クライアント系ばかりだった。
+Google Reader は、サーバサイドでありながら、
+このような一件単位での未読管理が出来ている
+（ように見える）。</p>
+<p>また、元ウェブの参照が「v」キー、一発で出来るのもありがたい。
+Thunderbird では、クライアントサイドでありながら、
+標題をクリックすると、同じ内容を別窓を開くだけだったからなぁ。
+（正直、Thunderbird なんか、動作がおかしいところが多いような希ガス）</p>
+<p>ちょっと？？？なのは、外部からインポートした OPML のサイトは
+更新された記事が現れない限り、どこにも表示されない点だ。
+Edit subscriptions とかを開けば、表示はできるんだが…、
+これって何かおかしくね？設定が悪いんかな？？</p>
+<h3 id="perlishx0020magazinehttpjprubyistnetperlma"><a href="http://jp.rubyist.net/PerlMa/">Perlish Magazine</a></h3>
+<p>これ、普通に継続して欲しいですねぇ。
+エイプリルフールネタということだけど、中身は極めてまともですし。
+特に「<a href="http://jp.rubyist.net/PerlMa/wiki.cgi?page=20060401%2DBundledLibraries">
+標準添付ライブラリ</a> 」なんて、ほとんど、わしのための記事みたいなもんですぞ！</p>
+<p>あと注目は、サイト構築に Hiki ではなく、FreeStyleWiki を使ってたりするところ。
+こだわってますねぇ。デザインもよいので、
+wifky の配布サイトに使わせていただいてしまいました。
+バックグラウンドのイメージは、さすがにそのまま使うわけには参りませんでしたが。</p>
+<h3 id="%E3%81%AF%E3%81%9F%E3%81%97%E3%81%A6%E3%80%81%E3%82%8F%E3%81%97%E3%81%AF-perlish-%E3%81%8B">はたして、わしは Perlish か</h3>
+<p>個人的には、実は Perl への思い入れはあまりなくて、
+awk の方が割と好きだったりする。
+(Ruby はふられた彼女といったところか)</p>
+<p>連想配列を網羅するループなんか書く時、gawk だと、</p>
+<pre><code>    for( i in hash ){
+	print i,&quot;-&gt;&quot;,hash[i]
+    }
+</code></pre>
+<p>とすげーシンプル。
+print で項目区切りに空白、行区切りに勝手に改行が入るのは
+余計かもしれないけど、あった方が都合がよい時の方が多い。
+きちんと出したい時は printf を使えばいいし。
+そんなわけで、即興で書く時は、ついつい bash + gawk で済ませてしまう。</p>
+<p>Perl だと</p>
+<pre><code>    while( my ($key,$val)=each %hash ){
+	print $key,'-&gt;',$val,&quot;\n&quot;;
+    }
+</code></pre>
+<p>と、やや仰々しい。でも、ちょっと大き目のプログラムを書く時は十分許容範囲。
+ただ、一行野郎するには、ちとデカいような気がする。</p>
+<p>gawk で sort|uniq -c 相当のことをしようとすると</p>
+<pre><code>    gawk &quot;{ h[i]++ } END{ for(i in h){ print h[i],i }}&quot; ファイル名
+</code></pre>
+<p>perl だと、これが</p>
+<pre><code>    perl -ne '$h{$_}++; END{ while(($i,$h)=each %h){ printf &quot;%d %s\n&quot;,$h,$i;} }' ファイル名
+</code></pre>
+<p>あれ？ あんまり変わらんかな!?  Ruby だと、こうかな。</p>
+<pre><code>ruby -ne 'BEGIN{$h={}}; $h[$_]=($h[$_] || 0)+1; END{ $h.each_pair{ |i,h| printf &quot;%d %s\n&quot;,h,i;} }' ファイル名
+</code></pre>
+<p>グローバル変数や BEGIN{} , END{} を使ってるところが汚いのかもしれないので、書き直してみる。</p>
+<pre><code>ruby -e 'h={};while gets; h[$_] = (h[$_] || 0)+1; end ; h.each_pair{ |i,h| printf &quot;%d %s\n&quot;,h,i;}' ファイル名
+</code></pre>
+<p>こっちもあんまり変わらんか。</p>
+<p>さて、こうしていろいろな言語を使うというのは、
+プログラマの嗜みのような気がするが、
+管理側からすると、鬱陶しいだけかもしれない。
+なぜなら、利用言語が増えると、メンテ可能要員が、それだけ限られてしまうから。
+Java が栄える背景として、そういうのがあるのかも。</p>
+<p>そんなことが分かっているにも関わらず、
+あいかわらずワタシは懲りもせずに、手早く書ける言語を、
+その場、その場で選択して、自分で自分の首を締めるのです…。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

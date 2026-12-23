@@ -1,0 +1,152 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20051103">(2005.11.03)</h2>
+<!-- source: 8223030353e21313e2033392 -->
+<!-- timestamp: 2007-04-10 13:49:15 -->
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E4%B8%80%E8%A8%80">最近の一言</h3>
+<ul>
+<li>某御大はウンザリしているようだが、ここがマニアのおもちゃで終わるか、
+プロの信頼に答えられる道具になるかの境界線だと思うので、
+ふんばっていただきたいものだ。</li>
+<li>トランスフォーマーが車に変形するのは、
+[税金が安くなるからなのか…
+|http://nya.livedoor.biz/archives/50166264.html]。</li>
+<li>昼食後、ついウトウトして、気がついたら、晩飯前。惜しいことをした。</li>
+<li>UO で、家のカスタマイズをしたのはよいのだが、
+部屋を鍵をかけ直すのを忘れていた
+（自動でパーミッションが初期化されるようなのだ）。
+盗人は入っていなかったようだが、やばいやばい。</li>
+</ul>
+<h3 id="localtime-%E3%81%AE%E4%B8%AD%E3%81%AE%E5%87%9D%E3%82%8A%E3%81%AA%E3%81%84%E9%9D%A2%E3%80%85">localtime の中の凝りない面々</h3>
+<p>凝りずに、まだ localtime に拘っている俺様が来ましたよ。</p>
+<pre><code>my @tm=localtime;
+printf('%04d/%02d/%02d %02d:%02d:%02d',1900+$tm[5],1+$tm[4],@tm[3,2,1,0]);
+</code></pre>
+<p>これが限界かな。</p>
+<p>まぁ、普通の環境であれば、POSIX::strftime を使うのが正しいのだと思う。
+@nifty の CGI 環境みたいにライブラリが全くないという環境は異常だからね。</p>
+<h4 id="%E5%8F%82%E8%80%83">参考</h4>
+<ul>
+<li>[404 Blog Not Found Core vs. Wrapper
+|http://blog.livedoor.jp/dankogai/archives/50180654.html]</li>
+<li>[2005/11/02 現在の日付を返すスクリプトだと!
+|http://www7.plala.or.jp/yatonokami/nikki/diary_now.html]</li>
+</ul>
+<h3 id="wifkyx0020%E3%81%AF%E3%82%B4%E3%83%80%E3%82%B4%E3%83%80httpespritomsccschukyo-uacjpnetapli20052indexphp04016-0910"><a href="http://esprit.om.sccs.chukyo-u.ac.jp/netapli20052/index.php?04016-0910">wifky はゴダゴダ</a></h3>
+<p>数ある Wiki のうち、日本語圏では wifky のみが「ゴダゴダ」の評を受けている。</p>
+<p class="centering block" align="center"> おのれー、生意気なー </p>
+と最初は思ったものの、Internet Explorer で
+~~配布ページ~~[^3rgk0]を見てみたら、
+確かに「ゴダゴダ」だった。普段、メインに使ってるのは Firefox なのだが、
+<ul>
+<li>同じ指定でも IE よりも、小さく表示される</li>
+<li>Mozilla 独自拡張の、角を丸くする枠の指定を使っている
+<br />(-moz-border-radius)</li>
+</ul>
+<p>ので、ゴダゴダ濃度が薄められてたのねん。</p>
+<p>ここは、指摘を謙虚に受けとめよう。
+「デザインなど CSS レベルの話なのに、Wiki そのものの評価に使われては
+たまったものではない」と思わないでもないが、
+第一印象が悪いと中身を理解してもらう機会すら損失してしまうことを考えれば、
+事態は深刻であり、早急なる対応が要求される
+((fn 「人は見かけで判断してはいけない」という格言もあるが、
+これを自分自身の行動指針とするのはよいが、人に強いるのは間違っている。
+「見かけ」というのは、その人が「わたしはこんな人ですよ〜」という
+メッセージなのであり、誤ったメッセージを送っておいて、
+自分の意図せぬ受け取り方をされたからといって、怒るのは筋違いだと、
+私は考える))。
+これに気付かせてくれた、当評価には感謝すらしてもよいだろう。</p>
+<p>そんなわけで、対策委員会は、IE における wifky ゴダゴダ濃度を下げるべく、
+配布ページの CSS の改善に取りくんだ。</p>
+<ul>
+<li>フォントの調整
+<ul>
+<li>ページタイトル(h1) : xx-large  → x-large</li>
+<li>サイドバー内の文字サイズ(div.sidebar ul/dl) : small → x-small</li>
+</ul>
+</li>
+<li>罫線
+<ul>
+<li>色の修正 : 黒(black) → 灰色(gray)</li>
+<li>太さ : 影の部分の 3px を 2px へ</li>
+</ul>
+</li>
+<li>二分割表示 → 三分割表示</li>
+</ul>
+<p>これで、ちょっとくらいマイルドになっただろうか。
+どっちかというと、醤油が普通の醤油から薄口醤油になっただけのようなｗ。
+今後も改良を続けてゆく必要があるだろう。</p>
+<p>本当は、FreeStyleWiki の CSS をパクった方が、てっとり早いのは分かっとりますが、
+やっぱり、ページデザインくらいは自分でやりたいなぁと思うわけです。</p>
+<p>しかし、Firefox と Internet Explorer でのフォントサイズの相対指定で、
+これだけ差があると、デザイナーの人が絶対指定したくなるのも分かりますね。</p>
+<p>なお、当にっきページについては、うざいくらいのゴダゴダ感で、
+あぶらぎった調子のまま、今後も参ります所存。
+嫌わず、よろしくお願い致します。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

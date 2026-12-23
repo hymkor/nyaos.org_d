@@ -1,0 +1,97 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20121215">(2012.12.15)</h2>
+<!-- source: 8223031323e21323e2135392 -->
+<!-- timestamp: 2012-12-15 13:26:16 -->
+<h3 id="sakura-internet-%E3%81%AB-nyaosorg-%E3%82%92%E6%88%BB%E3%81%97%E3%81%9F">SAKURA Internet に nyaos.org を戻した</h3>
+<p><a href="http://rackhub.net/">rackhub</a> に nyaos.org を置いていたんだけど、
+よく考えると、そうすると Apache 上でのテストができない
+<em>(してもいいんだけど、この「にっき」が見られなくなるおそれがある)</em>。</p>
+<p>ということで、<a href="http://www.sakura.ne.jp/">SAKURA Internet</a> に戻した。</p>
+<p>mod_perl の設定とか簡単に出来るかなと思っていたが、ちょっと甘かったなぁ。
+きちんと設定できるようになってから再び移行しよう。</p>
+<h4 id="%E8%A6%9A%E6%9B%B8%E3%81%8D">覚書き</h4>
+<ul>
+<li><a href="http://www.sakura.ne.jp/">SAKURA Internet</a> では同一サーバ利用の他のユーザから書き替えられることを防ぐため、
+g+w されているディレクトリでは CGI は実行できない。</li>
+<li><a href="http://www.sakura.ne.jp/">SAKURA Internet</a>
+のネームサーバは「ns1.dns.ne.jp」「ns2.dns.ne.jp」。<a href="http://rackhub.net/">rackhub</a> にはコンパネ付きのネームサーバはないので、別途ネームサーバが必要 <em>(わたしはムームードメインのネームサーバを使った)</em></li>
+</ul>
+<h4 id="%E5%8D%88%E5%89%8D5%E6%99%82%E7%8F%BE%E5%9C%A8">午前5時現在</h4>
+<p>nyaos.org の方は SAKURA に切り替わったみたいだけど、
+<a href="http://www.nyaos.org">www.nyaos.org</a> の方は、DNS ルックアップでエラーが発生して、
+新旧ともに参照できなくなっちゃった。何が悪いんだろう。</p>
+<h4 id="%E6%98%BC%E9%81%8E%E3%81%8E">昼過ぎ</h4>
+<p><a href="http://www.nyaos.org">www.nyaos.org</a> も問題なく参照できるようになった。</p>
+<h4 id="%E6%AE%8B%E4%BD%9C%E6%A5%AD">残作業</h4>
+<ul>
+<li>バックアッププログラムを修正</li>
+<li>rackhub をどうするか (一旦解約するか、継続するか、データ消すか)</li>
+</ul>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

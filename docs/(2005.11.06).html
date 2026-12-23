@@ -1,0 +1,109 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20051106">(2005.11.06)</h2>
+<!-- source: 8223030353e21313e2036392 -->
+<!-- timestamp: 2007-04-10 13:49:16 -->
+<h3 id="%E7%B6%9A%E3%83%BB%E8%A8%AD%E8%A8%88%E3%81%A8%E3%83%86%E3%82%B9%E3%83%88%E3%81%A8%E5%93%81%E8%B3%AAhttpchildssquaresnetddate20051105p01"><a href="http://childs.squares.net/d/?date=20051105#p01">続・設計とテストと品質</a></h3>
+<blockquote>
+<p>そもそも「テスト」とは、「実装」が「設計」通りに作られている事を確認する事。じゃあ「設計」が「（実装に対する設計に対応する）何か」通りに作られている事を確認する行為ってなんなんじゃろ？
+参考情報ですが…うちの会社では</p>
+</blockquote>
+<ul>
+<li>内部設計通りの動作の検証 ⇒ 単体テスト</li>
+<li>外部設計通りの動作の検証 ⇒ 結合テスト</li>
+<li>要件を満たしているかの検証 ⇒ 妥当性テスト</li>
+</ul>
+<p>などと定義されとるそうです。
+「へーー」という感じですね。
+わたしもそう思います
+（実のところ、微妙に守秘義務違反ですが、どうせ、どっかのパクリでしょう）。</p>
+<h3 id="wifky-%E3%81%A1%E3%81%AA%E3%81%BF%E3%81%AB%E3%80%81%E9%A0%85%E7%9B%AE%E5%8D%98%E4%BD%8D%E3%81%AE%E3%83%AA%E3%83%B3%E3%82%AF%E3%81%A7%E3%81%99%E3%81%8C%E2%80%A6">[wifky] ちなみに、項目単位のリンクですが…</h3>
+<p>wifky では標題毎に「p1」「p1.1」「p2」みたいに ID はついています。
+が、自分自身へのアンカーリンクが無いんですよね。
+RSS にはついてるんですが。
+アンカーのマークとか…どないしょうかな…。</p>
+<ul>
+<li>見出しの文字列自体をリンクにすると、別ページへのリンクを標題につけたい時、
+不都合あるので、マークにリンクを作る方が望ましい。</li>
+<li>何も考えずにつけると、サイドバーにもついてしまうが、これは格好よくない。</li>
+<li>主ページ以外にはつかないようにすると、include 時につかなくなってしなう。</li>
+<li>全てのページにつくが、目立たないマークにするという手もある。</li>
+</ul>
+<p>むむむ…</p>
+<h3 id="wifky-%E3%82%BB%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%9E%E3%83%BC%E3%82%AF%E3%82%92%E4%BB%98%E3%81%91%E3%81%A6%E3%81%BF%E3%81%9F">[wifky] セクションマークを付けてみた</h3>
+<p>付けてみました。ちなみに、マークの文字は
+section , subsection , subsubsection まで任意の文字を
+Adimin → Preferences 経由で、設定可能です
+デフォルトは未設定で、その場合はアンカーリンクも付きません。</p>
+<p>sectionmark , subsectionmark , subsubsectionmark と
+CSS の class 名がついてますので、当ページでは、
+それでアンダーバーを取り除いてます。</p>
+<p>なお、これは nikky.pl の機能ではなく、wifky 本体の機能となります。
+0.78 リリースまで、しばしお待ちください。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

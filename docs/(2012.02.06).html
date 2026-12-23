@@ -1,0 +1,156 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20120206">(2012.02.06)</h2>
+<!-- source: 8223031323e20323e2036392 -->
+<!-- timestamp: 2012-02-06 13:42:15 -->
+<h3 id="pythonnyaoslua-nyaos-%E3%81%A7-python-32-%E8%87%AA%E5%8B%95%E5%88%A4%E5%88%A5">[Python][NYAOS][Lua] NYAOS で Python 3/2 自動判別</h3>
+<ul>
+<li>(追記 02/06 15:42)
+<ul>
+<li>コマンドが存在していなかった場合のエラー処理が抜けていたので、追記しました。</li>
+</ul>
+</li>
+</ul>
+<p>UNIX/Linux の場合だったら、Python3 と Python2 が共存してても、シェバングで</p>
+<pre><code>#!/usr/bin/python3
+</code></pre>
+<p>とやってたら、バージョンを明示できるけど、Windows では、この仕組みがない。
+<a href="https://bitbucket.org/vinay.sajip/pylauncher/downloads">Windows向け Python ランチャー</a>
+とかいうものもあるけど、NYAOS の suffix コマンドは Windows の拡張子の関連付けとは独立してるので、
+NYAOSの中では有効に機能しない(はず)。</p>
+<p>ということで、内蔵Luaを使って、自動判別させるようにしてみた。</p>
+<p>_nya に入れるコード:</p>
+<pre><code>lua_e &quot;
+    function nyaos.command.python3or2(...)
+        local argv={...}
+        local fd=io.open(argv[1],'r')
+        if not fd then
+            print(argv[1]..': No such file or directory')
+            return
+        end
+        local shebang = fd:read()
+        fd:close()
+        if shebang:match('python3') then
+            table.insert(argv,1,'c:\\Python32\\python.exe')
+        else
+            table.insert(argv,1,'c:\\Python27\\python.exe')
+        end
+        for i=1,#argv do
+            if argv[i]:match(' ') then
+                argv[i] = '\034'..argv[i]..'\034'
+            end
+        end
+        nyaos.exec( table.concat(argv,' ') )
+    end
+&quot;
+suffix py python3or2
+</code></pre>
+<p>テストしてみよう</p>
+<pre><code>[C:hayama]
+$ type foo3.py
+#!/usr/bin/python3
+
+import sys
+print(sys.version)
+print(&quot;cmdline=&quot; + &quot; &quot;.join(&quot;&lt;&quot;+e+&quot;&gt;&quot; for e in sys.argv))
+[C:hayama]
+$ ./foo3.py
+3.2.2 (default, Sep  4 2011, 09:51:08) [MSC v.1500 32 bit (Intel)]
+cmdline=&lt;.\foo3.py&gt;
+</code></pre>
+<pre><code>[C:hayama]
+$ type foo2.py
+#!/usr/bin/python
+
+import sys
+print sys.version
+print &quot;cmdline=&quot; + &quot; &quot;.join(&quot;[&quot;+e+&quot;]&quot; for e in sys.argv)
+[C:hayama]
+$ ./foo2.py
+2.7.2 (default, Jun 12 2011, 15:08:59) [MSC v.1500 32 bit (Intel)]
+cmdline=[.\foo2.py]
+[C:hayama]
+$
+</code></pre>
+<p class="centering block" align="center"> どやっ </p>
+* 仕組みとしては、スクリプトの1行目を読んでみて、
+  「python3」という文字列があれば Python 3インタープリタを、
+  なければ Python2 インタープリタを呼び出しているわけだ。
+* Python のインストールディレクトリは、最新に揃えて「C:\Python32」「C:\Python27」にしているが、
+  各位のインストール状況に合わせて、適宜変更いただきたい。
+  (自動検索させてもいいんだけれども、そこまでやるのはねぇ)
+* Lua 5.1/5.2 の判別も同様にできると思うけど、5.1 と 5.2 共用コードを書くのは、それほど難しくない
+  (unpack を利用するのに``(unpack or table.unpack)(…)``するくらい？)ので、
+  必要なかろー。
+* lua_e コマンド内のコードで直接ダブルクォーテーションは書けないので \034 とか書いてる。
+  \nnn が八進数ではなく、十進数なので、注意が必要だ。
+  こういうコードは _nya に直接書かず、別途 hoge.lua などと保存してから source すれば、
+  ダブルクォーテーションへの配慮はいらんのだが、
+  今回は nyaos の suffix コマンドを実行しなければいけなかったから、
+  このような書き方をした。</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

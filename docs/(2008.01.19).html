@@ -1,0 +1,159 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20080119">(2008.01.19)</h2>
+<!-- source: 8223030383e20313e2139392 -->
+<!-- timestamp: 2010-09-26 22:41:05 -->
+<h3 id="wifky-%E3%82%A8%E3%83%A9%E3%83%BC%E3%83%BB%E8%AD%A6%E5%91%8A%E3%81%AB%E5%AF%BE%E3%81%99%E3%82%8B%E3%83%88%E3%83%AC%E3%83%BC%E3%82%B9%E3%83%90%E3%83%83%E3%82%AF%E6%A9%9F%E8%83%BD">[wifky] エラー・警告に対するトレースバック機能</h3>
+<p>@nifty(@homepage)で動作することに配慮して、リリース時には外しているんだけれども、開発中は use strict;use warnings; を有効にしている。
+こうすることのメリットは各所で語られているので今更だが、
+一つ挙げると、初期化されぬ変数が使われている時に警告してくれるのだ。</p>
+<p>が、たまには困るのが &amp;::title2fname などの wifky 本体内蔵関数での警告。
+この関数自体は引数を右から左へ処理しているだけなので、
+まず<strong>100% 呼び出し元が悪い</strong>んだが、それがどこか分からんのよね。</p>
+<p>ということで、Perl の組み込み変数/関数の</p>
+<ul>
+<li>$SIG{<strong>DIE</strong>}</li>
+<li>$SIG{<strong>WARN</strong>}</li>
+<li>caller</li>
+</ul>
+<p>などを使って、die やら warn を実行された時に、
+次のような Traceback 情報を表示するようにしてみた。</p>
+<pre><code>Use of uninitialized value in sprintf at c:\cygwin\home\hayama\cgi-bin\wifky.pl line 320.
+on main::__ANON__ at c:\cygwin\home\hayama\cgi-bin\wifky.pl line 320.
+on main::putenc at taskbar.pl line 77.
+on wifky::taskbar::__ANON__ at c:\cygwin\home\hayama\cgi-bin\wifky.pl line 1496.
+on main::plugin at c:\cygwin\home\hayama\cgi-bin\wifky.pl line 1571.
+on main::preprocess_plugin at c:\cygwin\home\hayama\cgi-bin\wifky.pl line 1588.
+on main::preprocess at c:\cygwin\home\hayama\cgi-bin\wifky.pl line 1775.
+on main::block_normal at c:\cygwin\home\hayama\cgi-bin\wifky.pl line 1657.
+on main::call_block at c:\cygwin\home\hayama\cgi-bin\wifky.pl line 1649.
+on main::syntax_engine at c:\cygwin\home\hayama\cgi-bin\wifky.pl line 1226.
+on main::print_page at c:\cygwin\home\hayama\cgi-bin\wifky.pl line 1128.
+on main::action_view at c:\cygwin\home\hayama\cgi-bin\wifky.pl line 50.
+on (eval) at c:\cygwin\home\hayama\cgi-bin\wifky.pl line 22.
+</code></pre>
+<p>出力のされ方だが：</p>
+<ul>
+<li>die の時は、それまでの HTML の出力は破棄されて、このメッセージのみ表示する</li>
+<li>warn の時は、表示が乱れないように、HTML の最後(&lt;/body&gt;の直前)に表示する。</li>
+</ul>
+<p>という風にした。これで、プラグインのデバッグが楽になるに違いない。
+次のバージョン(1.3.2)に組み込むのはもちろんだけれども、
+待てん人はMercurial の <a href="http://forgot.uh-oh.jp/repository/">リポジトリ</a>
+から Get してくださいませ。</p>
+<p>ちなみに、こういう機能って、標準モジュール CGI::Carp が持っているので、
+<strong>本来はユーザがこういう機能を実装するのはナンセンスだ</strong>。
+だが、wifky はどこでも動く、ライブラリがなくても動くを標榜しているので、
+まぁ仕方無いということで御理解よろしく。</p>
+<h3 id="perl-encode-%E3%81%AE%E8%AC%8E%E3%81%AE%E8%AD%A6%E5%91%8A%E3%83%A1%E3%83%83%E3%82%BB%E3%83%BC%E3%82%B8">[Perl] Encode の謎の警告メッセージ</h3>
+<p>さて、トレースバック機能を実装したのはいいんだが、
+なんだか、Encode が謎の警告を出している。
+なんだこりゃ。</p>
+<pre><code>Wait or Click Here
+Can't locate Encode/ConfigLocal.pm in @INC (@INC contains: /usr/lib/perl5/5.8/cygwin /usr/lib/perl5/5.8 /usr/lib/perl5/site_perl/5.8/cygwin /usr/lib/perl5/site_perl/5.8 /usr/lib/perl5/site_perl/5.8 /usr/lib/perl5/vendor_perl/5.8/cygwin /usr/lib/perl5/vendor_perl/5.8 /usr/lib/perl5/vendor_perl/5.8 .) at /usr/lib/perl5/5.8/cygwin/Encode.pm line 52.
+on Encode::main::__ANON__s at /usr/lib/perl5/5.8/cygwin/Encode.pm(52)
+on Encode::(eval)s at /usr/lib/perl5/5.8/cygwin/Encode.pm(52)
+on wifky::rssreader::(eval)s at rssreader.pl(6)
+on main::wifky::rssreader::BEGINs at Encode/ConfigLocal.pm(0)
+on main::(eval)s at Encode/ConfigLocal.pm(0)
+on main::(eval)s at c:\cygwin\home\hayama\cgi-bin\wifky.pl(42)
+on main::(eval)s at c:\cygwin\home\hayama\cgi-bin\wifky.pl(22)
+</code></pre>
+<p>ググッてみたところ、
+&lt;a target=&quot;_blank&quot; href=&quot;http://epi.fm.senshu-u.ac.jp/%7Ene140065/archives/2006/04/post_156.html&quot;&gt;http://epi.fm.senshu-u.ac.jp/~ne140065/archives/2006/04/post_156.html</a> の記事に、
+「enc2xs というコマンドを発行すればよい」という指摘を確認。
+さっそくやってみる。</p>
+<pre><code>$ enc2xs -C
+Checking /usr/lib/perl5/5.8/cygwin/Encode...
+require Encode/Byte.pm;
+require Encode/CJKConstants.pm;
+require Encode/CN.pm;
+require Encode/EBCDIC.pm;
+require Encode/Encoder.pm;
+require Encode/Guess.pm;
+require Encode/JP.pm;
+require Encode/KR.pm;
+require Encode/Symbol.pm;
+require Encode/TW.pm;
+Checking /usr/lib/perl5/5.8/Encode...
+$Encode::ExtModule{'ascii-ctrl'} =      &quot;Encode::Byte&quot;;
+$Encode::ExtModule{'null'} =    &quot;Encode::Byte&quot;;
+$Encode::ExtModule{'utf-8-strict'} =    &quot;Encode::Byte&quot;;
+/usr/lib/perl5/5.8/Encode
+Generating /usr/lib/perl5/5.8/cygwin/Encode/ConfigLocal.pm...
+</code></pre>
+<p>このあと、wifky.pl をリロードしてみたところ、発生しなくなった。
+正直、なんだかよく分からんが、まぁ、ヨシ！ 解釈は識者に任せる。</p>
+<p>なお、CGI::Carp は NG で、Encode は Ok という理由については、
+Encode を使っているのは wifky.pl 本体ではなく、
+rssreader.pl や nikky.pl といった特定のプラグインだけという
+ことで御容赦願いたい。
+(例えば、@nifty ユーザは、これらのプラグインは使えないが、
+wifky.pl 本体は問題なく利用できるのだ!)</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

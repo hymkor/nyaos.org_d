@@ -1,0 +1,129 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20041115">(2004.11.15)</h2>
+<!-- source: 8223030343e21313e2135392 -->
+<!-- timestamp: 2007-04-10 13:48:19 -->
+<h3 id="%E3%82%B3%E3%83%B3%E3%82%B9%E3%83%88%E3%83%A9%E3%82%AF%E3%82%BF%E3%81%8B%E3%82%89%E3%82%B3%E3%83%B3%E3%82%B9%E3%83%88%E3%83%A9%E3%82%AF%E3%82%BF%E3%82%92%E5%91%BC%E3%81%B6httpchildssquaresnetddate20041114p03"><a href="http://childs.squares.net/d/?date=20041114#p03">コンストラクタからコンストラクタを呼ぶ</a></h3>
+<pre><code>    class AAA {
+    public:
+      AAA() { AAA::AAA( 100 ); }
+      AAA( int x ) { printf( &quot;%d&quot; , x ); }
+    };
+</code></pre>
+<p>そ、そうか、そんな方法があったか！
+今まで、別途初期化メソッドを作って、
+それをコンストラクタから呼ぶようにしていたわん。
+(Java とか D 言語だと、こういう時 <tt>this(…);</tt>が使えるんですけどねぇ)</p>
+<p>それはさておき、問題点を考えてみた。
+要はコンストラクタで行なわれる見えない挙動が
+問題を引き起こす可能性があるはずだ。</p>
+<ul>
+<li>仮想関数テーブルへのポインタのインスタンスへの埋め込みが二回行われる。
+<br>⇒ 上書きされるだけなので、特に害が出るとは思えない。</li>
+<li>継承クラスの場合、規定クラスのコンストラクタが二回呼ばれる。
+<br>⇒ 規定クラスのコンストラクタが二回重複して呼び出される。
+<br>⇒ 規定クラスのコンストラクタが明示的に外部にメモリを
+確保する処理を行う場合、
+初回に確保されたメモリへのポインタが上書きにより、失なわれてしまう。
+<br>⇒ メモリリーク(デストラクタが初回の領域を開放してくれない)</li>
+</ul>
+<p>あと、インスタンス自体の領域確保が、どのようなタイミング行なわれるかによるが、
+インスタンス自体のメモリ確保も重複する可能性があるが、
+このメモリ確保は new 演算子 or 呼び出し元が行うものなので、
+おそらく大丈夫かと思われる。</p>
+<p>その辺、C++ ⇒ C言語トランスレータがあれば一発で分かるんだが、
+現行の C++ の文法は、もはやトランスレータで実現できないものとなっているので、
+だめぽ。まぁ、仮に分かったところで「その処理系では」と限定されるので、
+意味はないのだが。</p>
+<p>どっちにしても、こういう使い方は、おそらく、
+ANSI の規格書では未定義で、何かしらの動作は保証されていないことが
+多いように思われる(わしも未確認だけど)ので、
+使わない方が無難ではないかと思われるが、
+どうだろう。教えて＞<strike>エロい人！</strike>Ｆ</p>
+<p>しかし、 こういう未定義動作を量産してしまっているのが、
+ANSI の嫌なところなんですよね。
+会議の結果、結論が出せなかった箇所は、みんな処理系依存。
+王のいない言語は、こうなる運命なのか…。</p>
+<h3 id="%E3%81%82%E3%82%8A%E3%81%8C%E3%81%A8%E3%81%86%E3%80%81%E3%81%88%E3%82%89%E3%81%84%E4%BA%BA">ありがとう、えらい人</h3>
+<p>ふむ、やっぱり自分で実際に検証しないと、いろいろ見逃しがありますのー。
+別のインスタンスが出来るだけか…ごもっとも。orz</p>
+<p>ウェブで叫んでみると、いろんな<strike>えろい人</strike>
+えらい人から助言を いただけるのが、ありがたいかぎりですね。</p>
+<p>&lt;&lt;[UO]
+<a href="http://www.japan.ea.com/archive/uo/bnn/view.phtml?cat=seer1&amp;id=74">続々・市長“たち”の思惑 〜オークと食料と〜</a>&gt;&gt;</p>
+<p><img src="%282004.11.15%29.files/20041115_0.jpg" alt="20041115_0.jpg" />
+忍者の道具は既に集まったようなのに、
+一向にオークダンジョンのバリケードが開放される様子なし。
+25時も過ぎると、こりゃ、翌日だなと、立ち去る人がぼちぼち。
+もうちょっと早く気付けよと思わないでもないが、
+さっさとイベントを進めない <a href="http://www.japan.ea.com/">EA</a> もどうかと。</p>
+<p>シャード間で、微妙に不平等が発生しているという話もあるし、
+<a href="http://www.japan.ea.com/">EA</a>も、もうちょっと、
+スマートにイベントを進める努力が必要でしょうなぁ。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20081222">(2008.12.22)</h2>
+<!-- source: 8223030383e21323e2232392 -->
+<!-- timestamp: 2009-01-11 16:01:16 -->
+<h3 id="%E3%81%93%E3%82%8C%E4%BB%A5%E4%B8%8A%E3%81%AE%E6%81%90%E6%80%96%E3%81%8C%E3%81%82%E3%82%8D%E3%81%86%E3%81%8B">これ以上の恐怖があろうか</h3>
+<ul>
+<li>ヘッダファイル1 には「<code>#define RET_NG 1</code>」と定義されている。</li>
+<li>ヘッダファイル2 には「<code>#define RET_NG -1</code>」と定義されている。</li>
+<li>たいていのソースは、二つのヘッダファイルを両方とも <code>#include</code> している。</li>
+<li>つまり、<code>#include</code> する順番で、どちらの値が使われるかが決まる。</li>
+</ul>
+<p>なんという地雷。下手な撤去をすると</p>
+<p class="centering block" align="center"> 間違いなく死ぬ \<\<
+<p>今年、本番サーバをリプレースし、gcc のバージョンがあがったおかげで、
+こういった二重定義の警告をきちんと出してくれるようになった。
+おかげで、モジュールをリリースする度に、ちょっとした恐怖ですよ。
+(いや、もちろん、テストを十分やってるから心配は無いのだが…)</p>
+<hr />
+<p>さらにアレなのは、同様のマクロとして「<code>#define RET_OK</code>」ってのが定義されてること。これをだね：</p>
+<pre><code>    if( strcmp(foo,&quot;&quot;)==RET_OK ){
+        ;
+    }
+</code></pre>
+<p>みたいに使ってるところが、頭の悪さ炸裂と言うか…</p>
+<ul>
+<li>strcmp は引き算の結果みたいなもんだから、
+右辺は「差が無い(零)」という意味で「0」と書くべき</li>
+<li>0文字なら、<code>foo[0] == '\0'</code>で十分なのに、わざわざ関数コール</li>
+</ul>
+<p>でもね。<code>foo[0] == '\0'</code> とか書いても、普通の人は分からないんだ。</p>
+<p>&gt;&gt; 文字列の最初に終結文字があるなら『空っぽ』だね &lt;&lt;</p>
+<p>なんて見てすぐ分かるのは、所詮、俺みたいな変人だけなんだよ、ふははははははは。</p>
+<hr />
+<p>ということで、一般人のフリをして、おいらは</p>
+<pre><code>    if( strcmp(foo,&quot;&quot;) == 0 ){
+        ;
+    }
+</code></pre>
+<p>って感じで書いてます。</p>
+<p>&gt;&gt; ずばり、妥協の仕方が中途半端だね！ &lt;&lt;</p>
+<hr />
+<p>ところで、上の「間違いなく死ぬ」の段落って、
+倍角文字のセンタリングという「256倍スタイル」なんだけれども、
+livedoor Reader とかで読むと、強調も糞もない「ただの段落」になっちゃうんだよね。</p>
+<p>せめて、センタリングくらいはさせたいものだが…
+時代遅れじゃが、<center>でも使うか！？【それは古代の禁呪】</p>
+<hr />
+<p>(ところで)^2 stdlib.h には EXIT_SUCCESS / EXIT_FAILURE というマクロが存在する。
+RET_OK/RET_NG などという、おれおれマクロを定義するなら、
+まだこっちを使った方が問題がなかったと思われる標準マクロなんぢゃが…</p>
+<p>&gt;&gt; stddef.h に欲しかったと思うのは、わしだけぢゃろか </p>
+まぁ、stdlib.h も、きょうび、大きいうちに入らんけどね。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

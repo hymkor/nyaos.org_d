@@ -1,0 +1,177 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20061203">(2006.12.03)</h2>
+<!-- source: 8223030363e21323e2033392 -->
+<!-- timestamp: 2007-04-10 13:50:19 -->
+<ul>
+<li>
+<p>はて、はてなアンテナ、いつの間に
+<a href="http://a.hatena.ne.jp/zetamatta/image">画面画像表示</a>に対応していたのだろう。</p>
+<ul>
+<li>とすると、ロボットステルスプラグインで画像取得ロボットに、
+「エラー画面」を返しているのは、やっぱ、よろしくないな。
+素直に .htaccess で弾こう。</li>
+</ul>
+</li>
+<li>
+<p><a href="http://pc7.2ch.net/test/read.cgi/pc2nanmin/1163370705/297-">
+  バルケンは生きていた</a>！</p>
+</li>
+<li>
+<p>某たべすぎの方の「めも」は、なんでも RSS が効かない！ さすがだ。</p>
+</li>
+<li>
+<p><a href="http://pc8.2ch.net/test/read.cgi/linux/1154578200/312-317">【sed】シェルスクリプト総合@LINUX Part2【awk】</a>より</p>
+</li>
+</ul>
+<pre><code>(d=`date -d -5min +%Y%m%d%H%M%S`; while read l r; do if [ &quot;$l&quot; -gt &quot;$d&quot; ]; then echo &quot;$l $r&quot;; fi; done) &lt; list &gt; other
+</code></pre>
+<ul>
+<li>
+<p>「<code>date -d ±数値単位</code>」か、なるほど。覚えた！</p>
+</li>
+<li>
+<p>Python をやり続けると「<code>end</code>」が非常に見苦しく見える。
+でも「<code>self</code>」だって、同じくらい見苦しく思う。</p>
+</li>
+<li>
+<p>ゲオに行ってみた。もし、Wii が、まだ残ってたら買おうと思ってたが、
+やはり売り切れだった。
+手に入らないと、なんだか妙に欲しくなってくるじゃないか！
+正直、コントローラーがワイヤレスってだけで、ちょっと魅かれた。
+あれって、実は本当は Sony が目指していたはずの「ゲーム専用機に終わらない
+ホームコンピュータ」を体現してるんじゃねーの。</p>
+</li>
+</ul>
+<h3 id="python-python-%E3%81%A7-yaml-%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%82%92%E8%AA%AD%E3%82%93%E3%81%A7%E3%80%81%E8%A1%A8%E7%A4%BA%E3%81%97%E3%81%A6%E3%81%BF%E3%82%8B">[python] Python で YAML ファイルを読んで、表示してみる</h3>
+<p>原本は一つなんだが、提出先によって、
+それぞれに応じたフォーマットに整形しなくてはならない「某メモ」がある。
+このメモ自体を書くのは自分だけなので、最初に YAML で記載しておけば、
+後はお手軽に変換できるのではないだろうか。</p>
+<p>ということで、勉強がてら Python でやってみた。
+ググってみたところ、Pure Python であるところの
+<a href="http://memo.jj-net.jp/31">PyYAML</a> が良さそうだ。</p>
+<p>使い方は：</p>
+<pre><code>y = yaml.load(text)
+</code></pre>
+<p>とすりゃ、y に辞書(ハッシュ)やリスト(配列)という形で格納される。
+が、text は unicode でないと、エラーになってしまう。
+ということで：</p>
+<pre><code>fp = open(&quot;&quot;&quot;foo.yaml&quot;&quot;&quot;,&quot;r&quot;)
+text = unicode( &quot;&quot;.join( fp.readlines() ) , &quot;shift-jis&quot; )
+y = yaml.load(text)
+</code></pre>
+<p>と、真面目に変換してみたところ、エラーはなくなった。
+でも、</p>
+<pre><code>print y
+</code></pre>
+<p>とすると、文字が全て16進数表記されてしまう。なんでじゃーーー。</p>
+<p>仕方ないので、コレクションを全てたどっていって、
+ちまちま SJIS に変換するコードを書いてみた。</p>
+<pre><code>#!/usr/bin/python
+# coding: shift-jis
+
+import yaml
+
+def print_all(nest,y):
+    if isinstance(y,dict) :
+        print
+        for i in y :
+            print &quot;  &quot;*nest, i.encode(&quot;shift-jis&quot;), &quot;:&quot;,
+            print_all(nest+1,y[i])
+    elif isinstance(y,list) :
+        print
+        for i in xrange(len(y)):
+            print &quot;  &quot;*nest, &quot;[%d] &quot;%i ,
+            print_all(nest+1,y[i])
+    else:
+        print y.encode(&quot;shift-jis&quot;)
+
+fp = open(&quot;foo.yaml&quot;,&quot;r&quot;)
+text = unicode( &quot;&quot;.join( fp.readlines() ) , &quot;shift-jis&quot; )
+y = yaml.load(text)
+
+print_all(0,y)
+</code></pre>
+<p>理解したこと：</p>
+<ul>
+<li>型の判定は「<code>isinstance(インスタンス,型名)</code>」</li>
+<li>SJIS → UTF8は関数（<code>unicode(◎,&quot;shiftjis&quot;)</code>）なのに、
+逆はメソッド（<code>◎.encode(&quot;shiftjis&quot;)</code>）なのはなんでじゃろ。</li>
+</ul>
+<p>本当は読み込んだテキストと、出力結果を晒すべきなんだけど、
+べたべたの個人情報なので勘弁。
+でも、こういう
+「エンコード付きでデータ構造をストリームに出力してくれるクラス」
+って、普通にありそうな気がするんだけどなぁ。
+この辺、SJIS・EUC-JP をそのまま扱える Ruby はいいなぁ。</p>
+<p>あと、SGML/XML で言うところの DTD みたいなもんは YAML は無いのかな。
+DTD みたいなものがあれば、構造チェックとか、ちゃんとやれそうな気がするんだが。</p>
+<p>が、まぁ、いいか。めんどくなってきた。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

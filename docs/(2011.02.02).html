@@ -1,0 +1,140 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20110202">(2011.02.02)</h2>
+<!-- source: 8223031313e20323e2032392 -->
+<!-- timestamp: 2011-02-02 22:51:29 -->
+<h3 id="%E7%A5%9E%E7%94%B0%E6%98%8E%E7%A5%9E%E8%A1%8C%E3%81%A3%E3%81%A6%E3%81%8D%E3%81%9F">神田明神行ってきた</h3>
+<p>どこかと思えば、毎週行ってる御茶ノ水の御近所ではないですか。</p>
+<p><img src="%282011.02.02%29.files/m2011020216380000.JPG" alt="m2011020216380000.JPG" />
+<img src="%282011.02.02%29.files/m2011020216380001.JPG" alt="m2011020216380001.JPG" /></p>
+<p>鳥居をくぐって…</p>
+<p><img src="%282011.02.02%29.files/m2011020216390000.JPG" alt="m2011020216390000.JPG" />
+<img src="%282011.02.02%29.files/m2011020216390001.JPG" alt="m2011020216390001.JPG" /></p>
+<p>門をくぐって…</p>
+<p><img src="%282011.02.02%29.files/m2011020216410003.JPG" alt="m2011020216410003.JPG" />
+<img src="%282011.02.02%29.files/m2011020216460000.JPG" alt="m2011020216460000.JPG" /></p>
+<p>本殿へ。5円玉をチャリーン。「記憶力がよくなりますよーに」
+(そんなに頭が悪いのか？)</p>
+<p>平日の夕方だから、全然人いないかなと思いきや、
+ちょろちょろ参拝者の姿が…。大きい神社は違いますね。</p>
+<p><img src="%282011.02.02%29.files/m2011020216500001.JPG" alt="m2011020216500001.JPG" />
+<img src="%282011.02.02%29.files/m2011020216470000.JPG" alt="m2011020216470000.JPG" /></p>
+<p>がびーん。もう4時過ぎてる。
+もっと早く来れば、屋上庭園とか、資料館とかも見れたらしい。</p>
+<p>いつも腰が重くて、行くのが夕方になってしまうのは、だめだなぁ。</p>
+<p>''(ちなみに、今日は平日ですが、
+午前中は自宅の電気設備点検、夕方は通院があったので、
+お休みをいただきました)''</p>
+<hr />
+<p>で、このあと、いつも通ってる医院へ行ってみたら…</p>
+<p><img src="%282011.02.02%29.files/m2011020217450000.JPG" alt="m2011020217450000.JPG" /></p>
+<p>受付の人が急病ですか!? そんなこともあるんですねぇ。</p>
+<h3 id="python----slots---%E3%81%A7%E5%A4%89%E3%82%8F%E3%82%8B-dir%E9%96%A2%E6%95%B0%E3%81%AE%E6%8C%99%E5%8B%95">[Python] <code>__slots__</code>で変わる dir関数の挙動</h3>
+<p><a href="http://www.python.jp/doc/release/library/functions.html#dir">dir関数</a>はオブジェクトの属性のリストを生成してくれるが、
+<a href="http://www.python.jp/doc/release/reference/datamodel.html#__slots__">
+{1</a>} を定義していると、挙動が変わるようだ。</p>
+<pre><code>class Hoge1:
+    __slots__ = [&quot;ahaha&quot;,&quot;ihihi&quot;,&quot;ufufu&quot;,&quot;ohoho&quot;]
+    def __init__(self,ahaha):
+        self.ahaha = ahaha
+
+class Hoge2:
+    def __init__(self,ahaha):
+        self.ahaha = ahaha
+
+class Hoge3(object):
+    __slots__ = [&quot;ahaha&quot;,&quot;ihihi&quot;,&quot;ufufu&quot;,&quot;ohoho&quot;]
+    def __init__(self,ahaha):
+        self.ahaha = ahaha
+
+class Hoge4(object):
+    def __init__(self,ahaha):
+        self.ahaha = ahaha
+
+hoge1 = Hoge1(&quot;1&quot;)
+hoge2 = Hoge2(&quot;2&quot;)
+hoge3 = Hoge3(&quot;3&quot;)
+hoge4 = Hoge4(&quot;4&quot;)
+
+for i,obj in enumerate( [ hoge1,hoge2,hoge3,hoge4 ] ):
+    print i+1,&quot;,&quot;.join(e for e in dir(obj) if e[0] != '_' )
+</code></pre>
+<pre><code>$ python hoge.py
+1 ahaha
+2 ahaha
+3 ahaha,ihihi,ohoho,ufufu
+4 ahaha
+</code></pre>
+<p>そのオブジェクトが新スタイルのクラスオブジェクトで、
+<code>__slots__</code> を定義していると、
+代入していない属性値も dir関数で列挙されるようだ。</p>
+<p>だから、普通 dir関数で出てくれば、<a href="http://www.python.jp/doc/release/library/functions.html#getattr">getattr関数</a>で(第3引数を指定せずとも)属性値を取得できると思うと、エラーになってしまう。</p>
+<p>まぁ、滅多なことでは問題になることはないが、
+その滅多なことが起きたので、メモしておく。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

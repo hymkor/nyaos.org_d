@@ -1,0 +1,135 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20121212">(2012.12.12)</h2>
+<!-- source: 8223031323e21323e2132392 -->
+<!-- timestamp: 2012-12-12 20:03:42 -->
+<h3 id="lua-%E3%81%AE%E3%82%A4%E3%82%BF%E3%83%AC%E3%83%BC%E3%82%BF%E3%81%AF%E6%85%A3%E3%82%8C%E3%81%9F%E3%82%89%E7%B0%A1%E5%8D%98%E3%81%A0%E3%81%91%E3%81%A9%E3%80%81%E6%85%A3%E3%82%8C%E3%82%8B%E3%81%BE%E3%81%A7%E3%81%8C%E9%9B%A3%E3%81%97%E3%81%84%E3%82%88%E3%81%AA%E3%81%81">#Lua のイタレータは慣れたら簡単だけど、慣れるまでが難しいよなぁ</h3>
+<p>暇つぶしに Lua 版 itertools をチマチマと作ってたり。</p>
+<h4 id="%E6%BA%96%E5%82%99">準備</h4>
+<pre><code>itertools = itertools or {}
+local unpack_=(unpack or table.unpack)
+</code></pre>
+<p>まずは「<code>itertools</code>」という名前空間を作る。
+<code>itertools or {}</code> としておけば、既存の<code>itertools</code>のテーブルが宣言されていたら、
+そちらをそのまま、さもなければ新規にテーブルを作るという感じ。</p>
+<p><code>unpack</code>関数は Lua 5.2 になって、<code>table.unpack</code> という形になった。
+ここでは、どちらでも使えるように存在する方を使うようにした。</p>
+<p>なお、ここまで書いてたら分かると思うが、Lua は未宣言の変数を使ってもエラーにならない。
+静かに nil が返ってくるだけだ。
+スピードワゴンのようにクールな仕様だ。</p>
+<h4 id="%E4%B8%80%E7%99%BA%E7%9B%AE">一発目</h4>
+<pre><code>function itertools.pack(func,stat,...)
+    return function(stat,vars)
+        local vars = { func(stat,unpack_(vars)) }
+        if vars[1] then
+            return vars
+        end
+    end,stat,{...}
+end
+</code></pre>
+<p>まずは <code>itertools.pack</code> という関数を作った。
+これは通常 n 個の値が返されてくるイタレータを、
+n個の値を含むテーブル1個を返すように変換するフィルターだ。</p>
+<p>こんな感じで使う。</p>
+<pre><code>local foo={ a=&quot;A&quot;,b=&quot;B&quot;,c=&quot;C&quot; }
+for pair in itertools.pack(pairs(foo)) do
+    print(pair[1]..&quot;=&quot;..pair[2])
+end
+</code></pre>
+<p>これ自体は使うシーンは限られてくると思うが、
+どんな値のセットを返すイタレータが渡されるか分からないシーンなどに利用できるかなと思って作った。
+だけど、いい使用例が思いつかないなぁ。</p>
+<h4 id="%E4%BA%8C%E7%99%BA%E7%9B%AE">二発目</h4>
+<p>さて、itertools.pack を見ると、イタレータの作成が非常に分かりにくいし、デバッグしにくい。
+イタレータを実際に利用する「汎用<a href="http://milkpot.sakura.ne.jp/lua/lua52_manual_ja.html#3.3.5">for文</a>」
+のロジックも非常に分かりにくい。
+それでいて、クロージャーの機能を使ってそうで、実は使ってなさそうで、
+「すみません、使ってました」という何とも中途半端な実装だ。</p>
+<p>そんな中途半端なやり方は放り出して、コルーチンを使ってみると、少し分かりやすい。
+例として、Ruby とかにある enumerate を作ってみた。</p>
+<pre><code>function itertools.enumerate(func,stat,var0)
+    return coroutine.wrap( function()
+        local vars = { func(stat,var0) }
+        local count = 1
+        while vars[1] do
+            coroutine.yield( count , unpack_(vars) )
+            count = count + 1
+            vars = { func(stat,unpack_(vars)) }
+        end
+    end)
+end
+</code></pre>
+<pre><code>for i,key,val in itertools.enumerate(pairs(foo)) do
+    print(i,key,val)
+end
+</code></pre>
+<p>こっちは真面目に実用的だ。ただ、Python や Ruby の yield 文とは違って、
+コルーチンを意識して使わないといけないという点で、ちょっとハードルが高いかもしれない。
+つーか、これでもゴッチャリしてるなぁ。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

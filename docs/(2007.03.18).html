@@ -1,0 +1,173 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20070318">(2007.03.18)</h2>
+<!-- source: 8223030373e20333e2138392 -->
+<!-- timestamp: 2007-04-10 13:50:41 -->
+<ul>
+<li>
+<p>NUL('\0')とNULL(たいてい<code>((void*)0)</code>)と Nil/None(双方ともオブジェクト)
+の違いが分かるエンジニアと話をしたい。</p>
+</li>
+<li>
+<p>サイクロン掃除器のことを「ダイソン」ってしか覚えてなかったヨ</p>
+</li>
+<li>
+<p>素人はすぐ他人を素人よばわりする。</p>
+</li>
+<li>
+<p>エゴイストはすぐ他人をエゴイストよばわりする。</p>
+</li>
+<li>
+<p>賢い人は自分が素人であることを基本的に認める。</p>
+</li>
+<li>
+<p>Opera には組み込める <a href="http://www.monazilla.org/">2ちゃんねるブラウザ</a>
+がないので、<a href="http://sakots.pekori.jp/OpenJane/">OpenJaneDoe 0.1.12.3</a>を導入。
+Doe は IE を使ってないので、安全な気がするのだ(気がするだけかも)。</p>
+</li>
+<li>
+<p>[wifky] 脚注が出なくなっていたので、急遽
+~~
+1.1.7_1 をリリース~~<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>。</p>
+</li>
+</ul>
+<h3 id="wifky-%E6%9C%AC%E6%96%87%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%81%AE%E3%83%87%E3%83%BC%E3%82%BF%E6%A7%8B%E9%80%A0">[wifky] 本文ファイルのデータ構造</h3>
+<p>今まで、本文ファイルは 1枚でフラットであった。
+が、NUL コード(00h)は本文に入りえないので、
+それを分割のためのコードに使えることに気がついた。</p>
+<p>これでファイルに構造を持たせることができるぞ！
+ただ、ここんところの設計は慎重にしないと、
+また「歴史的経緯」が増えかねんので、気をつけないと。</p>
+<p>やっぱり、あれかな。ヘッダ情報入れて：</p>
+<table>
+<thead>
+<tr>
+<th>真の本文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>00h (セパレータコード)</td>
+</tr>
+<tr>
+<td>1stブロックヘッダ</td>
+</tr>
+<tr>
+<td>\n\n</td>
+</tr>
+<tr>
+<td>1stブロック本体</td>
+</tr>
+<tr>
+<td>00h (セパレータコード)</td>
+</tr>
+<tr>
+<td>2ndブロックヘッダ</td>
+</tr>
+<tr>
+<td>\n\n</td>
+</tr>
+<tr>
+<td>2ndブロック本体</td>
+</tr>
+</tbody>
+</table>
+<p>みたいにするべきか。なんだか、multipart のメールみたいだが。</p>
+<h3 id="utf-8--%E7%B9%94%E7%94%B0%E4%BF%A1%E9%95%B7%E3%81%A8%E3%81%84%E3%81%86%E3%81%93%E3%81%A8%E3%81%A7%E3%82%88%E3%82%8D%E3%81%97%E3%81%84%E3%81%8B%EF%BC%9F">UTF-8 = 織田信長ということでよろしいか？</h3>
+<p>最大勢力になるつつあるけど、統一はできていないからね。
+今のところ、UTF-8 を使い辛い空間というのは、あと</p>
+<ul>
+<li>Windows 内のデータ (Shift_JIS , UTF-16)</li>
+<li>メール (ISO-2022JP)</li>
+</ul>
+<p>といったところか（←それ世界の8割ですから）。
+やっぱり、UTF-8 にしといた方がいいよなー。だって</p>
+<ul>
+<li>海外のウェブアプリケーションでも、UTF-8 を指定してくれているせいか、
+そのまま使える奴、増えてるし。</li>
+<li>UTF-8 なら、Webサービスを使うにあたり変換がいらないし。</li>
+<li>ある程度、高機能なエディタなら、
+文字コードを自動認識してくれるし。</li>
+</ul>
+<p><a href="http://hp.vector.co.jp/authors/VA011700/moji/code00.htm">南堂私案</a>(超SJIS)
+って、結局、鎖国政策なんだよね。
+全てのコードの統一は無理だと思うけど、
+超SJISだけは絶対受け入れられないな。</p>
+<p>SJIS は、いつか PC-98 のように徐々に消えてゆくことだろう。
+既存の資産の問題があるから、それこそ
+10年、20年というオーダーの話だと思うけどね。</p>
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/cgi-bin/index.cgi?p=(2007.03.19)+wifky+1.1.7_1%A1%D4%B3%AB%C8%AF%C8%C7%A1%D5%A4%F2%A5%EA%A5%EA%A1%BC%A5%B9%A4%B7%A4%DE%A4%B7%A4%BF%A1%A3</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

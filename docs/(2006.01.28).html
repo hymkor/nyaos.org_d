@@ -1,0 +1,134 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20060128">(2006.01.28)</h2>
+<!-- source: 8223030363e20313e2238392 -->
+<!-- timestamp: 2007-04-10 13:49:26 -->
+<h3 id="wifkyneta-wiki-%E3%81%AE%E6%9A%97%E9%BB%92%E5%8D%BF">[wifky][neta] Wiki の暗黒卿</h3>
+<p>考えてみれば、拙作の wifky は Wiki という体裁をとってはいるが、</p>
+<ul>
+<li>ページ凍結機能を用意して、他者の変更を封じるページを乱造させる。</li>
+<li>にっきプラグインを用意して、ブログ的な使い方を推奨する。</li>
+</ul>
+<p>など、明らかに人々の Wiki の利用を、本来の集団的ドキュメント編集から逸脱させ、
+パーソナルなホームページビルダーの方向へ導こうという意図が感じられる。
+さらには「1ファイルだけの FTP / 属性変更だけで容易に導入できる」
+というところも、いかにも「悪の甘い誘惑」ではないか。</p>
+<p>なんということだ。わたしは Wiki の暗黒面にとらわれてしまったのか。
+ぷしゅ〜</p>
+<h3 id="xkeymacs-%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%A6%E3%81%BF%E3%81%9F">XKeymacs を使ってみた</h3>
+<p><a href="http://d.hatena.ne.jp/naoya/20060125/1138205161">
+id:naoya さんの MacOSX の感想</a>にて、<a href="http://www.cam.hi-ho.ne.jp/oishi/">
+XKeymacs</a> というキーバインド変更ソフトウェアが紹介されていたので、試してみた。</p>
+<p>結論から言うと、中途半端に</p>
+<ol>
+<li>Emacs (SKKIME)的なキー操作</li>
+<li>Windows ネイティブのキー操作</li>
+<li>vi 的なキー操作</li>
+<li>ALTIME の独自カスタマイズ</li>
+</ol>
+<p>がチャンポンになっている私の「手」には
+逆に使いづらく感じてしまった。具体的には</p>
+<ul>
+<li>独自設定扱いにしている vi (Native の jvim と
+Cygwin でコンパイルしなおした、Cygterm 上の jvim)
+で漢字変換に設定したキー(Ctrl-O)が機能してくれない。</li>
+<li>変換キー/無変換キーを IME の ON/OFF にバインドできない
+（そりゃ ALTIME 独自の機能だからね）</li>
+<li>Cygterm 内のアプリについて一律 OFF にしたいのだが、
+個別に指定しなくてはならない。</li>
+</ul>
+<p>などの問題がワンサカでてきてしまったのだ
+（書いてみたら「手」とは関係ない話も多いな…）。
+で、素直に ALTIME に戻してしまった。</p>
+<p>誤解されぬよう強調しておくが、これはわたしのヘンテコリンなクセのせいであり、
+XKeymacs の機能に問題があるとか言っているわけではない。
+とてもいいソフトウェアに違いない。</p>
+<p>この手のソフトは、おそらく、Emacs 的な操作で手が染まっている人については
+文句のつけどころがないのであろう。
+そういう意味では、会社入社直後(約8年前)の DOS と Solaris と OS/2
+しか知らなかったあの頃の「純粋な」私なら、
+とても「馴染むぞ、馴染むぞ、ジョジョォォォ」
+であったに違いない。</p>
+<p>どうも、わたしはすっかり汚れてしまったようだ。ぷしゅ〜</p>
+<h3 id="%E3%81%AF%E3%81%A6%E3%83%96%E3%81%A7-js-%E5%9E%8B%E3%81%AE%E5%BC%95%E7%94%A8%E6%A9%9F%E8%83%BD%E3%81%8C%E6%AC%B2%E3%81%97%E3%81%84">はてブで .js 型の引用機能が欲しい</h3>
+<pre><code>&lt;script language=&quot;JavaScript&quot; type=&quot;text/javascript&quot; src=&quot;http://b.hanena.ne.jp/zetamatta/jssfeed.js&quot; charset=&quot;EUC-JP&quot;&gt;&lt;/script&gt;
+</code></pre>
+<p>こんな感じで、自分の「はてブ」を include できたらいいのになぁ。
+つまり、はてな側で、RSS 形式ではなく</p>
+<pre><code>document.write('htmlで記述されたブックマーク内容');
+document.write('htmlで記述されたブックマーク内容');
+</code></pre>
+<p>という形式で JavaScript を出してくれたらな思うわけだ。</p>
+<p>いや、こっちのウェブサーバーで、RSS を読みとって、
+html 化すればいいんだけど、<del>正直めんどい</del>
+負荷をかけたくなかったりするもんで。
+（← それでは貴様は一生ウェブサービスなんて作れんぞ）</p>
+<p>でも、これって &lt;iframe&gt; で取り込むのとどない違うんかと言われたら…
+あんまり、変わらんなぁ（笑）</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

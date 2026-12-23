@@ -1,0 +1,124 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20090614">(2009.06.14)</h2>
+<!-- source: 8223030393e20363e2134392 -->
+<!-- timestamp: 2009-06-14 19:17:57 -->
+<h3 id="luapythonperl-%E5%A4%89%E6%95%B0%E5%AE%A3%E8%A8%80%E3%81%A8%E3%82%8F%E3%81%9F%E3%81%97">[Lua][Python][Perl] 変数宣言とわたし</h3>
+<p>最近、Lua ばかり書いていたけれども、
+久しぶりに Python を触ってみた。</p>
+<ul>
+<li>変数宣言を書かずとも、ローカル化するというのは確かに楽だ。</li>
+<li>end を書かなくてもいいのは楽だ。
+<ul>
+<li>end が無いと、行数が少なくて、コンパクト感 Up!</li>
+</ul>
+</li>
+<li>無名関数の作成に制限があるのが欠点だが、
+それほど必要とされるシーンは多くないし、
+関数内関数とすればいいだけなのでそれほど困らない。</li>
+<li>ライブラリが沢山あるのは楽だ。
+<ul>
+<li>文字コード変換がきちんと出来るのがありがたい</li>
+<li>でも、unicode 文字列にいちいち u を付けなくてはいけないのは面倒だなぁ;;
+(注：Python 3 では不要)</li>
+</ul>
+</li>
+</ul>
+<p>変数宣言には、いろいろ議論がある。</p>
+<ul>
+<li>明示的な宣言が無い場合、クロージャで上位関数の変数に値を代入できない場合がある。
+<ul>
+<li>Python では nonlocal 修飾子を使って回避できる(が、美しくない)</li>
+</ul>
+</li>
+<li>明示的な宣言を必要としている言語でも
+<ul>
+<li>Perl は「my」と二文字で済むし、式中にも書ける。
+しかも、宣言を忘れても「use strict;」で静的に検出するという
+バックアップ体制がある。</li>
+<li>Lua の「local」は若干長い。「use strict;」相当なものは作れるが、
+動的な検出となり、バックアップとしては若干弱い。
+結構、弱点かも。</li>
+</ul>
+</li>
+</ul>
+<p>Mercurial を除いて、Python を職場に余り持ち込まないのは、タブ問題があるから。
+Windows風にタブコードを4桁にして、そのまま使う人が多い。
+こういう現場に Python を持ち込むと、インデントの誤認識問題が発生して、
+えらいことになりそうな気がする。</p>
+<p>Python を積極的に利用されているところでは、いったいどう回避しているんだろうか。
+タブ文字使用禁止？コーディング規約、皆守ってくれるかな。</p>
+<p>あるいは、4桁タブの方を標準にするか…だね。
+この場合、8桁タブが標準っぽいエディターでは4桁に合わせた上で、
+タブの自動空白化するのがよろしかろう。
+(vim だと「set ts=4 et」だね。
+そうするMakefile を書く時はまりそうだけれども、Makefile だけ
+最終行に「# vim:set noet:」と書くようにしてる)</p>
+<p>いろいろ、難しいね！</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

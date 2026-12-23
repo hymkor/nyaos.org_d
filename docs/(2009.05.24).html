@@ -1,0 +1,113 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20090524">(2009.05.24)</h2>
+<!-- source: 8223030393e20353e2234392 -->
+<!-- timestamp: 2009-05-25 03:02:12 -->
+<h3 id="luaoracle-%E5%BF%B5%E9%A1%98%E3%81%AE%E3%83%AF%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%8A%E3%83%BC%E3%81%8C%E6%9B%B8%E3%81%91%E3%82%8B%E3%82%88%E3%81%86%E3%81%AB%E3%81%AA%E3%81%A3%E3%81%9F%E3%81%9E">[Lua][Oracle] 念願のワンライナーが書けるようになったぞ</h3>
+<p>テーブルの内容を CSV に落とすコードをワンライナーで書けるようになった。</p>
+<pre><code>./olua -e 'for rs in olua.new(&quot;HR&quot;,&quot;HR&quot;,&quot;XE&quot;,{null=&quot;&quot;}):exec(&quot;select * from foo&quot;) do print(table.concat(rs,&quot;,&quot;)) end'
+</code></pre>
+<p>デフォルトでは NULL は false として得られるが、
+そうすると1行に join する(=table.concat)時にエラーになるので、
+コネクションオブジェクトを作成する時に、
+オプション引数で NULL 用オブジェクトを指定できるようにした。
+(なお、nil には出来ない。配列の末尾と誤認識されたり、メリットもないので)</p>
+<p>ということで、それなりに使える状態になってきたので、
+そろそろ Mercurial のレポジトリを公開してみよう。</p>
+<ul>
+<li>
+<p><a href="http://forgot.uh-oh.jp/hg-olua.cgi">http://forgot.uh-oh.jp/hg-olua.cgi</a></p>
+</li>
+<li>
+<p>ビルドには Oracle 環境と、Lua のソースの双方が必要</p>
+</li>
+<li>
+<p>まだ、Cygwin でしかテストできてないが、Linux で出来ない理由は無いだろう</p>
+</li>
+<li>
+<p>ライセンスは Lua に準じて MIT License とする</p>
+</li>
+<li>
+<p>ビルド方法・関数仕様など、ドキュメントを全然書いてない(さーせん)</p>
+</li>
+<li>
+<p>機能は出来たが、エラー処理がまだまだ甘い
+<br />(企業業務で使うなら、どこの SQL で、どういう Oracle エラーが出たか、
+そのあたりのリポート機能を充実せねばなるない)</p>
+</li>
+</ul>
+<p>最近、この話ばかりですみませんねぇ。はまってるもんで</p>
+<ul>
+<li>(追記)
+<ul>
+<li>公式ページ作った →<a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">forgot.uh-oh.jp ! - oluacle</a></li>
+</ul>
+</li>
+</ul>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

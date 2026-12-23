@@ -1,0 +1,171 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20100404">(2010.04.04)</h2>
+<!-- source: 8223031303e20343e2034392 -->
+<!-- timestamp: 2010-04-04 18:49:41 -->
+<h3 id="%E6%98%94%E3%81%AE-dosv-%E3%81%AB%E3%81%AF-deltree-%E3%81%A8%E3%81%84%E3%81%86%E3%82%82%E3%81%AE%E3%81%8C%E3%81%82%E3%81%A3%E3%81%9F%E3%82%82%E3%82%93%E3%81%98%E3%82%83%E3%81%8C">昔の DOS/V には deltree というものがあったもんじゃが</h3>
+<p>昔、DOS 環境には <code>rm -rf</code> 相当の動作をする <code>deltree</code> というものがあったが、
+XP ではいつの間にかなくなっていた。
+かわりに、<code>rmdir</code> で <code>-s</code> というオプションが使えるようになっていた。</p>
+<p><code>ps</code> の代わりは<code>tasklist</code>。<code>kill</code>の代わりは<code>taskkill /F /PID ～</code>。
+いろいろあるね。</p>
+<p>CMD.EXE も括弧で囲むと、事実上ブロック if になるとか、対したもんだと思う。</p>
+<h3 id="skkvim-%E3%81%AE%E5%A4%89%E6%95%B0%E3%82%92%E3%81%84%E3%82%8D%E3%81%84%E3%82%8D%E8%AA%BF%E6%95%B4">skk.vim の変数をいろいろ調整</h3>
+<p><a href="http://github.com/tyru/skk.vim/blob/master/doc/skk.jax">http://github.com/tyru/skk.vim/blob/master/doc/skk.jax</a>
+をオンラインマニュアルがわりにしてやってた。
+<em>(ここ読んでて始めて知ったけど、大文字の X で誤登録されてしまった単語を消すことができたんだ。道理で辞書の編集ツールが入らないわけだ)</em></p>
+<p>せっかくなので、.vimrc の SKK 関連の中身を晒してみるかと以下のとおり：</p>
+<pre><code>&quot; --- SKK-Settings ---
+if has('win32')
+    let g:skk_large_jisyo='c:/usr/SKK-JISYO.L'
+else
+    let g:skk_large_jisyo='/cygdrive/c/usr/SKK-JISYO.L'
+endif
+let g:skk_jisyo = '~/skk_vim_jisyo'
+let g:skk_backup_jisyo = '~/skk_vim_jisyo~'
+let g:skk_auto_save_jisyo = 1
+&quot; let g:skk_control_j_key = '&lt;C-SPACE&gt;'
+let g:skk_keep_state = 1
+let g:skk_imdisable_state = 1
+
+let g:skk_use_color_cursor=1
+let g:skk_cursor_hira_color='red'
+let g:skk_cursor_kata_color='red'
+let g:skk_cursor_zenei_color='red'
+let g:skk_cursor_abbrev_color='red'
+let g:skk_cursor_ascii_color='green'
+</code></pre>
+<p>最初、Ctrl-SPACE を起動キーにしようかなと思ったが、体がもう Ctrl-J で覚えてしまったので、やめといた。でも、またしたくなるかもしれないので、一応コメントアウトで残しておくことにしよう。</p>
+<h3 id="%E3%82%B9%E3%82%B1%E3%82%B8%E3%83%A5%E3%83%BC%E3%83%AB%E3%81%AE%E3%82%B3%E3%83%94%E3%83%BC%E3%81%A8%E3%81%8B%E3%81%97%E3%81%A6%E3%81%9F">スケジュールのコピーとかしてた</h3>
+<p>昨日は、会社のスケジューラにある自分の予定を、
+今度リリースされる新スケジューラにコピーするスクリプトを書いてた。</p>
+<ul>
+<li>旧スケジューラは、エクスポート機能はなく、ブラウザで確認できるだけ</li>
+<li>新スケジューラは、CSV形式によるインポート・エクスポート自在。インポート用のテンプレートまで用意してくれいている。</li>
+</ul>
+<p>普通こういうことは、会社の施策としてやるもんだけれども、
+社内には無数のスケジューラ(知ってるだけで4種類…)があるため、
+「インポート機能は公開するから、みんなで勝手にやってね…」
+ということになった。</p>
+<p>で、勝手に Python でやり始めた。</p>
+<ol>
+<li>旧スケジューラからの吸出しは思ったほど、てこずらなかった。
+<ul>
+<li>BASIC認証なんだけれども、urllib.urlopen は
+<code>http://ユーザ名:パスワード@ホスト名/パス/</code>
+という形式の URL を認めているので、urllib2 を使うまでもなかった。
+これが、フォーム認証だと、クッキーを拾わないといけないから、結構たいへん。</li>
+<li>あとは情報を 正規表現で拾い上げるだけ</li>
+</ul>
+</li>
+<li>旧スケジューラにある項目と、新スケジューラの項目の対応表を Excel で作成。
+<ul>
+<li>極端な過不足がなかったので、加工の方針に迷いはなかった。</li>
+</ul>
+</li>
+<li>新スケジューラのインポート機能はウェブベースで結構親切。エラー内容を教えてくれる。GJ
+<ul>
+<li>むしろ、Python の CSV Writer にはまった。unicodeを未対応かよ！</li>
+</ul>
+</li>
+</ol>
+<p>あとは、自分専用になっているのを、汎用的にするくらいだけど、
+これは別にいらんだろう(ひどい)。</p>
+<p>それにしても、スクリプトの中に日本語書くのに、毎回 <code>u&quot;…&quot;</code> は面倒だなぁ。
+今度からやるなら、やはり Python 3 だろうか。</p>
+<h3 id="100%E5%86%86%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97%E8%A1%8C%E3%81%A3%E3%81%A6%E3%81%8D%E3%81%9F">100円ショップ行ってきた</h3>
+<p>油断できないグッズがあったりするから、油断できない。</p>
+<h4 id="%E3%83%86%E3%82%A3%E3%83%83%E3%82%B7%E3%83%A5%E3%82%B1%E3%83%BC%E3%82%B9">ティッシュケース</h4>
+<p><img src="%282010.04.04%29.files/2010040315530000.JPG" alt="2010040315530000.JPG" />
+<img src="%282010.04.04%29.files/2010040315550000.JPG" alt="2010040315550000.JPG" /></p>
+<p>今住んでる場所ってのは、親切にもポケットティッシュを無料でくださるお兄さんがたくさんいて、とても感謝している。その量はとても外出中には使い切れるものではないので、家で使おうと思うんだけれども、いざ使おうとすると、いちいち袋を破らないといけないので面倒だ。さらに、中途半端に使ったポケットティッシュが複数出来てしまうのが気持ち悪い。ポケットティッシュはシングルトンであるべきなのだ！</p>
+<p>ということで、予め破ておいたティッシュを詰め込んで、箱入りティッシュっぽく使おうという、ミニケース。結構いい。でも、残念ながら、1枚抜いても、次の一枚が上の写真みたいに取りやすいように出てくる…ということは無い。</p>
+<h4 id="%E8%96%AC%E7%AE%B1">薬箱</h4>
+<p><img src="%282010.04.04%29.files/2010040316140000.JPG" alt="2010040316140000.JPG" /></p>
+<p>薬を飲んだか、飲んでないんだか、不安だったので。
+この小箱には、7日分×朝・昼・晩の 21個の窓がついている。
+この後、曜日が分かるように「日」「月」「火」「水」「木」「金」「土」
+というシールをわざわざ貼った。</p>
+<p>うむ、はずかしい！</p>
+<h4 id="%E4%BB%96">他</h4>
+<ul>
+<li>
+<p>A4の硬質カードケース2枚 (ゴミの出し方を書いた説明書きとか、会社の座席表とかを挟んでおこうかと)</p>
+</li>
+<li>
+<p>B5 のケース</p>
+<ul>
+<li>中に入ってるのは、B5のノート、ポメラ、ボールペン2,3本、エネループ電池2本、名刺入れ、薄っぺらい手帳*(1日1行程度しかスケジュールが書けない安物)*</li>
+<li>ずばり、打合せにもってく汎用キット入れ。各打合せ向けの資料とかは入らないけど、とりあえず(よく分からんけど)参上する時はこれで十分なセット。なお、貴重品は入れない*(ポメラは貴重品じゃないのか？)*</li>
+<li><img src="%282010.04.04%29.files/2010040418320000.JPG" alt="2010040418320000.JPG" /></li>
+</ul>
+</li>
+</ul>
+<p>実は、本当に欲しいものはなかったんだが、まぁ、満足ゆく買物だったのことよ。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

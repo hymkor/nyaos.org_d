@@ -1,0 +1,174 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20060604">(2006.06.04)</h2>
+<!-- source: 8223030363e20363e2034392 -->
+<!-- timestamp: 2007-04-10 13:49:47 -->
+<h3 id="%E8%BF%91%E6%B3%81">近況</h3>
+<p>ThinkPad で w3m を使うと、何故かその後の通信が一切できなくなる
+(DNS参照すらも!)ので、やむをえず、直接 TEXTAREA 編集している
+今日このごろ。
+(おそらく、OS がおかしくなっているんだろうと思われ)</p>
+<p>mozex でエディタを開いてもいいんだけれども、ウインドウだらけになってしまうし、
+xkeymacs + SKKIME のおかげで TEXTAREA の編集の使い勝手もよくなっており、
+このスタイルが定着しつつある。</p>
+<p>問題としては、</p>
+<ul>
+<li>原因不明なのが気持ち悪い。</li>
+<li>C-n,C-p,C-f,C-b ばっかり使ってて、<big>vi使いとしてのアイデンティティーが崩壊寸前</big>。
+(元Mule使いなので、Emacsバインドが辛いわけでは全くないわけで)</li>
+<li>やっぱり、w3m + jvim3 on teraterm というコンビネーションが一番なので、
+効率としては、ダウンしているのは確か。</li>
+</ul>
+<p>OS 再インストールかなぁ。
+(とか言ってる間に、PC の通信ができなくなって、
+本テキストをローカルファイルに緊急退避したのは秘密だ)</p>
+<h3 id="%E3%81%93%E3%81%AE%E4%B8%96%E3%81%AF%E3%81%8A%E3%81%97%E3%81%AA%E3%81%B9%E3%81%A6%E3%80%81csv-%E3%82%88%E3%82%8A-tsv">この世はおしなべて、CSV より TSV</h3>
+<p>CSVで記述された通信内容の中にカンマが入っているために、項目がずれるという障害が発生。
+やっぱり、巷で言われているように、CSV より TSV(TAB Separated Value)の方なのかなと実感。
+TAB なら、ウェブでも VB クライアントでも入力しずらい(できないわけではない)文字だしね。</p>
+<p>もっとも、RFCで定義されているところのパーフェクトなCSVであれば、ダブルクォーテーションで囲めば
+Ok となるわけですが、Perl ならともかく、VB , C言語では対応はチトしんどい。
+わたしだけがコーディングするんなら、なんぼでもやりますが。</p>
+<p>なお、Perl の場合、s/&quot;([^&quot;]<em>)&quot;/&quot;\a&quot;.unpack('h</em>',$1).&quot;\a&quot;/eg; と、
+&quot;〜&quot; の中に対して、凍結処理のようなことをかましてから、split で分割するのが吉。
+(当然、分割してから、pack 関数で解凍するのですぞ)</p>
+<h3 id="wifky-sourceforge%E7%94%B3%E8%AB%8B%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F">[wifky] SourceForge申請しました</h3>
+<ul>
+<li>葉山以外の派生バージョン・プラグインも、ぼちぼち増えてきた。
+(ありがとうございます ≫各位)</li>
+<li><del>h<!-- -->ttp://hpcgi2.nifty.com/hayamatta/wifky.pl</del> は、
+URL に葉山の名前も入っていることから、
+みんなのものというイメージがしない。</li>
+<li>hpcgi2 を捨てて、@nifty を安いコースに変えたかったりなんかして</li>
+<li>[追記] hpcgi2.nifty.com、会社から見られない。</li>
+</ul>
+<p>というわけで、こんな感じに SourceForge に申請してみました。</p>
+<p class="centering block" align="center"> できるかな \<\<
+<h4 id="%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E3%81%AE%E7%9B%AE%E7%9A%84%E3%81%A8%E6%A6%82%E8%A6%81%E3%81%93%E3%81%AE%E6%96%87%E7%AB%A0%E3%81%A7%E6%89%BF%E8%AA%8D%E3%81%99%E3%82%8B%E3%81%8B%E5%90%A6%E3%81%8B%E5%88%A4%E6%96%AD%E3%81%95%E3%82%8C%E3%82%8B%E3%82%89%E3%81%97%E3%81%84">プロジェクトの目的と概要(この文章で承認するか否か判断されるらしい)</h4>
+<p>WikiEngine は現在、多数発表・公開されています。が、それらを導入にあたっては、一定の知識・動作環境が必須となっており、「誰でも・どこでも」気軽に利用できる処理系は実はほとんどありませんでした。</p>
+<p>「wifky」は、Perl 5.004 以上の本体のみ(ライブラリは不要)があれば、ファイル1個の FTP と chmod だけで導入が完了してしまう手軽さを特徴としており、インターネット接続プロバイダが提供するオマケ的な CGI 環境においても利用することが可能となっています。</p>
+<p>そのコンセプトが受入れられてか、導入サイトも増えていますが、その一方、原作者以外による派生バージョンやプラグインも徐々に増えつつあり、それらの情報を集約するための「場所」も必要となってきております。</p>
+<p>また、wifky 本体においても、自身の制約による、プラグイン拡張の限界も見え始めており、次バージョンの開発の必要性も生じてきております。</p>
+<p>そこで、これらの課題に対応すべく、SourceForge.jp におきまして、</p>
+<ul>
+<li>これらの情報・開発成果物の集約・公開の場として、
+プロジェクトWebサーバ、ファイルリリースシステム</li>
+<li>共同開発(中間成果物共有)のための、
+CVSレポジトリ・トラッカー</li>
+</ul>
+<p>の利用を申請いたします。</p>
+<h4 id="%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E3%81%AE%E8%A9%B3%E7%B4%B0%E8%AA%AC%E6%98%8E%E4%B8%80%E8%88%AC%E5%90%91%E3%81%91%E3%81%AE%E7%B4%B9%E4%BB%8B%E3%81%AE%E6%96%87%E8%A8%80">プロジェクトの詳細説明(一般向けの紹介の文言)</h4>
+<p>A Single File Wiki ― &quot;wifky&quot; は、Perl 5.004 以降であればどこでも動作し、1ファイルの ftp + chmod のみで、すぐ使え、かつ必要十分な機能を提供する WikiEngine です。当プロジェクトは wifky の次世代バージョン、ならびに、プラグイン開発を進めるものです。</p>
+<h3 id="wifky-css%E7%B4%B9%E4%BB%8B%E3%83%97%E3%83%A9%E3%82%B0%E3%82%A4%E3%83%B3">[wifky] CSS紹介プラグイン</h3>
+<p>今まで、新規に wifky を入れようとする人は、どの CSS がいいか分からんので(確認するのが大変なので)、
+とりあえず、wifky 公式サイトでデフォルトで使われている CSS を使うことが一般的でした。
+せっかく、tDiary のテーマをいろいろと移植しているのに</p>
+<p>&gt;&gt; それは MOTTAINAI !!! &lt;&lt;</p>
+<p>というわけで、CSS のページを表示させると、そのページだけそのCSSを使うという
+~~
+プラグイン~~<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>を用意しました。
+これで、表示例を見ながら、どれにしようかなと迷うことが可能です。
+とりあえずは、~~
+配布サイトの CSS で始まるページ~~<sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup> をご覧ください。</p>
+<p>なお、各CSS は配布条件が BSDL ではなく GPL2 のものがほとんどですので、
+その点、ご注意ください。同ライセンスで CSS を公開している
+原作者各位様には心から感謝いたします。</p>
+<p>これで、もう「wifky はゴタゴタしている」とは言わせない。</p>
+<h3 id="%E4%BB%8A%E6%97%A5%E3%81%AE%E6%87%BA%E6%82%94">今日の懺悔</h3>
+<!-- ((amazon 4047137146 image)) -->
+<p>をぉ、神よ、許したまえ。</p>
+<ul>
+<li>「機動戦士ガンダム THE ORIGIN」を、2巻〜8巻をすっとばして、
+いきなり 第９巻から買ってしまいました。</li>
+</ul>
+<p>本篇で語られていない、一年戦争以前の話を読みたかったのですが、
+第2巻を買ったか買ってないかを思い出せなくて、</p>
+<p>&gt;&gt; えぇい、ままよ </p>
+しかも、amazon ではなく、近所の本屋で買ったのに、アサマシエイト。ひでぇ。</p>
+<p>ちなみに内容は、ジャブロー編最後から、過去の回想で始まりますので、
+過去の話だけ読みたいという私のような卑怯者にはドンピシャ！です。</p>
+<h3 id="wifky-11-%E9%96%8B%E7%99%BA%E7%89%88%E3%82%92%E5%85%AC%E9%96%8Bjoj62">[wifky] <del>1.1 開発版を公開</del><sup id="fnref:3"><a href="#fn:3" class="footnote-ref" role="doc-noteref">3</a></sup></h3>
+<p>まだ仕様が揺らいでたりしますので、正式公開というわけではありません。
+開発が停滞/停止してると思われるのも何なので…ということで。
+詳細はリンク先をご覧ください。</p>
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://hpcgi2.nifty.com/hayamatta/wifky.pl?p=%5Bplugin%5D+CSS%BE%D2%B2%F0%A5%D7%A5%E9%A5%B0%A5%A4%A5%F3</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:2">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://hpcgi2.nifty.com/hayamatta/wifky.pl?p=Sidebar#p5</del>&#160;<a href="#fnref:2" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:3">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://hpcgi2.nifty.com/hayamatta/wifky.pl?p=%A2%E3%B3%AB%C8%AF%C8%C7%A2%E4</del>&#160;<a href="#fnref:3" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

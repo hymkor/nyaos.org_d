@@ -1,0 +1,171 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20090505">(2009.05.05)</h2>
+<!-- source: 8223030393e20353e2035392 -->
+<!-- timestamp: 2009-05-05 14:46:05 -->
+<h3 id="wifky-%E5%BC%95%E7%94%A8%E5%8F%A5%E3%81%AE%E5%95%8F%E9%A1%8C%E3%81%AB%E5%AF%BE%E5%BF%9C%E3%81%97%E3%81%A6%E3%81%BF%E3%81%9F">[wifky] 引用句の問題に対応してみた</h3>
+<p>引用句中に脚注や見出しを入れると発生する諸問題に対応してみた。
+以下のような表現でも(RSSを含め)問題が発生しなくなっているはずだ
+<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>：</p>
+<pre><code>&lt;&lt;ここ引用の見出し(残念ながらRSSでは強調されない)&gt;&gt;
+
+ここ引用の本文((fn ここ引用の中の脚注))
+</code></pre>
+<blockquote>
+<h3 id="%E3%81%93%E3%81%93%E5%BC%95%E7%94%A8%E3%81%AE%E8%A6%8B%E5%87%BA%E3%81%97%E6%AE%8B%E5%BF%B5%E3%81%AA%E3%81%8C%E3%82%89rss%E3%81%A7%E3%81%AF%E5%BC%B7%E8%AA%BF%E3%81%95%E3%82%8C%E3%81%AA%E3%81%84">ここ引用の見出し(残念ながらRSSでは強調されない)</h3>
+<p>ここ引用の本文<sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup></p>
+</blockquote>
+<p>==残念ながら、脚注の番号を登場順にできなかった。
+これを対応する手立ては今のところ思いていない。
+(とりあえず、HTML として整合性を合わせるのがせいいっぱいだ)
+=={と思ったら、何とか出来たっちゃ。「追記」参照}</p>
+<p>本バージョンは一週間ほど当にっきにて運用し、問題がなければ：</p>
+<ul>
+<li>wifky 1.5.1_2</li>
+<li>nikky 1.1.0_2</li>
+</ul>
+<p>として公開する。</p>
+<h4 id="%E8%BF%BD%E8%A8%98">追記</h4>
+<p>Perl のクロージャ機能を使った、遅延評価(<code>\&amp;::verb</code>関数ですわ)
+をかなり強引に使いまくって何とかクリアできた。
+@nifty が Perl 5.0 なので心配だったが、
+クロージャはサポートされているようだ。
+よかったよかった。</p>
+<p>そのかわり：</p>
+<ul>
+<li>にっきプラグイン(開発版)は、wifky(開発版)のみ対応となるかも
+<ul>
+<li>にっきプラグインは、RSS でセクションごとに切り出すので、
+脚注を始めとする採番処理を特別扱いしてやらなくてはいけない。
+だから、脚注で方式を変えてしまうと、即、影響する。</li>
+<li>本体バージョンを見て判断とかも出来なくもないけど
+一応「開発版」だし…いいよね？
+(にっきプラグインのコードの混沌っぷりったら、もう!)</li>
+<li>というか、安定版の本体に、開発版のプラグイン突っ込むのは止めろ！
+というのも、別におかしい要求じゃねーかも。</li>
+</ul>
+</li>
+<li>若干、効率が落ちてる可能性がある
+<ul>
+<li>置換処理の回数が増えてたり、
+クロージャ使ってるからメモリ消費量が若干増えてんじゃねーかとか</li>
+</ul>
+</li>
+</ul>
+<p>とか何とか、それなりの犠牲がですね…
+まぁ、そんな気にするレベルじゃないと信じることにしよう。</p>
+<h3 id="%E3%81%9F%E3%81%8B%E3%81%8C%E3%83%A1%E3%83%A2%E3%81%AB%E8%A6%8B%E3%82%8B%E3%80%8C%E4%B8%96%E7%95%8C%E3%80%8D%E3%81%AE%E9%81%95%E3%81%84">たかがメモに見る「世界」の違い</h3>
+<ul>
+<li><a href="http://pc.nikkeibp.co.jp/article/column/20090424/1014571/">
+  146：仕事で伸びる人、伸びない人：柳澤大輔「面白法人カヤックのいきかた」</a></li>
+</ul>
+<p>『お客さんのおっしゃったことは、たとえ全部暗記していても、
+相手にちゃんと言ったことを記録しているという安心感を与えるために、
+(ポーズとして)メモをとるべし』とわたしは解釈した。これは正しいと考える。
+''(もっとも、怒りの感情を隠そうともしない「先輩」の態度は、
+教育者としてどうかなと思いますが)''</p>
+<ul>
+<li><a href="http://blog.livedoor.jp/dankogai/archives/51208791.html">
+  404 Blog Not Found:メモらぬ阿呆にメモる馬鹿</a></li>
+</ul>
+<p>『正確に全てを記録することよりも、
+そこで「理解」し合うことが大切な場がある』と解釈した。
+これも分かる。わたしも勉強会とかやってて、
+ひたすらメモばかり書いてる奴見ると、
+「本当に分かってんのかなー」とか思ったりすることがある。
+メモとるっていうのは理解しているリアクションとしては、
+確かに貧弱だ。書いてる≠理解しているではないからね。</p>
+<hr />
+<p>まぁ、その思うに順位を付けるなら：</p>
+<ol>
+<li>記録取ってなくとも要点はしっかりと分かってるなと思わせる奴</li>
+<li>記録とってる奴</li>
+<li>記録取ってなくて、やっぱり分かってない奴</li>
+</ol>
+<p>ということなんだろうねぇ。</p>
+<p>で、1.～2.が大勢を占める世界(<strong>本物の世界</strong>)と、
+2.～3.が大勢を占める世界(<strong>凡夫の世界</strong>)では、
+必然的に「教育の道理」が違うわけだ。
+それが上のような見解の違いに現れたのではないだろーか。</p>
+<p>しかしながら、世界の99%は、悲しいかな「凡夫の世界」なんだよね。
+そして、本物は本物であるが故に、
+決して「凡夫の世界」を理解できないのだ(クワッ)。
+とほほほ</p>
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>ここ本文の中の脚注&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:2">
+<p>ここ引用の中の脚注&#160;<a href="#fnref:2" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

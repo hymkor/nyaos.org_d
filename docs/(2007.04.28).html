@@ -1,0 +1,174 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20070428">(2007.04.28)</h2>
+<!-- source: 8223030373e20343e2238392 -->
+<!-- timestamp: 2007-04-28 22:34:09 -->
+<h3 id="%E9%AC%BC%E3%81%AE%E3%82%88%E3%81%86%E3%81%AA%E4%B8%80%E9%80%B1%E9%96%93%E3%81%A0%E3%81%A3%E3%81%9F%E3%81%9C">鬼のような一週間だったぜ</h3>
+<p class="centering block" align="center"> 本当は暇々ぷぅ〜だったはずなのに \<\<
+<ul>
+<li>本部系の技術部門との勉強会の場をセットアップをしたり
+<ul>
+<li>司会的な役割なんて初めてだぜ。</li>
+</ul>
+</li>
+<li>お客さんと業務委託先との仲介をしたり
+<ul>
+<li>受話器を二つ構えて…</li>
+</ul>
+</li>
+<li>数時間かかる大量のバッチ処理を夜中まで見たり
+<ul>
+<li>計算では夜中終わるので、続きを行うために…</li>
+</ul>
+</li>
+</ul>
+<p>個々の作業はさほど重くはないんだけれども、
+朝早く来たり、遅くまで残ったり、気をつかったり、
+生活リズムが乱れること、この上なし。</p>
+<p>しかし、互いに全く関連のない業務に携わる人を３人くらいを
+同時に相手にしたりするのは、疲れるね。</p>
+<p>&gt;&gt; つーか、ほんましんどい &lt;&lt;</p>
+<p>疲労が蓄積していって、見る見る効率が落ちてゆくのは、たまらん。
+まさに、連休に不時着って感じだぜ。たすかった〜。</p>
+<h3 id="%E5%8B%89%E5%BC%B7%E4%BC%9A%E3%81%A7%E3%81%AF-rails-%E3%81%AE%E8%A9%B1%E3%82%92%E3%81%A1%E3%82%87%E3%81%A3%E3%81%A8%E3%81%97%E3%81%A6%E3%82%82%E3%82%89%E3%81%A3%E3%81%9F%E3%81%AE%E3%81%A0%E3%81%8C">勉強会では Rails の話をちょっとしてもらったのだが</h3>
+<p>さっそく部門内でやってみようかと思う人間が結構ワサワサ現れたのが、
+思わぬ収穫と言えよう。
+若い連中の「新しい何かをやりたいという情熱」を少々侮っていたと言えよう。
+年寄はそういうのを後押ししてやらなきゃね。</p>
+<p>ということで、わしもさっそく
+<a href="http://rubyforge.org/frs/?group_id=904">InstantRails</a>
+をダウンロードしてみる。
+Apache と MySQL が漏れなくついてくるのがいいね。
+とりあえず、こいつらを操る術を身につけよう。</p>
+<p>&gt;&gt; なんとなく、脱線しそうな予感だが &lt;&lt;</p>
+<p>実は、MySQL ちょっとやりてーなと思ってたところなんだよなー</p>
+<hr />
+<p>とりあえず、自<del>サーバ</del> <strong>PC</strong>に二つも httpd が上がっているのは無駄なので、
+一本に統一する。</p>
+<ol>
+<li>まず、anhttpd は普通に終了。</li>
+<li>Cygwin の Perl を 非Cygwin の Apache から呼び出すのは無茶っぽいので、
+Active Perl をインストール。</li>
+<li>anttpd の cgi-bin を intantRails 直下へ移動</li>
+<li>InstantRails のアイコン → Configure → Apache より httpd.conf を開き
+<ol>
+<li>「#ScriptInterpreterSource registry」のコメントマークを外して、
+レジストリに登録されたアプリケーションを起動させるようにする。</li>
+<li>「#Listen 127.0.0.1:80」の行のコメントマークを外して、
+外部から呼び出されないようにする。</li>
+</ol>
+</li>
+</ol>
+<p>Apache は、ちと重いのが難だが、まぁ、いいか。
+PHP とかも、ついでに入ったしね（早くも脱線の予感）</p>
+<h3 id="%EF%BC%92%E3%81%AE%E5%B9%B3%E6%96%B9%E6%A0%B9">２の平方根</h3>
+<p><a href="%282007.04.21%29#p1.html">前にやった時</a>のソースを晒しておこう。</p>
+<pre><code>#!/usr/bin/python
+
+from sys import stdout
+from os  import times
+stdout.write(&quot;1.&quot;)
+n=100
+r=20
+clock=times()[-1]
+while times()[-1] &lt; clock + 19.8:
+    j = 0
+    L = r+1
+    N = (r+j+1)*(j+1)
+    while N &lt;= n:
+        L = N
+        j += 1
+        N = (r+j+1)*(j+1)
+    stdout.write(&quot;0123456789&quot;[j])
+    n = (n - (r+j)*j )*100
+    r = (r + j + j)*10
+</code></pre>
+<p>さて、何故これで２の平方根が求まるか</p>
+<p>&gt;&gt; それは大宇宙の謎 &lt;&lt;</p>
+<p>紙に書いてやるところを見せたら、直観的に何となくこれで
+平方根が求まりそうな気はするんだけどね。</p>
+<p>まぁ、そんな人間が筆算を求めるやり方をそのまま機械にやらせているわけであるから、
+効率という面では、かなり落ちる代物だったに違いあるまい。</p>
+<h4 id="%E5%8F%82%E8%80%83">参考</h4>
+<ul>
+<li><a href="http://mono.kmc.gr.jp/~yhara/d/?date=20070420#p01">
+    [spoj] プログラミング得意なやつちょっと来い 
+    - SPOJ Open Contestは4/27まで - Greenbear Diary (2007-04-20)</a></li>
+<li><a href="http://yowaken.dip.jp/tdiary/20070428.html#p01">
+    るーと2 - xe-kdoo (2007-04-28)</a></li>
+</ul>
+<h3 id="%E6%97%A9%E3%81%8F%E3%82%82%E5%B9%B8%E5%85%88%E3%81%8C%E6%82%AA%E3%81%99%E3%81%8E%E3%82%8B">早くも幸先が悪すぎる</h3>
+<p>客先の本番機がネットワーク的に沈黙してしまったので、再起動いただく。
+（コンソールは生きていたらしい。NIC もランプちかちかしてたらしいし）</p>
+<p>で、それで直ったのはいいんだが</p>
+<p>&gt;&gt; なんだか、某lolipop社のサーバみたいだ </p>
+家から接続できないので、明日あたり出社してログを回収する予定。</p>
+<p>せっかく大阪市内に出るんだから、ついでに電器屋よって、
+新しい機体を物色してこよう。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

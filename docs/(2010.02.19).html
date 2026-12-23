@@ -1,0 +1,131 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20100219">(2010.02.19)</h2>
+<!-- source: 8223031303e20323e2139392 -->
+<!-- timestamp: 2010-02-19 15:40:07 -->
+<h3 id="python3-print%E3%81%AE%E6%8B%AC%E5%BC%A7%E3%81%8C%E6%B0%97%E3%81%AB%E5%85%A5%E3%82%89%E3%81%AA%E3%81%84%E4%BA%BA%E3%81%AE%E7%82%BA%E3%81%AE%E3%82%BD%E3%83%AA%E3%83%A5%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3">[Python3] printの括弧が気に入らない人の為のソリューション</h3>
+<p>括弧が嫌なら <code>&lt;&lt;</code> を使えばいいのよ</p>
+<pre><code>#!/usr/local/bin/python3.0
+
+import sys
+
+class ostream(object) :
+    def __init__(self,fd=sys.stdout):
+        self.sep = &quot;&quot;
+        self.fd = fd
+
+    def __lshift__(self,data):
+        if hasattr(data,'__call__'):
+            data(self)
+        else:
+            print( self.sep , data , file=self.fd , end=&quot;&quot; , sep=&quot;&quot; )
+            self.sep = &quot; &quot;
+        return self
+
+    def endl(self):
+        self.sep = &quot;&quot;
+        print()
+
+cout = ostream()
+endl = ostream.endl
+
+cout &lt;&lt; &quot;ahaha&quot; &lt;&lt; 1 &lt;&lt; 3 &lt;&lt; endl
+</code></pre>
+<pre><code>$ c:\Python31\python.exe cout.py
+ahaha 1 3
+</code></pre>
+<h4 id="python-2-%E3%81%A7%E3%82%82%E5%8B%95%E3%81%8F%E3%82%88%E3%81%86%E3%81%AB%E3%81%97%E3%81%A6%E3%81%BF%E3%81%9F%E3%80%82">Python 2 でも動くようにしてみた。</h4>
+<p>print ではなく、sys.write を使うようにしただけ</p>
+<pre><code>import sys
+
+class ostream(object) :
+    def __init__(self,fd=sys.stdout):
+        self.sep = &quot;&quot;
+        self.fd = fd
+
+    def __lshift__(self,data):
+        if hasattr(data,'__call__'):
+            data(self)
+        else:
+            if self.sep :
+                self.fd.write( self.sep )
+            self.fd.write( str(data) )
+            self.sep = &quot; &quot;
+        return self
+
+    def endl(self):
+        self.sep = &quot;&quot;
+        self.fd.write(&quot;\n&quot;)
+
+cout = ostream()
+endl = ostream.endl
+
+cout &lt;&lt; &quot;ahaha&quot; &lt;&lt; 1 &lt;&lt; 3 &lt;&lt; endl
+</code></pre>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

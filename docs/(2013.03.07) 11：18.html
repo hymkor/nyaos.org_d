@@ -1,0 +1,108 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20130307-11%EF%BC%9A18">(2013.03.07) 11：18</h2>
+<!-- source: 8223031333e20333e2037392021313a31383 -->
+<!-- timestamp: 2013-03-07 12:01:23 -->
+<h3 id="---title-nyaosvista7-uac-%E3%81%8C-ln-fsutilexe-%E3%81%AE%E5%AE%9F%E8%A1%8C%E3%82%92%E9%98%BB%E6%AD%A2%E3%81%99%E3%82%8B%E3%81%AE%E3%82%92%E5%9B%9E%E9%81%BF%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95---"><!-- ((title [NYAOS][Vista][7] UAC が ln (fsutil.exe) の実行を阻止するのを回避する方法)) --></h3>
+<p>せめて、sudo みたいに実行時にパスワードを入力すれば実行できるようにしたいね！</p>
+<ol>
+<li>最新の <a href="https://bitbucket.org/zetamatta/_nya.d/src/31e61ec998244a37b6ed538cbfd18023e2a407fc/ln.lua?at=default">ln.lnk</a> を落としてきて、更新する</li>
+<li>GUI 操作で、CMD.EXE なり ckw か NYAOS を「管理者として実行(A)」</li>
+<li>そのプロンプトから「net user administrator /active:yes」を実行して、
+組み込みアカウントの「Administrator」を有効にする</li>
+<li>「コントロール パネル」→「ユーザー アカウントと家族のための安全設定」→「ユーザー アカウント」→「アカウントの管理」→「アカウントの変更」で、administor にパスワードを設定しておく</li>
+<li>_nya に「option runas administrator」の一行を追加する</li>
+</ol>
+<p>これで UAC をオフにしなくとも ln (の背後にいる fsutil.exe など)が使えるようになる</p>
+<pre><code>[C:Hayama]
+$ ls
+Contacts/          Links/             Saved Games/       agent.log
+Desktop/           MagicBriefcase.lnk Searches/          vimfiles/
+Documents/         Mercurial.ini      Videos/
+Downloads/         Music/             Virtual Machines/
+Favorites/         Pictures/          Wiki変更案.txt
+[C:Hayama]
+$ ln Wiki変更案.txt hoge.txt
+administrator のパスワードを入力してください:
+fsutil hardlink create &quot;C:\Users\Hayama\hoge.txt&quot; &quot;C:\Users\Hayama\Wiki変更案.txt&quot; をユーザー &quot;HAYAMA-PC\administrator&quot; として開始しています...
+[C:Hayama]
+$ ls
+Contacts/          Links/             Saved Games/       agent.log
+Desktop/           MagicBriefcase.lnk Searches/          hoge.txt
+Documents/         Mercurial.ini      Videos/            vimfiles/
+Downloads/         Music/             Virtual Machines/
+Favorites/         Pictures/          Wiki変更案.txt
+[C:Hayama]
+$
+</code></pre>
+<p>今のところ、fsutil.exe のメッセージが一瞬で消えてしまうので、その辺、改善したいもんだね！</p>
+<ul>
+<li>参考：<a href="http://mikisky40.web.fc2.com/kohza/kohza54.html">やさしい講座　～第54回 Vista の機能をもっと深く知る ユーザーアカウント制御機能～</a></li>
+</ul>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

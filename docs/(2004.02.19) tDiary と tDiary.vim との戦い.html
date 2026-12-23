@@ -1,0 +1,157 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20040219-tdiary-%E3%81%A8-tdiaryvim-%E3%81%A8%E3%81%AE%E6%88%A6%E3%81%84">(2004.02.19) tDiary と tDiary.vim との戦い</h2>
+<!-- source: 8223030343e20323e213939202474496162797023e188a02474496162797e26796d6023e188a3e18ea6e886a3e1848 -->
+<!-- timestamp: 2007-04-10 13:47:30 -->
+<h3 id="tdiary-%E9%9B%A3%E3%81%97%E3%81%84">[tDiary] 難しい</h3>
+<p>なかなか、今までの「もんじょ」そっくりというのは難しいようです。一番印象が違ってしまうのは、アンカー文字。従来は一番最初の文字をデカくして、それをもってアンカーとしていたんですが、tDiary の仕組みでは難しそう。</p>
+<h3 id="tdiary-tdiaryvimhttpwwwpotawaynettdiary20040204htmlp01">[tDiary] <a href="http://www.potaway.net/tdiary/20040204.html#p01">tdiary.vim</a></h3>
+<p>なかなか、導入が難しい。cURL をうまく導入できていないせいだろう。
+当面はウェブインターフェースで更新しとくか。
+でも、ウェブだと長文書くのが難しいんだよなぁ。諦めないぞと。</p>
+<h3 id="tdiary-%E5%8E%9F%E5%9B%A0%E5%88%A4%E6%98%8E">[tDiary] 原因判明</h3>
+<p>どうやら、<code>.htpasswd</code> のパスワードに感嘆符を入れていたのが悪かったようだ。新たに生成しなおしてみたところ、TDiaryReplace で本日の記述を引用することが出来た。はたして、これをそのまま Up することが出来るかな？</p>
+<h3 id="tdiary-%E7%B5%90%E6%9E%9C">[tDiary] 結果</h3>
+<p>おぉ、出来た出来た！ もう思い残すことはない。</p>
+<h3 id="tdiary%E3%81%97%E3%81%8B%E3%82%82%EF%BC%81httpwwwpotawaynettdiary20040219htmlp02">[tDiary]<a href="http://www.potaway.net/tdiary/20040219.html#p02">しかも！</a></h3>
+<p>気がついたら、tdiary.vim の作者の方、御自らフォローいただけているではないですか！ おそれおおいことです。下のコメントでは、アンテナ経由で来られた人と勘違いしてしまいましたが(汗)。しかし、すぐ伝わってしまうところが、tDiary のおそろしさ。つーか、あれだけぐちゃぐちゃ試行錯誤して http を飛ばしてたら、そりゃ、分かるわ！</p>
+<h3 id="tdiary-%E7%99%BA%E9%80%B2-nyaosorg">[tDiary] 発進 nyaos.org</h3>
+<p>というわけで、テストしているうちに晒されてしまったわけですが(笑)、ベクターから提供されたページで更新を続けておりました<a href="http://hp.vector.co.jp/authors/VA009797/">MAN HIMAZINE INTERFACE</a>は、<a href="http://nyaos.org">nyaos.org</a>に移転いたしました。</p>
+<p>あちらに書いていましたように、<a href="http://homepage2.nifty.com/hayamatta/monjoe/n15.html#2004.02.18.5">頭を冷すために更新停止</a>という気持ちは書いた<strong>当時は</strong>嘘いつわりはなかったのですが…</p>
+<ol>
+<li>休暇中ごっつ暇になって、することないな</li>
+<li>そうだ、いつか取ろうと思っていた nyaos.org のドメインを取ってみよう。</li>
+<li>あっさり取れたし、DNS への反映も予想以上に早かった</li>
+<li>おや、lolipop は ruby が使えるではないですか</li>
+<li>自分言語スクリプトを改修しようかと思ってたけど、時間かかりそうだし、
+この際、tDiary を試しに入れてみようか。
+tdiary.vim という vim 用プラグインもあるという話だし。</li>
+<li>いろいろ手間取ったけど、なんとか tDiary 使えるようになった。</li>
+<li>う〜ん、やはり、ブラウザ経由はやりにくいな。やはり、tdiary.vim しか</li>
+<li>おかげさまで何とか解決。その結果、<big>快適杉</big>。
+もう思い残すことはない。</li>
+<li>せっかくだから、このまま、公開しちゃえ</li>
+<li>あ、そういえば、更新停止宣言したの忘れてた</li>
+<li>まぁ、いいか、<big>会社からの追手から逃れるのにちょうどいいや</big>。
+tDiary系の方とか、OS/2 系の人だけに知られたらいいし</li>
+</ol>
+<p class="centering block" align="center"> 野郎共、こいつを袋にしちまいな！</p>
+### [tDiary] レンタルサーバ屋さんの洗濯^H^H選択
+<p>正直、価格よりも実績というか、信頼性・安定性に重きを置きたかったわけです。
+が、じっくりと調べるのも面倒なので、よく訪問するサイトが利用しているとこ
+ろを利用するのが正解だろうと判断しました。</p>
+<p>結果、[アクセス急増で揺れた「ことのは」
+|http://kotonoha.main.jp/2003/11/07hikkoshi.html]が、最終的に選んだ
+<a href="http://lolipop.jp">lolipop</a>にすることにしました。ここは女性向けを
+売りにしています。</p>
+<p>これは『素人相手でもきちんとしたサポートする説明能力・技術力があるという
+自信のなせる技』だと解釈できなくもありません。今のところ、
+特に不満もないし、万事うまく使えていますので、とりあえずは正解のようです。</p>
+<p>まぁ、もっとも、うちがアクセス急増なんて、ありえない話ですが。</p>
+<h3 id="vim-%E3%83%A1%E3%83%A2%EF%BC%9A%E8%A6%8B%E3%81%8B%E3%81%91%E3%81%AE%E8%A1%8C%E7%A7%BB%E5%8B%95">vim メモ：見かけの行移動</h3>
+<p>今まで html を書く上では「テキスト上での空行までの１段落→
+ウェブ上での１論理行」という形式で書いていたため、
+エディタ上で行が 80 バイトを超えることはなかった。</p>
+<p>しかし、この度、tDiary 言語でページを記述するに至り、
+「テキストファイル上での１行→ウェブ上での１行」と書かねばらなくなったため、
+vim でかなり長い行を編集することになる。</p>
+<p>すると vim の場合、上下のカーソル移動が微妙にやりにくくなった。こりゃい
+かん、見かけ上の行移動がきっとあるはずだといろいろ調べてみたら、g を
+プリフィックスで入力すればよろしいようだ。gj → 見かけ上の次の行へ移動 gk
+→見かけ上の前の行への移動というわけですね。</p>
+<p>まぁ、そこまでせずとも&lt;p&gt;で囲めばよいという説もあるが…</p>
+<h3 id="%E3%81%8A%E3%81%95%E3%82%93%E3%81%BD-%E3%81%8A%E3%81%95%E3%82%93%E3%81%BD">[おさんぽ] おさんぽ</h3>
+<ul>
+<li>
+<p>[ひっこし] <a href="http://prugra.hp.infoseek.co.jp/">似非ぷるぐらま的FLASH 移転</a>
+<br>　がんばれ、JASRAC なんかに負けるな！</p>
+</li>
+<li>
+<p>[Flash] <a href="http://www.geocities.jp/flash2chjp/">G-STYLE</a>
+<br>　3歳シリーズが楽しい！
+言葉は乱暴だけど、愛が感じられますね。</p>
+</li>
+<li>
+<p><a href="http://www.rondan.co.jp/html/mail/0402/040218-2.html">皇太子妃雅子樣 報道の行方</a>
+<br>　お気の毒なことである。ご心痛、いかばかりか。
+それを報道規制するのって、どうよ。
+まぁ、そうってしておいて差し上げるという考え方もあるけど…。</p>
+</li>
+</ul>
+<h3 id="%E4%BB%A5%E4%B8%8B%E3%80%81%E5%BE%A9%E6%97%A7%E3%81%97%E3%81%9F%E3%83%84%E3%83%83%E3%82%B3%E3%83%9F%E5%BD%A2%E5%BC%8F%E3%81%A1%E3%82%83%E3%81%86%E3%81%91%E3%81%A9">以下、復旧したツッコミ~~(形式ちゃうけど)~~</h3>
+<p>==実はこの日のバイナリデータは一度壊してしまいまして、
+以下は復旧した html データから起こしたコメントでございます(汗)。==</p>
+<ul>
+<li>(2004.05.16 追記)
+<ul>
+<li>形式も合わせた形で、ただしく復旧しました。</li>
+</ul>
+</li>
+</ul>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

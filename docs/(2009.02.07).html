@@ -1,0 +1,147 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20090207">(2009.02.07)</h2>
+<!-- source: 8223030393e20323e2037392 -->
+<!-- timestamp: 2009-02-07 20:36:28 -->
+<h3 id="%E5%85%A8%E3%81%A6%E3%81%AExx-%E3%81%AF%E3%80%81%E3%81%93%E3%81%93%E3%81%8B%E3%82%89%E5%A7%8B%E3%81%BE%E3%81%A3%E3%81%9F%E3%81%AE%E3%81%8B%EF%BC%81">全てのX/X は、ここから始まったのか！</h3>
+<p>ハードウェアを H/W 、ソフトウェアを S/W (これはねーか)とか、
+二文字の略称を X/X と書く慣習があるが、元祖は I/O かなと勝手に思ってた。</p>
+<ul>
+<li><a href="http://d.hatena.ne.jp/replicorn/20090202/p1">ゲームセンターあらし誕生秘話 - シューティングゲーム探究記</a>経由</li>
+<li><a href="http://mp.i-revo.jp/user.php/vcbsjhkf/entry/50.html">『ゲームセンターあらし』の頃（第５回）</a>より</li>
+</ul>
+<blockquote>
+<p>西武池袋線西所沢駅前の小さな書店では、「ＩＯ」が、アダルト雑誌のコーナーに置かれていて、探すのに苦労したこともありました。お婆さんが店番していたのですが、「ＩＯ（アイ・オー）」を「エロ」と読んでしまって、成人雑誌のコーナーに置いていたのでありました。</p>
+<p>「冗談でしょ」と思う人がいるかもしれませんが、これはホントの事実。しかも、同じことは全国的に起きていたそうで、まもなく「ＩＯ」の誌名は「Ｉ／Ｏ」とスラッシュが入ったものに変わります。これは「エロ」と読まれるのを避けるためだったといわれています。</p>
+</blockquote>
+<p>なるほど、全てはエロから始まったのか【ぉぃ】</p>
+<hr />
+<p>それはともかく、あらしの誕生秘話は面白いです。
+いや、正確には懐しさ半分というか。</p>
+<p>データレコーダー(PC専用のテープレコーダー)で、
+ガーピピーとか言ってた時代が懐しい。
+月刊◎h!FMに載っていた「使い勝手のよいマシン語モニター」プログラムで、
+たかだか、10KB 入力するのにヒーヒー言ってたのは、いい思ひ出。</p>
+<p>以上、頷いた奴はオッサン確定【自爆】</p>
+<h3 id="%E3%81%AF%E3%81%A6%E3%81%AA%E3%83%96%E3%83%83%E3%82%AF%E3%83%9E%E3%83%BC%E3%82%AF%E3%81%AErss%E3%81%AE-url-%E3%81%8C%E3%80%81%E3%83%96%E3%83%83%E3%82%AF%E3%83%9E%E3%83%BC%E3%82%AF%E8%87%AA%E4%BD%93%E3%81%AB%E3%81%AA%E3%81%A3%E3%81%A6%E3%81%84%E3%82%8B%E4%BB%B6">はてなブックマークのRSSの URL が、ブックマーク自体になっている件</h3>
+<p>以前はブックマークした先の URL だけだったのに、
+今はブックマーク自身、つまり
+「<code>http://b.hatena.ne.jp/zetamatta/YYYYMMDD#bookmark-nnnnnnnn</code>」
+という URL になっている。</p>
+<p>これでは引用した時、読者は一回分余計な遷移が必要となってしまう。</p>
+<p>どういうことか XML そのものを見てみたら、こんなことになっていた：</p>
+<pre><code>&lt;item rdf:about=&quot;http://b.hatena.ne.jp/zetamatta/20090207#bookmark-11944172&quot;&gt;
+  &lt;title&gt;おごちゃんの雑文  » Blog Archive   » 現実的に正しいreiserfsの復旧方法&lt;/title&gt;
+  &lt;link&gt;http://www.nurs.or.jp/~ogochan/essay/archives/1524&lt;/link&gt;
+</code></pre>
+<p>ID に相当する箇所(rdf:about)の URL が変わっちゃってるのだな。
+まぁ、まだ &lt;link&gt; タグがあるだけマシか。
+受信側で何とか対応できなくもないからな。</p>
+<ul>
+<li>(追記)
+<ul>
+<li>さくっと直した。
+twitter 引用の方が全文リンクになってしまうという副作用が
+出てしまったが、言ってみれば仕様動作なので、よしとする。</li>
+</ul>
+</li>
+<li>(追々記)
+<ul>
+<li>やっぱりヤなので、オプションでリンクをダガーマークにできるようにしてみた。</li>
+</ul>
+</li>
+</ul>
+<h3 id="%E3%83%95%E3%82%A1%E3%83%96%E3%83%AA%E3%83%BC%E3%82%BA%E3%81%AB%E9%99%A4%E9%9C%8A%E5%8A%B9%E6%9E%9C%E3%81%8C">ファブリーズに除霊効果が</h3>
+<!-- ((sm 6071903)) -->
+<p>いつものように、囲炉裏さんのゲーム実況を見てたら、
+その中の雑談で、<!-- ((amazon B00030GM8G)) -->
+( <!-- ((amazon B0000CGAEZ)) -->の海外版)のスタッフの家で現れた霊が、
+<a href="http://ja.wikipedia.org/wiki/%E3%83%95%E3%82%A1%E3%83%96%E3%83%AA%E3%83%BC%E3%82%BA">ファブリーズ</a>を使った日だけ現われなくなったというお話が。</p>
+<p>それについてのコメント：</p>
+<blockquote>
+<ul>
+<li>ファブリーズに含まれるトウモロコシ由来消臭成分が聖水に近い効果を与えたためと思われます。</li>
+<li>更に、清潔な場所というのは霊が近寄らない神聖な場所となるので、それも原因の一つでしょう。</li>
+</ul>
+</blockquote>
+<p class="centering block" align="center"> まじですか！？ </p>
+[
+ググっ](http://www.google.co.jp/search?hl=ja&safe=off&client=firefox-a&rls=org.mozilla%3Aja%3Aofficial&hs=Hyk&q=%E3%83%95%E3%82%A1%E3%83%96%E3%83%AA%E3%83%BC%E3%82%BA+%E9%99%A4%E9%9C%8A&btnG=%E6%A4%9C%E7%B4%A2&lr=lang_ja)てみると、いろいろ出ますねぇ。
+* (追記)
+  * ソースはこれか-\>
+ [零～紅い蝶～・スタッフコラム・「ほんとうにあったはなし」](http://www.tecmo.co.jp/product/zero2/column4_5.htm)
+<hr />
+<p>ところで、ちょっとプラグイン一本書いて、
+本文では 256倍本っぽく表示されている「<code>&gt;&gt;～&lt;&lt;</code>」の段落を
+RSS 出力先でも同様に表示されるよう、小細工してみました。</p>
+<p>やってることは、a=rss の時だけ、<code>&lt;CENTER&gt; &lt;FONT&gt;</code>タグを
+使うようにしてみただけなんですけどね。</p>
+<p>はたして、livedoor Reader とかで、
+ちゃんと表示されるかどうか。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

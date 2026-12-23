@@ -1,0 +1,101 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20110710">(2011.07.10)</h2>
+<!-- source: 8223031313e20373e2130392 -->
+<!-- timestamp: 2011-07-10 15:29:40 -->
+<h3 id="os2%C3%97nyaos-%E5%A5%AE%E9%97%98%E4%B8%AD">OS/2×NYAOS 奮闘中</h3>
+<p>昨日 VirtualBox に入れた OS/2 だけど、まだ問題がいろいろと。</p>
+<ul>
+<li>シャットダウンせずに「仮想マシンの状態を保存(S)」して、「仮想マシンを閉じる」と、
+復帰した後、ftpd が応答してくれなくなる。</li>
+<li>通常のシャットダウン操作ができない。仕方ないので、Ctrl-ALT-DEL を送信してリブートする。</li>
+</ul>
+<p>リブート自体は速いからいいけど、これはちょっと使えないなぁ。</p>
+<hr />
+<p>気を取り直して、VirtualPC の方で、NYAOS をいろいろといじる。
+これまでのバージョンは emx.dll が必要だったが、emx.dll を無しにできまいかと本気で取り組む。</p>
+<p>結果としては<big>「できた」</big>。ただ</p>
+<ul>
+<li>将来 Lua のバージョンが上がった場合、ビルドできなくなる可能性がある。
+<ul>
+<li>Lua側のMakefile の都合、liblua.a を参照せずに、個々のオブジェクトファイルを直接指定しているから。これを気にして、今まで emx.dll を無理に排除しなかった。</li>
+</ul>
+</li>
+<li>実行ファイルが本当に emx.dll を必要としなくなっているか確認する方法がない。
+<ul>
+<li>Windows の場合、「<code>objdump -x 実行ファイル名</code>」で、必要な DLL を確認できたが、emx の objdump は本当にオブジェクトファイルしか指定できないようだ。というわけで、今回は作ったばかりで emx が入っていない VirtualBox の OS/2 環境で動作を確認した。</li>
+</ul>
+</li>
+</ul>
+<p>ということで、次バージョンの NYAOS から、インストールしたての OS/2 環境で動くようになります。
+でも、そもそも、<strong>日本の OS/2 ユーザは NYAOS を使っているのか？</strong>
+<a href="http://www.os2world.com/index.php?option=com_content&amp;task=view&amp;id=20938&amp;Itemid=2">OS2 World.Com</a>
+ではバージョンアップをニュースしてくれているけれどねー。</p>
+<p>Python も 3.3 から OS/2,Windows2000,VMS のサポートをやめるという<a href="http://blog-ja.python.org/2011/05/python-33-os2-windows-2000-vms.html">ニュース</a>もあるし、NYAOS も 3.2 から、OS/2 のサポートをやめてもいいんじゃねとか思い始めた。ユーザからのフィードバックもバグリポートも何もないしね。伊達でやるには、手間がかかりすぎる。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20040606">(2004.06.06)</h2>
+<!-- source: 8223030343e20363e2036392 -->
+<!-- timestamp: 2007-04-10 13:47:50 -->
+<h3 id="tdiary-tdiaryclient%E4%BB%AE%E7%A7%B0-001-%E5%85%AC%E9%96%8B%E3%81%97%E3%81%BE%E3%81%99">[tDiary] tDiaryClient(仮称) 0.01 公開します</h3>
+<p>Windows 上の任意のエディターで、tDiary の日記の更新ができるツール、
+tDiaryClient(仮称) 0.01(<a href="%282004.06.06%29.files/tdclient-0.01.zip">tdclient-0.01.zip</a>)
+を公開します。使用には <a href="http://www.ruby-lang.org/">Ruby 1.8</a>
+と <a href="http://www.osk.3web.ne.jp/~nyasu/software/vrproject.html">
+VisualuRuby計画(仮称)</a> が必要です。</p>
+<p>よー分からん人は、
+<a href="http://www.geocities.co.jp/SiliconValley-PaloAlto/9251/ruby/">
+ActiveScriptingRuby</a>をインストールするのが近道と思われます。
+（MicrosoftInstaller で、みんな入ります…多分）</p>
+<h4 id="%E6%BA%96%E5%82%99">準備</h4>
+<p>環境変数 HOME が差すディレクトリに次のような内容のファイル
+..tdiaryrc を用意してください。</p>
+<pre><code>url	《利用のtDiaryのURL》
+user	《利用のtDiaryの認証ユーザ名》
+passwd	《利用のtDiaryの認証パスワード》
+</code></pre>
+<p>（この辺、もうちょっと改良の余地あるなー）</p>
+<h4 id="%E8%B5%B7%E5%8B%95">起動</h4>
+<p>「<code>ruby tdiaryclient.rb</code>」を実行すると、
+次のような画面が表示されます。</p>
+<p><img src="%282004.06.06%29.files/20040606_0.png" alt="20040606_0.png" /></p>
+<p>左上のテキストボックスは、年・月・日を示し、その下の一行は標題です。
+ともに編集可能です。
+一番下の編集できないテキストエリアには、編集中のテキストが表示されます。
+ボタンの意味は以下の通り：</p>
+<ul>
+<li>この日付の日記を編集
+<ul>
+<li>サーバから日記をダウンロードします</li>
+</ul>
+</li>
+<li>エディタ起動
+<ul>
+<li>拡張子.txtに関連付けられたエディタで、日記を編集します。
+エディタでの編集中は tDiaryClient のウインドウは消えています。
+編集が終わりましたら、エディタを終了させてください。
+tDiaryClient のウインドウが復活します。</li>
+</ul>
+</li>
+<li>登録
+<ul>
+<li>編集した日記をサーバにアップロードします</li>
+</ul>
+</li>
+</ul>
+<p>ウインドウの右上には現在のステータスが表示されます。</p>
+<ul>
+<li>
+<ul>
+<li></li>
+<li>日記が編集され、サーバ上のものと差違が発生しています</li>
+</ul>
+</li>
+<li>【追記】
+<ul>
+<li>この状態で「登録」を押すと、日記が追記登録されます。デフォルト状態です。</li>
+</ul>
+</li>
+<li>【置換】
+<ul>
+<li>この状態で「登録」を押すと、日記全体が差し変えられます。
+「この日付の日記を編集」がクリックされ、
+日記全体がダウンロードされると、この状態になります。</li>
+</ul>
+</li>
+</ul>
+<h4 id="%E3%81%95%E3%81%A6">さて</h4>
+<p>一応、使えるものにはなったけど、
+認証あたりの設定ファイルを用意しなくてはいけないところが、
+利用にあたってのハードルだなぁ。</p>
+<p>あ、もしかしたら、Windows95,98,Me では start コマンドの
+オプションの都合、うまくエディタが起動しないかも。。。
+リポート求む。</p>
+<ul>
+<li>(追記)
+<ul>
+<li>こんな日記の端書きではなく、<a href="%282004.06.06%29.files/../p/tdClient/index.html">専用のページ</a>を用意しました。</li>
+</ul>
+</li>
+</ul>
+<h3 id="%E5%BF%98%E3%82%8C%E3%81%A6%E3%81%AA%E3%82%93%E3%81%8B%E3%81%84%E3%81%BE%E3%81%9B%E3%82%93%E3%82%88%E3%83%BC%E3%83%BC%E3%83%BChttpnyaosorgddate20040605c01"><a href="http://nyaos.org/d/?date=20040605#c01">忘れてなんかいませんよーーー</a></h3>
+<p>そういえば、当時の３Ｄゲームは、
+結構ソースがオープンになっているものがありましたねぇ。
+なるほど、これでは競争にならん。</p>
+<p>巷には、いっぱいマップデータが公開されていたようですが、
+どうも、品質的にバラつきがあったし、
+単品の一面ものばっかりだったので、
+なんかなーという感じでした。</p>
+<p>比べると、ゲーム本体附属のものは、バランスが綿密に考えられた
+面が数十面あったので、
+やはりそれなりにお金を出す価値があったように思います。（文句タラタラ）</p>
+<p>思うに、ゲーム本体はオープンソースで、面データを有料にしてバンバン売り出す
+というスタイルを、ゲームメーカー自らやってくれたらよかったんですが。
+一回二回、追加面集を出す程度で、後は民間(?)に任せているところを見ると、
+やっぱり、あんまり儲からんのかなぁ。</p>
+<p>DOOM-III は、ゲーム雑誌のホームページに壁紙が公開されていて、
+一時期、メインのＰＣに貼っていました。</p>
+<blockquote>
+<p>「この壁紙はなんですか」<br>
+「最近の心境」</p>
+</blockquote>
+<p>でも、あれって、やっぱり、3Dアクセラレータいるんでしょうねぇ。</p>
+<h3 id="%E3%81%8A%E3%81%95%E3%82%93%E3%81%BD-%E3%81%86%E3%82%8D%E3%81%86%E3%82%8D">[おさんぽ] うろうろ</h3>
+<p>日曜の大雨だ！ 涼しい。雷だ、嵐だ、きゃほーーー。（お前は蛙か！）</p>
+<ul>
+<li><a href="http://www.chunichi.co.jp/00/ach/20040603/lcl_____ach_____007.shtml">
+    ((lb))中日新聞((rb)) 珍しい黒白の毛交じるヤギ</a>
+(<a href="http://www.tees.ne.jp/~sin-x/200406a.html#0301">アキレス亀日記</a>より)
+<br />　先生、コイツ、ちょっと格好イイんですが！</li>
+<li><a href="http://www.project-d.net/">プロジェクトＤ</a>
+<br />　頭文字Ｄファンサイト。やっぱりあるもんですねぇ。</li>
+<li><a href="http://www.geocities.jp/akira1256/index.html">エロゲーコラ緊急保管庫（仮）</a>
+(<a href="http://homepage1.nifty.com/maname/log/0406/index.html#0606r2">
+maname house</a>より)
+<br />　DEATH NOTE のコラ集。たぶん、分からなくても、笑えます。</li>
+<li><a href="http://blog.myrss.jp/archives/000071.html">
+    MyRSS.jp 管理人 Blog: blog の次は plog?</a>
+(<a href="http://www.hyuki.com/tf/20040606215542.html">textfile.org</a>より)
+<br />　正直、イントラネット内で使うんだったら、
+LotusNotes でエエやんと思うんですが、どうよ。
+いや、Notes、個人的には大嫌いではあるんですけどね。</li>
+</ul>
+<h3 id="%E5%BE%8C%E6%82%94%E3%81%97%E3%81%BE%E3%81%99%E3%81%9F">後悔しますた</h3>
+<p>これまで作った諸々のプログラムについて、
+<a href="http://nyaos.org/p/index.html">きちんとページ</a>を設けました。</p>
+<ul>
+<li><a href="http://nyaos.org/p/tdClient/index.html">tDiaryClient(仮称)</a>
+<br />　上で散々宣伝してる奴</li>
+<li><a href="http://nyaos.org/p/mjDiary/index.html">もんじょスタイル(改造etdiary_style)
+    と、もんじょテキストフォーマッタ</a>
+<br />　車輪の再発明的な俺様テキスト形式「もんじょ形式」による、
+tDiaryフォーマットと、静的 HTML 生成スクリプト。</li>
+</ul>
+<p>後悔しなければよいのですが。とりあえず、みんな GPL でよろしく。
+あとは、NYAOS のマニュアルの英訳と免許更新が課題だなぁ(ぉぃ)。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

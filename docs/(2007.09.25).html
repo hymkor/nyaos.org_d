@@ -1,0 +1,118 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20070925">(2007.09.25)</h2>
+<!-- source: 8223030373e20393e2235392 -->
+<!-- timestamp: 2011-02-08 22:38:12 -->
+<h3 id="%E5%B1%8A%E3%81%91%EF%BC%81%E3%83%87%E3%83%BC%E3%82%BF%E6%B0%B8%E7%B6%9A%E5%8C%96%E3%81%AB%E3%81%8B%E3%81%91%E3%81%9F%E6%83%B3%E3%81%B2">届け！データ永続化にかけた想ひ</h3>
+<p>onetime-bookmark を作るにあたり、
+python 標準のオブジェクト永続化クラス shelve に</p>
+<ul>
+<li>mkdir ロックをかける</li>
+<li>読み書きオープンと見せかけて、実際は読み込み専用にオープンし、
+修正差違を別途ハッシュに保持し、クローズ時にハッシュに1件以上書き込みがあった時だけ、再度読み書きオープンして、一気に全部書き込みをするという姑息な手段を取ることにより、無用な読み書きオープンの回数と時間を減らす</li>
+</ul>
+<p>というラッパーを作った。</p>
+<p>が、よく考えると、 <a href="http://ja.wikipedia.org/wiki/SQLite">
+sqlite3</a>が使えたら、こんな苦労する必要は無いのだよなぁ。</p>
+<p>sqlite3 は使ったことねーけど：</p>
+<ul>
+<li>DB が１ファイルである</li>
+<li>DB プロセスがなく、実態はライブラリである</li>
+</ul>
+<p>という話だけでも、正直、辛抱たまらん。</p>
+<p>SAKURA にも sqlite3 が標準装備された Python 2.5 の導入を検討いただきたいものだ。
+(が、自分でコンパイルしてまで使いたくはなかったりする)</p>
+<hr />
+<p>しかし、Cygwin の Python 2.5 で import sqlite3 すると、</p>
+<pre><code>&gt;&gt;&gt; import sqlite3
+Traceback (most recent call last):
+File &quot;&lt;stdin&gt;&quot;, line 1, in &lt;module&gt;
+
+File &quot;/tmp/python.6884/usr/lib/python2.5/sqlite3/__init__.py&quot;, line 24, in &lt;module&gt;
+File &quot;/tmp/python.6884/usr/lib/python2.5/sqlite3/dbapi2.py&quot;, line 27, in &lt;module&gt;
+ImportError: No module named _sqlite3
+</code></pre>
+<p>とか言われてしまうのは何でじゃろ。</p>
+<h3 id="%E9%80%B1%E6%9C%AB%E3%82%92%E3%81%B5%E3%82%8A%E3%81%8B%E3%81%88%E3%82%8B%E3%81%A8">週末をふりかえると</h3>
+<p>ニコニコ動画 → CGI作成にうつつをぬかす → RSS Reader＋はてなアンテナでウェブ巡回
+→ (コードの)ゴルフ → ニコニコ動画…</p>
+<p>堕落の無限ループ</p>
+<p>人として、だめだめぷぅ。</p>
+<hr />
+<p>某社長の「フォーラム」とやらは、つまらん。</p>
+<ul>
+<li>著名な知人の交友の紹介、つまらん</li>
+<li>株主とのやりとりの紹介、つまらん</li>
+<li>他人の書いたコメントが読めん(数が分かるだけ)、つまらん</li>
+<li>定番成功話、つまらん</li>
+<li>学ぶこともなければ、汚点にもならない「小」失敗談、つまらん</li>
+</ul>
+<p>まぁ、人をけなす資格があるほど、わたしもおもしろい話書けんけど、
+世間（ウェブ）を見回すと、やはり落差が…</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

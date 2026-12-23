@@ -1,0 +1,126 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20130203">(2013.02.03)</h2>
+<!-- source: 8223031333e20323e2033392 -->
+<!-- timestamp: 2013-02-03 15:26:58 -->
+<h3 id="nyaos-%E5%86%85%E8%94%B5lua%E3%81%A7%E3%80%8Cpairscom%E3%81%AE%E3%82%B3%E3%83%AC%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3%E3%82%AA%E3%83%96%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E3%80%8D%E3%81%8C%E3%81%A7%E3%81%8D%E3%82%8B%E3%82%88%E3%81%86%E3%81%AB%E3%81%97%E3%81%9F">[NYAOS] 内蔵Luaで「pairs(COMのコレクションオブジェクト)」ができるようにした</h3>
+<p>Windows の特殊フォルダー名を取得することはできても、
+特殊フォルダーの一覧が取れんかったので、
+例によって Ruby の win32ole.c を見ながら、がんばってみました。
+( <a href="https://bitbucket.org/zetamatta/nyaos3000/commits/d2d545dc2ae821ff7261c6f4ae50d6e1">commit</a> )</p>
+<pre><code>local shell   = assert(nyaos.create_object(&quot;WScript.Shell&quot;))
+for object in pairs(shell.SpecialFolders) do
+    print(type(object),object)
+end
+</code></pre>
+<pre><code>$ nyaos hoge.lua
+string  C:\Documents and Settings\All Users\デスクトップ
+string  C:\Documents and Settings\All Users\スタート メニュー
+string  C:\Documents and Settings\All Users\スタート メニュー\プログラム
+string  C:\Documents and Settings\All Users\スタート メニュー\プログラム\スタートアップ
+string  C:\Documents and Settings\hayama\デスクトップ
+string  C:\Documents and Settings\hayama\Application Data
+string  C:\Documents and Settings\hayama\PrintHood
+string  C:\Documents and Settings\hayama\Templates
+string  C:\WINDOWS\Fonts
+string  C:\Documents and Settings\hayama\NetHood
+string  C:\Documents and Settings\hayama\デスクトップ
+string  C:\Documents and Settings\hayama\スタート メニュー
+string  C:\Documents and Settings\hayama\SendTo
+string  C:\Documents and Settings\hayama\Recent
+string  C:\Documents and Settings\hayama\スタート メニュー\プログラム\スタートアップ
+string  C:\Documents and Settings\hayama\Favorites
+string  C:\Documents and Settings\hayama\My Documents
+string  C:\Documents and Settings\hayama\スタート メニュー\プログラム
+</code></pre>
+<p>お、おう…</p>
+<p><em>(本当は「Desktop」とか「SendTo」といったキー名が欲しかった。まぁ、Excel とかだと値の方だけ取れて十分用が足りるんだけど)</em></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%80%81%E4%BF%AE%E6%AD%A3%E3%81%97%E3%81%9F%E9%83%A8%E5%88%86%E3%82%92%E4%B8%80%E6%99%82%E7%9A%84%E3%81%AB%E3%82%BB%E3%83%BC%E3%83%96%E3%81%99%E3%82%8B%E3%81%AE%E3%81%AB-mercurial-mq-%E3%82%92%E4%BD%BF%E3%81%86%E3%82%88%E3%81%86%E3%81%AB%E3%81%AA%E3%81%A3%E3%81%9F">最近、修正した部分を一時的にセーブするのに Mercurial MQ を使うようになった</h3>
+<ul>
+<li>今やっている修正が、まだ完成じゃないけど、とりあえず「セーブ」しておきたい時
+<ul>
+<li><code>hg qnew (適当なパッチ名)</code></li>
+</ul>
+</li>
+<li>修正が前進したので「セーブ」内容を更新したい時(前のセーブは上書きされる)
+<ul>
+<li><code>hg qrefresh</code></li>
+</ul>
+</li>
+<li>セーブした内容を、正式に hg の履歴として commit したい時
+<ul>
+<li><code>hg qfinish (qnewした時のパッチ名)</code></li>
+</ul>
+</li>
+</ul>
+<p>が、これだと qnew した時のパッチ名が commit メッセージになってしまうので、
+いつも <code>hg histedit</code> で修正していた。</p>
+<p>ググってみると、qfinish する前に <code>hg qrefresh -m</code> でメッセージを変更できるようですね。
+よしよし。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

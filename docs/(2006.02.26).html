@@ -1,0 +1,127 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20060226">(2006.02.26)</h2>
+<!-- source: 8223030363e20323e2236392 -->
+<!-- timestamp: 2007-04-10 13:49:31 -->
+<h3 id="%E3%81%8A%E8%8C%B6%E3%81%AE%E9%A3%B2%E3%81%BF%E9%81%8E%E3%81%8E%E3%81%AB%E3%82%82%E6%B0%97%E3%82%92%E3%81%A4%E3%81%91%E3%81%AA%E3%81%84%E3%81%A8%E3%81%AA">お茶の飲み過ぎにも気をつけないとな</h3>
+<p class="centering block" align="center"> 酒ではない！ \<\<
+<p>「甘い清涼飲料水を多く飲むとダルくなってしまう」のは、
+身に染みて理解しているので、数年前から避けてきた。</p>
+<p>そのかいあって、前はちょっとでも飲むと、即体調に影響が出ていたのが、
+最近は「ちょっとくらいなら」大丈夫になってきた。いや、まじで。
+みんな「おめでとう」と言ってくれていいくらいだ。</p>
+<p>そのかわり、今度は「濃い目のお茶」を多く飲んでしまうと、
+動悸が激しくなってグッタりしたり、鬱状態になって世を儚んだり、
+「しばらく更新を停止します」と爆弾発言したりしてしまう。
+もう難儀な体だなぁ、こりゃ。</p>
+<p>&gt;&gt; 俺はリトマス試験紙かよ！ </p>
+まぁ、カフェイン少なめの烏龍茶だけにしたいところだが、
+ゲットするには別のフロアに行かねばならぬ。
+めんどくさいが、仕方ないなぁ。</p>
+<h3 id="wifky-%E3%83%AA%E3%83%B3%E3%82%AF%E5%88%87%E3%82%8C%E3%81%AB%E5%AF%BE%E5%87%A6%E3%81%99%E3%82%8B">[wifky] リンク切れに対処する</h3>
+<p>世迷い言だから、にっきに書いてもかまわんだろう。</p>
+<p>wifky の配布サイトの方で改変してたら、
+ページのリンク切れを幾らか発生させてしまったわけだが、
+これを早期発見させる仕組みを作ってもよいのではないかと考えた。</p>
+<p>リンク切れ自体は表示時に &lt;blink&gt;〜&lt;/blink&gt; で点滅させるくらいだから、
+当然プログラムでキャッチできる。
+で、これに対し、ページそのものをプログラムで修正するのは難しいし、
+危険なので、ログに出力するくらいで十分だろう。
+「リンク切れ」というページの末尾に、どんどん追記してゆく。
+それくらいで十分かしらん。</p>
+<p>本体をいじらずに作るとしたら</p>
+<ul>
+<li>$main::hook_flush に検出関数への参照を入れる。</li>
+<li>検出関数へは第一引数に表示する html への参照が入る($$html としよう)</li>
+<li>プレビュー時とか、別の操作の時は何もせずに終了
+⇒ $main::form{a} を見れば分かる(!exists $main::form{a})</li>
+<li>$$html =~ /&lt;blink&gt;(.*)&lt;/blink&gt;/ にヒットしたら、リンク切れがある。</li>
+<li>リンク元は $main::form{p} , 失なわれたリンク先は $1 に入っているはず。</li>
+<li>&amp;main::write_object('リンク切れ',&quot;上の情報&quot;);</li>
+<li>おしまい</li>
+</ul>
+<p>ここまで考えて、めんどくさくなって、やめた。
+作るのはいいけど、テストがめんどくさい。
+負荷もちょっとあるしね。</p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B5%E3%83%B3%E3%83%87%E3%83%BC%E3%81%AF%E7%B5%90%E7%95%8C%E5%B8%AB%E3%81%A7%E3%81%99%E3%81%AE%E3%81%89">最近のサンデーは結界師ですのぉ</h3>
+<p>クロザクロ亡き後、最近のオレオレ注目株は
+「<a href="http://websunday.net/rensai/kekkai.html">結界師</a>」しかあるまい。
+（いや、アルバトロスは別格ではありますよ、先生）</p>
+<p>当初、超能力ドツキアイ漫画っぽかったため、
+あんまり注目していなかったのだが、
+最近の「異界愛好家 松戸平介シリーズ」(勝手に命名)は、とてもいい感じだ。</p>
+<blockquote>
+<p>もがいた魂は、最上級の輝きを放つものなんですよ。
+こうした味のあるエピソードを書ける人は貴重だ。</p>
+</blockquote>
+<ul>
+<li><a href="http://f57.aaa.livedoor.jp/~kekkai/">結界師サーチ</a></li>
+<li><a href="http://www.google.co.jp/search?hs=wKg&amp;hl=ja&amp;q=%E5%8A%A0%E8%B3%80%E7%BE%8E+%E7%B5%90%E7%95%8C%E5%B8%AB&amp;btnG=Google+%E6%A4%9C%E7%B4%A2&amp;lr=lang_ja">google://加賀美 結界師</a></li>
+</ul>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20061022">(2006.10.22)</h2>
+<!-- source: 8223030363e21303e2232392 -->
+<!-- timestamp: 2007-04-10 13:50:10 -->
+<h3 id="wifky-%E6%9C%AC%E4%BD%93api%E9%96%A2%E6%95%B0%E3%81%AE%E7%9F%AD%E3%81%84%E5%8F%82%E7%85%A7%E6%96%B9%E6%B3%95">[wifky] 本体API関数の短い参照方法</h3>
+<p>wifky.pl 本体の変数・関数と名前がバッティングしないようにするには、
+プラグイン側で package 宣言をするとよい。
+しかし、そうすると、本体関数を呼ぶ際に
+「<code>main::</code>〜」などと、長いプレフィックスを書く必要がある。
+これを何とかしたいと考えた。</p>
+<h4 id="%E3%82%A4%E3%83%B3%E3%83%9D%E3%83%BC%E3%83%88%E7%B7%A8">インポート編</h4>
+<p>main パッケージの中に次のような関数を書いてみた。
+package 宣言の後、これを呼び出してもらうのだ。</p>
+<pre><code>sub import_wiflib{
+    my $pkg=caller();
+#    no strict 'refs';
+    *{&quot;${pkg}::puts&quot;       } = \&amp;main::puts;
+    *{&quot;${pkg}::putenc&quot;     } = \&amp;main::putenc;
+    *{&quot;${pkg}::enc&quot;        } = \&amp;main::enc;
+    *{&quot;${pkg}::denc&quot;       } = \&amp;main::denc;
+    *{&quot;${pkg}::title2fname&quot;} = \&amp;main::title2fname;
+    *{&quot;${pkg}::fname2title&quot;} = \&amp;main::fname2title;
+    *{&quot;${pkg}::title2url&quot;  } = \&amp;main::title2url;
+}
+</code></pre>
+<p>面倒なのが、シンボリックリファレンスを許可するための <code>no strict 'refs';</code>。</p>
+<p>どういうことかというと、wifky.pl は strict モジュールが無い環境でも
+動作することを想定している。
+だから、ローカルのテストでは「use strict; use warnings;」を使って、
+微妙な記述をチェックするようにし、リリース前にコメントアウトしているのだ。</p>
+<p>ここで「<code>no strict 'refs';</code>」を付けると、コメントを付けたり、
+外したりする箇所が一ヶ所、増えてしまう。めんどくせー。</p>
+<p>だからといって、<code>eval &quot;文字列&quot;;</code>
+のようなコストの高い文も書きたくない。うーん。</p>
+<h4 id="%E3%82%B0%E3%82%B0%E3%81%A3%E3%81%A6%E3%81%BF%E3%81%9F">ググってみた</h4>
+<p><a href="http://www.google.co.jp/search?q=Perl+%E3%83%91%E3%83%83%E3%82%B1%E3%83%BC%E3%82%B8%E5%90%8D&amp;start=0&amp;hl=ja&amp;lr=lang_ja&amp;ie=utf-8&amp;oe=utf-8">
+google://Perl パッケージ名</a>で見つけた「
+<a href="http://www.rfs.jp/sb/perl/04/01.html">パッケージとモジュール Perl講座</a>
+」によると</p>
+<blockquote>
+<p>パッケージ名なしで2つのコロンを置くと、main パッケージの略称となります。
+&quot;&quot;つまり、「<code>$::value</code>」は「<code>$main::value</code>」と同じ意味になります。
+がびーん。てっきり、自パッケージを指すのだと思っていたよ。
+wifky.pl 本体で使ってはいたけれども、そういうつもりだったのだよ。</p>
+</blockquote>
+<h4 id="%E3%81%BE%E3%81%A8%E3%82%81">まとめ</h4>
+<p>ということで、今後 <code>$main::〜</code> ではなくて、
+<code>$::〜</code> を素直に使えばいいことが分かった。
+2文字程度であれば十分許容範囲であるため、
+シンボル名をインポートするという作戦から撤退することにした。
+一同解散。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20090202">(2009.02.02)</h2>
+<!-- source: 8223030393e20323e2032392 -->
+<!-- timestamp: 2009-02-02 23:53:26 -->
+<h3 id="wifky-%E6%97%A5%E6%9C%AC%E8%AA%9E%E6%B7%BB%E4%BB%98%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E5%90%8D%E3%81%8C%E5%8C%96%E3%81%91%E3%82%8B%E5%95%8F%E9%A1%8C">[wifky] 日本語添付ファイル名が化ける問題</h3>
+<p>WEB+DB PRESS 48号の高林さんの記事「
+<a href="http://0xcc.net/blog/archives/000203.html">BK通信 - ブラウザのバッドノウハウ コンテンツ編</a>」に、日本語ファイル名をブラウザからダウンロードする時に、
+化けないようにするバッドノウハウが紹介されていたので、
+wifky (1.5.0_0) に施してみた。</p>
+<p>結果は次のとおり。</p>
+<table>
+<thead>
+<tr>
+<th>バージョン</th>
+<th>文字コード</th>
+<th>ブラウザ</th>
+<th>OK/NG?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>未対応</td>
+<td>EUC-JP</td>
+<td>Opera</td>
+<td>OK</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td>Firefox</td>
+<td>OK</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td>IE 8</td>
+<td><strong>NG</strong></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td>w3m</td>
+<td><strong>NG</strong></td>
+</tr>
+<tr>
+<td></td>
+<td>UTF-8</td>
+<td>Opera</td>
+<td>OK</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td>Firefox</td>
+<td>OK</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td>IE 8</td>
+<td><strong>NG</strong></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td>w3m</td>
+<td><strong>NG</strong></td>
+</tr>
+<tr>
+<td>対応版</td>
+<td>EUC-JP</td>
+<td>Opera</td>
+<td>OK</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td>Firefox</td>
+<td>OK</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td>IE 8</td>
+<td><strong>NG</strong></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td>w3m</td>
+<td><strong>NG</strong></td>
+</tr>
+<tr>
+<td></td>
+<td>UTF-8</td>
+<td>Opera</td>
+<td>OK</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td>Firefox</td>
+<td>OK</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td>IE 8</td>
+<td>OK</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td>w3m</td>
+<td><strong>NG</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>従来 Internet Explorer や w3m で、日本語ファイル名の添付ファイル名を
+ダウンロードしていると、必ず化けてしまっていた。</li>
+<li>当処置により、UTF-8 運用している場合の Internet Explorer で、
+添付ファイル名が化けなくなった。</li>
+<li>だが、EUC-JP 運用していると、効果はなかった。</li>
+<li>EUC-JP 運用している場合、おそらくファイル名の表現を
+Shift-JIS にコンバートすれば、ファイル名が化けることは回避できると思われる。
+だが、jcode.pl/jcode.pm/Encode.pm を含む外部モジュールを使わないという
+「仕様」が課せられた wifky (本体)では不可能。</li>
+<li>w3m は、どうやろうと無理。Firefox/Opera は常に大丈夫だった。</li>
+</ul>
+<p>結局、UTF-8 の IE だけ改善されるでは、対応の意味もあまりないので、
+1.5.0_1 という形で緊急リリースするのは見送ることとした。</p>
+<p>サーセン</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

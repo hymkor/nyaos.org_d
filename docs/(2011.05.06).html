@@ -1,0 +1,164 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20110506">(2011.05.06)</h2>
+<!-- source: 8223031313e20353e2036392 -->
+<!-- timestamp: 2011-05-06 23:52:37 -->
+<h3 id="mercurial%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA%E3%81%A7%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA%E3%81%AE%E3%83%9B%E3%83%BC%E3%83%A0%E3%81%AB%E6%88%BB%E3%82%8Bnyaos%E9%96%A2%E6%95%B0%E3%82%92%E4%BD%9C%E3%81%A3%E3%81%9F">Mercurialリポジトリでリポジトリのホームに戻るNYAOS関数を作った</h3>
+<p><a href="http://d.hatena.ne.jp/yoppiblog">id:yoppiblog</a> さんが、
+<a href="http://d.hatena.ne.jp/yoppiblog/20110502">Mercurialリポジトリでリポジトリのホームに戻るzsh関数を作っ</a>てられたので、NYAOS版(Lua製)を作ってみた。</p>
+<pre><code>function nyaos.command.hu(argv)
+    local cdup=nyaos.eval('hg showconfig bundle.mainreporoot')
+    if argv then
+        cdup = cdup .. '/' .. argv
+    end
+    nyaos.chdir(cdup)
+end
+</code></pre>
+<p>これを <code>hu.lua</code> という名前で保存してから、<code>source hu.lua</code> しましょう。</p>
+<pre><code>[C:hayama]
+$ source hu.lua
+hu.lua reading ....
+[C:hayama]
+$ cd src\nyaos3k\tstcode\
+[C:tstcode]
+$ hu
+[C:nyaos3k]
+$ pwd
+C:\Documents and Settings\hayama\src\nyaos3k
+</code></pre>
+<p>実行させてみると、思ったよりも遅い。hg の起動に時間がかかってるんじゃないかと思った。で、hg コマンドを呼び出さないバージョンを作ってみた。</p>
+<pre><code>function nyaos.command.hu2(argv)
+    local dots='.'
+    while not nyaos.stat(dots..'/.hg') do
+        dots = dots .. '/..'
+        if not nyaos.stat(dots) then
+            return
+        end
+    end
+    if argv then
+        nyaos.chdir( dots ..'/'..argv )
+    else
+        nyaos.chdir( dots )
+    end
+end
+</code></pre>
+<p>単に「<code>.hg</code>」というディレクトリを親ディレクトリ方向へ探してゆくだけ。
+こっちだと、ほぼ瞬時に終了する。いいね！</p>
+<h3 id="%E4%BB%8A%E6%9B%B4%E3%81%A0%E3%81%8C%E3%80%81%E6%A8%99%E6%BA%96%E7%9A%84%E3%81%AA%E8%A7%92%E4%B8%B8%E3%81%AE%E4%BD%9C%E3%82%8A%E6%96%B9%E3%82%92%E5%BE%A9%E7%BF%92%E3%81%97%E3%81%A6%E3%81%BF%E3%81%9F">今更だが、標準的な角丸の作り方を復習してみた</h3>
+<p>巷には画像を使わず、CSS だけで角丸を実現する方法もあるし、
+CSS3 では標準装備と聞くが、まずは基本どころを押さえておく必要があると考え、
+角丸のHTML・CSSコードを生成してくれるウェブサービス
+<a href="http://www.roundedcornr.com/">RoundedCornr</a>
+の出力内容を吟味してみた。</p>
+<p><img src="%282011.05.06%29.files/%E6%A8%99%E6%BA%96%E7%9A%84%E3%81%AA%E8%A7%92%E4%B8%B8%E6%A7%8B%E6%88%90.png" alt="標準的な角丸構成.png" /></p>
+<pre><code>&lt;div class=&quot;灰色&quot;&gt;
+  &lt;div class=&quot;緑色&quot;&gt;&lt;div class=&quot;空色&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;黄色&quot;&gt;
+     ～文章～
+  &lt;/div&gt;&lt;!-- /黄色 --&gt;
+  &lt;div class=&quot;桃色&quot;&gt;&lt;div class=&quot;赤色&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;!-- /灰色 --&gt;
+</code></pre>
+<ul>
+<li>実線のオーバルは、実際に表示されるオーバルの境界線</li>
+<li>破線エリアは、文章が入るエリア</li>
+<li>その他の長方形は全て&lt;div&gt; タグ</li>
+<li>オーバルの内側の色は、一番外側の灰色部分の background-color で指定する
+<ul>
+<li>CSSは「<code>background: 内側の色</code>」な感じ。単純</li>
+</ul>
+</li>
+<li>左上の角丸は、空色の部分の&lt;div&gt;タグの背景画像で表示する
+<ul>
+<li>CSSは「<code>background: url(画像URL) no-repeat top left;width:100%;height:30px;font-size: 1px</code>」</li>
+</ul>
+</li>
+<li>右上の角丸は、緑色の部分の&lt;div&gt;タグの背景画像で表示する
+<ul>
+<li>CSSは「<code>background: url(画像URL) no-repeat top right;width:100%;height:30px;font-size: 1px</code>」</li>
+</ul>
+</li>
+<li>左下の角丸は、赤色の部分の&lt;div&gt;タグの背景画像で表示する
+<ul>
+<li>CSSは「<code>background: url(画像URL) no-repeat bottom left;width:100%;height:30px;font-size: 1px</code>」</li>
+</ul>
+</li>
+<li>右下の角丸は、桃色の部分の&lt;div&gt;タグの背景画像で表示する
+<ul>
+<li>CSSは「<code>background: url(画像URL) no-repeat bottom right;width:100%;height:30px;font-size: 1px</code>」</li>
+</ul>
+</li>
+<li>オーバルの内側の文章は、黄色の部分の &lt;div&gt; タグ内に書く。
+<ul>
+<li>CSSは「<code>margin: 0 30px</code>」で、内側にインデント</li>
+</ul>
+</li>
+</ul>
+<p>うむ、めんどくさいね！</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20050808">(2005.08.08)</h2>
+<!-- source: 8223030353e20383e2038392 -->
+<!-- timestamp: 2007-04-10 13:48:59 -->
+<h3 id="wifky-%E5%90%8D%E5%89%8D%E5%A4%A7%E5%88%87%E3%83%BB%E8%A6%8B%E3%81%8B%E3%81%91%E3%82%82%E5%A4%A7%E5%88%87">[wifky] 名前大切・見かけも大切</h3>
+<p>昨晩、0.58 をリリースしたわけですが、これの目玉は、ずばり</p>
+<p class="centering block" align="center"> 画面の三分割表示 \<\<
+<p>であります。今までは</p>
+<pre><code>■□□□
+■□□□
+■□□□     ■…サイドバー
+■□□□     □…メイン記事
+</code></pre>
+<p>という感じでした。これだと、</p>
+<p>&gt;&gt; サイト名が目立ちません &lt;&lt;</p>
+<p>一般には、サイドバーの中にサイト名を書くことが多いようですが、
+小さい枠の中におさめなくてはならないので、
+デザイン上の足枷になる場合が多いです。</p>
+<p>そんなわけで、今回、ヘッダの位置を調整して、</p>
+<pre><code>田田田田
+■□□□     田…ヘッダ    
+■□□□     ■…サイドバー
+■□□□     □…メイン記事
+</code></pre>
+<p>てな感じで、ババンとテッペンにサイト名を表示できるようになりました
+（もちろん、従来の二分割表示も可能…というか、それがデフォルト）。
+どうやら、これは正解だったらしく、さっそく 0.58
+へ上げてくださった方もいるようです。</p>
+<p>&gt;&gt; やったね！ </p>
+せっかくなので、WikiEngine ごとに二分割・三分割を調べてみました。
+たくさん調べるのはシンドイので、とりあえず、
+<a href="http://fswiki.poi.jp/wiki.cgi/docs?page=%C2%BE%A4%CEWiki%A4%C8%A4%CE%C8%E6%B3%D3">こちらの比較表</a>にある奴＋αをピックアップ。
+言語と分割数でソートしてみました。</p>
+<table>
+<thead>
+<tr>
+<th>Engine</th>
+<th>言語</th>
+<th>分割数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>変なもの(wema)</td>
+<td>Ruby+JS</td>
+<td>1(異次元?)</td>
+</tr>
+<tr>
+<td>RevisionistWiki</td>
+<td>Ruby</td>
+<td>3</td>
+</tr>
+<tr>
+<td>VikiWiki</td>
+<td>Ruby</td>
+<td>3</td>
+</tr>
+<tr>
+<td>tiki</td>
+<td>Ruby</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Hiki</td>
+<td>Ruby</td>
+<td>2</td>
+</tr>
+<tr>
+<td>BitChannel</td>
+<td>Ruby</td>
+<td>1</td>
+</tr>
+<tr>
+<td>wifky</td>
+<td>Perl</td>
+<td>3</td>
+</tr>
+<tr>
+<td>FSWiki</td>
+<td>Perl</td>
+<td>2</td>
+</tr>
+<tr>
+<td>YukiWiki</td>
+<td>Perl</td>
+<td>1</td>
+</tr>
+<tr>
+<td>WallWiki</td>
+<td>Perl</td>
+<td>1</td>
+</tr>
+<tr>
+<td>PukiWiki</td>
+<td>PHP</td>
+<td>3</td>
+</tr>
+<tr>
+<td>PassWiki</td>
+<td>PHP</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<p>（えいやっと作ったので、間違いあらば、ツッコミいただきたく）</p>
+<p>以下、筆者主観：</p>
+<ul>
+<li>PHP はあたりまえのように三分割だが、
+それ以外の言語エンジンは、三分割は多数派とはいえない。</li>
+<li>デザイン的には、PassWiki , RevisionistWiki , PukiWiki など、
+三分割系が格好よく感じられた。</li>
+<li>二分割系は、ちょっと地味に感じられるものが多い。</li>
+<li>PukiWiki の人気の根源の一つは、画面デザインにもあるのではないか？</li>
+<li>Ruby 系では(wema は別格とすると)、RevisionistWiki のセンスがよさげ。</li>
+<li>つまり、wifky も三分割になったわけだから、
+格好よくなったと結論づけようと企んでいるわけだが、
+悪役らしくペラペラしゃべらずにはいられないため、
+最寄りの正義の味方に間もなく成敗されることであろう！</li>
+<li>デザインは、今後の WikiEngine のよいセールスポイントになりうるのでは
+なかろうか。</li>
+</ul>
+<p>意義申し立て、大歓迎
+（ただし、めんどいので反論するとは限りません）。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

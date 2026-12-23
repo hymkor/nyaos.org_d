@@ -1,0 +1,205 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20070501">(2007.05.01)</h2>
+<!-- source: 8223030373e20353e2031392 -->
+<!-- timestamp: 2007-05-03 23:10:29 -->
+<h3 id="wifky%E3%80%8C%E3%81%AF%E3%81%A6%E3%83%96%E3%80%8D%E3%83%97%E3%83%A9%E3%82%B0%E3%82%A4%E3%83%B3%E3%81%A7%E3%80%81%E3%83%81%E3%83%AB%E3%83%80%E3%80%9C%E3%81%8C%E5%85%A5%E3%82%8B%E3%81%A8%E5%8C%96%E3%81%91%E3%82%8B%E4%BB%B6%E3%81%AB%E5%AF%BE%E5%BF%9C">[wifky]「はてブ」プラグインで、チルダ(〜)が入ると化ける件に対応</h3>
+<p>EUC-JP に変換できない文字は、実体参照にするよう、Encode::from_to に引数追加。
+ついでに、Socket モジュールから、IO::Socket モジュールへ変更。
+ソースすっきり。
+LWP使えば更にすっきりするのだろうが、どこでも入っているわけではないので使わない。</p>
+<p>でも、はてブ-プラグインって、そもそも自分しか使っていない悪寒。</p>
+<h3 id="python-tcpscoket-%E3%81%AE-python-%E7%89%88%E3%82%92%E6%9B%B8%E3%81%84%E3%81%A6%E3%81%BF%E3%81%9F">[python] TCPScoket の Python 版を書いてみた</h3>
+<pre><code>import socket
+
+class tcpsocket:
+    def __init__(self,host,port):
+        self.socket = socket.socket(socket.AF_INET,socket.SOCK_STREAM)
+        self.socket.connect( (host,port) )
+        self.fd = self.socket.makefile()
+    
+    def write(self,s):
+        self.fd.write(s)
+        self.fd.flush()
+    
+    def __iter__(self):
+        return self.fd.__iter__()
+    
+    def close(self):
+        if self.fd :
+            self.fd.close()
+            self.fd = None
+        if self.socket : 
+            self.socket.close()
+            self.socket = None
+    
+    def __del__(self):
+        self.close()
+
+if __name__ == '__main__' :
+    http = tcpsocket('www.yahoo.co.jp',80)
+    print &gt;&gt;http,&quot;GET / http/1.1&quot;
+    print &gt;&gt;http,&quot;Host: www.yahoo.co.jp&quot;
+    print &gt;&gt;http,&quot;Connection: close&quot;
+    print &gt;&gt;http,&quot;&quot;
+    for line in http:
+        print line,
+    http.close()
+    del http
+</code></pre>
+<p>使い方は、if ブロック以下のテストコードを参照。</p>
+<p>これくらいの簡単なラッパ、標準で用意しておいてくれたらいいのに。</p>
+<hr />
+<p>ふと思ったが、Python には、ストリームという概念がないね。</p>
+<p>Ruby とか Perl も無さそうだけど、メソッド名を合わているので、
+結果的に、どの I/O も同様に扱える。</p>
+<p>でも、Python の socket は send/recv で read/write が無いから、そうもいかない。
+makefile() というメソッドで、ファイルオブジェクトに変換できるけど…
+それって File I/O であって、ストリーム I/O ぢゃないんだよな。</p>
+<p>Python って、きっちりとしてそうに見えて、
+Java や C++ ほど、きっちりしてなさそうなところが時々垣間見えね。</p>
+<hr />
+<p>まぁ、UNIX的には、ファイルというものが、そもそも物理的なディスクファイルではなくて、
+I/O対象全部をパスという名前をつけて抽象的に表現したものだから、
+事実上、支障ないとも言えるんだけども。</p>
+<p>この辺、Java だと、ファイル＝ディスクファイルである Windows を含めてって
+話になるので、ファイルとは別にストリームというのを明確に
+定義しておく必要があったのかもしれない。</p>
+<p>でも、C++ にもストリームあるよね。
+つーか、文字列ストリームとかもあるじゃん。
+むむむーん。</p>
+<h3 id="%E8%AA%BF%E3%81%B9%E3%81%9F%E3%81%AE%E3%81%A8%E6%A4%9C%E7%B4%A2%E3%81%97%E3%81%9F%E3%81%AE%E3%81%AF%E9%81%95%E3%81%86">調べたのと検索したのは違う</h3>
+<p>「△△をしたいので、○○のことを調べて欲しい」とお願いして、
+幾つかの URL とか、コピペとか送ってくる人がいる。</p>
+<p class="centering block" align="center"> それ調べたことになんねぇ </p>
+お願いする時に、どういう目的で○○の情報を知りたいかというのはちゃんと
+伝えてあるのだから、その目的にかなった形で：
+<ul>
+<li>どう判断したらいいのか</li>
+<li>どうすればいいのか</li>
+</ul>
+<p>などの結論(正確には推奨かな)を簡潔にまとめて欲しいのだ。
+でないと、結局、こっちがその内容を読んで、吟味して、どう使うかを考えなくてはいけない。
+（実際、この手の人は、吟味したり、判断するのは自分の仕事ではないと考えているフシがある）</p>
+<p>そうやって、その調査に関するトータルの作業全体を見渡すと、
+その人がやったことというのは、実は「検索の代行」だけであることが分かる。
+ググるだけなら、自分でやった方が早い。</p>
+<hr />
+<p>さて、もし、ここで短絡的に判断を下すならば、
+そういう人は「使えない人」の烙印を押すことになるだろう。</p>
+<p>が、本当はそうであってはいけない。
+実体としては、実はこっちが「使わない人」だったりするのだ。
+そういう仕事をするよう、そういう仕事の仕方があたり前だと考えるよう、
+その人に説明しなくてはいけない。それが教育ってもんだ。</p>
+<p>が、こんな新人に諭すべきようなことを、年長者に言うのは嫌だし、
+わしはそんな他人の将来を考える程、親切な人でもないので、
+結局「お疲れ様」といい顔して、自分でやっちまう。</p>
+<p>あー、やだやだ。</p>
+<hr />
+<p>自分が、言われたことしかしない人に対して甘いのは</p>
+<ul>
+<li>自分のことは自分でする</li>
+<li>正しい仕事をしてもらうには、正しい指示をしなくてはならない</li>
+</ul>
+<p>という条項がかなり強く自分にプログラミングされているからだ。
+だから、ついつい、丁寧な指示＋御膳立てに近い用意をしてしまう。</p>
+<p>これってちゃんと仕事をする人に対して失礼になってしまうことがある。
+だから、本来、改めるべきなんだけど、なかなかそうもいかない。</p>
+<p>困ったもんだな。</p>
+<h3 id="%E4%B9%85%E3%81%97%E6%8C%AF%E3%82%8A%E3%81%AB-uo-%E3%82%92%E3%82%84%E3%81%A3%E3%81%9F%E3%82%8F%E3%81%91%E3%81%A0%E3%81%8C">久し振りに UO をやったわけだが</h3>
+<p>なんだか、巨大パッチが当たった日らしい。
+50MB のサイズのパッチがダウンロードされた。</p>
+<p>掲示板などを見たところ、どうやら、今まで誰でも入れたヘイブン
+<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>
+に、上級者は入れなくなったらしい。
+ルーン<sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup>でも行けなくなっている。</p>
+<p>かわりに登場したのが、ニューヘイブン。
+なんだか、かつてヘイブンがあったと思わしき旧市街にはゾンビやスケルトンがうようよして、
+隣接するところに新しい町が建設されている。</p>
+<p>旧市街は壁とかで閉鎖されているのだが、船を使えば入れるようだ。
+が、入ったところで別におもしろくなかった。
+ここには弱いモンスターしかいないが、閉鎖領域だけに、
+もし万が一死んでしまった時、たすけてくれる人がいないだけに復活がやっかいなので、
+早々に撤退。</p>
+<p>あと、グラフィクスが悪くなった。地面タイルの数が減ったのか、
+グラデーションしていた芝生と道路の境界線が、方眼紙になってしまっている。
+新クライアントへの移行期だけかもしれないが、かなり顰蹙を受けているようだ。
+他にも表示が乱れているところもあるしね（扉を開くと壁だったり）</p>
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>初心者向けの島。だが、ベテランも屯していて、問題視されていた&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:2">
+<p>場所を記憶してワープできるアイテムである&#160;<a href="#fnref:2" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

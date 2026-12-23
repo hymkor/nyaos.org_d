@@ -1,0 +1,178 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20051030">(2005.10.30)</h2>
+<!-- source: 8223030353e21303e2330392 -->
+<!-- timestamp: 2007-04-10 13:49:15 -->
+<h3 id="%E9%95%B7%E5%B4%8E%E3%81%AB%E8%A1%8C%E3%81%8D%E3%81%A6%E3%80%9C%E3%81%AA%E3%81%81%E3%80%9C">長崎に行きて〜なぁ〜</h3>
+<p>いや、一度も行ったことないんだけれども、
+デイリーポータルＺとか変人窟とか読んでると、
+なんか、いろいろと楽しめるところが多そうに見えません？</p>
+<ul>
+<li>[@nifty：デイリーポータルZ：世界最大のネズミ・カピバラで和む
+|http://portal.nifty.com/koneta05/10/29/01/]</li>
+<li><a href="http://www.biopark.co.jp/">ようこそ長崎バイオパークホームページへ</a></li>
+</ul>
+<p class="centering block" align="center"> つーか、カピバラをナデナデしたいわけです \<\<
+<p>いつも同僚に企画立ててもらっているわけですが、
+たまには自分でプランを立ててみよう。
+しかし、遠いというのが嫌がられそうだな…。
+（とか何とか言ってる間に忘れるという、いつものパターンに収束すると見た）</p>
+<h3 id="wifkymemo-new-%E3%81%AE%E6%94%B9%E9%80%A0">[wifky][memo] New の改造</h3>
+<p>「にっきプラグイン」で、今日の日付けが自動でページ名欄に入るようにした。</p>
+<p>本当は %main::action_plugin の飛び先を変更すべきなのだが、
+新規ページ作成は a=new ではなく、q=new になっており、
+差し替えできないので、
+メニューバーのリンクの方を変更するようにした。
+grep で、@main::menubar の New を差し替えるという、
+ちょっと強引なやり方だが、まぁ、よし！</p>
+<p>ところで、New は新規ページ作成となっているけれども、
+既存ページ名を入力すると、そのまま、そのページの編集モードになる。
+New は単にページ名を手入力するだけなのだ。</p>
+<h3 id="wifky-%E3%82%BF%E3%82%B9%E3%82%AF%E7%AE%A1%E7%90%86">[wifky] タスク管理</h3>
+<p>wifky で簡単な TO DO 管理してみようと
+&lt;TASK&gt; というヘッダのついたページを作成してみたが、
+<tt>((ls &lt;*))</tt>してもリストに出ない。</p>
+<p>どうやら、ls でデコードが抜けているようだ。
+（プラグインの引数はエンコード済みなので、
+ファイル名などにマッチさせる場合、デコードが必要）
+というわけで、さっそく修正。</p>
+<p>&gt;&gt; いきなり、0.77.1 かよ &lt;&lt;</p>
+<p>でも、0.77.0 でエンバグしたわけではない。
+リリースは今晩にでも。</p>
+<p>ちなみに、自分ルールだが、次のようにページ名をつけようと思う。</p>
+<ul>
+<li>日記	⇒ (<em>yyyy</em>.<em>mm</em>.<em>dd</em>) で始まるページ</li>
+<li>覚書き ⇒ […] など、カテゴリタグがついたページ</li>
+<li>タスク ⇒ &lt;…&gt; で始まるページ</li>
+<li>その他 ⇒ タグ無し</li>
+</ul>
+<h3 id="wifky-%E7%B6%9A%E3%83%BB%E3%82%BF%E3%82%B9%E3%82%AF%E7%AE%A1%E7%90%86">[wifky] 続・タスク管理</h3>
+<p>頭に &lt;TASK&gt; と書くと、タイトルが長くなるので、</p>
+<ul>
+<li>未完了のタスク ⇒ □</li>
+<li>実施済みのタスク ⇒ ■</li>
+</ul>
+<p>とするようにした。</p>
+<p>自画自賛だけど、((ls))とページ名改名機能のおかげで、
+特別なプラグイン作らなくとも、この辺、いろいろ応用が効くね〜。</p>
+<h3 id="%E3%81%AB%E3%81%A3%E3%81%8D%E3%81%AE%E7%A7%BB%E8%A1%8C%E6%BC%8F%E3%82%8C%E3%81%8C%E3%81%82%E3%81%A3%E3%81%9F">にっきの移行漏れがあった!!</h3>
+<p>時折、きちんと文法をコンバートしきれていないところがあるので、
+ちょっとずつ手直ししてきたわけなんですが、
+気がついたら、なぜか季節そのままで年だけ変わってるから、
+変だなーと思ったら…</p>
+<p>&gt;&gt; 2004年3月〜12月、まるまる抜けとるじゃないか！ &lt;&lt;</p>
+<p>やーこわいこわい。やっぱり<big>勢い</big>で移行すると怖いなー。</p>
+<h3 id="wifky-%E3%82%AB%E3%82%A6%E3%83%B3%E3%82%BF%E3%83%97%E3%83%A9%E3%82%B0%E3%82%A4%E3%83%B3">[wifky] カウンタプラグイン</h3>
+<p>左にカウンタを復活させましたが、
+これは自サイト専用のプラグインを一つ書いて実現してます。
+ソース(acnnt.pl)は、こんな感じ：</p>
+<pre><code>$main::inline_plugin{'accnt'} = sub {
+    '&lt;img src=&quot;http://sv116.lolipop.jp/cnt/accnt.php?cnt_id=144079&amp;amp;ac_id=LA02072100&amp;amp;mode=total&quot;&gt;';
+};
+
+$main::inline_plugin{'accnt-today'} = sub {
+    '&lt;img src=&quot;http://sv116.lolipop.jp/cnt/accnt.php?cnt_id=144079&amp;amp;ac_id=LA02072100&amp;amp;mode=today&quot;&gt;';
+};
+
+$main::inline_plugin{'accnt-yesterday'} = sub {
+    '&lt;img src=&quot;http://sv116.lolipop.jp/cnt/accnt.php?cnt_id=144079&amp;amp;ac_id=LA02072100&amp;amp;mode=yesterday&quot;&gt;';
+};
+
+1;
+</code></pre>
+<p>リファラープラグインと同じ原理で汎用カウンタも作れなくはないんですが、
+ユニーク IP でのみカウントしたり、グラフィカルな奴にするのは大変なんで、
+ここは素直にレンタルサービスのものを使わせていただきましょう戦略。</p>
+<p>ちなみに、レンタルサービスやプロバイダのサービスを使う汎用的な奴は
+作れないかというと……どうなんじゃろ</p>
+<p>&gt;&gt; って、お前が言ってどうする &lt;&lt;</p>
+<p>いやね、安易に引数の前後に &lt;img src=&quot; … &quot;&gt; をくっつけるような
+プラグインを書くと、セキュリティー的にどうなんかなーと。
+&lt;img src=&quot;file:///〜&quot;&gt; とか &lt;img src=&quot;javascript:〜&quot;&gt;
+とか大丈夫だろうかと思うと、昼も寝られないわ（寝るな）</p>
+<p>&lt;&lt;[北九州市と仙台市が小中学校に無断リンク禁止の明示を義務付け
+|http://slashdot.jp/article.pl?sid=05/10/30/0939232]&gt;&gt;</p>
+<p>まぁ、あれですね。ツッコミどころ満載なのは、スラドを見てのとおり。
+問題は</p>
+<p>&gt;&gt; 誰が北九州市と仙台市に実際にツッコムか </p>
+だ。こういうのって、当事者不在の場(スラド・２ちゃんねる等）で、
+仲間うちだけで「そうだよね〜そうだよね〜あいつらおかしいよね〜」
+で終わってしまうことが多い。</p>
+<p>そうじゃなくて、本当は向こうの土俵にこちらが出向いて、
+「そうではないんだーーー」と大声で叫んで、
+説き伏せる行動力が必要なんだよねー。
+残念ながらそこまでやろうという人は本当に少ない。
+（例を挙げると、すごい劍幕で怒られそうな気がするので、断固、挙げない）</p>
+<p>まぁ、もっとも、そんな行動は何の得にもならないことだから、
+やらないこと自体別に非難の対象には成らないと思う
+（わしもそんな気、微塵も起きんし）。</p>
+<p>ただ、頭のスミで「彼らが分かっていないのは、我々が伝えないのにも一因がある」
+ということを認識しておくべきだと思う。「啓蒙が足りない」と表現すると、
+ちょっと傲慢に聞こえてしまうけど、結局はそういうことですよね。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20150923-1500">(2015.09.23) 1500</h2>
+<!-- source: 8223031353e20393e22333920213530303 -->
+<!-- timestamp: 2015-09-23 15:03:44 -->
+<h3 id="%E7%A7%BB%E8%BB%A2">移転</h3>
+<p>独自文法で書くのもしんどくなってきたので、続きは <a href="http://nyaos.org/md/">markdowned_wifky で書いた方にて</a></p>
+<h2 id="20150715-1118">(2015.07.15) 1118</h2>
+<!-- source: 8223031353e20373e21353920213131383 -->
+<!-- timestamp: 2015-07-15 11:23:37 -->
+<h3 id="%E5%BC%95%E7%94%A8%E7%AC%A6%E3%81%A7%E5%9B%B2%E3%81%BE%E3%82%8C%E3%81%9F%E9%A0%98%E5%9F%9F%E3%82%92%E3%80%81%E7%BD%AE%E6%8F%9B%E3%81%AE%E5%AF%BE%E8%B1%A1%E5%A4%96%E3%81%AB%E3%81%99%E3%82%8B%E6%8A%80-lua">引用符で囲まれた領域を、置換の対象外にする技 #Lua</h3>
+<p>置換の対象にならないような文字列「<code>\a(通し番号)</code>」に一旦置き換えるという方法。
+wifky.plでやった技だけど、Lua のパターン置換でもいけた
+( nyagos の <a href="https://github.com/zetamatta/nyagos/commit/833feff04e2f5d132d032138ca6d967bd005f24f">brace.lua</a> で使ってみた )。</p>
+<pre><code>local save={}
+
+cmdline = cmdline:gsub(&quot;((['\&quot;])[^%2]*%2)&quot;, function(s,_)
+    local i=#save+1
+    save[i] = s
+    return '\a('..i..')'
+end)
+
+--- このへんで目的の置換を行う ---
+
+
+cmdline = cmdline:gsub(&quot;\a%((%d+)%)&quot;,function(s)
+    return save[s+0]
+end)
+</code></pre>
+<h2 id="20150617-2325">(2015.06.17) 2325</h2>
+<!-- source: 8223031353e20363e21373920223332353 -->
+<!-- timestamp: 2015-06-17 23:39:19 -->
+<h3 id="golang-%E3%81%A7%E3%83%87%E3%82%B9%E3%83%88%E3%83%A9%E3%82%AF%E3%82%BF%E7%9A%84%E3%81%AA%E3%81%93%E3%81%A8%E3%82%92%E3%81%99%E3%82%8B%E3%81%AE%E3%81%8C%E9%9B%A3%E3%81%97%E3%81%84%E3%81%AA%E3%82%89%E3%80%81ruby-%E3%81%AE%E7%9C%9F%E4%BC%BC%E3%82%92%E3%81%99%E3%82%8C%E3%81%B0%E3%81%84%E3%81%84%E3%82%93%E3%81%98%E3%82%83%E3%81%AD">#golang でデストラクタ的なことをするのが難しいなら、Ruby の真似をすればいいんじゃね</h3>
+<ul>
+<li><a href="http://qiita.com/umisama/items/c73aaa7fc6f50b4c3cd4">
+    golangでデストラクタ的なことをする - Qiita</a></li>
+</ul>
+<p>ここで紹介されている、runtime.SetFinalizer は、
+GC が動かない場合などに動作が期待できないそうだ。</p>
+<p>Go では defer を使って finally 的なことは出来るが、
+それをライブラリから強制的に行う仕組みが残念ながらない。</p>
+<ul>
+<li>C++ ならデストラクタで、</li>
+<li>Python なら with 文で、</li>
+<li>.NET Framework なら using &amp; Dispose メソッドで</li>
+</ul>
+<p>行うような自動解放的な仕組みは作れないだろうか。</p>
+<p>Ruby なんかだとブロック(昔はイタレータ言うたな)を使って、
+資源確保、解放をやるのが定石となっている。
+Go では Ruby ほど綺麗な書き方ではないのだが、
+クロージャーを使えば同等なことができる。</p>
+<p>nyagos の dos モジュールではディレクトリ内を走査する関数を
+自前で用意しているのだが、Close 忘れが怖いので、
+下記のように使える ForFiles 関数を用意した。</p>
+<pre><code>err := ForFiles(pattern, func(findf *FileInfo) bool {
+        if name := findf.Name(); name[0] != '.' || pname[0] == '.' {
+                match = append(match, filepath.Join(dirname, name))
+        }
+        return true
+})
+</code></pre>
+<p>丸括弧の中に中括弧を書くのは、やや不細工だが、気にしたら負けだ。</p>
+<h2 id="20150617-2247">(2015.06.17) 2247</h2>
+<!-- source: 8223031353e20363e21373920223234373 -->
+<!-- timestamp: 2015-07-05 12:33:21 -->
+<h3 id="google-chrome-%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%E3%82%A8%E3%83%AA%E3%82%A2%E3%82%92%E4%BB%BB%E6%84%8F%E3%81%AE%E3%82%A8%E3%83%87%E3%82%A3%E3%82%BF%E3%83%BC%E3%81%A7%E7%B7%A8%E9%9B%86%E3%81%99%E3%82%8B-powered-by-golangjp">Google Chrome のテキストエリアを任意のエディターで編集する Powered by #golangjp</h3>
+<p>どういう経緯か忘れたのですが：</p>
+<ul>
+<li><a href="http://sfujiwara.hatenablog.com/entry/20100129/1264743217">
+  Google Chrome のテキストエリアを外部エディタで編集する Edit with Emacs</a></li>
+</ul>
+<p>という記事を見つけました。概略的には</p>
+<ul>
+<li>Google Chrome は Firefox とは違い、外部プロセスを起動することは禁止されている</li>
+<li>そこで Chrome Extension の Edit with Emacs は、Emacs のサービスを 127.0.0.1:9292 に立ち上げて、XMLHttpRequest を使って、テキストエリアの内容を Emacs と交換している。</li>
+<li>上記の記事では、Emacs のサーバーのかわりに Perl でサービスを立ち上げて、任意のエディターを Chrome で使えるようにしている</li>
+</ul>
+<p>という感じです。記事の方法だと Perl 一式が必要だし、Linux でしか動作が検証されていないようでした（別に Windows で動かないとは言っていないが）。
+が、記事のおかげで原理はだいたい分かったので、勉強がてら Go 1.4 for Windows で「だいたい同じもの」を作ってみました。</p>
+<ul>
+<li><a href="https://github.com/zetamatta/editsrv">
+    Any Editor's Server for chrome-extension: 'Edit with Emacs'</a></li>
+</ul>
+<p>最初、よー分からんで何故か TCP のレベルからやろうとして挫折したのですが、
+net/http で書き直したところ、比較的簡単に出来ました。
+「editsrv.exe gvim.exe」を走らせておくと、
+テキストエリアの右下に出る 'edit' のマークをクリックした時に
+gvim.exe が起動するようになります。
+(なお、UTF8 対応エディターである必要があります)</p>
+<p>ただ、twitter の本家サイトについては、テキストエリアの内容が
+何故か HTML で飛んでくるので、このサイトだけは特別扱いして、
+HTML ⇔ プレーンテキストの変換を相互にやってます。やりすぎかな。</p>
+<p>普通、この手のものは「思いついたのはいいが、なかなかうまいこと作れない」ものなんですが、自分にしては、あっさりできて驚きでした。</p>
+<p>ま、多分、似たようなものの Go 版は先人がとっくの昔に作ってそうではありますが…まぁ、手段が目的みたいなもんですから、そこんところは目をつぶってくださいませ。</p>
+<h4 id="%E8%BF%BD%E8%A8%9820150705">追記(2015.07.05)</h4>
+<p>起動するエディターが gvim の場合は vimtweak.dll (<a href="http://www.vim.org/scripts/script.php?script_id=687">32bit版</a>、<a href="https://github.com/jdve/vimtweak">64bit版</a> )を gvim.exe と同じフォルダーに入れて、</p>
+<pre><code>   au! BufNewFile,BufRead editsrv* call libcallnr(&quot;vimtweak.dll&quot;, &quot;EnableTopMost&quot;, 1)
+</code></pre>
+<p>という一文を %USERPROFILE%.gvimrc に入れれば、gvim.exe が Chrome の裏で起動することはなくなる。</p>
+<p>しかし、アクティブになっているわけではないので、そのままキーボードをうつと、Chrome の方にキー入力がいってしまう。</p>
+<p>道のりは長い</p>
+<h2 id="20150617-2213">(2015.06.17) 2213</h2>
+<!-- source: 8223031353e20363e21373920223231333 -->
+<!-- timestamp: 2015-06-17 22:47:16 -->
+<h3 id="nyagos-409-%E3%81%A8%E3%81%9D%E3%81%AE%E7%8B%82%E6%B0%97">NYAGOS 4.0.9 とその狂気</h3>
+<p>パイプラインを実行するとクラッシュする不具合に苦しめられてました。
+それはもう発狂するくらいに。</p>
+<ul>
+<li><a href="https://github.com/zetamatta/nyagos/issues/73">
+    nyagos.exec() panic? at redirecting #73</a></li>
+</ul>
+<p>事の発端は svn のサブコマンドを勝手に拡張するコード：</p>
+<pre><code>nyagos.alias.svn = function(args)
+    if args[1] == &quot;amdc&quot; then
+        return &quot;svn.exe status | findstr ^[AMDC]&quot;
+    end
+    args[0] = &quot;svn.exe&quot;
+    if args[1] == &quot;exclude&quot; then
+        args[1] = &quot;update&quot;
+        table.insert(args,2,&quot;--set-depth=exclude&quot;)
+    elseif args[1] == &quot;emptyup&quot; then
+        args[1] = &quot;update&quot;
+        table.insert(args,2,&quot;--depth=empty&quot;)
+    elseif args[1] == &quot;emptyadd&quot; then
+        args[1] = &quot;add&quot;
+        table.insert(args,2,&quot;--depth=empty&quot;)
+    end
+    return args
+end
+</code></pre>
+<p>を使うと、よくクラッシュすることでした。</p>
+<p>でも、よくよく調べてみると、別にこの svn エイリアスを
+使わない場合でも普通に発生するんですよね。</p>
+<p>自分ではもう何が何やら分からんで情緒不安定になっていたんですが、
+そんな折 <a href="https://github.com/nocd5">@nocd5</a> さんが
+調べてくださったところ、
+（拡張子に応じてインタプリタ名を挿入するために設けたフックである）
+nyagos.argsfilter という Luaフィルターを呼ぶ箇所で
+クラッシュしていたことが判明しました。
+（それまで、ずっと違うところだと勘違いしていた）</p>
+<p>どうやら、コマンドラインでパイプラインを使った時に、
+それぞれのパイプラインごとのゴルーチンで「同時に」
+nyagos.argsfilter を呼び出していたようでした。
+これをゴルーチンを走らせる前の段階で、個別に逐次呼び出すようにしたところ、
+普通にパイプラインを使う分にはクラッシュしないようになりました。</p>
+<p>もう、それでどれだけ安堵したことやら…</p>
+<p>ただ、パイプライン上の「コマンド」として、
+Luaエイリアスを複数書くと「理論上」また発生するはずなんですよね。
+対策としては、コマンドごとに Lua のインスタンスを分けるか、
+そもそも Lua エイリアスの複数起動を仕様としてできないようにするか、
+いずれかなんですがー… でも</p>
+<ul>
+<li>Lua のインスタンスを分けるのなら、Lua のデータも複写しなければいけないので、そのコストが大きい (こういう時 fork がある UNIX はいいなぁ)</li>
+<li>仕様を制限するのはあまりスマートな解決法でもないような気もする</li>
+</ul>
+<p>という感じで、致命的でないのをいいことに、対応を先送りしてます。</p>
+<p>しかし、プログラミングは楽しいけど、理解を越える不具合が出ると、
+本当にあたまがおかしくなります、割とまじで。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

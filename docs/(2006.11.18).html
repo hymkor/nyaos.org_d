@@ -1,0 +1,92 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20061118">(2006.11.18)</h2>
+<!-- source: 8223030363e21313e2138392 -->
+<!-- timestamp: 2007-04-10 13:50:16 -->
+<h3 id="python-%E3%82%92%E5%88%A9%E7%94%A8%E3%81%97%E3%81%A6%E4%BA%8C%E3%81%A4%E3%81%AE%E9%9B%86%E5%90%88%E3%81%AE%E7%B5%84%E3%81%BF%E5%90%88%E3%82%8F%E3%81%9B%E3%82%92%E8%AA%BF%E3%81%B9%E3%82%8B">Python を利用して二つの集合の組み合わせを調べる</h3>
+<ul>
+<li><a href="http://d.hatena.ne.jp/lurker/20061118/1163777583">技術メモ帳 - zshを利用して二つの集合の組み合わせを調べる</a></li>
+</ul>
+<p>張り合うというよりは、Python の勉強のため：</p>
+<pre><code>$ python -c 'print &quot; &quot;.join([&quot;%s-%s&quot; % (i,j) for i in &quot;a&quot;,&quot;i&quot;,&quot;u&quot;,&quot;e&quot;,&quot;o&quot; for j in &quot;1&quot;,&quot;2&quot;,&quot;3&quot;])'
+a-1 a-2 a-3 i-1 i-2 i-3 u-1 u-2 u-3 e-1 e-2 e-3 o-1 o-2 o-3
+</code></pre>
+<p>リスト内包表記って便利だな。</p>
+<p>ただ、そんな Python よりも短く書ける zsh は大したもんだ。
+でも、シェルがそこまで高機能化してどうするのという気もする。
+bash と違って、zsh って、標準装備されていないだけに、
+それを使うだけでポータビリティーが下がる怖れがある。</p>
+<p>まぁ、それ言っちゃあ、他のスクリプト言語も同じか。あはははは。</p>
+<h4 id="%E3%81%A8%E3%80%81%E3%81%93%E3%81%93%E3%81%BE%E3%81%A7%E6%9B%B8%E3%81%84%E3%81%A6%E3%81%8B%E3%82%89">と、ここまで書いてから</h4>
+<p>bash でも</p>
+<pre><code>$ echo {a,i,u,e,o}-{1,2,3}
+a-1 a-2 a-3 i-1 i-2 i-3 u-1 u-2 u-3 e-1 e-2 e-3 o-1 o-2 o-3
+</code></pre>
+<p>で出来ることに気付いた。ふむ、コンパクトアンドポータブル！</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

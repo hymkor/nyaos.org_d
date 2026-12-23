@@ -1,0 +1,142 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20061232">(2006.12.32)</h2>
+<!-- source: 8223030363e21323e2332392 -->
+<!-- timestamp: 2007-04-10 13:50:25 -->
+<ul>
+<li>
+<p>今日はろくなＴＶ番組やってないねぇ。いつもやってないけど。</p>
+</li>
+<li>
+<p><a href="http://ja.uncyclopedia.info/">アンサイクロペディア(日本語版)</a>は、
+「うんさいくろぺでぃあ」という名前の方が、
+いろんな意味でいいと思う。</p>
+</li>
+</ul>
+<h3 id="wifky-%E3%81%AB%E3%81%A3%E3%81%8D%E3%83%97%E3%83%A9%E3%82%B0%E3%82%A4%E3%83%B3%E3%81%AE-12%E6%9C%8832%E6%97%A5%E5%95%8F%E9%A1%8C%E3%81%AB%E5%AF%BE%E3%81%99%E3%82%8B%E5%AF%BE%E5%BF%9C%E3%81%AB%E3%81%A4%E3%81%8D%E3%81%BE%E3%81%97%E3%81%A6">[wifky] にっきプラグインの 12月32日問題に対する対応につきまして</h3>
+<p>一部、ユーザの「にっき」におきまして、</p>
+<ul>
+<li>カレンダー：<code>((calender))</code>で 12月32日以降のページへのリンクが出せない。</li>
+<li>俺達の 2006年はまだ終ってないのに、
+デフォルトページではカレンダーが勝手に 2007年になる。</li>
+</ul>
+<p>等の問題が発生しています。
+これは <code>((calender))</code> が、IT土方暦に対応していないためで、
+純粋に仕様上のものです。
+RSS出力上のタイムスタンプでは、世間との互換性を配慮し、
+グレゴリウス暦を出力しておりますので、問題ございません。</p>
+<p>ユーザ各位におきましては、これを機会に
+「あぁ、俺は世間のカレンダーで生きていないんだ」
+との実感を新たにされました上で、
+おそれいりますが、鬱になるなり、orz されるなり、
+ご対応をお願い致します。</p>
+<h3 id="%E3%83%AF%E3%82%B7%E3%81%AE%E4%BD%9C%E6%A5%AD%E7%94%A8%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%81%AE%E7%B5%B1%E4%B8%80%E3%83%AB%E3%83%BC%E3%83%AB">ワシの作業用ファイルの統一ルール</h3>
+<ul>
+<li><a href="http://goodsite.cocolog-nifty.com/uessay/2006/12/100tips_dda4.html">uessay: パソコン作業を華麗にスピードアップ(100tips)</a></li>
+</ul>
+<pre><code>72.命名規則を徹底する。例えば日付(yyyymmdd)＋編集内容とか。
+</code></pre>
+<p>に関して、最近まとめた作業用ファイルの統一ルールを晒しておく
+(実際に使っている)。</p>
+<pre><code>(プラットフォーム名)-(操作)-yyyymmdd.(拡張子)
+</code></pre>
+<ul>
+<li>例
+<ul>
+<li><code>yukikaze-crt-tables-20061232.sql</code></li>
+</ul>
+</li>
+</ul>
+<h4 id="%E3%83%97%E3%83%A9%E3%83%83%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E5%90%8D">プラットフォーム名</h4>
+<p>このファイルを使う</p>
+<ul>
+<li>サーバ名</li>
+<li>サービス</li>
+<li>ＤＢ名</li>
+<li>案件名</li>
+</ul>
+<p>のいずれか。案件名は、ちっさいシステムの時だけ使っている。
+それを除けば、一見、サーバ名だけで済むような気もするかもしれないが、
+クラスターとか切っていると、全てのサーバで実行させる必要がなく、
+サービスがアクティブになっているサーバでのみ実行させればいいことも多い。
+SQL だと、ほとんど ＤＢ名ですなぁ。</p>
+<h4 id="%E6%93%8D%E4%BD%9C">操作</h4>
+<p>だいたい、動詞-名詞形式。alt-indexes (索引変更) とか、
+crt-tblspc(表領域作成) とか。(なんで DB ばっかやねん)</p>
+<h4 id="%E6%8B%A1%E5%BC%B5%E5%AD%90">拡張子</h4>
+<p>読んで字のごとし。アプリケーションに紐付けられているものは、
+それ以外選択肢が無いので、検討しようがないが、
+テキスト系は、バラついてはいけないので、ある程度統一しておくと吉。</p>
+<ul>
+<li>.lst : SQLツールの出力するログ(SQL*Plus の spool コマンドとか)</li>
+<li>.log : リダイレクトで出力するログ。</li>
+<li>.type : script コマンドで採取する。</li>
+<li>.txt : 人間が書くテキスト</li>
+</ul>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20071027">(2007.10.27)</h2>
+<!-- source: 8223030373e21303e2237392 -->
+<!-- timestamp: 2011-02-20 23:04:46 -->
+<h3 id="wifky-%E3%81%AF%E3%81%A6%E3%81%AA%E3%82%B9%E3%82%BF%E3%83%BC%E6%A0%BC%E9%97%98%E4%B8%AD">[wifky] はてなスター格闘中</h3>
+<p>自分のサイトを新規登録すると、次のようなメッセージが出る。</p>
+<pre><code>以下のコードをブログテンプレートのhead内に追記してください。
+うまく表示されない場合ははてなスターをブログに設置するにはをご参照ください。
+このメッセージは最初の☆が付けられた際に消えます。
+</code></pre>
+<p>消えへんやんけ</p>
+<p>それにスターの登録アイコンは出るが、
+コメント記入用のアイコンが出ない。</p>
+<p>試行錯誤の末、nyaos.org の方は「http://nyaos.org/d」と登録していた URL を
+<a href="http://nyaos.org/d/">http://nyaos.org/d/</a> に変えて再登録したら、上記メッセージも消え、
+アイコンも出るようになった。</p>
+<p>が、wifky.sourceforge.jp/cgi-bin/index.cgi の方はあいかわらず出ない。
+どういう加減だろう。ずばり、バグか！？</p>
+<h3 id="wifky-%E3%82%AF%E3%83%83%E3%82%AD%E3%83%BC%E5%AF%BE%E5%BF%9C">[wifky] クッキー対応</h3>
+<p>path 指定なしの Set-Cookie をヘッダに組み込むと、
+有効範囲は、SCRIPT_PATH の属するディレクトリになる。
+そうすると、 pin.cgi とか taskbar.cgi は同じフォルダに放り込んでいるので
+クッキーがまざってしまうのだな。</p>
+<p>これを避けるため、pin.cgi , taskbar.cgi では path=$SCRIPT_PATH として、
+有効範囲を自分自身だけにした。</p>
+<p>で、wifky も同じようにしようとすると、ローカルではうまく動作するんだけれども、
+nyaos.org に Up すると、だめになる。
+.htaccess を使って、リクエストされる URI の名前を操作しているためだ。</p>
+<ul>
+<li>ブラウザ
+<ul>
+<li>URI は nyaos.org/d/ だと思っている。</li>
+</ul>
+</li>
+<li>CGI側
+<ul>
+<li>URI は nyaos.org/d/index.cgi だと思っている。
+で、nyaos.org/d/index.cgi 向けにクッキーを発行する。</li>
+</ul>
+</li>
+<li>ブラウザ
+<ul>
+<li>nyaos.org/d/ には、nyaos.org/d/index.cgi 向けのクッキーは返送しない。</li>
+</ul>
+</li>
+</ul>
+<p>これじゃ、セッションが維持できねぇな。(これに10分ほど悩んだ)</p>
+<p>結局、path 指定はせず、Cookie のキーを signkey から、
+他の CGI とぶつからないような名前：wifkysession へ変更した。</p>
+<p>まぁ、とはいえ、同じディレクトリ内に複数 wifky が併存している場合は、
+これまだ混ざってしまうわけであるので、
+最終的には、セッションの「キー名」にスクリプト名そのものを組み込むようなことを
+しゃんとあかんだろうね。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

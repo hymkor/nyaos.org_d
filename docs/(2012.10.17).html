@@ -1,0 +1,167 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20121017">(2012.10.17)</h2>
+<!-- source: 8223031323e21303e2137392 -->
+<!-- timestamp: 2012-10-17 16:21:28 -->
+<h3 id="%E4%BB%AE%E6%83%B3%E3%82%B5%E3%83%BC%E3%83%90%E3%81%AFip%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%82%92%E3%81%A9%E3%81%86%E3%81%97%E3%81%A6%E3%82%8B%E3%82%93%E3%81%A0%E3%82%8D%E3%81%86%E3%81%A8%E6%80%9D%E3%81%A3%E3%81%9F%E3%82%89%E3%80%81rackhub-%E3%81%AF">仮想サーバはIPアドレスをどうしてるんだろうと思ったら、Rackhub は</h3>
+<p>普通に NAPT(Network Address and Port Translation) だった。
+今までVPS(仮想専用サーバ)を借りようとしなかったのは、
+たいした用途でもないのに、貴重なIPv4アドレスを浪費するのに抵抗があったからなんだけど、
+実際に借りてみたら、一つのグローバルIPアドレスを複数のサーバでうまいこと共有していた。</p>
+<p class="centering block" align="center"> IPv4アドレスを無駄遣いしてるわけじゃないから、みんな遠慮なく使えばいいと思った </p>
+で、そのポートのマッピングなんだけど、ウェブで確認できる。
+以下はワタシのだが、デフォルトポートでないところは伏せ字(*nnnn*)にさせていただく。
+| SSH  |  *nnnnn*  |  →  |  22 
+|--|--|--|--
+| HTTP  |  80  |  →  |  80 
+| HTTP (for dev)  |  *nnnn*  |  →  |  *nnnn* 
+| HTTP (for proxy)  |  *nnnn*  |  →  |  *nnnn* 
+| HTTPS  |  443  |  →  |  443 
+<ul>
+<li>ssh は、不特定多数に公開してるわけじゃないから、
+デフォルトの 22 である必要は全くない
+<em>(むしろセキュリティー的には変えた方がいいとされている)</em>。
+だから、サーバごとに重複しないように別のポートに設定しているようだ。</li>
+<li>http/https は Hostヘッダーで接続先のドメインが分かるので、
+同じポートを複数のサーバで共有させることが可能。</li>
+<li>その他のポートを転送して欲しい時は、1ポート15日あたり40円追加費用が必要。
+<ul>
+<li><strong>ただし、外部から見えるポート番号は自由に設定できない</strong>
+<br />(サーバ側から見えるポート番号は任意)</li>
+</ul>
+</li>
+</ul>
+<p>考えたもんだねー。まぁ、確かに普通 ssh と http だけあれば十分だもんね。</p>
+<hr />
+<p>ドメインについては、デフォルトで「任意.rackbox.net」という名前だけが一つ与えられる。
+その他のホスト名を設定するには、rackhub だけでは無理で、
+外部のDNSサーバに IP アドレスを設定する必要がある。</p>
+<p>まず、rackhub の方のコントロールパネルで、サーバとドメインの対応を登録する
+<em>(これは 80 ポートに来たリクエストを各サーバに振り分ける以上、どうしても必要な情報だ)</em>。
+すると、IP アドレスが表示され、DNSサーバのAレコードに追加しろとの指示が出る。</p>
+<p>わたしの場合、nyaos.org はムームードメインで管理していたので、
+そちらの DNS サーバのコントロールパネルで「nyaos.org」「www.nyaos.org」に
+rackhubサーバの IP アドレスを設定した。</p>
+<p>DNS の変更は 3～4時間くらいかかった。おそらく、サーバが外国にあるせいかと思われる。</p>
+<hr />
+<p>ちなみに、今までは SAKURA Internet のレンタルサーバのスタンダードを利用してきた。
+これは VPSではないんだが、価格がだいたい同じなので比較する意味はあるだろう。</p>
+<ul>
+<li>DNSサーバは SAKURA Internet が自前で持っている。
+<ul>
+<li>それゆえ、ムームードメインの DNS サーバは使わず、
+ムームードメイン経由でレジストラに SAKURA Internet の DNS サーバを登録することになる。</li>
+</ul>
+</li>
+<li>VPSじゃないから root権限は無いが、ssh ログインは出来る。
+<ul>
+<li>Python3 とか Lua をインストールは出来るけど、
+ディレクトリが /home/ユーザ名/ 以下になるので、
+スクリプトのshebang 行がみっともなくなってしまう。</li>
+<li>root でないゆえに、yum のようなパッケージシステムが使えない。
+そのため、ソースをコンパイルする必要がある。</li>
+</ul>
+</li>
+<li>メールアドレスを持つことができる。</li>
+<li>ディスク容量が広い(10GB。近い価格帯の rackhub の標準コースだと4GB)</li>
+</ul>
+<p>通常のOSユーザ単位でのホスティングサービスは VPS に比べて、
+自由度が小さいが、簡単だというのは十分なメリットだ。</p>
+<hr />
+<p>これに対し、真の競合となるSAKURA Internet の VPS はどうだろうか。
+前にお試しで借りた際に、もっと真剣に調べてみればよかったのを後悔しつつ、
+ぱっと <a href="http://vps.sakura.ad.jp/">カタログ</a>を見てみると、一番安いコースの場合：</p>
+<ul>
+<li>月980円から (Rackhub の最低コースのだいたい2倍くらい)</li>
+<li>グローバルIPv4アドレス1個 (これはリッチですな)</li>
+<li>OS はUbuntu、FreeBSD、Debian、Fedoraの中から選べる(Rackhub は Ubuntuのみ)</li>
+<li>ディスク容量は 100GB</li>
+</ul>
+<p>となる。</p>
+<p>両サービスともに料金に4コースほどあるんだけど、
+Rackhub が月 約520円～3,840円なのに対し、
+SAKURA Internet は 月 980円～7,980円となっており、
+対象としてる層がかなりに違うように思えた。</p>
+<hr />
+<p>SAKURA Internet も、もう一段安いコースを設ければいいのにと思ったが、
+既存の非VPSのホスティングサービスがあるので、そうもいかないというのもあるのだろう。
+とはいえ 1サーバに1-IPを割り合てつつ、
+従来のOSユーザ単位のホスティングと専用サーバの間を埋める形でコースを用意するというのは、
+まさに王者のサービスラインナップといえるだろう。</p>
+<p>Rackhub は後発ではあるけれども、その分、しがらみがないため、
+より低価格からコースを提供できる強みがある。
+IPアドレスについては NAPT で節約し、うまく工夫して商売してる印象だ。</p>
+<p>思うに、Rackhub は技術者がブログを立ち上げつつ、
+個人的にいろんな検証をしたい時に使うのに最適だろう
+(実際、そういうキャッチで紹介されていることが多い)。
+ただし、OS は Ubuntu なので、RHEL をメインに使ってきた方は注意が必要である。
+<em>(わたしがまさにそうだったので、実際借りてみて、いろいろとまどった)</em></p>
+<p>反対に SAKURA Internet はインターフェイスや仕組みが分かりやすいので、
+目的がはっきりしていて、かつ無用なトラブルにはまりたくない人が選択すべきだろうね。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

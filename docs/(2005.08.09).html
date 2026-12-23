@@ -1,0 +1,125 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20050809">(2005.08.09)</h2>
+<!-- source: 8223030353e20383e2039392 -->
+<!-- timestamp: 2007-04-10 13:48:59 -->
+<h3 id="oldtype-fnr-%E3%81%AE%E8%A1%9D%E6%92%83">[oldtype] FNR の衝撃</h3>
+<p><a href="http://www.linux.or.jp/JM/html/GNU_gawk/man1/gawk.1.html">Manpage of GAWK</a> より</p>
+<ul>
+<li>FNR
+<ul>
+<li>現在の入力ファイルにおける入力レコード番号。</li>
+</ul>
+</li>
+</ul>
+<p class="centering block" align="center"> あぁぁぁぁぁぁぁぁぁぁぁぁーーーーーー </p>
+```
+#!/usr/bin/gawk -f
+{
+    buf((lb)) FNR ((rb)) = buf((lb)) FNR ((rb)) "\t" $0 
+}
+END{
+    for( i=1 ; i in buf ; ++i ){
+        print substr(buf((lb))i((rb)),2)
+    }
+}
+```
+<p>運用の皆さん、すみません。orz</p>
+<h1 id="%E3%82%82%E3%81%AF%E3%82%84%E3%80%81awk-%E3%82%92%E8%AA%9E%E3%82%8B%E8%B3%87%E6%A0%BC%E3%81%AA%E3%81%97%E3%80%82%E5%90%8A%E3%81%A3%E3%81%A6%E3%81%8D%E3%81%BE%E3%81%99%E2%80%A6">もはや、awk を語る資格なし。吊ってきます…</h1>
+<h3 id="wifky-wiki-%E3%81%AE%E3%82%B8%E3%83%AC%E3%83%B3%E3%83%9E">[wifky] Wiki のジレンマ</h3>
+<p><a href="http://qwerty777.s57.xrea.com/winunix/sb/log/eid122.html">WindowsをUNIXっぽくのBlog | Wikiの本質的機能</a>より：</p>
+<blockquote>
+<p>　 すると少なくとも個人サイトのWikiに限っては
+　 Wikiの本質的機能はあまり使われていないという
+　 少し不思議な現実があるように思えます。</p>
+</blockquote>
+<p>確かにおっしゃるとおりですね。</p>
+<p>Wiki の Wiki たる所以は、公開編集機能にあるわけですが、
+個人サイトで使われているのは、どちらかというと、
+保存版文書をウェブインターフェースで管理・編集できる
+機能がかわれて、というところが大きいように思われます。</p>
+<p>ツールのアイデンティティーと、評価されている点に
+喰い違いがあるわけで、いってみればジレンマですね。</p>
+<p>まぁ、だからといって、必ずしも Wiki を無理に Wiki らしく
+使う必要もないのですが、名前と実体が合っていないのは
+気持ち悪いという考えもあるかと思います。</p>
+<p>思うに、Wiki をベースとしていても、事実上、個人向けの書きもの用
+として使われているツールには、もはや、別の名前を付けた方が
+いいかもしれません。たとえばウェブノートとかね【ベタベタでんがな】</p>
+<h3 id="wifky-%E3%82%AD%E3%83%83%E3%83%81%E3%83%B3%E6%8E%92%E4%BB%96">[wifky] キッチン排他</h3>
+<p>やっぱり、排他制御全然やってないのは、まずいですかねー。
+ほとんどの箇所は</p>
+<pre><code>    open(FP,&quot;&gt;${fn}&quot;) || die(&quot;can't open ${fn}&quot;);
+	print @contents;
+    close(FP);
+</code></pre>
+<p>などと出力を一瞬でやるようにしているので、
+下手に mkdir だの、flock などやるより早いような気がするのですが。
+むむーん。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

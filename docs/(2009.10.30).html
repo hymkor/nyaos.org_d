@@ -1,0 +1,127 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20091030">(2009.10.30)</h2>
+<!-- source: 8223030393e21303e2330392 -->
+<!-- timestamp: 2009-10-31 09:23:25 -->
+<h3 id="lua-%E4%BB%95%E6%A7%98%E3%81%AF%E3%82%88%E3%81%8F%E8%AA%AD%E3%82%82%E3%81%86%E3%82%A8%E3%83%A9%E3%83%BC%E5%87%BA%E3%81%AA%E3%81%84%E3%81%93%E3%81%A8%E4%BD%BF%E3%81%88%E3%82%8B%E3%81%A7%E3%81%AF%E3%81%AA%E3%81%84">[Lua] 仕様はよく読もう/エラー出ないこと=使えるではない</h3>
+<ul>
+<li>まずは説明せねばなるまい
+<ul>
+<li>Lua では演算子などをオーバーロードするのに、メタテーブルという仕組みがある。(簡単に言えば、演算の処理を規定する関数のテーブルみたいなもん)</li>
+<li>一方、C言語のデータで、ポインターや構造体といったものは、ライトユーザデータ、ユーザデータといった仕組みで Lua からも扱えるようになっている。</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p><strong>lua_pushlightuserdata</strong></p>
+<pre><code></code></pre>
+</blockquote>
+<p>void lua_pushlightuserdata (lua_State *L, void *p);</p>
+<pre><code>&gt; 
+&gt; ライトユーザーデータをスタックに積む。
+&gt; 
+&gt; ユーザーデータはLua内でCの値を表現する。 ライトユーザーデータ はポインタを表す。それは (数値と同じように) 値である。作成はせず、**メタテーブルも持たず**、(作成しないので) 回収もされない。ライトユーザーデータは、同じCのアドレスを持つ「どの」ライトユーザーデータとも等しい。 
+
+「メタテーブルも持たず」というところに注意。
+実際、ライトユーザデータにメタテーブルを設定してみると、エラーも出ず、想定通り、動作したので「あれ、出来るじゃん」と思い、そのまま使ってしまった。
+
+後になって、不具合が出た。どうも、最後にライトユーザデータに設定したメタテーブルが、他のライトユーザデータにも適用されていると仮定すると、その動きの辻褄が合うのだ。実際、ライトではないユーザデータを使うようにしてみたら、その不具合は見事解消した。
+
+エラーが出ないから使えると思うのは、危険な思想だ。分かってはいたことだが、つい、うっかりハマってしまった。
+
+### [NYAOS][Lua] Lua内蔵NYAOSを作ってみた
+
+以下の仕様で、試作してみた。
+
+* NYAOS 内蔵コマンドとして、lua のソースを呼び出す require を用意
+* Lua コードから NYAOS のエイリアスや拡張子割当て設定をアクセスできる
+
+具体的に言うと、``print( nyaos.alias[&quot;rm&quot;] )`` みたいに参照したり、
+``nyaos.alias[&quot;rm&quot;] = &quot;rm -i&quot;`` みたいに設定できたりする。
+だが、残念ながら、全ての要素を列挙するのは：
+
+</code></pre>
+<pre><code>for key,val in pairs(nyaos.alias) do print(key,val) end
+</code></pre>
+<pre><code>
+ではなく、
+
+</code></pre>
+<pre><code>for key,val in pairs(nyaos.items(nyaos.alias)) do print(key,val) end
+</code></pre>
+<pre><code>
+になってしまっている。
+
+NYAOS側設定を Lua のテーブルに保持するようにすれば、pairs でそのまま参照できるが、そうじゃないので、nyaos.items という関数で、一度テーブルに変換させなくてはいけない。
+テーブル参照/登録については、メタテーブルを使って、
+オーバーロードできるんだけれども、うまくいかんもんです。
+
+しかし、こんなことできても、実はそれほど嬉しいことは無かったりするのだよなぁ。
+</code></pre>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

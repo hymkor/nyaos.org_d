@@ -1,0 +1,95 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20100315">(2010.03.15)</h2>
+<!-- source: 8223031303e20333e2135392 -->
+<!-- timestamp: 2010-03-18 09:28:15 -->
+<h3 id="nyaos-3000-for-os2-released-">NYAOS-3000 for OS/2 Released !</h3>
+<ul>
+<li>CMD.EXE は必要としないが、EMX.DLLを必要とする。</li>
+<li>PMアプリケーションを起動する場合は、start と打たなくちゃいけない。
+<ul>
+<li>(PMアプリか、コマンドラインアプリかを判別する方法が分からないので)</li>
+</ul>
+</li>
+</ul>
+<p>など微妙な出来ながら、一応、それなりの動作が確認できましたので、
+NYAOS-3000 for OS/2 を同Windows20100315版と合わせて、ここに公開いたします。</p>
+<ul>
+<li><a href="http://nyaos.org/index.cgi?p=NYAOS+3000">Nihongo Yet Another OSes Shell / support page - NYAOS 3000</a>
+<ul>
+<li><a href="http://nyaos.org/index.cgi?p=NYAOS+3000;f=nyaos3k-20100315.zip">nyaos3k-20100315.zip</a> (Windows版)</li>
+<li><a href="http://nyaos.org/index.cgi?p=NYAOS+3000;f=nyaos3k-os2-20100315.zip">nyaos3k-os2-20100315.zip</a> (OS/2版)</li>
+</ul>
+</li>
+</ul>
+<p>実のところ、プロトタイプでは「<strong>内部コマンドを含むパイプラインを使った時に外部コマンド側が EOF を検出してくれない</strong>」などという問題がありました。が、それを言うと Windows版にしても「<strong>外部コマンドがエラー終了すると内蔵Luaがパイプラインをつまらせてハングアップしまう</strong>」という大問題が存在しており、とかくパイプラインと内蔵コマンドの連携がうまくいっておりませんでした。</p>
+<p>が、今回の 20100315版においては、パイプラインをテンポラリファイルでエミュレートしちゃうというDOS式呼吸法にて、見事以上の問題を克服した次第です*(何も言うな…頼むから)*。</p>
+<p>でも、外部コマンド同士だったら、ちゃんとパラレル(非同期)で動作するし、内蔵コマンドが介したパイプラインで、そうそう非同期でないとまずいというようなシチュエーションもないだろうし、ララァなら分かってくれるよね。</p>
+<p>ちなみに、冒頭に挙げた微妙な点についても、かなり、がんばったんですけどねぇ。でも、この点が克服できなくて困る人の数を考えると、そもそも… いや、なんでもないです。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

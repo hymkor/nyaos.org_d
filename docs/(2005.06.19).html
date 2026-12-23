@@ -1,0 +1,203 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20050619">(2005.06.19)</h2>
+<!-- source: 8223030353e20363e2139392 -->
+<!-- timestamp: 2007-04-10 13:48:50 -->
+<p>時代の最先端を 10年くらいの周回遅れで追いかけています。とほほ。</p>
+<h3 id="wifky-%E8%A8%AD%E5%AE%9A%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%82%92%E5%BB%83%E6%AD%A2%E3%81%97%E3%81%9F">[wifky] 設定ファイルを廃止した</h3>
+<p><del>wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>って、</p>
+<p class="centering block" align="center"> winny と名前が似ていて、\<\<
+<p>ちょっとマズいような気がしてきました。まぁ、いいか。</p>
+<p>さて、今のところアクティブに利用している人はいない
+<sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup> ので、
+本体/マニュアルのシェイプアップの一環として、
+外部設定ファイルを廃止しました。既に</p>
+<ul>
+<li>サイト名</li>
+<li>管理者パスワード</li>
+<li>CSS (ページ扱いですが)</li>
+</ul>
+<p>は、ウェブインターフェイスで設定可能ですからね。</p>
+<p>あと悩みどころは、添付ファイルの脆弱性問題。
+一応、.gif .jpg .png .zip .pdf しか添付できないようには
+なっているけれども、IE の糞仕様のおかげで、
+application/octet-stream と MIME 指定していても、
+中身に SCRIPT タグがあれば、JScript と認識してしまうらしい。
+困ったもんだ。</p>
+<p>管理者しかファイル添付できないようにするかな？</p>
+<h3 id="nesugoshitar-zcvf">nesugoshitar zcvf</h3>
+<p>目が覚めたら 21時前で、義経をしっかりと見逃してしまいました orz</p>
+<h3 id="nyaos%E3%80%8C%E6%BE%A4%E3%80%8D%E3%81%8C%E5%85%A5%E5%8A%9B%E3%81%A7%E3%81%8D%E3%81%AA%E3%81%84">[nyaos]「澤」が入力できない</h3>
+<p>というバグリポートを昨年中にいただいておきながら、
+未だ放置しているのは何故なんだろう。</p>
+<p>で、さっそくソースを見ようとしたら、2.23b などというディレクトリがある。
+さて、公式リリースしているのは 2.22。
+2.23 が無いのに、なぜに 2.23「b」？</p>
+<p>&gt;&gt; 深まる謎 &lt;&lt;</p>
+<p>ドキュメントを見るに、2.23 で既存のオプション複数を
+まとめたオプションの追加とか、
+たわいもないことばかりやっているようだが、 2.23b の記述はなし。
+単なるディレクトリの名前の付け方のミスか。人騒がせな奴だ。</p>
+<p>さて、実際に試してみると、確かに入力できない。
+一行入力クラスのバグだろう。
+どうせ、2byte 目が、特殊文字とかいう落ちだろうと思い、まず</p>
+<pre><code>[d:nya223b]dump
+ 「澤」
+
+  Addr     0 1  2 3  4 5  6 7  8 9  A B  C D  E F 0 2 4 6 8 A C E
+--------  ---- ---- ---- ---- ---- ---- ---- ---- ----------------
+00000000  2081 75e0 5681 760a                      .u`V.v.
+[d:nya223b]
+</code></pre>
+<p>ふむ、澤 = E056(SJIS)ですか … あれ、0x56？ 'V'？</p>
+<p>&gt;&gt; サインは Ｖ？ &lt;&lt;</p>
+<p><a href="http://www.linux.or.jp/JM/html/LDP_man-pages/man7/ascii.7.html">
+MAN ASCII</a>で見ても、やっぱり「V」っぽい。
+別に何か悪さの原因になりそうなコードじゃないなぁ。</p>
+<p>今、巷の流行は Ｚ(ゼータ)だというのに、Ｖですか。
+先が思いやられる（続く）</p>
+<h3 id="nyaos-%E3%82%B5%E3%82%A4%E3%83%B3%E3%81%AF%EF%BC%B6">[nyaos] サインはＶ</h3>
+<p>2,3箇所に、fprintf(stderr,…) を仕込んでみた結果<big>
+（この歳になって、未だにデバッガの使い方が分かりません）
+</big>、以下の関数に行き着く。</p>
+<pre><code>int DosShell::getkey()
+{
+    fflush(stdout);
+#ifdef NYACUS
+    conOut &lt;&lt; &quot;\x1B[&gt;5l&quot;;
+#endif
+
+    int ch=Console::getkey();
+    if( isKanji(ch) ){
+	if( ch ==0xE0 ) /* xscript */
+	    ch = 0x01;
+        ch = (ch&lt;&lt;8) | Console::getkey() ;
+    }else if( ch == 0 ){
+        ch = 0x100 | Console::getkey() ;
+    }
+    return ch;
+}
+</code></pre>
+<p>これは、2バイト文字の1バイト目が来た時に、
+もう1バイト取って、int 型にまとめてしまう関数だ。</p>
+<p>「ch ==0xE0」って、あからさまにありますなぁ。
+はて、xscript(逆スクロール機能)で、E0 なんてコード、
+どこで使ってたっけ？
+（人にもらったコードが混ざってるので、この辺、よく分からん）</p>
+<p>&gt;&gt; 試しに外してみれば分かる！ &lt;&lt;</p>
+<p>そうだな、親父！ よし、さっそく外してみよう。</p>
+<pre><code>#	if( ch ==0xE0 ) /* xscript */
+#	    ch = 0x01;
+</code></pre>
+<p>&gt;&gt; 馬鹿かお前は！ </p>
+コンパイラに怒られてしまった。
+スクリプト言語ばっかりやってたからな…。いそいそ…</p>
+<pre><code>//	if( ch ==0xE0 ) /* xscript */
+//	    ch = 0x01;
+</code></pre>
+<p>コンパイルも通った。さて、実験。</p>
+<ul>
+<li>澤が入力できるようになった。</li>
+<li>Ctrl+］ で、逆スクロールモードになった。</li>
+<li>Ctrl+↑ でも、逆スクロールモードになった。</li>
+<li>逆スクロールモードでのコピペもそれなりに動く。</li>
+</ul>
+<p>何も問題なさげだ。いったい、何のためのコードだったんだろう…</p>
+<p>過去のソースを見たところ、2.14 (2003/02/01)から、このコードが存在する。
+が、xscript のコードをもらって組み込んだのは、2.11 (2002/09/08)だ。
+つまり、もらったコードは問題なく、
+わしが何か妙ちくりんなことをしたということだ。</p>
+<p>いったい、わしは何をしたかったんだろう…！？ 教えてくれ、親父よ！</p>
+<ul>
+<li>P.S
+<ul>
+<li>とりあえず、一週間ほど、自分で使ってみて、問題なければリリースします。</li>
+</ul>
+</li>
+</ul>
+<h3 id="tv-%E3%82%AA%E3%83%87%E3%83%83%E3%82%BB%E3%82%A4%EF%BC%95httpwwwsonypicturesjptvshowsodessey5tvindexhtml">[TV] <a href="http://www.sonypictures.jp/tv/shows/odessey5/tvindex.html">オデッセイ５</a></h3>
+<p>夜中、ＴＶを付けてみると…
+スペースシャトルの窓の向こうに広がるガス青雲から、
+黒焦げの「乗用車」が流れてくるという衝撃のシーンから始まった。</p>
+<p>という感じに、ちょっと最初を見損なってしまったが、
+久々によい深夜映画に巡りあった。運がいい。
+主演はロボコップの中の人（ピーター・ウエラー）。
+シリーズもんのようなので、来週も見るぞ！</p>
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://hpcgi2.nifty.com/hayamatta/wifky.pl</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:2">
+<p>「少ない」のではなく、「いない」のがポイント&#160;<a href="#fnref:2" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

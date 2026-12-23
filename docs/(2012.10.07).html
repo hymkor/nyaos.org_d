@@ -1,0 +1,126 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20121007">(2012.10.07)</h2>
+<!-- source: 8223031323e21303e2037392 -->
+<!-- timestamp: 2012-10-07 19:45:52 -->
+<h3 id="%E4%B9%85%E3%81%97%E3%81%B6%E3%82%8A%E3%81%AB%E6%97%A9%E3%81%8F%E8%B5%B7%E3%81%8D%E3%81%9F">久しぶりに早く起きた</h3>
+<p>スライスチーズを乗せた食パン、うまうま</p>
+<h3 id="dark-souls-%E5%8C%97%E3%81%AE%E4%B8%8D%E6%AD%BB%E9%99%A2%E3%81%AB%E4%BD%95%E3%81%8B%E5%8F%96%E3%82%8A%E5%BF%98%E3%82%8C%E3%81%8C%E3%81%82%E3%82%8B%E3%82%88%E3%81%86%E3%81%AA%E6%B0%97%E3%81%8C%E3%81%97%E3%81%9F%E3%81%8C">[DARK SOULS] 北の不死院に何か取り忘れがあるような気がしたが</h3>
+<p>気のせいだった。
+が、城下不死街で黒火焔壺をしっかり取り忘れていた。
+まぁ、使わんけどね(補給が面倒なアイテムだから)</p>
+<p><img src="%282012.10.07%29.files/m2012100708170000.JPG" alt="m2012100708170000.JPG" /></p>
+<p>火継ぎの祭祀場から見える(大樹のうつろの)大樹をバックにポーズ。</p>
+<p>右手にあるのは三日月の斧。
+普段は「炎のウイングドスピア+10」なんだけどね。</p>
+<p>その他の装備は、母の仮面 + 銀騎士装備がメイン。</p>
+<h3 id="%E5%8B%95%E7%94%BB-%E3%81%98%E3%82%87%E3%81%97%E3%82%89%E3%81%8F%E6%9C%80%E7%B5%82%E5%9B%9E">[動画] じょしらく最終回</h3>
+<p>以前、コミックス一巻を買ったものの、今一に思えたので、
+大阪に帰ってくる時に古本屋さんに売ってしまった。</p>
+<p>が、アニメ版を見ると、実におもしろかった。
+久米田氏の味が実によく出ている。
+また、コミックス買い直そうかしら。</p>
+<!-- ((niconico 1349423373)) -->
+<p>アニメオリジナル回は「秋葉原」。確かに迷う駅だったなぁ。</p>
+<p>今週で最終回。原作ストックがたまったら、また二期やってくれないもんだろうか。</p>
+<h3 id="sakura-internet-%E3%81%AE-homelocal-%E4%BB%A5%E4%B8%8B%E3%81%8C%E5%8F%A4%E3%81%84%E3%82%A2%E3%83%97%E3%83%AA%E3%81%B0%E3%81%8B%E3%82%8A%E3%81%AB%E3%81%AA%E3%81%A3%E3%81%A6%E3%81%8D%E3%81%9F%E3%81%AE%E3%81%A7%E3%80%81%E5%86%8D%E6%A7%8B%E7%AF%89">SAKURA Internet の $HOME/local 以下が古いアプリばかりになってきたので、再構築</h3>
+<p>既存の $HOME/local をリネームしておく(全ての再インストールが終わったら rm -rf する)。</p>
+<pre><code>cd
+mv local local-20111007
+mkdir local
+</code></pre>
+<p>で、ログインし直し</p>
+<h4 id="gnu-make-%E3%81%A8%E3%81%8B-python-33">GNU make とか Python 3.3</h4>
+<p>FreeBSD は BSD make なので、ビルドできないソフトがある。主に vim とか</p>
+<pre><code>make clean
+./configure --prefix=$HOME/local
+make
+make install
+</code></pre>
+<h4 id="vim">vim</h4>
+<p>skk.vim のためだけに vim 7.3 入れてます。
+さもなければ、SAKURA Internet に標準で入ってる jvim 3 で十分。</p>
+<pre><code>make clean
+./configure --enable-multibyte --prefix=$HOME/local
+make
+make install
+</code></pre>
+<p>--enable-multibyte を入れないと、日本語が入力できないということを、
+<a href="https://twitter.com/kefir_/status/254849609590005760">@kefir_</a> 先生に教えてもらった。</p>
+<p>が、前に入れたバージョンが日本語入力できていたということは、
+かつての自分は分かっていたということだな。
+こういうことはちゃんと Wiki に書いとかなくちゃいけないね。</p>
+<p>skk.vim は、$HOME/vimfiles ごと、Mercurial 管理してるので、
+わざわざ入れ直す必要はない。</p>
+<h4 id="mercurial">Mercurial</h4>
+<pre><code>python setup.py install --prefix=$HOME/local
+</code></pre>
+<p>make install に対するオプションでもいけそうな気がしたが、
+調べるのが面倒だったので！</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

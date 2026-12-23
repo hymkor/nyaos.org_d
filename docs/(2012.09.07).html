@@ -1,0 +1,170 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20120907">(2012.09.07)</h2>
+<!-- source: 8223031323e20393e2037392 -->
+<!-- timestamp: 2012-09-13 21:04:14 -->
+<h3 id="c-%E3%81%93%E3%81%86%E3%81%A7%E3%81%99%E3%81%8B%EF%BC%81%E5%88%86%E3%81%8B%E3%82%8A%E3%81%BE%E3%81%9B%E3%82%93%EF%BC%81">[C++] こうですか！分かりません！</h3>
+<ul>
+<li>zetamatta
+<ul>
+<li>なんというか、マルチバイト文字列を扱うためのポータブルな方法ってないのかしら。Windows だと、MultiByteToWideChar を使って、ワイド文字列に変換して、wstring に変換するのがよろしいか？ [http://twitter.com/zetamatta/status/243870663243354112]</li>
+</ul>
+</li>
+<li>future_ta
+<ul>
+<li>@zetamatta どういう状態を想定しているのか不明ですが、typedef std::basic_string&lt;TCAHR&gt; tstring;としておいて、setlocaleをしておくとファイルの読み書きとか内部処理では特に意識する必要は無くなるんじゃないかな？ [http://twitter.com/future_ta/status/243871254791192577]</li>
+</ul>
+</li>
+</ul>
+<p>こうですか！分かりません！</p>
+<pre><code>#include &lt;tchar.h&gt;
+#include &lt;stdio.h&gt;
+
+int _tmain(int argc,_TCHAR **argv)
+{
+    return _tprintf(_T(&quot;[%s]&quot;),argv[0]);
+}
+</code></pre>
+<p>一応、MinGW gcc 4.5.2 でコンパイルできたので Ok なんですが、
+ポータブルなんかなー</p>
+<ul>
+<li>zetamatta
+<ul>
+<li>@future_ta 自前の cp/mv/rm とかを作ろうとか思ってるんで、必要最小限のことを言うと、マルチバイト文字の2バイト文字の中の \ を、パス区切りの \ と誤認しないように扱いたいだけなんですよ。が、せっかく作るので、環境依存部は減らしておきたいなという [http://twitter.com/zetamatta/status/243877250838192128]</li>
+</ul>
+</li>
+</ul>
+<p>まぁ、考えてみれば、NYAOS の上で動かすことを前提にしている時点で、
+ネイティブUnicode対応(=同時3ヶ国語文字混在対応)できないわけで、
+それ考えると <a href="http://msdn.microsoft.com/en-us/library/dd318664%28v=vs.85%29">IsDBCSLeadByte</a>
+でいいかなという気もしてきた。</p>
+<p>いや、当初は argv[] も、Unicode で取れたらとか思ってたんですがね。</p>
+<h4 id="%E5%8F%82%E8%80%83">参考</h4>
+<ul>
+<li><a href="http://www.ruche-home.net/program/tips/unicode">プログラミング/小ネタ集/Unicode対応コーディング - ルーチェ's Homepage</a></li>
+</ul>
+<h3 id="cc-ansi-c%E3%81%AE%E7%BD%AA">[C][C++] ANSI Cの罪</h3>
+<ul>
+<li>zetamatta
+<ul>
+<li>ANSI Cの罪の一つは、charを unsigned char ではなく、signed char にしたことだな。委員会の独り善がりな「綺麗な仕様」で、どれだけ余計なコードが必要になったことか。int に代入する度に(c &amp; 255)しなきゃ、マイナスになっちまう意味が分かるか [http://twitter.com/zetamatta/status/243890155709153281]</li>
+</ul>
+</li>
+</ul>
+<p>そのくせ、isspace とか isalpha などに (-128)～(-2) の値を与えたりできないのは、どうかと
+<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>
+<sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup>。</p>
+<p>あと、宣言と定義を明確に分けてしまったのも「仕様上」美しいかもしれないけど、
+実装の手間としてはどうかと。</p>
+<p>具体的には、複数のソースから参照される変数は、一ヶ所でしか定義(<code>int sample=0</code>)できず、
+ヘッダファイルには宣言(<code>extern int sample</code>)だけ書いておかないといけないってこと。
+変数定義をヘッダに書いてしまうと、リンクエラーになる。
+これ、私の記憶が確かなら、昔の K&amp;R 仕様だったら、
+二重定義でもリンカがよしなにしてくれてたと思うんだがなー。</p>
+<p>100歩譲って、その仕様がよしとするにして、今度は C++ の仕様と整合性がとれない。
+具体例を上げると、ヘッダファイルで template &lt;class T&gt;foo(T&amp;) を宣言したとして、
+それを include するソースの複数で foo(int) が生成された場合、
+重複する foo(int) を一つにするような仕組みがリンカに期待されている。
+そっちの方がリンカにとっては無茶ぶりちゃうかと。</p>
+<p>思うに、カーニハンとリッチー二人の方が、ANSIの委員会よりセンスがあったとしか。
+<em>(まぁ、委員会にセンスを求めるという方がおかしいのかも)</em></p>
+<h4 id="%E8%BF%BD%E8%A8%98">追記</h4>
+<p>いろいろ、ご指摘いただきました。</p>
+<ul>
+<li>cpp_akira
+<ul>
+<li>委員会で独り善がりって矛盾してる気がする RT @zetamatta: にっき書いた ≫ &quot;MHI 4.0 - $ [C][C++] ANSI Cの罪&quot; nyaos.org/d/index.cgi?p=… [http://twitter.com/cpp_akira/status/243903552546824192]</li>
+</ul>
+</li>
+<li>AoiMoe
+<ul>
+<li>Cでもcharとsigned charとunsigned charは別の型だと思うんだが。ただ、明確に別の型とは書いてないけど。「charはどちらかと同じ表現・振る舞いでないといけない」って書いてあるので、「振る舞い」の解釈によって変わってくる可能性はあるけど。 [http://twitter.com/AoiMoe/status/243920032101457924]</li>
+</ul>
+</li>
+</ul>
+<p>最初のツイートを直してみました。</p>
+<ul>
+<li>zetamatta
+<ul>
+<li>[指摘に従い、文言修正してみた] ANSI Cの罪の一つは、charを0～255ではなく、-128～127にしたことだな。委員会の「綺麗な仕様」で、どれだけ余計なコードが必要になったことか。int に代入する度に(c &amp; 255)しなきゃ、マイナスになっちまう意味が分かるか [http://twitter.com/zetamatta/status/243923930648289280]</li>
+</ul>
+</li>
+</ul>
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p><a href="http://www.kijineko.co.jp/tech/superstitions/parameter-of-isalpha-is-char.html">[迷信] isalpha 関数の引数は char 型 | 株式会社きじねこ</a>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:2">
+<p>(-1)は与えることが可能。EOF をそのまま扱えるようにという配慮らしい&#160;<a href="#fnref:2" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

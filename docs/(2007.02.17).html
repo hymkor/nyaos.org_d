@@ -1,0 +1,202 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20070217">(2007.02.17)</h2>
+<!-- source: 8223030373e20323e2137392 -->
+<!-- timestamp: 2007-04-10 13:50:35 -->
+<ul>
+<li>
+<!-- ((amazon 4063406326)) --> 今頃購入。「親父登場！千秋動揺」の巻
+</li>
+<li>
+<p>打合せで、新人のころからお世話になっているお客さんと、
+久し振りに対面。いやー、なつかしい。
+「あまり慌てないでくださいよ」
+などと気を遣ってくださる方なんて、他に滅多にいないっす。
+打合せで楽しかったのは久しぶりだ。
+内容は、いろいろ厳しかったけど（汗）</p>
+</li>
+<li>
+<p>寒くて眠れんかった。その分、昼寝で消化。
+ストーブつけっぱなしで非常に恐いんだが。</p>
+</li>
+<li>
+<p>[wifky] 表示に使うページ代表タイムスタンプを、
+本文ファイルのタイムスタンプから、
+max(本文+添付ファイル)にしたのはいいが、
+その結果、リファラーの存在により、ソート順位が大変動！
+ふむ、いいのかな。。
+いや、理論上、コンテンツが更新されてるから正しいのだが。</p>
+</li>
+<li>
+<p>[wifky] と思ったが、ページ代表タイムスタンプの導入は、
+結構負荷があるのではないかと。
+具体的に言うと、ファイル数×stat システムコールの発行が発生する。
+まだ、ページ Commit 時に、
+ページの本文自体の変更の diff をかけた方が負荷が低いな…。
+ということで、思い直す。</p>
+</li>
+</ul>
+<h3 id="perl-kent%E6%B4%BEperl%E4%BD%BF%E3%81%84%E3%81%AE%E7%89%B9%E5%BE%B4">[Perl] KENT派Perl使いの特徴</h3>
+<ul>
+<li>my ではなく、local を使う。</li>
+<li>use を使わず、require を使う。</li>
+<li>&lt;&gt; 演算子を使わず、いちいち open する。</li>
+<li>リファレンス使わない。かといって、型グロブをあまり使わない。</li>
+<li>Encode.pm を使わず、jcode.pl を使う。</li>
+<li>open の引数は 2 個に決まってるじゃないですか。</li>
+<li>永久に Perl 4</li>
+</ul>
+<h3 id="awkpythonperl-csv%E9%9B%86%E8%A8%88">[awk][Python][Perl] CSV集計</h3>
+<ul>
+<li><a href="https://codezine.jp/a/article/aid/904.aspx?p=1">
+  CodeZine：PerlによるCSVファイルの高速集計（CSV, 入門, Perl）</a></li>
+</ul>
+<p>2ページ目にある、重複考慮込みの都道府県集計スクリプトを
+awk で書いてみる：</p>
+<pre><code>BEGIN{ OFS=FS=&quot;,&quot; }
+
+!($1 in uniqid){
+    uniqid[$1]=1
+    ++count[$4]
+}
+END{
+    for( i in count ){
+        print i,count[i]
+    }
+}
+</code></pre>
+<p>ただ、これだと、
+<a href="http://blog.livedoor.jp/dankogai/archives/50765677.html">
+dankogai氏の指摘</a>どおり、二重引用符内に改行を含むような CSV ファイルが扱えない。</p>
+<p>Python の場合、外部ライブラリを取り寄せなくても、
+そういう CSV を標準ライブラリ「だけで」処理できる。</p>
+<pre><code>import csv,fileinput
+
+uniqid=set()
+tdfk_count={}
+for id,nm,age,tdfk,scs in csv.reader( fileinput.input() ):
+    if id not in uniqid:
+        uniqid.add(id)
+        tdfk_count[ tdfk ] = tdfk_count.get(tdfk,0) + 1
+for tdfk,n in tdfk_count.iteritems():
+    print &quot;%s,%d&quot;%(tdfk,n)
+</code></pre>
+<p>ここのところ、標準ライブラリだけで出来るのが重要。
+というのも、一度稼働し始めたサーバには、そうそう外部ライブラリを
+ホイホイ導入できんのだ。</p>
+<p class="centering block" align="center"> もし、何かあったら、どうする！ </p>
+場合によっては、影響範囲を精査して、
+テストもやりなおさなくてはいけないこともある。
+まぁ、極端な例だけどね。
+<p>てなわけで、基幹言語においては、
+ライブラリは最初から充実されているべきだ。
+故に Python の「電池入ってます！」という思想は極めて正しい。</p>
+<h3 id="wifky-%E3%82%B3%E3%83%B3%E3%83%95%E3%83%AA%E3%82%AF%E3%83%88%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF%E3%81%AE%E6%94%B9%E5%A4%89">[wifky] コンフリクトチェックの改変</h3>
+<p>コメントを投稿すると、本文のタイムスタンプが更新されてしまうので、
+その時、たまたま編集していると、コンフリクト(編集の衝突)
+とみなされてしまう問題の件について、
+ここ数日検討を続けたきたのは御存知のとおりである。</p>
+<p>で、先日の「にっき」の別のセクションにも書いたが、
+当初、ページ代表タイムスタンプを導入して、
+コメント投稿時に、本文ファイルのタイムスタンプを更新しないでもよいようにする
+方式を考えていた。</p>
+<p>が、この方法は表示時の負荷を思った以上に増大させるような気がしてきた。
+というのも、単純に考えても、全ページの添付ファイル数分の
+stat システムコールの発行が発生するからだ。これは大きい、多分
+(測ってないけど)。</p>
+<p>で、急遽復活のアイデアとしては、コンフリクトチェックの方式として、</p>
+<ul>
+<li>編集開始時のページの「タイムスタンプ」が Commit 直前までに変わっていないか</li>
+</ul>
+<p>方式から</p>
+<ul>
+<li>編集開始時のページの「ソースそのもの」が Commit 直前までに変わっていないか</li>
+</ul>
+<p>という方法にするようにした。これは、ページ遷移の間に持ち運ぶデータ量が
+タイムスタンプ分の20バイト弱 → ソーステキスト全部とかなり増えるので、
+一見負荷が増えそうに見える。
+が、実は編集時だけで、表示時にはそういうコストは一切かからないので、
+トータルで見ると、こちらの方が低負荷のはずなのである。
+結果、wifky.pl の改変量も小さくなったし、これでイコイコ。</p>
+<h3 id="wifky-w3m-%E3%81%AE-form-%E3%81%A7%E3%81%AE-value-%E3%81%AE%E6%94%B9%E8%A1%8C%E3%81%AE%E6%89%B1%E3%81%84">[wifky] w3m の form での value の改行の扱い</h3>
+<p>w3m では、formのvalue値に入れられた改行が消えてしまうという件。</p>
+<ul>
+<li><a href="http://www.sic.med.tohoku.ac.jp/~satodai/w3m-dev/200410.month/4110.html">
+  [w3m-dev 04110] form の value の改行の扱い</a>
+<br />　:</li>
+<li><a href="http://www.sic.med.tohoku.ac.jp/~satodai/w3m-dev/200411.month/4129.html">
+  [w3m-dev 04129] Re: form の value の改行の扱い</a></li>
+</ul>
+<p>wifky では w3m のためだけに、わざわざコードを追加している。
+今回、見直そうかなと思ったが、w3m 側の仕様は変わっていないようだ。
+話が出てから 2 年も経っているのに。</p>
+<p>せめて、&amp;#10; とか &amp;#13; というエスケープした形式を認めてくれればいいのに、
+それすらも、わざわざ律義にも空白に変換してくださるので、全く意味なし。
+遺憾なことである。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

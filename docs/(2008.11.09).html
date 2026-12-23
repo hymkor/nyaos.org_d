@@ -1,0 +1,181 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20081109">(2008.11.09)</h2>
+<!-- source: 8223030383e21313e2039392 -->
+<!-- timestamp: 2009-01-10 17:00:18 -->
+<h3 id="perl-perl-%E3%81%AF%E5%8F%A4%E3%81%84%E3%82%8F%E3%81%91%E3%81%98%E3%82%83%E3%81%AA%E3%81%84%E3%80%82%E3%82%A2%E3%83%88%E3%83%9F%E3%83%83%E3%82%AF%E3%81%AA%E3%81%A0%E3%81%91%E3%81%AA%E3%82%93%E3%81%A0">[Perl] Perl は古いわけじゃない。アトミックなだけなんだ</h3>
+<ul>
+<li>mixi や hatena といった大規模サイトで採用されている</li>
+<li>Moose といった新たな文法を提案するような新世代ライブラリが登場している</li>
+</ul>
+<p>ことから、<strong>今時 Perl が古いなどとおっしゃる方はアンテナの低い人ばかり</strong>だと思っていたが、
+意外とそうでもないようだ。</p>
+<p>よくあるのが、関数パラメータ受け取りを：</p>
+<pre><code>sub foo{
+    my ($arg1,$arg2)=@_;
+    ;
+}
+</code></pre>
+<p>と書かねばならぬことが批判の的になる。
+これを「めんどい」というのは正解だ。
+だが「古い」というのは、ちょっと違う。</p>
+<p>Perl 登場時点で当然ながら、C言語や AWK といった
+普通にパラメータを取る言語が存在した。
+普通、それに倣えばよいのに、何故わざわざこのように
+@_ という配列で受け取るという方式を採用したか。
+そこを考えよう。</p>
+<h4 id="%E7%89%B9%E5%88%A5%E3%81%AA%E3%81%93%E3%81%A8%E3%82%92%E3%81%9B%E3%81%9A%E3%81%A8%E3%82%82%E3%80%81%E5%80%8B%E6%95%B0%E5%8F%AF%E5%A4%89%E3%81%AE%E3%83%91%E3%83%A9%E3%83%A1%E3%83%BC%E3%82%BF%E3%82%92%E6%89%B1%E3%81%88%E3%82%8B">特別なことをせずとも、個数可変のパラメータを扱える</h4>
+<p>Python だと</p>
+<pre><code>    def foo(*args):
+        for e in args:
+            print e
+</code></pre>
+<p>という新しい文法「*」を導入せねばならないところ、Perl だと</p>
+<pre><code>    sub foo{
+        for(@_){
+            print $_,&quot;\n&quot;;
+        }
+    }
+</code></pre>
+<p>と、@_ をそのまま使えばよい。</p>
+<h4 id="%E3%83%8F%E3%83%83%E3%82%B7%E3%83%A5%E3%81%AB%E4%BB%A3%E5%85%A5%E3%81%99%E3%82%8C%E3%81%B0%E3%80%81%E3%81%9D%E3%81%AE%E3%81%BE%E3%81%BE%E5%90%8D%E5%89%8D%E4%BB%98%E3%81%8D%E3%83%91%E3%83%A9%E3%83%A1%E3%83%BC%E3%82%BF%E3%81%AB%E3%81%AA%E3%82%8B">ハッシュに代入すれば、そのまま名前付きパラメータになる</h4>
+<p>Python だと</p>
+<pre><code>    def foo(**kwargs):
+        print kwargs[&quot;bar&quot;]
+</code></pre>
+<p>とするところを</p>
+<pre><code>    sub foo{
+        my %kwargs=@_;
+        print kwargs{bar};
+    }
+</code></pre>
+<p>とすればよい。</p>
+<h4 id="%E3%82%AF%E3%83%AD%E3%83%BC%E3%82%B8%E3%83%A3%E3%81%A7%E3%82%82%E5%8F%97%E3%81%91%E5%8F%96%E3%82%8A%E6%96%B9%E3%81%AF%E5%A4%89%E3%82%8F%E3%82%89%E3%81%AA%E3%81%84%E3%80%82">クロージャでも受け取り方は変わらない。</h4>
+<p>Ruby だと</p>
+<pre><code>    def foo()
+        yield &quot;Foo&quot;
+        yield &quot;Bar&quot;
+        yield &quot;Gar&quot;
+    end
+    foo() do |args|
+        print args,&quot;\n&quot;
+    end
+</code></pre>
+<p>と、コールバックコードの部分へのパラメータの取り方が、
+「 |args| 」という文法となるが、Perl だと</p>
+<pre><code>    sub foo{
+        my ($code)=@_;
+
+        $code-&amp;gt;(&quot;Foo&quot;);
+        $code-&amp;gt;(&quot;Bar&quot;);
+        $code-&amp;gt;(&quot;Gar&quot;);
+    }
+    foo( sub{
+        my ($args)=@_;
+        print $args,&quot;\n&quot;;
+    });
+</code></pre>
+<p>あいかわらず、@_ と統一されている。</p>
+<p>もっとも、このコードに限って言うと、
+コールバックコードが無名関数の参照といった形で表現されるため、</p>
+<ul>
+<li>呼び出し元では、丸括弧の中に中括弧(sub{…})が入り込んでいる</li>
+<li>関数側(foo)ではコールバックコードの参照に、$code-&amp;gt;() という、
+通常とは違う関数コード呼び出し表現になっている</li>
+</ul>
+<p>など、誰にでも分かりやすいとは言えないが。
+なお、「特別な文法」を導入してしまうが、
+関数プロトタイプを使えば、ちょっとだけすっきりする。</p>
+<pre><code>sub foo(&amp;amp;){
+    my ($code)=@_;
+
+    $code-&amp;gt;(&quot;Foo&quot;);
+    $code-&amp;gt;(&quot;Bar&quot;);
+    $code-&amp;gt;(&quot;Gar&quot;);
+}
+foo{
+    my ($args)=@_;
+    print $args,&quot;\n&quot;;
+};
+</code></pre>
+<h4 id="%E3%81%BE%E3%81%A8%E3%82%81">まとめ</h4>
+<p>Perl は様々なことを妙な文法を導入することなしに柔軟に書けるよう、
+敢えて「アトミックな操作をする」文法を採用している。</p>
+<p>好みに合わないのは理解できるが、
+そういったところを「古い」と言うのは間違いだ。
+Perl でそんなこと言ってたら「Lisp」は古代の遺物、
+化石ということになってしまう。</p>
+<p>でも、ならば「新しい」かと言われると、そうでもない部分もあるのは確かだ。
+例えば「全ての変数がリファレンスではない」
+点は「やっぱり昔の言語だからな」と言わざるを得ない。
+(デリファレンスを外すために演算子を重ねてると、そう思う)</p>
+<p>だからって検討違いの部分で「古い」とか言われると、</p>
+<p class="centering block" align="center"> 『それって自分が別の言語を推薦したいから、
+    無理矢理欠点を粗探ししてるだけじゃねーの』</p>
+とか思ったりするわけだ。</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

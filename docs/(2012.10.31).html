@@ -1,0 +1,131 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20121031">(2012.10.31)</h2>
+<!-- source: 8223031323e21303e2331392 -->
+<!-- timestamp: 2012-11-01 03:03:19 -->
+<h3 id="%E5%A4%A7%E9%98%AA%E3%81%AE%E5%AE%9F%E5%AE%B6%E3%81%AB%E6%92%A4%E9%80%80%E3%81%97%E3%81%A6%E3%80%8110%E3%83%B6%E6%9C%88%E3%81%AB%E3%81%AA%E3%82%8B%E3%81%8C">大阪の実家に撤退して、10ヶ月になるが</h3>
+<p>未だに旧住所に届く郵便物がある。郵便局に転送依頼をしてるので新住所へ転送してもらえているが、その期限が今年末だったりする。</p>
+<p>東京暮しの時に利用した紳士服店から未だに葉書が旧住所に届くので、電話して止めてもらったのに、半月後にまた旧住所宛に葉書来た。やれやれと思って、今度はウェブフォームの方に停止依頼を書いたら「停止依頼は受理していたが、行き違いになった」とのメールが来た。</p>
+<p>確定拠出年金関係の書類も旧住所に届いた。が、ありがたいことに本人情報変更依頼の書類がついてきたので、そいつに住所変更を記入して封書を郵送した。が、半月後、また旧住所に届いた orz。今度は逆に電話してみたところ、同じく行き違いだった模様。</p>
+<p>【まとめ】</p>
+<ul>
+<li>郵送って、受理したかどうか、Response が返ってこないからいやん</li>
+<li>住所変更のデータの反映って、どこも月次バッチなのかしらん？</li>
+</ul>
+<h3 id="wifky-%E3%82%88%E3%81%86%E3%82%84%E3%81%8Fcsrf%E8%84%86%E5%BC%B1%E6%80%A7%E5%AF%BE%E5%BF%9C%E5%AE%8C%E4%BA%86%E3%81%9F%E3%81%A0%E3%81%97%E3%80%8115%E7%B3%BB%E5%88%97%E3%81%AE%E6%9C%AC%E4%BD%93%E3%81%AE%E3%81%BF">[wifky] ようやくCSRF脆弱性対応完了(ただし、1.5系列の本体のみ)</h3>
+<ul>
+<li><del>A single file wiki - wifky! - (2012.10.31) wifky 1.5.11_3 を公開しました 【脆弱性対応】</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+</ul>
+<h4 id="%E3%81%9D%E3%82%82%E3%81%9D%E3%82%82%E3%81%AE%E3%82%AD%E3%83%83%E3%82%AB%E3%82%B1">そもそものキッカケ</h4>
+<p>twitter より「ページ名の一括置換・一括削除機能」を
+<a href="https://twitter.com/ya426/status/255682816329789441">リクエスト</a>
+いただいたことでした。</p>
+<p>で、一括置換ができて、一括削除機能を作ってる時に
+「あ、これ、下手すると、第三者に全ページ消される罠があるから注意しないとな」
+と思いました。
+で、具体的な手法を考えたところ、そうした事を行うには、全ページを消すフォーム情報をSubmitする罠URLを、
+ログイン中に管理者に踏まさればよいことに気付きました。</p>
+<p>いわゆる、これは「<a href="http://ja.wikipedia.org/wiki/%E3%82%AF%E3%83%AD%E3%82%B9%E3%82%B5%E3%82%A4%E3%83%88%E3%83%AA%E3%82%AF%E3%82%A8%E3%82%B9%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%82%B8%E3%82%A7%E3%83%AA">CSRF脆弱性</a>」
+で、よくよく考えてみると、同様に手法を取れば、凍結ページや設定の変更なども出来てしまうことに思い至りました。
+ただし、パスワード変更については、旧パスワードが必要となるため、
+パスワードをクリアされて、やりたい放題されてしまうという最悪の事態はないようです。</p>
+<h4 id="%E5%AF%BE%E7%AD%96%E3%81%AE%E6%96%B9%E9%87%9D">対策の方針</h4>
+<p><a href="http://www.jumperz.net/texts/csrf.htm">CSRF脆弱性への対策</a>はいろいろあるようですが、
+wifky の場合、セッションログイン毎に生成するワンタイムトークンをフォーム情報に加える方法を取りました。
+トークン生成はページ遷移毎にした方が安全ではあったのですが、
+複数ページを別タブに同時に開いて編集することができなくなってしまうため、
+ログインセッション毎としました。
+ただし、当然ながらトークンは cookie に保持されるセッションIDとは異なる文字列です。</p>
+<p>もう一つのCSRF対応方法であるリファラー方式は <a href="http://docs.tdiary.org/ja/?csrf_protection.rb">tDiary</a>
+でも採用されており、信頼性が高そうに思えました。
+が、必ずブラウザより送信されるとは限らないことに加え、
+tDiary での回避策でもある固定トークンの併用はユーザに分かりにくそうだということで採用しませんでした。</p>
+<h4 id="%E5%AF%BE%E7%AD%96%E9%96%8B%E5%A7%8B">対策開始</h4>
+<p>というわけで、脆弱性対策を始めたわけですが、変更を伴うあらゆるPOSTに対して修正が入るので、
+ウンザリ係数ストップ高でした。修正そのものは大した手間ではないのですが、テストが面倒！</p>
+<p>最初は、対応前の CGI に対して、ローカルの静的HTMLファイルにフォーム情報を書いて、
+それからCSRF脆弱性を付いて、脆弱性が存在することを確認し、
+次に対応後の CGI に同様のことを行って、エラーで弾かれることを確認するということを馬鹿正直にやってました。
+さすがにこれはやってられないので、タブを複数開いて、別タブでログアウト→ログインしてサーバ側トークンの値を変えてから、メインタブでPOST操作をやって弾かれるのを確認するというやり方に変えました。</p>
+<p>正直、かなり退屈な作業だったもので、かなり遅くなってしまいましたが、
+まずは、1.5系列の本体については対応が完了しました。
+プラグインについても今後順次精査を進めて、対応していきたいと思いますが、
+1.4系列の本体については、ちょっと検討中です
+(対応せずに、1.4系列をクローズするかもしれません)</p>
+<h4 id="%E3%81%BE%E3%81%A8%E3%82%81">まとめ</h4>
+<p>まだまだ自分はウェブについて全然分かってないなぁと思いました。</p>
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/cgi-bin/index.cgi?p=%282012.10.31%29+wifky+1.5.11_3+%A4%F2%B8%F8%B3%AB%A4%B7%A4%DE%A4%B7%A4%BF+%A1%DA%C0%C8%BC%E5%C0%AD%C2%D0%B1%FE%A1%DB</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

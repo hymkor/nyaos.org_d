@@ -1,0 +1,132 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20130202">(2013.02.02)</h2>
+<!-- source: 8223031333e20323e2032392 -->
+<!-- timestamp: 2013-02-02 09:12:21 -->
+<h3 id="nyaos-334-2-%E3%82%92%E5%85%AC%E9%96%8B%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F">NYAOS 3.3.4_2 を公開しました</h3>
+<p><a href="http://www.nyaos.org/index.cgi?p=NYAOS+3000">NYAOS.ORG - NYAOS 3000</a></p>
+<ul>
+<li>Lua で COM を呼ぶと、クラッシュする不具合を修正(Windows)
+<ul>
+<li>前日に起案した「<a href="https://bitbucket.org/zetamatta/nyaos3000/issue/19/lua-mydocument">issues #19 - 内蔵Luaで MyDocument の位置を取ろうとすると落ちる</a>」に対する修正です。</li>
+</ul>
+</li>
+<li>実行ファイルのプロパティーでバージョンを確認できるようにした(Windows)</li>
+</ul>
+<p>以上、よろしくお願いいたします。</p>
+<h3 id="nyaos%E5%86%85%E8%94%B5lua%E3%81%A7%E3%82%B7%E3%83%A7%E3%83%BC%E3%83%88%E3%82%AB%E3%83%83%E3%83%88%E3%82%92%E8%87%AA%E5%8B%95%E3%81%A7%E4%BD%9C%E3%82%8B">NYAOS内蔵Luaでショートカットを自動で作る</h3>
+<p>仮想環境を何個も作ってると、いちいちツールを展開するのが面倒なので、
+バッチファイル一発で NYAOS と vim と UNIX Like Tools を所定フォルダーに展開する
+テンプレートを作ろうとしています。</p>
+<p>が、ショートカットをどうしようかと思いました。
+わたしの場合、いつも「デスクトップ」と「送るメニュー」に
+NYAOS と gvim のショートカットを作っているのですが、
+結構手間がかかりますから、当然自動化したい。</p>
+<p>ググってみると Windows Script Host で出来るみたいなので、NYAOS内蔵Luaでもいけそうです。
+というわけで、動作を確かめながら、ちょっとずつ作ってみましょう。</p>
+<pre><code>local shell=nyaos.create_object(&quot;WScript.Shell&quot;)
+local desktop=shell.SpecialFolders:Item(&quot;MyDocuments&quot;)
+print(desktop)
+</code></pre>
+<p class="centering block" align="center"> なんか、落ちたーー </p>
+NYAOSのCOM処理がバグっているようです。
+<p>正直、原因解明にはかなり手間取ると覚悟していたのですが、
+デバグ行を入れながら場所を特定してみると、
+SysFreeString で落ちていたので、
+単なるポインタの初期化漏れだったようです
+<em>(API の Invoke が NULL を代入してくれると思ったんだよぉぉぉ)</em> 。
+あっさり見付かってよかったよかった。</p>
+<p>気をとりなおして、できたての NYAOS 3.3.4_2 でやり直します。
+で、出来たのが以下のスクリプト</p>
+<p><strong>shortcut.lua</strong>:</p>
+<pre><code>function create_shortcut(shell,src,dst)
+    local shortcut=assert(shell:CreateShortcut(src))
+    shortcut.TargetPath=dst
+    shortcut:Save()
+end
+
+local shell   = assert(nyaos.create_object(&quot;WScript.Shell&quot;))
+local desktop = assert(shell.SpecialFolders:Item(&quot;Desktop&quot;))
+local sendto  = assert(shell.SpecialFolders:Item(&quot;SendTo&quot;))
+
+local fileset = {
+    { &quot;Nihongo Yet Another Open Shell&quot; , &quot;c:\\usr\\bin\\nyaos.exe&quot; } ,
+    { &quot;GVim&quot; , &quot;c:\\usr\\vim73-kaoriya-win32\\gvim.exe&quot; } ,
+}
+
+for i,e in ipairs(fileset) do
+    create_shortcut(shell , desktop..&quot;\\&quot;..e[1]..&quot;.lnk&quot; , e[2])
+    create_shortcut(shell , sendto ..&quot;\\&quot;..e[1]..&quot;.lnk&quot; , e[2])
+end
+</code></pre>
+<pre><code>$ nyaos shortcut.lua
+</code></pre>
+<p>「デスクトップ」と「送るメニュー」に、それぞれ nyaos.exe と gvim.exe へのショートカットができました。</p>
+<p>うむ、ばっちそ</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

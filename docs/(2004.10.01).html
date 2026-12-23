@@ -1,0 +1,156 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20041001">(2004.10.01)</h2>
+<!-- source: 8223030343e21303e2031392 -->
+<!-- timestamp: 2007-04-10 13:48:09 -->
+<h3 id="thinkpad-%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E7%B6%9A%E3%81%8D">ThinkPad セットアップ続き</h3>
+<p>ターミナルエミューレータ ck のオプションに -md sjis が抜けていた。
+これで「実」とか一部の漢字の文字化けも解消した。
+w3m もソースからコンパイルだ。</p>
+<p>ALTIME と SKKIME のセットアップは完了した。
+しかし、ThinkPad では ESC の位置が遠すぎるな。F1 の彼方だ。
+すごい速度だぜ（分かるか？）。</p>
+<p>まぁ、よくよく考えると、半角/全角ボタンは普通の IME
+の時にしか利用しないので、 不要だ！
+ESC 扱いにしてしまえ！</p>
+<p class="centering block" align="center"> 完璧すぎる </p>
+少なくとも、当部門では、このマシンを普通に使える奴は、これでいない。
+あとは、Office とか Notes とか Oracle Client とか Ultima Online とかだが、
+これらの導入は CD-ROM ドライブがある時にするか。
+<p>あえて、NYACUS とかを入れていないところに、
+わたしの堕落っぷりの片鱗が伺える。
+もう、メンテしないつもりなのか？ こいつは？</p>
+<h3 id="undo-%E8%A1%A8%E9%A0%98%E5%9F%9F%E3%81%8C%E5%A3%8A%E3%82%8C%E3%81%9F">UNDO 表領域が壊れた</h3>
+<p>開発環境の DB の UNDO 表領域が壊れた。
+何とか直したので、今後のために、メモ。</p>
+<ol>
+<li>新規に、別の UNDO 表領域を作成する.</li>
+</ol>
+<pre><code>    create undo tablespace undo02 DATAFILE
+    '/oradata/sckamedb/oradata05/df/undo02_01.dbf'
+    size 256M reuse
+    AUTOEXTEND ON NEXT 5120K MAXSIZE UNLIMITED ;
+</code></pre>
+<ol start="2">
+<li>UNDO 表領域を変更する。</li>
+</ol>
+<ul>
+<li>現行UNDO表領域
+<ul>
+<li><code>alter system set undo_tablespace=undo02 ;</code></li>
+</ul>
+</li>
+<li>再起動時UNDO表領域
+<ul>
+<li>初期パラメータファイルに <code>undo_tablespace=undo02 ;</code></li>
+</ul>
+</li>
+</ul>
+<ol start="3">
+<li>
+<p>データベースを再起動する。(しなくていいかもしれんけど)</p>
+</li>
+<li>
+<p>壊れた UNDO 表領域を offline にする。</p>
+</li>
+</ol>
+<pre><code>    alter tablespace undo01 offline ;
+</code></pre>
+<ol start="5">
+<li>壊れた UNDO 表領域を削除する。</li>
+</ol>
+<pre><code>    drop tablespace undo01 ;
+</code></pre>
+<ol start="6">
+<li>物理的にデータファイルを削除しておく</li>
+</ol>
+<pre><code>    rm /oradata/sckamedb/oradata05/df/undo01_01.dbf
+</code></pre>
+<p>うっかりと、データファイルを offline にしてしまうと、
+表領域を offline できず、またデータファイル自体も online にできない。
+次のように online 化する。</p>
+<ol>
+<li>メディアリカバリを実施</li>
+</ol>
+<pre><code>    recover automatic datafile
+    '/oradata/sckamedb/oradata05/df/undo01_01.dbf';
+</code></pre>
+<ol start="2">
+<li>オンライン化する</li>
+</ol>
+<pre><code>    alter database datafile
+    '/oradata/sckamedb/oradata05/df/undo01_02.dbf'
+    online ;
+</code></pre>
+<h4 id="%E3%80%90%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E3%80%91">【参考文献】</h4>
+<ul>
+<li>Oracle9i バックアップ および リカバリ概要 リリース2(9.2) p.3-11</li>
+<li>Oracle9i データベース管理者ガイド リリース2(9.2) p.11-22</li>
+</ul>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

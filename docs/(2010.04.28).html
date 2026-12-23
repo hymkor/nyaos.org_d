@@ -1,0 +1,125 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20100428">(2010.04.28)</h2>
+<!-- source: 8223031303e20343e2238392 -->
+<!-- timestamp: 2010-07-17 08:50:45 -->
+<h3 id="%E3%82%AD%E3%83%BC%E3%83%90%E3%82%A4%E3%83%B3%E3%83%89%E3%81%AE%E8%8B%A6%E6%82%A9">キーバインドの苦悩</h3>
+<p>コマンドプロンプト内のアプリは、NYAOS を始めとして
+UNIX風バインドに対応しているものが多いので、
+xkeymacs では基本的に off にしているんだけれども…
+なぜか、時折、on になっていまって困っていた。</p>
+<p class="centering block" align="center"> うちだけ？ </p>
+で、今気付いた発生条件:
+<ul>
+<li>
+<p>フォーカスを コンソール版 vim.exe から、on となるアプリのウインドウに移して、また戻す。</p>
+<ul>
+<li>そうすると、vim.exe 終了後も、on の状態が呼び出した NYAOS の方にも引き継がれてしまう</li>
+</ul>
+</li>
+<li>
+<p>不思議と NYAOS(off指定) から他へフォーカスを往復した場合は発生しない。</p>
+</li>
+<li>
+<p>NYAOS から起動した vim.exe でも、Windows-R から起動した vim でも状況は同じ</p>
+</li>
+</ul>
+<p>これはコンソール版 vim.exe を使うな、
+あるいは、使うのならば gvim.exe を使えということなのか！？
+そうなのか、親父よ！</p>
+<p>まぁ、いずれにしても状況がはっきりしたので、xkeymacs の開発者の人に連絡してみよう。</p>
+<h4 id="%E8%BF%BD%E8%A8%981">追記(1)</h4>
+<ul>
+<li>CMD.EXE(指定なし：つまり、xkeymacs=on)から、vim.exe を起動しても on のままになっている。</li>
+</ul>
+<p>ということから、xkeymacs は、そもそも vim.exe の存在をキャッチできていなくて、
+vim.exe にフォーカスがあたっても、モードを変えるというアクションが取れなくなっているのではなかろうか…と思った。</p>
+<h4 id="%E8%BF%BD%E8%A8%982">追記(2)</h4>
+<p>ckw 利用時は ckw の存在の方を xkeymacs が認識してくれるので、
+ckw で off にしていれば、この問題は発生しない。</p>
+<h4 id="%E8%BF%BD%E8%A8%9820100717">追記(2010.07.17)</h4>
+<p><a href="%282010.07.17%29#p2.html">(2010.07.17)#p2</a> にて、一応、もう一つの回避策
+「CMD.EXE もキー変更を無効にする」が
+見付かった旨、リポート.</p>
+<h3 id="%E3%81%AA%E3%81%9C%E3%81%8B%E3%80%81%E3%82%8F%E3%81%9F%E3%81%97%E3%81%AE%E7%92%B0%E5%A2%83%E3%81%A7%E3%81%AF-ckw-%E3%81%A7%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%8C%E5%85%A5%E5%8A%9B%E3%81%A7%E3%81%8D%E3%81%AA%E3%81%84">なぜか、わたしの環境では ckw で日本語が入力できない</h3>
+<p>CMD.EXE との組合せでも発生するので、NYAOS のせいではないと思う。
+ただ、出来る環境もある模様 <em>(twitter情報)</em></p>
+<p>自分のマシンで、調査した結果:</p>
+<ul>
+<li>ショートカット起動だと IME 入力がはじかれる</li>
+<li>直接起動だと大丈夫</li>
+</ul>
+<p>という結果になった。</p>
+<p>回避策として、ショートカットのコマンドラインを</p>
+<pre><code>    C:\WINDOWS\system32\cmd.exe /c start C:\usr\ckw\ckw.exe
+</code></pre>
+<p>として起動時の状態を「最小化」にした。</p>
+<p>ckw を通せば、vim に対する xkeymacs の挙動がおかしくなることもないし、
+<strong>これで世界は平和になった</strong> <em>(いいのか？)</em></p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

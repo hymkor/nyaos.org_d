@@ -1,0 +1,140 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20070528">(2007.05.28)</h2>
+<!-- source: 8223030373e20353e2238392 -->
+<!-- timestamp: 2007-05-29 04:16:17 -->
+<ul>
+<li>
+<p>自社は何だかんだ言って落ち着く。
+客先では――別に攻撃を受けてるわけでもないのに――
+無意識に張ってしまっているバリアーの
+エネルギー消費だけでクタクタになってしまうのだ。</p>
+</li>
+<li>
+<p><a href="http://hp.vector.co.jp/authors/VA016875/try27/try27.html#05-28-3">それ
+    </a>はあのお方の芸風なんですよ
+<br />
+…って僕もみんなに言われましたから【それなんてメソッド？】</p>
+</li>
+<li>
+<p>今、長いコードを楽しく書けない病になってる。</p>
+</li>
+</ul>
+<h3 id="%E5%85%88%E9%80%B1%E3%81%AE%E3%83%A2%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E3%81%AE%E3%80%8C%E5%B0%82%E5%8B%99-%E5%B3%B6-%E8%80%95%E4%BD%9C%E3%80%8D%E3%81%AF%E6%98%8E%E3%82%89%E3%81%8B%E3%81%AB%E4%B8%8D%E8%87%AA%E7%84%B6%E3%81%A0%E3%82%88%E3%81%AA%E3%83%BC">先週のモーニングの「専務 島 耕作」は明らかに不自然だよなー</h3>
+<ul>
+<li>嘘は書いてないが、原子力発電完全ヨイショなので、なんだかプロパガンダ臭く感じた。</li>
+<li>家電メーカーが発電事業(重電？)にそんな簡単にホイホイ参入できるんかなー。</li>
+</ul>
+<p>スポンサーにどっかの電力会社でも入りましたか？</p>
+<h3 id="%E3%82%B9%E3%83%BC%E3%83%91%E3%83%BC%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9E%E3%81%AF%E5%87%A1%E4%BA%BA%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9E%E3%83%BC%E3%81%AE10%E5%80%8D%E3%81%AE%E7%94%9F%E7%94%A3%E6%80%A7%E3%82%92%E8%AA%87%E3%82%8B%E3%81%A8%E3%81%84%E3%81%86%E3%81%91%E3%81%A9">スーパープログラマは凡人プログラマーの10倍の生産性を誇るというけど</h3>
+<p>ミクロ的には正しくても、マクロ的には偽だと思わざるを得ない。</p>
+<p>もし、マクロ的に正しいのであれば、オフショア開発なぞ、
+本当に必要なくなってしまう。</p>
+<p>何故そうなってしまうかというと、やはり、
+スーパープログラマの力を持続して発揮しにくい
+要素がいろいろあるのだろうな。</p>
+<ul>
+<li>知ってる技術の全てを使えないとか</li>
+<li>マネージメントもやらされてるとか</li>
+<li>妙なアホルールを強いられているとか</li>
+</ul>
+<p>他にもあるのかな。</p>
+<h3 id="python-%E9%85%8D%E5%88%97%E3%82%92%E3%83%A6%E3%83%8B%E3%83%BC%E3%82%AF%E3%81%AB%E3%81%97%E3%81%A6%E3%81%9D%E3%81%AE%E5%80%8B%E6%95%B0%E3%81%A8%E3%81%A8%E3%82%82%E3%81%AB%E8%BF%94%E3%81%9B">[python] 配列をユニークにしてその個数とともに返せ</h3>
+<ul>
+<li><a href="http://d.hatena.ne.jp/rubyco/20070528/golf">
+    rubyco（るびこ）の日記 - 配列をユニークにしてその個数とともに返せ</a></li>
+</ul>
+<p>無論、Python で挑戦する俺様：</p>
+<pre><code>[mahershalal rubyco] $ cat uniq.py
+#!/usr/bin/python
+
+def uniq(a):
+    h={}
+    for i in a:
+        h[i] = h.get(i,0)+1
+    return h.items()
+
+print uniq( [&quot;foo&quot;, &quot;bar&quot;, &quot;foo&quot;, &quot;baz&quot;, &quot;bar&quot;, &quot;foo&quot;] )
+[mahershalal rubyco] $ python uniq.py
+[('baz', 1), ('foo', 3), ('bar', 2)]
+</code></pre>
+<p>あ、タプルになっちゃった、てへっ</p>
+<p>まぁ、別段、Golf 競う程短くもないんだけど、
+トリッキーでなく、誰でも素直に理解できて、
+かつ十分短いという要件は満たせていると思う。</p>
+<p>「これでいいのだ」と元祖天才の人も言ってくれるに違いない。</p>
+<hr />
+<p>そういえば、dict.items() のイタレータ版は dict.iteritems() ですね。</p>
+<p class="centering block" align="center"> また、別の命名規則かよ！ </p>
+|| リスト版 | イタレータ版
+|| range | xrange
+|| zip   | izip
+|| dict.items | dict.iteritems
+<p>………</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

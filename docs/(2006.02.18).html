@@ -1,0 +1,316 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20060218">(2006.02.18)</h2>
+<!-- source: 8223030363e20323e2138392 -->
+<!-- timestamp: 2007-04-10 13:49:30 -->
+<h3 id="wifky-%E6%97%A5%E3%80%85%E6%98%AF%E3%83%81%E3%83%A5%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E3%81%AA%E3%82%8A">[wifky] 日々是チューニングなり</h3>
+<p>はたから見ると、機能追加ばかりしているかのように見えるが、
+実のところ、チューニングにも余念が無い。
+というか、チューニングをやりまくって、エンバグして、
+ご利用各位から怒られないか、日々恐々としているくらいだ。</p>
+<p>とはいえ、今まで行数を短くするという観点でしかやっておらず、
+システマティックにやっているとは到底言えない状態であったのは
+確かだ。というわけで
+<a href="http://andi.jp/program/perl/m005.html">れっつ日記</a>で紹介されていた、
+dprofpp というツールで、プロファイルをとってみた。</p>
+<pre><code>[hayama@YUKIKAZE cgi-bin]$ dprofpp -p monjoe.cgi
+    :(略)
+Total Elapsed Time =  0.15121 Seconds
+  User+System Time =  0.10121 Seconds
+Exclusive Times
+%Time ExclSec CumulS #Calls sec/call Csec/c  Name
+ 29.6   0.030  0.030    170   0.0002 0.0002  main::mtime
+ 9.88   0.010  0.010      6   0.0017 0.0017  main::read_file
+ 9.88   0.010  0.010      8   0.0012 0.0012  main::directory
+ 9.88   0.010  0.010      2   0.0050 0.0050  main::object_exists
+ 0.00   0.000 -0.000      1   0.0000      -  main::read_form
+ 0.00   0.000 -0.000      1   0.0000      -  main::change_directory
+ 0.00   0.000 -0.000      1   0.0000      -  main::load_config
+ 0.00   0.000 -0.000     12   0.0000      -  main::title2fname
+ 0.00   0.000 -0.000     16   0.0000      -  main::deyen
+ 0.00   0.000 -0.000      1   0.0000      -  main::config2global
+ 0.00   0.000 -0.000     15   0.0000      -  main::is
+ 0.00   0.000 -0.000      1   0.0000      -  main::init_globals
+ 0.00   0.000 -0.001    101   0.0000      -  main::title2url
+ 0.00   0.000 -0.000    107   0.0000      -  main::percent
+ 0.00   0.000 -0.000      1   0.0000      -  main::is_frozen
+</code></pre>
+<p>見たところ、&amp;main::mtime という関数が 3割近く所要時間を費している。
+これはファイルの更新日時を取得する関数である。
+内部でハッシュにキャッシングしていて、それでなおこのあり様とは、
+なんたることだ。</p>
+<p>で、あれこれ考えたが、どーしよーもないなーという結論に落着きそうだ。
+というのも、最近更新されたページを列挙しようとすると、
+どうしても全ページの更新日時を取得して、ソートせざるを得ないからである。</p>
+<p>これは Cygwin 上の結果だから、実際 Linux でやった時の状態はどうか分からない。
+が、ページ名（ファイル名）を取得するだけであれば、
+ディレクトリファイルを１回読み込むだけで済むはずだが、
+更新日時となると、<strong>各</strong>ファイルの i-node とやらまで
+アクセスしなくてはいけないので、そりゃ時間かかるであろうと
+容易に想像がつくというものだ。</p>
+<p>数だけなら main::percent も 100回くらい呼ばれているが、
+0.01% も使われてないもんだ。やっぱり、I/O 入ると遅いね。</p>
+<h3 id="wifky-configcgi-%E6%A1%88%E3%80%81%E5%86%8D%E6%B5%AE%E4%B8%8A">[wifky] config.cgi 案、再浮上</h3>
+<p>間違えて実行されて問題ないような形にすると、
+下記のようなファイル構造になる。</p>
+<pre><code>#!perl
+print &quot;Content-Type: text/html;\n\n&lt;html&gt;&lt;body&gt;Forbidden&lt;/body&gt;&lt;/html&gt;\n&quot;;
+exit 0;
+#sitename	オレオレ Wiki
+#CSS	CSS_quiet_black
+#lonely	NG
+#subsectionmark	-
+#nikky_author	
+#locallink	OK
+#crypt	XXXXXXXXXXXXX
+#vmax	NG
+#target	_top
+#cssstyle	OK
+#pagecache	OK
+#subsubsectionmark	
+#nikky_front	NG
+#sectionmark	§
+#autotitle	OK
+#nikky_days	
+#blogpet_id	
+</code></pre>
+<p>タブコードが入っている行のみ設定行と解釈するようになっているため、
+少々、頭に Perl コードが入っていても大丈夫。
+とはいえ、こんな妙なファイルだとアレだなぁと思い、
+せっかく作ったものの、ボツにしていたわけだ。
+だが、</p>
+<p class="centering block" align="center"> パーミッション法だとバックアップに困る \<\<
+<p>というご意見を頂戴し、それに後押しされる形で、
+復活を検討することになりますた。</p>
+<p>&gt;&gt; で、実際、実装したものが、当サイトではもう動いてたりなんかして </p>
+実行パーミッションは立ててないので、上の print 文の出す
+Forbidden は出ませんけどね
+（実行パーミッションを手動で立てて出るのは確認済み）</p>
+<p>一番リスキーなのは、バージョンアップするタイミング。
+この時、新ファイルが作られず、旧ファイルが失なわれるということは
+最悪避けなくてはならない。
+これを非常に怖れていて、実は、それにビビっちゃったりしたりなんかして。</p>
+<p>「まぁ、待て、俺は 数千万件のデータの移行もこなした漢だ（マジ）。
+臆してはならぬ」と自分に言い聞かせる今日このごろ、
+皆様、いかがお過しにあらしゃりやがりますでしょうか？（少々錯乱気味）</p>
+<h3 id="wifky-wifky-20-%E4%BB%95%E6%A7%98%E6%9B%B8-%E3%81%9D%E3%81%AE%E5%8F%82">[wifky] wifky 2.0 仕様書 その参</h3>
+<p>というわけで、仕様が変わってしまったので、説明せねばなるまい。</p>
+<p>なお、新規作成者向けの仕様書でありますので、
+作ったり、考えたり、悩んだりするのが、
+一番楽しいどころである、内部設計には踏み込みません。
+（そんなおいしいところ、つべこべ言ったら、怒られそうだ）</p>
+<h4 id="configcgi-%E4%BB%95%E6%A7%98%E6%9B%B8">config.cgi 仕様書</h4>
+<ul>
+<li>設定ファイル内データ
+<ul>
+<li>= {ヘッダ行} + { 設定行 or 非設定行} の繰返し</li>
+</ul>
+</li>
+<li>ヘッダ行
+<ul>
+<li>= 「#!」+ (コマンドインタプリタ名) + (改行) + (コード)</li>
+</ul>
+</li>
+<li>コマンドインタプリタ名
+<ul>
+<li>= (wifky 1 の場合) $^X の内容</li>
+</ul>
+</li>
+<li>コード
+<ul>
+<li>Perl の「<code>print &quot;Content-Type: text/html;\n\n&lt;html&gt;&lt;body&gt;Forbidden&lt;/body&gt;&lt;/html&gt;\n&quot;;exit 0;</code>」 に相当する処理をする、上記コマンドインタプリタ向けプログラムコード。設定行との区別の為、決してタブコードを含んではならない。</li>
+</ul>
+</li>
+<li>設定行
+<ul>
+<li>= {「#」? + (変数名) + (TABコード) + (値)? + (改行コード)} の繰り返し</li>
+</ul>
+</li>
+<li>「#」
+<ul>
+<li>0 個 or 1個。読み込み時は無視する。出力時は必須とする。</li>
+</ul>
+</li>
+<li>(変数名)
+<ul>
+<li>シャープ以外の非空白文字の繰り返し。大文字・小文字は区別する。</li>
+</ul>
+</li>
+<li>値
+<ul>
+<li>0個以上の改行以外の文字の繰り返し</li>
+</ul>
+</li>
+</ul>
+<p>load_config , save_config 関数を見た方が早いかもしれないが、
+まだ公開してないから、分からなくて、どうもすみません。</p>
+<p>なお、前回記述の設定表には漏れがあったので、下記、再掲する。</p>
+<table>
+<thead>
+<tr>
+<th>変数名</th>
+<th>型</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sitename</td>
+<td>文字列</td>
+<td>サイト名</td>
+</tr>
+<tr>
+<td>locallink</td>
+<td>二値</td>
+<td>OK の時、file://… をリンク化する。</td>
+</tr>
+<tr>
+<td>lonely</td>
+<td>二値</td>
+<td>OK の時、新規ページを作成を管理者に限定する。</td>
+</tr>
+<tr>
+<td>cssstype</td>
+<td>二値</td>
+<td>OK の時、tDiary のスタイルに準拠する。</td>
+</tr>
+<tr>
+<td>target</td>
+<td>文字列</td>
+<td>リンクの target 属性の値。空 Ok</td>
+</tr>
+<tr>
+<td>CSS</td>
+<td>文字列</td>
+<td>CSS を記述したページ名。</td>
+</tr>
+<tr>
+<td>sectionmark</td>
+<td>文字列</td>
+<td>大見出し用のマーク</td>
+</tr>
+<tr>
+<td>subsectionmark</td>
+<td>文字列</td>
+<td>中見出し用のマーク</td>
+</tr>
+<tr>
+<td>subsubsectionmark</td>
+<td>文字列</td>
+<td>小見出し用のマーク</td>
+</tr>
+</tbody>
+</table>
+<p>文字列は EUC 文字列。二値は「OK」or「NG」or 空。ここに上げたものは
+空の場合「NG」とみなすが、常にそうだとしているわけではない
+（プラグインに強いるものではない）。</p>
+<h4 id="%E5%A4%96%E9%83%A8%E3%82%A4%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%95%E3%82%A7%E3%83%BC%E3%82%B9">外部インターフェース</h4>
+<ul>
+<li>
+<p>p=(ページ名)</p>
+<ul>
+<li>操作対象となるページの名前。省略時は FrontPage 。</li>
+</ul>
+</li>
+<li>
+<p>f=(ファイル名)</p>
+<ul>
+<li>操作対象となる添付ファイルの名前</li>
+</ul>
+</li>
+<li>
+<p>a=(アクション名)</p>
+<ul>
+<li>閲覧以外のアクションを行う場合、アクション名を記載する。</li>
+</ul>
+</li>
+<li>
+<p>互換性のために、維持した方がよいのは p= くらい。</p>
+<ul>
+<li>他は変更しちゃっても、リンク切れなどはあまりないと思われる。</li>
+</ul>
+</li>
+<li>
+<p>wifky は &amp; 以外に ; もパラメータ区切りとして認める。</p>
+<ul>
+<li>; も区切りとして認めないと、添付ファイルを CSS で使う画像として、指定できない(&amp; マークを使ってはいけないらしい)</li>
+</ul>
+</li>
+<li>
+<p>引数は一般のウェブアプリの慣習通りのエンコードを行う</p>
+<ul>
+<li>空白は <code>+</code> へ</li>
+<li>URL に認められない文字は <code>%</code> + 16進数2桁にコンバート</li>
+</ul>
+</li>
+</ul>
+<h3 id="%E6%B0%B4%E6%9B%9C%E6%97%A5%E3%81%AB%E4%BC%91%E3%82%80%E3%81%93%E3%81%A8%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6">水曜日に休むことについて</h3>
+<p>木曜日の方がいいと思う（経験測）。
+いや、まて、土曜も出勤するとなると、金曜の方がいいのか？</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

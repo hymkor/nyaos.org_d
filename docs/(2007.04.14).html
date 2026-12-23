@@ -1,0 +1,162 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20070414">(2007.04.14)</h2>
+<!-- source: 8223030373e20343e2134392 -->
+<!-- timestamp: 2007-04-14 19:32:57 -->
+<ul>
+<li>
+<p>wget で当サイトのページを全て落とした奴がいるな（ＤＩＯ風）。
+貴様の IP は割れているので注意せよ。</p>
+</li>
+<li>
+<p>レベルが低い方に合わせねばならないっていうのは、
+組織でやる上での「必要悪」なんだから、それを正しいって言っちゃだめだよ。
+必要悪に染まりすぎると、気がついたら、世間に無茶苦茶、差を付けられてるよ。</p>
+</li>
+<li>
+<p>livedoor Reader に「ここまで読んだ」機能が欲しい！
+新規に追加した feed に記事がたくさんあると、全部読み終わるまで、
+他の feed が読みにくいわ。</p>
+</li>
+</ul>
+<h3 id="%E6%99%82%E4%BB%A3%E5%8A%87-%E9%9A%BB%E7%9C%BC%E3%81%AE%E8%80%85%E5%85%B1%E3%82%88">[時代劇] 隻眼の者共よ</h3>
+<ul>
+<li>
+<p>NHK大河ドラマ「風林火山」―― あまり期待してなかったんだが、
+思った以上によく見ている俺様がいる。
+山本勘助に感情移入してるのかな？</p>
+</li>
+<li>
+<p><a href="http://ja.wikipedia.org/wiki/%E6%9F%B3%E7%94%9F%E4%B8%89%E5%8E%B3">柳生十兵衛</a>
+・山本勘助・伊達政宗。
+隻眼っていうだけで結びつけてた書籍を(タイトルだけ)見た。
+いいね、その強引さ。</p>
+</li>
+<li>
+<p>「<a href="http://www.nhk.or.jp/jidaigeki/html_yag3_cast.html">
+    柳生十兵衛七番勝負 最後の戦い</a>」の脇役を見て、
+小説版 幻魔大戦を思い出しました。すみません（なぜ謝る）。
+そっちでは由比正雪は、主人公の前世という設定。</p>
+</li>
+</ul>
+<h3 id="wifky-img-%E3%82%BF%E3%82%B0%E3%81%AE-alt-%E5%B1%9E%E6%80%A7%E3%81%AE%E4%BB%B6">[wifky] img タグの alt 属性の件</h3>
+<p><code>&lt;&lt;{ … }</code> での img タグに、任意の内容の alt 付けたいという話。
+現行仕様では、ファイル名がそのまま alt 属性の文字列になる。</p>
+<p>簡単そうに見えて、そうでもなかったりする。</p>
+<h4 id="%E4%BD%9C%E3%82%8A%E7%9A%84%E3%81%AA%E5%95%8F%E9%A1%8C">作り的な問題</h4>
+<p>現在の仕様においては、ページ表示前に『添付ファイル名 =&gt; タグ』
+という形で変換ルールをハッシュに「作り置き」するので、
+その場、その場でのタグの内容変更できないという問題がある。</p>
+<p>が、これについては、あまり筋のよい設計ではないので、
+改める用意がある。というか、手元のバージョンでは修正していて、
+既に引用した場所で毎回生成するようにしている。
+<em>（だったら、セクションをわざわざ設けて、改めて書く必要なかろうに）</em></p>
+<h4 id="%E6%96%87%E6%B3%95%E7%9A%84%E3%81%AA%E5%95%8F%E9%A1%8C%E3%83%BB%E5%85%B6%E3%81%AE%E5%A3%B1">文法的な問題・其の壱</h4>
+<p>提案いただいている</p>
+<pre><code>    &lt;&lt;{ファイル名|alt属性値}
+</code></pre>
+<p>は、まずありえない。これがあるなら、</p>
+<pre><code>    &gt;&gt;{ページ名|ラベル名}
+</code></pre>
+<p>が無いのは変という話になる。</p>
+<p>が、後者を認めると、<code>&gt;&gt;{〜}</code> と <code>[[〜]]</code> は、
+<strong>互いが使えない文字を含むページにリンクが張れる</strong>という
+相互補完の関係が崩れてしまう。</p>
+<h4 id="%E6%96%87%E6%B3%95%E7%9A%84%E3%81%AA%E5%95%8F%E9%A1%8C%E3%83%BB%E5%85%B6%E3%81%AE%E5%BC%90">文法的な問題・其の弐</h4>
+<p>では、他にどんな文法が考えられるか。</p>
+<p><code>http://〜{ }</code> のように、
+中括弧を使うものは「アドレス → ラベル」順に書くという書式で統一するのであれば、</p>
+<ul>
+<li><code>&lt;&lt;{ファイル名}{ラベル}</code></li>
+<li><code>&gt;&gt;{ページ名}{ラベル}</code></li>
+</ul>
+<p>あたりが無難なところか…。
+標準Wiki の場合は、たいていの場合、逆に「ラベル → アドレス」ですな。</p>
+<p>LaTeX のように、省略可能項目は [ ] を使うというのも考えられるが、
+どうも位置的にすわりが悪いな。</p>
+<h4 id="%E5%BF%85%E8%A6%81%E6%80%A7%E3%81%AE%E5%95%8F%E9%A1%8C">必要性の問題</h4>
+<p>実際のところ、そんな「本気」で要るんかな？
+<strong>必要性をはかる場合、他の処理系の実態を調べると吉</strong>だ。</p>
+<ul>
+<li>FreeStyleWiki
+<ul>
+<li>対応していない。ファイル名と同じ alt すら出さない。</li>
+</ul>
+</li>
+<li>PukiWiki
+<ul>
+<li>対応している。それだけでなく、img タグに対する各種タグをいろいろ制御できる。</li>
+</ul>
+</li>
+</ul>
+<p>まぁ、処理系のサイズのバランスを考えると、必須機能とは言えないと思う。</p>
+<p class="centering block" align="center"> プラグインでは駄目なのだろうか </p>
+#### 結論
+<p>とりあえず、ペンディング</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

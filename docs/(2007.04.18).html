@@ -1,0 +1,171 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20070418">(2007.04.18)</h2>
+<!-- source: 8223030373e20343e2138392 -->
+<!-- timestamp: 2007-04-19 06:39:30 -->
+<ul>
+<li>
+<p>契約最終日の 23:30 になって、lolipop ついに解約。
+さて、CGI のカウンター、どうしようか。
+SAKURA Internet は、CGI方式の簡単なカウンターは用意してないようだ。
+とりあえず、87916 とメモっておこう。</p>
+</li>
+<li>
+<p>環境が悪いのであれば、変えようという努力をすべきだと人は言う。
+でもね、変えようとした結果、結局、面倒事が増えただけで、
+何も変わらなかったことを忘れたかい？</p>
+</li>
+<li>
+<p>まわりを変えようとするのは、すごいエネルギーが要る。
+逆に自分を変えた方が早いという説もある。つまり、逃げるが勝ちか？</p>
+</li>
+<li>
+<p>みんな、自分が問題をかかえている時は、
+他人が各自の責任範囲以外に関心を寄せてくれないことに対し、批判的になる。
+それが普通だと思えば、まぁ、普通だ。
+結局、世の中、誰も助けてくれないのがデフォルトなんだよな。
+以前は出来るだけ手を差し延べてたんだけどね。疲れたよ。
+というか、そう思うと組織なんぞ、実のところ何の保険にもならなくて、役に立たねぇ。</p>
+</li>
+<li>
+<p>こうして飯を食えてるのも会社の看板のおかげなんだけれども、
+その割に、この看板、色の趣味が悪い上に、重たくて、軒も曲りそうだ。
+母屋を沈めるほど重たい看板なんぞ、正直、いらんと思う。
+そもそも、この単価の馬鹿高さはどこからくるのかと。</p>
+</li>
+</ul>
+<h3 id="%EF%BF%A5%E3%82%84%E3%80%9C%E3%83%89%E3%83%83%E3%83%88">￥や〜ドット</h3>
+<p>以下は習慣的にやってたんだが、何故そうするか聞かれた。</p>
+<h4 id="windows-%E3%81%A7%E3%83%87%E3%82%A3%E3%83%AC%E3%82%AF%E3%83%88%E3%83%AA-foo-%E3%81%AB%E3%82%B3%E3%83%94%E3%83%BC%E3%81%99%E3%82%8B%E6%99%82">Windows でディレクトリ foo にコピーする時</h4>
+<pre><code>    copy hogehoge.txt foo
+</code></pre>
+<p>ではなく、</p>
+<pre><code>    copy hogehoge.txt foo\.
+</code></pre>
+<p>と書くと吉。foo がディレクトリでなかった場合、
+前者は foo というファイルを作るか、あるいは上書きしてしまうが、後者は</p>
+<pre><code>    指定されたパスが見つかりません。
+            0 個のファイルをコピーしました。
+</code></pre>
+<p>とエラーになってくれる。</p>
+<h4 id="%E3%82%8A%E3%81%AC%E3%81%8F%E3%81%99%E3%81%A7%E3%80%81%E3%83%87%E3%82%A3%E3%83%AC%E3%82%AF%E3%83%88%E3%83%AA-foo-%E5%86%85%E3%81%AE%E4%B8%80%E8%A6%A7%E3%82%92%E8%A6%8B%E3%82%8B%E6%99%82">りぬくすで、ディレクトリ foo 内の一覧を見る時</h4>
+<pre><code>    ls foo
+</code></pre>
+<p>ではなく</p>
+<pre><code>    ls foo/.
+</code></pre>
+<p>と書くと吉。foo をシンボリックリンクに差し替えた時、
+前者は foo 自身しかリストされないが、
+後者はリンクが指している先のディレクトリ内のリストが出てくれる。</p>
+<p>というわけで、ワタシはディレクトリを操作する時は、
+必ずといってほど、<code>/.</code> か <code>\.</code> を末尾に付けてしまうのだ。</p>
+<h3 id="true-crypt-%E3%82%92%E5%85%A5%E3%82%8C%E3%81%A6%E3%81%BF%E3%81%9F">TRUE CRYPT を入れてみた</h3>
+<ul>
+<li><a href="http://www.truecrypt.org/">TrueCrypt - Free Open-Source On-The-Fly Disk
+    Encryption Software for Windows Vista/XP/2000 and Linux</a></li>
+</ul>
+<p>こないだブックマークした、暗号化ドライブを作るソフトウェア。
+1GB 程のボリュームファイルを作って、そこに業務のファイルを入れてみた。</p>
+<p>サスペンドとか休止をすると、どうなるのか気になっていたが、
+ドライブ文字のマウントが自動的(強制的)に外れる模様。
+これなら休止状態にした PC を盗られても一応大丈夫だ。
+（とは言え、機密文章を開いたまま盗られたら、どうしようもないけどね）</p>
+<p>ただ、そうすると、OS やら
+アンマウントされたドライブ中のファイルにアクセスしていたソフトウェアが
+不安定になるんじゃないかと思うのだが…
+Excel/Word だけ使ってる分には何故か大丈夫のようだ。
+ただ、上書きセーブとかは当然できないので、
+新しいセーブ先を問い合わせるダイアログがでる。</p>
+<p>Cygwin でカレントディレクトリを含むドライブがアンマウントされた時は、</p>
+<pre><code>ls: cannot open directory .: No such file or directory
+</code></pre>
+<p>とかなるが、不安定になるとか、そういうことは無さげだ。</p>
+<p>まぁ、過信は禁物なれど、常用してもいいかもしれない。</p>
+<h3 id="python-cygwin-%E3%81%AE-python-%E3%81%8C-25-%E3%81%AB%E3%81%AA%E3%81%A3%E3%81%A6%E3%81%9F%E3%80%82%E3%81%8D%E3%82%83%E3%81%A3%E3%81%BB%E3%83%BC%E3%81%84">[python] Cygwin の Python が 2.5 になってた。きゃっほーい</h3>
+<p>自前ビルド版だと、sqlite3 が何故か動かなかったんだ。</p>
+<p>ということで、さっそく試す：</p>
+<pre><code>[mahershalal ~] $ which python
+/usr/bin/python
+[mahershalal ~] $ python
+Python 2.5 (r25:51908, Mar 13 2007, 08:13:14)
+[GCC 3.4.4 (cygming special, gdc 0.12, using dmd 0.125)] on cygwin
+Type &quot;help&quot;, &quot;copyright&quot;, &quot;credits&quot; or &quot;license&quot; for more information.
+&gt;&gt;&gt; import sqlite3
+Traceback (most recent call last):
+  File &quot;&lt;stdin&gt;&quot;, line 1, in &lt;module&gt;
+  File &quot;/tmp/python.2408/usr/lib/python2.5/sqlite3/__init__.py&quot;, line 24, in &lt;module&gt;
+  File &quot;/tmp/python.2408/usr/lib/python2.5/sqlite3/dbapi2.py&quot;, line 27, in &lt;module&gt;
+ImportError: No module named _sqlite3
+&gt;&gt;&gt;
+</code></pre>
+<p class="centering block" align="center"> あれ？ </p>
+ちなみに自前ビルド版は Python (/usr/local/bin/python)は、
+パスをリネームして、使えなくしてあるんだが…おかしいなぁ。
+sqlite3 そもそも Cygwin は OUT OF 眼中か？
+普通に Windows版を使えということか。</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

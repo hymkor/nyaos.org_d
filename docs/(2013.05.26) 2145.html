@@ -1,0 +1,172 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20130526-2145">(2013.05.26) 2145</h2>
+<!-- source: 8223031333e20353e22363920223134353 -->
+<!-- timestamp: 2013-05-26 23:04:02 -->
+<h3 id="---title-golang-%E3%81%A7%E5%BC%95%E6%95%B0%E3%81%AE%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%81%AE%E5%90%84%E8%A1%8C%E3%82%92%E5%85%A8%E9%83%A8%E3%81%B2%E3%81%A3%E3%81%B1%E3%81%A3%E3%81%A6%E3%81%8F%E3%82%8B%E3%83%A9%E3%82%A4%E3%83%96%E3%83%A9%E3%83%AA%E3%82%92%E4%BD%9C%E3%81%A3%E3%81%9F---"><!-- ((title #golang で引数のファイルの各行を全部ひっぱってくるライブラリを作った)) --></h3>
+<p>俺にとっては定番の奴。Perl の &lt;&gt; 、Python の <code>fileinput.input</code>、Ruby の <code>ARGF</code> に相当する奴。
+でも、こういうのって、普通、標準にありそうなんだけどなぁ。</p>
+<p><strong>./eachline/eachline.go</strong> :</p>
+<pre><code>package eachline
+
+import (
+	&quot;bufio&quot;
+	&quot;os&quot;
+)
+
+func EachLine(filepath string) chan string {
+	ch := make(chan string)
+	go func(ch chan string){
+		defer close(ch)
+		fd , err := os.Open(filepath)
+		if err != nil {
+			return
+		}
+		defer fd.Close()
+		reader := bufio.NewReader(fd)
+		for{
+			line,err := reader.ReadString('\n')
+			if err != nil {
+				return
+			}
+			ch &lt;- line
+		}
+	}(ch)
+	return ch
+}
+
+func EachArgsLine() chan string {
+	ch := make(chan string)
+	go func(ch chan string){
+		defer close(ch)
+		if len(os.Args) &gt;= 2 {
+			for i:=1;i&lt;len(os.Args);i++ {
+				for line := range(EachLine(os.Args[i])) {
+					ch &lt;- line
+				}
+			}
+		}else{
+			reader := bufio.NewReader(os.Stdin)
+			for{
+				line,err := reader.ReadString('\n')
+				if err != nil {
+					return
+				}
+				ch &lt;- line
+			}
+		}
+	}(ch)
+	return ch
+}
+</code></pre>
+<p><strong>./main.go</strong></p>
+<pre><code>package main
+
+import (
+	&quot;./eachline&quot;
+	&quot;fmt&quot;
+)
+
+func main(){
+	for line := range(eachline.EachArgsLine()) {
+		fmt.Print(line)
+	}
+}
+</code></pre>
+<p>まず、ソースファイルのまま実行。次に EXE ファイル化して、実行。</p>
+<pre><code>[C:src]
+$ go run main.go
+f
+f
+z
+z
+^Z
+
+[C:src]
+$ go build main.go
+[C:src]
+$ ls -l
+drwx       0 2013-05-26 22:39 eachline/
+-rwx 1442816 2013-05-26 22:58 main.exe*
+-rw-     141 2013-05-26 21:50 main.go
+[C:src]
+$ main
+f
+f
+</code></pre>
+<ul>
+<li>import 文の先は「ディレクトリ名(=パッケージ名)」。ソースファイル名ではない <strong>(気付くのにかなり時間を要した)</strong></li>
+<li>Python だったら yield 文一個で済むことが、go言語だと、
+まるでC言語でパイプラインを作るようなことをしなければいけない。</li>
+<li>range が、Perl の each 、Lua の pairs 的な役割を果たしてくれるが、ぶっちゃけダサい。</li>
+<li>標準入力から読み取ると、リダイレクトしている時は問題が、端末経由だと CTRL-Z で EOF が伝わらず、
+終了できない…(結局、CTRL-C で終わらんとしゃーないのは、どうかと)</li>
+</ul>
+<p>まだ慣れんが、何かをつかんだような気はしてきた。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20091220">(2009.12.20)</h2>
+<!-- source: 8223030393e21323e2230392 -->
+<!-- timestamp: 2009-12-20 23:05:38 -->
+<h3 id="nyaos-3000-20091220%E7%89%88%E3%82%92%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F">NYAOS 3000 20091220版をリリースしました</h3>
+<p>変更点は以下のとおり</p>
+<h4 id="stop-read--nyados--nyacus">Stop read _nyados, _nyacus</h4>
+<p>NYAOS の設定ファイルは _nya から読むのが仕様ですが、
+_nyados , _nyacus といった設定ファイルも互換性のために残していました。</p>
+<p>いい加減いいだろうということで、削除しました。</p>
+<h4 id="read-all--nya-on-the-directory-which-nyaosexe-exists--home-or-userprofile-and-current-directory">Read all _nya on the directory which NYAOS.EXE exists , %HOME% or %USERPROFILE% and current directory.</h4>
+<p>これ重要。</p>
+<ol>
+<li>NYAOS.EXE にある _nya ,</li>
+<li>%HOME% あるいは %USERPROFILE% が差すディレクトリにある _nya</li>
+<li>カレントディレクトリにある _nya</li>
+</ol>
+<p>これらを順に全て読むようにしました。</p>
+<p>NYAOS.EXE に添付されている _nya は NYAOS.EXE と同じ場所に、
+ユーザが作成する _nya は %HOME% あるいは %USERPROFILE%
+の下に置くようにしてもらうことを意図しています。</p>
+<p>これにより、こちらで提供する _nya と、ユーザによって変更された _nya を
+毎回マージしなくてよいようになると思います。</p>
+<h4 id="fix-option--r-did-not-work">Fix: option -r did not work.</h4>
+<p>_nya のかわりに読むファイルを指定するオプション -r が機能していなかったという
+不具合を修正しました。
+これは NYAOS 2.30 にもある不具合ですので、2.30 側もそのうち修正いたします、多分</p>
+<h4 id="add-function-on-the-table-nyaos-access-exec-chdir-dir-bitand-bitor-bitxor-rshift-lshift">Add function on the table nyaos: access, exec, chdir, dir, bitand, bitor, bitxor, rshift, lshift</h4>
+<p>ツール関数を多数用意しました。</p>
+<ul>
+<li><code>nyaos.exec(&quot;～&quot;)</code>
+<ul>
+<li>NYAOS のコマンドを Lua 内から実行します。</li>
+</ul>
+</li>
+<li><code>nyaos.access(&quot;ファイル名&quot;,パーミッション)</code>
+<ul>
+<li>ファイルに対して与えられるパーミッションで、アクセスできるかをテストします。C言語の access 関数と同じです。アクセス可能であれば true が帰ります。</li>
+</ul>
+</li>
+<li><code>for fname in nyaos.dir('.') do print(fname) end</code>
+<ul>
+<li>ディレクトリのファイルリストを取得します。</li>
+</ul>
+</li>
+<li><code>nyaos.chdir(&quot;ディレクトリ名&quot;)</code>
+<ul>
+<li>えーと、chdir です。</li>
+</ul>
+</li>
+<li><code>nyaos.bitand(x,y) , nyaos.bitor(x,y) , nyaos.bitxor(x,y) , nyaos.rshift(x,y) , nyaos.lshift(x,y)</code>
+<ul>
+<li>ビット操作の結果を返します。</li>
+</ul>
+</li>
+</ul>
+<p>ビット操作について、シェルに必要ではないんですが、oluacle.exe のコードを転用したら、
+いっしょについてきちゃいました（笑）</p>
+<h4 id="add-option--e-and--f">Add option: -E and -F</h4>
+<p>NYAOS.EXE を lua.exe のかわりに使えるようにするオプションです。</p>
+<pre><code>nyaos -E &quot;Lua コード&quot;
+nyaos -F Luaスクリプトファイル名
+</code></pre>
+<p>のように使えます。</p>
+<h4 id="add-object-nyaoshistory">Add object: nyaos.history</h4>
+<p><code>nyaos.history[...]</code> という形で、ヒストリをテーブルのように扱えます。</p>
+<ul>
+<li>添字は数値のみ(Lua風に1スタート)</li>
+<li><code>nyaos.history:add( &quot;...&quot; )</code> により、末尾にヒストリを追加可能</li>
+<li><code>nyaos.history:drop()</code> により、末尾のヒストリを削除</li>
+</ul>
+<h4 id="remove-some-alias-which-was-set-for-only-hayama">remove some alias which was set for only Hayama</h4>
+<p>自分用に入れていた _nya の設定をなんぼか削除しました。</p>
+<h4 id="%E3%81%BE%E3%81%A8%E3%82%81">まとめ</h4>
+<p>正式に 3.0 になるのは、いつなんでしょうね？</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

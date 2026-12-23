@@ -1,0 +1,109 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20130518-1355">(2013.05.18) 1355</h2>
+<!-- source: 8223031333e20353e21383920213335353 -->
+<!-- timestamp: 2013-05-18 22:52:23 -->
+<h3 id="---title-lua-%E3%82%A4%E3%83%B3%E3%82%BF%E3%83%97%E3%83%AA%E3%82%BF%E7%84%A1%E6%94%B9%E9%80%A0%EF%BC%81-lua-on-windows-%E3%81%A7-shebang-%E6%B1%BA%E5%AE%9A%E7%89%88%EF%BC%88%E6%94%B9%EF%BC%89---"><!-- ((title [Lua] インタプリタ無改造！ Lua on Windows で shebang 決定版（改）)) --></h3>
+<p class="centering block" align="center">「決定版」じゃなかったじゃねーか！</p>
+[前回](%282013.05.11%29%200713.html)は NYAOS 上で実行していたので、
+CMD.EXE 上での動作についての配慮が足りませんでした。
+<ul>
+<li><code>exit</code> で、呼び出し元の CMD.EXE も終了してしまう</li>
+<li>実行時に拡張子が必要だった</li>
+</ul>
+<p>というわけで改善版：</p>
+<pre><code>C:\Documents and Settings\hayama\tmp&gt;type bar.cmd
+::rem:: --[[
+@lua &quot;%~f0&quot; %1 %2 %3 %4 %5 %6 %7 %8 %9 &amp; exit /b
+]]--
+
+print(string.format(&quot;[%s]&quot;,arg[1]))
+-- vim:set ft=lua:
+
+C:\Documents and Settings\hayama\tmp&gt;bar
+[nil]
+
+C:\Documents and Settings\hayama\tmp&gt;bar &quot;c:\Documents and Settings&quot;
+[c:\Documents and Settings]
+
+C:\Documents and Settings\hayama\tmp&gt;bar.cmd &quot;c:\Documents and Settings&quot;
+[c:\Documents and Settings]
+
+</code></pre>
+<ul>
+<li><code>exit</code> に <code>/b</code> オプションを付けることで、終了をバッチファイルだけにした。</li>
+<li><code>%0</code> を <code>&quot;%~f0&quot;</code> にして、ディレクトリとか拡張子を CMD.EXE に補完してもらうようにした。</li>
+</ul>
+<p>今回は Windows の CMD.EXE の上でテストやりました。
+残念ながら OS/2 の CMD.EXE は「<code>exit /b</code>」も「<code>%~f0</code>」もサポートしていないので、
+別の方法を取らないといけなさそうです（無理かも）</p>
+<p>まぁ、こんなことしなくても、普通に Windows で拡張子の関連付けをちゃんとしておけばいいんですけどね。
+ただ、バッチファイルの体裁にしておくと、環境のセットアップが要らなくなり、
+「ファイルを置くだけで使える」というメリットもあります。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

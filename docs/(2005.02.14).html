@@ -1,0 +1,114 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20050214">(2005.02.14)</h2>
+<!-- source: 8223030353e20323e2134392 -->
+<!-- timestamp: 2007-04-10 13:48:35 -->
+<p>ふむ、一応、勝利宣言しておくものナリ。</p>
+<p>まぁ、明らかに義理ではあるが、
+嫌われていないだけヨシ！とせねばなるまい。</p>
+<p>休暇をとってるのに何故の秘密は謎にしておくことがマイ・ミステリアシー</p>
+<h3 id="d-phobos-%E3%81%8C%E9%A7%84%E7%9B%AE%E3%81%AA%E3%82%89%E3%80%81%EF%BC%A3%E8%A8%80%E8%AA%9E%E3%81%AE%E3%83%A9%E3%82%A4%E3%83%96%E3%83%A9%E3%83%AA%E3%82%92%E4%BD%BF%E3%81%88%E3%81%B0%E3%81%84%E3%81%84%E3%81%AE%E3%82%88">[D] Phobos が駄目なら、Ｃ言語のライブラリを使えばいいのよ</h3>
+<p>std.stream 系の stdin が日本語文字列を(バイナリ扱いしても)
+全然読み込もうとしてくれないので、Ｃ言語の stdio での代用を考える。</p>
+<pre><code>[d:d]cat tststdin2.d
+import std.c.stdio;
+
+int main(char[][] argv)
+{
+    while( !feof(stdin) ){
+        printf(&quot;%c&quot;,fgetc(stdin) );
+    }
+    return 0;
+}
+[d:d]dmd tststdin2.d
+d:\usr\dmd\bin\..\..\dm\bin\link.exe tststdin2
+[d:d]tststdin2
+hoge
+hoge
+スレッド
+スレッド
+^Z
+[d:d]
+</code></pre>
+<p>そりゃそうだわな。
+厳密には SJIS を char に入れてる時点でアウトなのだが、
+まぁ、細かいことは言うな。</p>
+<p>Phobos 本体のコードはあてにならないので、
+InputStream の interface だけ合わせてやって、
+表面上のインターフェースだけを保つのが正解なのかな？
+（と誰に聞いてる <a href="http://www.hirax.net/pukiwiki/pukiwiki.php?%A4%AA%A4%EC%A5%AB%A5%CD%A5%B4%A5%F3%CA%B8%C2%CE">おれカネゴン</a>）</p>
+<h3 id="%E3%81%8A%E3%81%95%E3%82%93%E3%81%BD-%E5%AE%9F%E3%81%AF%E3%81%9D%E3%82%8C%E3%81%BB%E3%81%A9%E3%81%86%E3%82%8D%E3%81%86%E3%82%8D%E3%81%AF%E3%81%97%E3%81%A6%E3%81%84%E3%81%AA%E3%81%84%E3%81%A4%E3%82%82%E3%82%8A%E3%81%AA%E3%81%AE%E3%81%A0%E3%81%8C">[おさんぽ] 実はそれほどうろうろはしていないつもりなのだが</h3>
+<ul>
+<li><a href="http://b.hatena.ne.jp/">はてなブックマークbeta</a>
+(<a href="http://www.hyuki.com/tf/200502#i20050211203953">textfile.org</a>より)
+<br />　複数台のマシンを使うことが多いので、もう何もかも
+サーバ上で管理したくなってきた。
+はぁ、息をするのも、サーバで管理してぇ（←死神が見えてます）</li>
+</ul>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

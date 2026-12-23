@@ -1,0 +1,164 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20110709">(2011.07.09)</h2>
+<!-- source: 8223031313e20373e2039392 -->
+<!-- timestamp: 2011-07-10 01:04:23 -->
+<h3 id="perl-%E6%AD%A3%E8%A6%8F%E8%A1%A8%E7%8F%BE%E3%82%92%E9%96%A2%E6%95%B0%E3%81%AE%E5%BC%95%E6%95%B0%E3%81%AB%E5%85%A5%E3%82%8C%E3%82%8B%E3%81%A8%E3%80%81%E5%BC%95%E6%95%B0%E3%81%8C%E3%82%BA%E3%83%AC%E3%82%8B">[Perl] 正規表現を関数の引数に入れると、引数がズレる</h3>
+<p>先日の<a href="https://twitter.com/zetamatta/status/88826225375711232">マイツイート</a>:</p>
+<blockquote>
+<p>Perl使いのよい子のみんな!「func($foo=~/^d+/,&quot;ahaah&quot;)」みたいなことしちゃだめだぞ。=<del>の戻り値はリストコンテキストだから、判定が偽の時に引数が１つズレちゃうんだ。正しくは「func(scalar($foo=</del>/^d+/),&quot;ahaah&quot;)だぞ!</p>
+</blockquote>
+<p>きちんと調べてみた。</p>
+<pre><code>$ cat t.pl
+&amp;puts( &quot;xx&quot; =~ /^yy$/ );
+&amp;puts( &quot;yy&quot; =~ /^yy$/ );
+&amp;puts( &quot;yy&quot; =~ /^(yy)$/ );
+&amp;puts( &quot;yy&quot; =~ /^(y)(y)$/ );
+
+sub puts{
+    print join(&quot; &quot;,map{
+        defined $_ ? &quot;[$_]&quot; : &quot;undef&quot;;
+    } @_ ), &quot;\n&quot;;
+}
+[c:hayama]
+$ perl t.pl
+
+[1]
+[yy]
+[y] [y]
+</code></pre>
+<ul>
+<li>正規表現式が偽の場合、「()」(0個のリスト)が返る</li>
+<li>正規表現式が正の場合
+<ul>
+<li>式中で括弧がなければ、 1 が返る。</li>
+<li>式中に括弧があれば、括弧にマッチする文字列のリストが返る</li>
+</ul>
+</li>
+</ul>
+<p>なるほど</p>
+<h3 id="os2-virtualbox-%E3%81%AB-os2-%E3%82%92%E5%85%A5%E3%82%8C%E3%81%A6%E3%81%BF%E3%81%9F">[OS/2] VirtualBox に OS/2 を入れてみた</h3>
+<p>見てのとおり、一応入ったし、ネットワークもうまくブリッジできた。
+OS/2 の中のブラウザは Netscape Communicator 4.61 for OS/2.</p>
+<p><img src="%282011.07.09%29.files/20110710-nyaos_org_from_os2.png" alt="20110710-nyaos_org_from_os2.png" /></p>
+<h4 id="guest-addition">Guest Addition</h4>
+<ul>
+<li>一応ある。「デバイス」→「Guest Addtions」を選べば、
+ツール類が CD-ROM の形で現れるのは、他と同じ。</li>
+<li>が、VirtualPC や、VirtualBox の Linuxゲストとかと違って、
+インストーラーは無く、README.TXT を読みながら、
+自分で、CONFIG.SYS を TEDIT とかで編集しなくてはいけない。</li>
+<li>ALT-F1 でコマンドラインブートした上で編集しろとあるので、
+GUIエディターの E.EXE は使えない。TEDIT は癖のあるエディターなので、
+使うのは一苦労だ。</li>
+</ul>
+<h4 id="%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E9%96%A2%E4%BF%82">ネットワーク関係</h4>
+<ul>
+<li>Linux と同様、ネットワークは「ホストオンリーアダプタ」にすればよろしい。</li>
+<li>外部とゲストのOS/2をつなぐには、ホストの外部向けネットワークで、
+「インターネット接続の共有」をすればよろしい</li>
+<li>この時、「ホームネットワーク接続」に「VirtualBox Host-Only Network」を指定することになるが、
+そうすると 192.168.56.1 だった、IP アドレスが 192.168.0.1 に変更させられてしまうのに注意。
+戻せばいいだけの話だが、気付かないでハマってしまった。</li>
+<li>あと、VirtualBox Host-Only Network の Firewall は外しておこう。</li>
+<li>他にも、いろいろあったような気がするが、忘れたw</li>
+</ul>
+<h4 id="%E5%85%B1%E6%9C%89%E3%83%95%E3%82%A9%E3%83%AB%E3%83%80%E3%83%BC">共有フォルダー</h4>
+<ul>
+<li>使えなさげ。Windows と Linux と Solaris しか説明がない…</li>
+</ul>
+<h4 id="%E3%81%BE%E3%81%A8%E3%82%81">まとめ</h4>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>OracleVM<br />VirtualBox</th>
+<th>Microsoft<br />VirtualPC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ネットワーク</td>
+<td>○</td>
+<td>△</td>
+</tr>
+<tr>
+<td>共有フォルダー</td>
+<td>×</td>
+<td>○</td>
+</tr>
+</tbody>
+</table>
+<p>VirtualPC の上で、あまりブラウザを使おうという気はしない。
+一方、共有フォルダーが使えると、OS/2上にツールがなくとも、
+Windows 側で何とか出来たりする。
+でも、VirtualPC の共有フォルダーも不具合があって、
+時々、フォルダーが消えて見えなくなってしまうことがある。</p>
+<p>VirtualBox の場合は、NetBIOS とかでフォルダーを共有するのが正しい道なのかな。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20120830">(2012.08.30)</h2>
+<!-- source: 8223031323e20383e2330392 -->
+<!-- timestamp: 2012-08-31 00:51:55 -->
+<h3 id="%E4%BF%BA%E3%81%8C%E7%A4%BE%E4%BC%9A%E5%BE%A9%E5%B8%B0%E3%81%A7%E3%81%8D%E3%81%AA%E3%81%84%E3%81%AE%E3%81%AF%E3%80%81mercurial%E3%81%8C%E5%A4%A9%E4%B8%8B%E3%82%92%E3%81%A8%E3%81%A3%E3%81%A6%E3%81%AA%E3%81%84%E3%81%9B%E3%81%84">俺が社会復帰できないのは、Mercurialが天下をとってないせい</h3>
+<p><strong>追記あり</strong></p>
+<p>git が unicode に対応したとか言ってるけど、
+unicode のファイル名にしか対応していないことに注意。
+commit-logに unicode を使う場合は、
+エディターやページャー側で対応しなければいけない。</p>
+<pre><code>GIT_EDITOR=gvim &quot;+set fenc=utf8&quot;
+GIT_PAGER=nkf32
+</code></pre>
+<p>Mercurial は、環境変数 HG_ENCODING で文字コードを指定しておけば、
+別に文字コード変換機能のついたエディターや変換ツールを用意する必要はない。
+が、逆にファイル名はどうしようもない。</p>
+<p>win32mbcs エクステンションを使えば回避できるが、
+unicode ではないため、日本語ファイル名をそのまま bitbucket
+(Mercurial対応のホスティングサービス)に上げたりするのはためらわれる。</p>
+<p>Cygwin の Mercurial を使うと、Cygwin の機能でファイル名が unicode に自動変換される。
+が、バージョン管理のためだけに、Cygwin を入れるのは牛刀を以て鶏を割くようなもので、
+手間などを考えると、あまり人に強いることができない方法だ。</p>
+<p>Mercurial 本体が unicode 対応してくれるのが一番いいんだがなぁ。
+いや、その前に(Mercurialの記述言語である)Python が言語自身でファイル名を
+unicode で扱うようにすべきなのか？</p>
+<p>というわけで、この問題が解決しないと、
+日本語ファイル名が余裕で存在しうる日本の SIer で安心してバージョン管理できず、
+わたしの社会復帰は困難なものとなるのだ。</p>
+<h4 id="%E8%BF%BD%E8%A8%981">追記1</h4>
+<ul>
+<li><a href="http://twitter.com/shimizukawa">shimizukawa</a>
+<ul>
+<li>Pythonがファイル名をUnicodeで取り扱えるのは意外と知られてない気がする。os.listdir(u'.') [http://twitter.com/shimizukawa/status/241147257825685504]</li>
+</ul>
+</li>
+</ul>
+<p>あー、ほんとだ</p>
+<pre><code>[c:My Documents]
+$ cat foo.py
+import os
+
+for e in os.listdir(u'.'):
+    print type(e),e.encode('cp932')
+[c:My Documents]
+$ ./foo.py
+&lt;type 'unicode'&gt; Access Connections
+&lt;type 'unicode'&gt; API32WH
+&lt;type 'unicode'&gt; API32WH.zip
+&lt;type 'unicode'&gt; ax_files.xml
+&lt;type 'unicode'&gt; Bluetooth 交換フォルダ
+&lt;type 'unicode'&gt; desktop.ini
+&lt;type 'unicode'&gt; Downloads
+&lt;type 'unicode'&gt; EPSONPXA640.iso
+    :
+</code></pre>
+<h4 id="%E8%BF%BD%E8%A8%982">追記2</h4>
+<ul>
+<li><a href="http://twitter.com/flyingfoozy">flyingfoozy</a>
+<ul>
+<li>@zetamatta #mercurialjp Python が云々よりも、Python/OS/filesystem のそれぞれの層で対応可能な Unicode の版が微妙に違っていることや、文字コード混在状態の許容とかに対しての作者である Matt のこだわりが大きいと思います [http://twitter.com/flyingfoozy/status/241183651226865664]</li>
+</ul>
+</li>
+<li><a href="http://twitter.com/flyingfoozy">flyingfoozy</a>
+<ul>
+<li>@zetamatta #mercurialjp 細々とながらですが、Win での Unicode 対応に向けて修正作業は継続中ですので、気長にお待ちください(笑) [http://twitter.com/flyingfoozy/status/241183815429681152]</li>
+</ul>
+</li>
+</ul>
+<p>ちゃんと動いてくださっている方がいらっしゃったようです。
+ありがたいことです。気長にお待ちしております。</p>
+<p>いえ、決してあわてる必要はございません。
+なぜなら、すぐに実現されると、わたしもすぐ社会復帰しなくちゃいけn…</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

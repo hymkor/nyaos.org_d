@@ -1,0 +1,116 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20121002">(2012.10.02)</h2>
+<!-- source: 8223031323e21303e2032392 -->
+<!-- timestamp: 2012-10-02 16:47:12 -->
+<h3 id="wifky-%E6%A4%9C%E7%B4%A2%E6%80%A7%E3%81%8C%E6%82%AA%E3%81%84%E4%BB%B6">[wifky] 検索性が悪い件</h3>
+<p>ページ名が内容を示してる場合だったらいいんだけど、
+にっきプラグインを使ってると、
+ページ内のセクション(<code>&lt;&lt;～&gt;&gt;</code>)が標題になってることが多い。
+そうすると、Index に標題が出てこないもんだから、
+過去の記事を検索しようという時、すぐ参照できなかった。</p>
+<p>これをセクションの見出し単位で、すぐひけるようにするには、どうしたらよいだろうか。
+いろいろ考えた。</p>
+<p>こういうのは、普通、データベース化するのが一番よい
+「URL」「見出し]「タグ」という3カラム構成だと、
+タグから各セクションをすぐひける。
+が、データベースが要件に入るのは、
+どこでも動くという wifky のメリットがなくなるので、
+あまりよろしくない。</p>
+<p>では、テキストファイルで管理してはどうだろうか。
+だが、テキストファイルはユニーク制約をかけるのが大変だったり、
+検索時間がかかったり、まぁ、結構たいへんだ。
+まぁ、しかし、wifky の特性上、内蔵機能として実装するには、
+これしかないんだろうなぁ。</p>
+<p>が、まぁ、当面のところは、そういうたいへんなことは置いといて、
+後から参照しそうな記事については、ソーシャルブックマークに登録することにした。
+普段のブックマークには「<a href="http://b.hatena.ne.jp">はてなブックマーク</a>」を使ってるが、
+自分のページについては「<a href="http://www.delicious.com">delicious</a>」を使ってみることにする。</p>
+<p>おぉ、こんなこともあろうかと、~~
+見出しマークプラグイン~~<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>
+で <a href="http://www.delicious.com">delicous</a>をサポートしておいてよかったわい。</p>
+<h4 id="%E8%BF%BD%E8%A8%98">(追記)</h4>
+<p>と思ったら、シングルクォートを含むページで、delicous のボタンが正常に機能しない不具合がありました。症状としては、開かれる delicous のウインドウに URL もタイトルも表示されません。</p>
+<p>ということで、さっそく修正しました。</p>
+<ul>
+<li><del>A single file wiki - wifky! - [plugin] 見出しマークプラグイン</del><sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup></li>
+</ul>
+<p>やってることは、送信するURLに含まれる「'」を「&amp;#39;」ではなく「%27」と表現するようにしただけです。やっぱり、使い込まないと、不具合は見付けられないものですね。</p>
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/cgi-bin/index.cgi?p=%5Bplugin%5D+%B8%AB%BD%D0%A4%B7%A5%DE%A1%BC%A5%AF%A5%D7%A5%E9%A5%B0%A5%A4%A5%F3</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:2">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/cgi-bin/index.cgi?p=%5Bplugin%5D+%B8%AB%BD%D0%A4%B7%A5%DE%A1%BC%A5%AF%A5%D7%A5%E9%A5%B0%A5%A4%A5%F3</del>&#160;<a href="#fnref:2" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

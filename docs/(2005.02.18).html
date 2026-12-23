@@ -1,0 +1,165 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20050218">(2005.02.18)</h2>
+<!-- source: 8223030353e20323e2138392 -->
+<!-- timestamp: 2007-04-10 13:48:36 -->
+<p>まなめ先生にリンクされると、妙に読者が増えたような気がして、ドキドキ。</p>
+<p>だが、この俺様のネット弁慶は、止めたくても、止まらない。
+その速さは河童海老煎のごとし。</p>
+<p>それゆえに人は当ページを妄想最速理論と呼ぶ（←今、思いつきました）</p>
+<h3 id="d-%E3%81%99%E3%81%94%E3%81%84%E3%82%84%E3%80%81%E3%82%84%E3%81%AD%E3%81%86%E3%82%89%E3%81%8A%E3%81%95%E3%82%93%EF%BC%81">[D] すごいや、やねうらおさん！</h3>
+<p>何がきっかけか忘れたが、ふと std.file.d のソースを読んでみたら、
+やたら、toMBSz という関数が使われている。で実体を見てみた。</p>
+<pre><code>/******************************************
+ * Since Win 9x does not support the &quot;W&quot; API's, first convert
+ * to wchar, then convert to multibyte using the current code
+ * page.
+ * (Thanks to yaneurao for this)
+ */
+
+char* toMBSz(char((lb))((rb)) s)
+{
+    ：
+}
+</code></pre>
+<p>すごいや、UTF8 → 環境ネイティブのコードがあるではないですか！
+さっそく、使ってみた。</p>
+<pre><code>/* ソース自体は無論 UTF8 でセーブしてあるのは当り前田のクラッカー */
+import std.c.stdio;
+import std.file;
+
+int main(char((lb))((rb))((lb))((rb)) argv)
+{
+    printf(&quot;%s\n&quot;,std.file.toMBSz(&quot;日本語&quot;) );
+    return 0;
+}
+</code></pre>
+<p>以下、DOS窓：</p>
+<pre><code>[d:d]tostr.exe
+日本語
+[d:d]
+</code></pre>
+<p>うほー！！ でも、逆変換や linux 版は無いのねん。注意せねば。</p>
+<h3 id="%E3%81%8A%E3%81%95%E3%82%93%E3%81%BD-%E3%81%86%E3%82%8D%E3%81%86%E3%82%8D">[おさんぽ] うろうろ</h3>
+<ul>
+<li><a href="http://www.adgame-wonderland.de/type/hokusai/">
+    ((lb))FLASH((rb)) Hokusai Manga Construction Kit</a>
+(<a href="http://www.chakuriki.net/diary/archives/2005/02/post_216.html">
+借力((lb))CHAKURIKI((rb)) 5P日記</a>より)
+<br />　すげー、これ面白いわ。
+素人でも、北斎っぽい絵がドラッグ＆ドロップで簡単に描ける！
+でも、作った北斎漫画を持ち出せないのが残念だなぁ。
+（画面をキャプチャーするか、印刷するかしかない）</li>
+<li><a href="http://www.asahi.com/kansai/news/OSK200502170008.html">
+    asahi.com : 大阪市労連、計３５億円分削減に同意　職員厚遇問題</a>
+<br />　まったく、空気読んで、さっさと応じろよと。
+「あつかましい」<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>のが
+大阪の文化みたいに思われて、嫌になってきますね
+（←大阪「市」民でないのに何を偉そうに／府民ではあるんですけどね）</li>
+<li><a href="http://naoya.dyndns.org/~naoya/mt/archives/001592.html">
+    WEB+DB PRESS vol.25 に CPAN 特集 : NDO::Weblog</a>
+(<a href="http://www.hyuki.com/tf/200502#i20050217231144">textfile.org</a>より)
+<br />　おぉ、これは買わねば。Perl のライブラリについてのドキュメントって、
+少ないんですよねー、特に安いのが。</li>
+<li><a href="http://www.mainichi-msn.co.jp/shakai/wadai/news/20050218k0000m040074000c.html">
+    ちばてつやさんが「わいせつ表現におおらかさを」</a>
+(<a href="http://www.zianplus.net/cgi-bin/zianews/index.cgi">自動ニュース作成</a>より)
+<br />　こちらの御大はごもっともなことをおっしゃる。それに比べ、松本Ｒの御大は…</li>
+<li><a href="http://www.geocities.co.jp/MotorCity-Race/4196/nida.html">安崎神宮寺艦長奮戦記</a>
+<br />　おもしろく読ませていただきましたが…
+しかし、いくらなんでも、ここまで厨な韓国人って本当にいるのかな。
+思うに「厨の存在分布に国による偏りは基本的に無い」が、
+「戦敗国において先勝国の厨の暴走に歯止めが効かない」
+というのはありそうな話だ
+（対 韓国に戦争で負けたわけではないけどね）。
+フランスとドイツの間でも、こういうことはあるのだろうか。</li>
+<li><a href="http://www.forest.impress.co.jp/article/2005/02/16/becky220.html">
+    窓の杜 - 【NEWS】自宅と外出先でメールデータや設定を同期できる“Becky!”v2.20が公開  </a>
+(<a href="http://www.henjinkutsu.net/">Hjk/変人窟</a>より)
+<br />　こういう同期機能は絶対欲しいのだが…EdMax はやる気なさそうですね
+（そういう台詞はシェアウェア版ユーザのみが）</li>
+<li><a href="http://svslab.jp/0x0a/20050216.html#p03">
+「いかに論理的な文章を書くか」という教育を小・中・高の国語の授業でやって欲しい</a>
+(<a href="http://www.otsune.com/diary/2005/02/16.html#2005021610">
+    void GraphicWizardsLair( void ); //</a>より)
+<br />　ほんに、ほんに！（←激しく同意しているようです）</li>
+<li><a href="http://www.zakzak.co.jp/top/2005_02/t2005021620.html">
+    最強？の暗証方式登場…４６億通り「まず解読されない」</a>
+(<a href="http://www.alles.or.jp/~spiegel/200502.html#d17_t2">辺境から戯れ言</a>より)
+<br />　ぽかーん</li>
+</ul>
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>「ずうずうしい」の意&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

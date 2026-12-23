@@ -1,0 +1,143 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20050325">(2005.03.25)</h2>
+<!-- source: 8223030353e20333e2235392 -->
+<!-- timestamp: 2007-04-10 13:48:38 -->
+<h3 id="heading">[</h3>
+<p>    大丈夫なフェールセーフな作り方をしてくれぇ](<a href="http://homepage1.nifty.com/maname/log/200503.html#242037p1">http://homepage1.nifty.com/maname/log/200503.html#242037p1</a>)</p>
+<p>そうそう。そういう</p>
+<p class="centering block" align="center"> 象が踏んでも壊れない作り </p>
+が出来る人が少ないのよねぇ。
+<p>わたしも、たまたま現状成立しているだけの状況
+（実は仕様ですらない）を前提に、プログラムを組まれてしまったため、
+障害時に酷い目にあっちまいやした。
+せめて、わしがレビューしてたら、そんな作りにはさせんかったのじゃが。</p>
+<p>ところで、ふと、こういう「魂の叫び」をいだく者共を一箇所に集めれば、
+すごい開発チームが出来るのではないかと思ったが、
+「働き蟻ばかり集めても、その３割はやっぱりサボるの法則」で、
+まず、わしが落ちこぼれるような気がしてきたので、
+申しわけないが、読まなかったことにして欲しい。</p>
+<h3 id="beginlibpath-%E3%81%AE%E8%AC%8E">BEGINLIBPATH の謎</h3>
+<p>NYAOS2 で
+「環境変数 BEGINLIBPATH の内容を内蔵コマンドの SET で設定できない」
+との報告をいただいた
+（英語圏の人なので、例によって、受け答えが一苦労。ボスケテ〜）</p>
+<p>通常、OS/2 は  DLL を検索するパスを CONFIG.SYS の
+LIBPATH=…で設定する（これは環境変数ではない）。
+が、環境変数 BEGINLIBPATH にパスを追記しておくと、
+OS/2 はこのパスからも検索してくれるのだ。</p>
+<p>他の環境変数では、変数内容の設定が普通にできるそうなので、
+どうも BEGINLIBPATH については、CMD.EXE が
+何らかの特別扱いをしているのではないかと考えられる。
+例えば、linux でもライブラリパスを更新した時は、
+確か何かコマンドを明示的に実行しなければいけなかったはずだ。
+おそらく、(BEGINLIBPATH の値) + (元のLIBPATHの値) + (ENDLIBPATH の値)
+をどこかに登録するような。</p>
+<p>あと、一つ気になること。
+nyaos.rc での BEGINLIBPATH の設定が活きないので、
+かわりに NYAOS2.EXE を呼び出すコマンドファイルを
+作ってその中で BEGINLIBPATH を設定したら、
+うまくいった(DLL ファイルを認識できるようになった)らしい。</p>
+<pre><code>    @echo off
+    set BEGINLIBPATH=D:\GCC.321\dll;%BEGINLIBPATH%
+    D:\UTILS\programs\nyaos\nyaos2.exe -r E:\Work\ETC\nygcc321.rc
+</code></pre>
+<p>ところが、その設定内容は echo %BEGINLIBPATH% では表示される
+（getenv で取得）が、
+単独の「set」（グローバル変数 environ を参照）
+では表面に表われないとのこと。
+実際に試してみたら、確かにそうだった。
+emx/gcc の仕様か？</p>
+<p>うぅむ、なかなか面倒なことになったもんだ。</p>
+<h3 id="heading-1">[</h3>
+<p>    ITmediaニュース：元研究員に有罪判決 ACCS不正アクセス事件](<a href="http://www.itmedia.co.jp/news/articles/0503/25/news022.html">http://www.itmedia.co.jp/news/articles/0503/25/news022.html</a>)</p>
+<p>なんとなく、魔女裁判を連想した。</p>
+<blockquote>
+<p>　青柳裁判長は、元研究員がアクセス手法をプレゼンで公開したことに言及し、「自らの技術をプレゼンで誇示したいという動機で行ったもので、酌量の余地はない」とした。</p>
+</blockquote>
+<p>本当の技術者達は、誰しも office さんの抱く危機感を理解しているというに、
+どうして、法曹界の連中はそれが分からないのか。</p>
+<ul>
+<li>馬鹿説
+<ul>
+<li>程度の低い人は、そうでない人の考えが理解できないので、
+その人が自分と同じか、あるいはそれ以下の考え方をしているとしか
+認識できない。</li>
+</ul>
+</li>
+<li>陰謀説
+<ul>
+<li>実は彼らは理解しているのだが、
+（我々の知らない）別の論理が優先されている。
+安直なところだと、ACCS の存在意義を否定するような論理を
+肯定することは、ビビってできないとか？</li>
+</ul>
+</li>
+</ul>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

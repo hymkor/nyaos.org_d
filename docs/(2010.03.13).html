@@ -1,0 +1,104 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20100313">(2010.03.13)</h2>
+<!-- source: 8223031303e20333e2133392 -->
+<!-- timestamp: 2010-03-13 09:55:22 -->
+<h3 id="nyaos-3000-for-os2-%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6">NYAOS-3000 for OS/2 について</h3>
+<p>一応、ビルドは出来た。<a href="%282010.03.13%29.files/nyaos3kos2-20100313.zip">nyaos3kos2-20100313.zip</a> … でもね。</p>
+<ul>
+<li>emx*.dll が必要になってしまった。
+<ul>
+<li>Lua のライブラリファイルを、emxomf でコンバートすると、コンバート自体は出来るんだけれども、nyaos本体へのリンク時に、I/Oエラーなんて出る。</li>
+<li>まぁ、要emx*.dllってのは、NYAOS 1.xx もそうだったし、OS/2 上で動く大半の民間アプリはそういうのが多いから、気にしなくてもいいかもしれない。</li>
+</ul>
+</li>
+<li>PM アプリ(GUIアプリ)が起動できない
+<ul>
+<li>spawnvp のパラメーターに、PM なオプションを足せばいいのは分かってるんだけれども、実行ファイルを PM か コマンドラインかを判別する API が分からん(あったと思うんだけれども思い出せない。確か、どっかの inf ファイルに記載されてたような気がする)</li>
+</ul>
+</li>
+<li>なぜか、exit して、NYAOS.EXE 終了する直前時に止まる。Ctrl-C で終了できるけど
+<ul>
+<li>パイプライン使ったことがある時だけ発生。もうやだ、パイプライン。</li>
+</ul>
+</li>
+</ul>
+<p>内蔵Lua は動くから、ちゃんと「3000」のアイデンティティーは保てていると言えよう。が、力尽きたので、今日はこれくらいにしときます。</p>
+<hr />
+<p>ところで、今、ビルドは、Windows側の実ソースのあるディレクトリを Virtual-PC の共有機能で OS/2 側にマウントさせてやってるんだけれども… 遅いねぇ、これ。
+フルコンパイルしていると、お茶が飲める！</p>
+<p>で、せっかく、Mercurial でバージョン管理しているんだから、OS/2 側にも Mercurial 入れて、レポジトリ経由で変更ソースを移動させりゃいいじゃんと思ったんだけれども…
+Python 2.4 は入ったものの、Mercurial 自体が setup.py でコケる…</p>
+<hr />
+<p>というか、OS/2 ユーザ要るのか、これ？
+おいら、Lua 大好きだけど、OS/2 ユーザって、REXX に魂を魅かれた人多いよね。
+そもそも、要らねんじゃね？
+Python が 2.4 で止まってる時点で、OS/2 Community の停滞を肌で感じた思いがした。</p>
+<p>まぁ、そんなわけで、やる気の減衰率の激しさといったら！</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

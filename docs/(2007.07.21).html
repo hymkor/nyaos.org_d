@@ -1,0 +1,376 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20070721">(2007.07.21)</h2>
+<!-- source: 8223030373e20373e2231392 -->
+<!-- timestamp: 2011-02-06 23:48:53 -->
+<ul>
+<li>
+<p>ジョーシンで見た、スコープドックのプラモの表紙が格好よすぎ。
+でも、高いなぁ?。きょうび、数千円はあたりまえか…</p>
+</li>
+<li>
+<p>暗黙の disり機能「はてなバカー」というのは、どうだろうか。</p>
+</li>
+<li>
+<p>クリックすると、ウンコが増えるわけだ。</p>
+</li>
+<li>
+<p>なんだ、違ってるのはアイコンくらいしかないじゃないか。</p>
+</li>
+<li>
+<p>livedoor Reader の PIN 機能みたいな「あとでよむ」機能。
+Firefox の拡張機能でないだろうか。</p>
+</li>
+<li>
+<p>仕様としては Bookmark とほとんど同じ</p>
+</li>
+<li>
+<p>一点だけ。一度、Bookmark で移動してしまうと、それで Bookmark から消える。</p>
+</li>
+<li>
+<p>「あとでよむ」んであって「何回も読む」つもりはないわけだから
+(その時はソーシャルブックマークで改めて登録する)、
+消すのが面倒なわけですよ。</p>
+</li>
+<li>
+<p>こういうのって、普通の人はタブとして開いていておいているのかな。</p>
+</li>
+</ul>
+<h3 id="python-si-objectbrowerer-%E5%90%91%E3%81%91%E3%83%91%E3%83%BC%E3%82%B5%E3%83%BC">[python] SI ObjectBrowerER 向けパーサー</h3>
+<p><a href="http://www.sint.co.jp/siob/er/default.asp">SI ObjectBrowser ER</a>という、
+データベース設計ツールがあって、
+最近になって会社がコーポレートラインセンスを購入してくれるという快挙。
+ということで、社員使いたい放題なので、遠慮なく使わさていただいている。</p>
+<p>当ツールは、なかなか使い勝手がよく、バグもなく安定していて快適なんだが、
+最もよいのはファイル形式(EDMファイル)が XML 形式なので、
+その手のライブラリを使えば、お手軽に内容を展開することが可能な点だ。</p>
+<p>さっそくというわけではないが、expat を使って、専用パーサーを一つ書いてみた。</p>
+<pre><code>#!/usr/bin/env python
+# -*- coding: mbcs -*-
+
+import re
+import xml.parsers.expat
+
+class dict2object:
+    def __init__(self,attr):
+        for key,val in attr.iteritems():
+            setattr(self,key.replace(&quot;-&quot;,&quot;_&quot;).lower() , val )
+    def __contains__(self,key):
+        return key in self.__dict__
+
+class dict2node(dict2object):
+    def __init__(self,attr):
+        self._list = []
+        dict2object.__init__(self,attr)
+    def append(self,value):
+        self._list.append( value )
+    def __getitem__(self,n):
+        return self._list[n]
+    def __iter__(self):
+        return self._list.__iter__()
+
+class SIObject:
+    def __init__(self):
+        self.id         = {}
+        self.entities   = {}
+        self.model      = {}
+        self._cur_entity = None
+        self._cur_model  = None
+        self._cur_index  = None
+
+    def __call__(self,name,attrs=None):
+        if attrs : ### Start ###
+            if name == &quot;ENTITY&quot; :
+                entity = dict2node(attrs)
+            if self._cur_model :
+                target = self.id[ entity.id ]
+                self._cur_model[ target.p_name ] = target
+            elif &quot;p_name&quot; in entity :
+                self._cur_entity = self.id[ entity.id ] = \
+                self.entities[entity.p_name] = entity
+                self._cur_entity.index = []
+            elif name == &quot;ATTR&quot; and self._cur_entity :
+                attr = dict2object(attrs)
+                if re.match(&quot;TIMESTAMP\(\d+\)&quot;,attr.datatype ):
+                    attr.datatype = &quot;TIMESTAMP&quot;
+                if attr.scale != &quot;0&quot;:
+                    attr.dim = &quot;%s,%s&quot; % (attr.length,attr.scale)
+                else:
+                    attr.dim = attr.length
+                self._cur_entity.append( attr )
+            elif name == &quot;INDEX&quot; and self._cur_entity :
+                self._cur_index = dict2node(attrs)
+                self._cur_entity.index.append( self._cur_index )
+                if attrs[&quot;I-TYPE&quot;] == &quot;0&quot; :
+                    self._cur_entity.primary_index = self._cur_index
+            elif name == &quot;COLUMN&quot; and self._cur_index :
+                self._cur_index.append( dict2object(attrs) )
+            elif name == &quot;MODELVIEW&quot; :
+                self._cur_model = self.model[ attrs[&quot;L-NAME&quot;] ] = {}
+            else : ### End ###
+                if name == &quot;ENTITY&quot; :
+                   self._cur_entity = None
+                elif name == &quot;INDEX&quot; :
+                   self._cur_index = None
+                elif name == &quot;MODELVIEW&quot; :
+                   self._cur_model = None
+    def loadFile(self,fd) :
+        xmlparser = xml.parsers.expat.ParserCreate(&quot;UTF-8&quot;)
+        xmlparser.StartElementHandler = xmlparser.EndElementHandler = self
+        xmlparser.ParseFile( fd )
+    def __iter__(self):
+        return self.entities.itervalues()
+
+if __name__ == &quot;__main__&quot;:
+    import sys
+    siobject = SIObject()
+    siobject.loadFile( sys.stdin )
+
+    for entity in siobject:
+        print &quot;CREATE TABLE %s (&quot; % (entity.p_name )
+        print &quot;,\n&quot;.join(
+              &quot;  %s %s %s&quot; % (
+                e.p_name ,
+                e.datatype ,
+               &quot;NOT NULL&quot; if e.null == &quot;1&quot; else &quot;NULL&quot; ,
+             )
+             if e.datatype in (&quot;DATE&quot;,&quot;TIMESTAMP&quot;) else
+              &quot;  %s %s(%s) %s&quot; % (
+                 e.p_name ,
+                 e.datatype ,
+                 e.dim ,
+                 &quot;NOT NULL&quot; if e.null == &quot;1&quot; else &quot;NULL&quot; ,
+             )
+             for e in entity )
+        print &quot;);&quot;
+        print &quot;ALTER TABLE %s ADD ( PRIMARY KEY (&quot; % entity.p_name ,
+        print &quot;,&quot;.join( e.p_name for e in entity if e.pk==&quot;1&quot;),
+        print &quot;));&quot;
+        for e in entity:
+            if len(e.comment) &gt; 0:
+                print &quot;COMMENT ON %s.%s AS '%s';&quot; \
+                  % (entity.p_name , e.p_name , e.comment )
+                print
+</code></pre>
+<ul>
+<li>(2010.02.06 注記)
+<ul>
+<li>この記事は一旦破損したものをリカバリしたため、上記ソースのインデントは非常に怪しいです。</li>
+</ul>
+</li>
+</ul>
+<p>テストは</p>
+<pre><code>[C:] python siobject.py &lt; EDMファイル名
+</code></pre>
+<p>と標準入力へ EDM ファイルを流し込む。
+出力される SQL は一見正しそうに見えるけど、
+実際に DB に読み込ませてテストしてないから信用するなよ（笑）。
+あくまで、パースの読み込みができているかの確認用のコードだから。</p>
+<p>さて、トピックは二つ</p>
+<h4 id="01%E8%BE%9E%E6%9B%B8%E3%83%8F%E3%83%83%E3%82%B7%E3%83%A5%E9%80%A3%E6%83%B3%E9%85%8D%E5%88%97%E3%82%92%E3%82%AA%E3%83%96%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E5%8C%96%E3%81%99%E3%82%8B%E6%A8%99%E6%BA%96%E3%83%A9%E3%82%A4%E3%83%96%E3%83%A9%E3%83%AA%E3%81%AF%E3%81%AA%E3%81%84%E3%81%AE%E3%81%8B%E3%81%AA%EF%BC%9F">0.1.辞書(ハッシュ/連想配列)をオブジェクト化する標準ライブラリはないのかな？</h4>
+<p>expat で普通に読み込むと、XML の属性が辞書(ハッシュ)形式で得られる。
+これをいちいちオブジェクトのフィールドにコピーするのもたいへんだし、
+かといって、そのまま辞書として使うと entity[&quot;P-NAME&quot;] と、
+角括弧と二重引用符と大文字をならべる必要があるので、かなりイケてない。</p>
+<p>というわけで、上のコードでは</p>
+<pre><code>class dict2object:
+    def __init__(self,attr):
+        for key,val in attr.iteritems():
+            setattr(self,key.replace(&quot;-&quot;,&quot;_&quot;).lower() , val )
+</code></pre>
+<p>なんていうコンバートクラスを使って、
+次のようにメンバーアクセスできるようコンバートしている。</p>
+<pre><code>entity = dict2object( {&quot;L-NAME&quot;:&quot;テーブルの論理名&quot;,&quot;P-NAME&quot;:&quot;テーブルの物理名&quot; }
+print &quot;Lname=%s,Pname=%s&quot; % (entity.l_name , entity.p_name )
+</code></pre>
+<p>こんなの、ある意味定番なのだから、標準ライブラリで装備していないのかな…
+と思ったが、よく考えると、ハッシュのキーって何でもありだから、
+いわゆる例外系の名前をどう取り扱うかを考えると、標準化は不可能だな。
+上の例でも、</p>
+<ul>
+<li>
+<p>ハイフンをアンダスコアにする。</p>
+</li>
+<li>
+<p>大文字を小文字にする</p>
+</li>
+</ul>
+<p>といった「加工」をしているわけだし。</p>
+<h4 id="02xmlparsersexpat-%E3%81%AE-if-%E3%81%AA%E3%82%93%E3%81%A8%E3%81%8B%E3%81%AA%E3%82%89%E3%82%93%E3%81%8B">0.2.xml.parsers.expat の I/F なんとかならんか</h4>
+<p>ハンドラにコールバック関数を渡す仕様はいいが、
+いっしょにパラメータを渡せるようになっていないのは、
+どういうことなんだ。</p>
+<p>これでは、コールバック関数は取り込んだXMLの内容をグローバル変数に
+保管しとかなくちゃいかんではないか。</p>
+<p>というわけで、しゃーないので、self を関数オブジェクト化し、
+一見関数を渡しているように見せて、実は関数のようにふるまうオブジェクトをわたしておいて、
+コールバック関数として <code>__call__</code> が呼び出されたら、結果をこっそり
+self 内に隠し持つようにしたのであった。</p>
+<p>でも、これはこれで汚い(関数オブジェクトって、普通の人は知らない/使わないよね)</p>
+<h3 id="%E3%83%97%E3%83%A9%E3%82%A4%E3%82%AA%E3%83%AA%E3%83%86%E3%82%A3%E3%83%BC%E3%81%AE%E6%82%B2%E5%8A%87">プライオリティーの悲劇</h3>
+<p>ブクマで「自分なら優先順位を聞く」という話があったけど
+高い優先順をまずやるのは、まぁ、あたりまえな話でありまして…
+「優先順位が低いと判断したもの」のプライオリティーを下げすぎたというのに、
+今回の敗因がある。それは、つまり：</p>
+<ul>
+<li>
+<p>優先順位を自分が判断する立場にあった。</p>
+</li>
+<li>
+<p>つまり「自分が」優先順位を読み違えた。</p>
+</li>
+<li>
+<p>優先順位の低いものを「あとでやる」ことにしたが、その「あと」具合が遅すぎた。</p>
+</li>
+<li>
+<p>その優先順位の低い事柄は「やるのがいやなこと」ではなく、
+実は「むしろ、そういうの大好き」な類の仕事だった。</p>
+</li>
+<li>
+<p>それについては、他にもやってくれる人がいた。</p>
+</li>
+<li>
+<p>他所からの成果物を拝借できるので、やらなくてもいい可能性もあった。</p>
+</li>
+</ul>
+<p>ぶっちゃけ、どういう類の仕事かというと、</p>
+<ul>
+<li>
+<p>サーバ開発環境のセットアップ</p>
+</li>
+<li>
+<p>ライブラリの整備</p>
+</li>
+</ul>
+<p>わし、こういうの大好き。だから、ぜひやりたいところだった</p>
+<p>だが、一方で、今まで経験した案件において一般に自分は仕様についての理解が浅く、
+そこが弱点となっていたのを強く意識していた。それゆえ、こういう得意仕事よりは</p>
+<ul>
+<li>
+<p>お客さんと接する時間や、仕事仲間とのミーティング時間</p>
+</li>
+<li>
+<p>そのミーティング内容を踏まえたデータベースのスキーマ設計</p>
+</li>
+</ul>
+<p>を最優先事項に据えたのだった…(これだけじゃなく、これを含めた上流工程ですな)。
+ところが、要件がなかなかまとまらず、これらの最優先と位置付けられたタスクは
+無尽蔵に我々の時間を消費し尽すこととなる。</p>
+<p>結果として、相対的に優先順位が低いタスクが、想定以上に後回しにされてしまったのであった。が、上のリストに</p>
+<ul>
+<li>
+<p>それについては、他にもやってくれる人がいた。</p>
+</li>
+<li>
+<p>他所からの成果物を拝借できるので、やらなくてもいい可能性もあった。</p>
+</li>
+</ul>
+<p>という二件があり、これらでそれが補えたのではないかという説もある。</p>
+<p>「他にやってくれる人がいた」という件については、
+その人はそこそこの経験者であり確かにそれなりの仕事を果たしてくれた。
+が、やはり、きちんとした仕事をやっていただくには、
+きちんとした指示の仕方をそれなりの手間をかけて説明しなければいけないわけで
+((fn
+わたしは「正しい仕事をしてもらうには、正しく指示しなければいけない」と考える。
+で、正しい指示を行うにはそれなりの時間がかかるものである。
+それゆえ作業というのは分担したからといっても、
+中央の指令塔の人の負荷は簡単に減るものではなく、
+人数に比例して開発速度がアップするものでは決してないのである))、
+結果としては、後から全く修正なしに使えたわけではなかった。
+<br>（その人の名誉の為にいうと、その仕事っぷりはあの状況では100点だったし、
+その成果がなければ、更に状況は悪いものになっていたのは間違いない）</p>
+<p>「成果物を拝借する」件は、真面目に問題だらけであった。</p>
+<ul>
+<li>
+<p>利用の経験者がいなかった。</p>
+</li>
+<li>
+<p>とっつきにくいツールで慣れるのに若干時間がかかった。</p>
+</li>
+<li>
+<p>品質もよいとはいえない。</p>
+</li>
+<li>
+<p>害が無いのだが、妙な Warning を吐きまくり。</p>
+</li>
+<li>
+<p>非常に排他的なツールで、自前のライブラリの仕様を強要する。</p>
+</li>
+<li>
+<p>エラーのトレーサビリティーが高い自前の自信作のライブラリの利用を
+断念せざるをえなかった。
+<br>(時間があったら、改造して、なんとか共存させるということもできたであろうに)</p>
+</li>
+</ul>
+<p>そんなわけで、我々は非常に足腰の弱った状態で、開発に突入することになる。
+自分の直感というか趣向を否定してした結果が、この事態を招いてしまったような気もするが、どう飾っても要は判断ミスである
+（もっとも他にも多々問題があり、これらはそのうちのほんの一部にすぎない）</p>
+<p>かくして健康被害者まで出したこのプロジェクトは、
+その第一ステップを“味方総崩れの大敗北”という形で踏み出すこととなる。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

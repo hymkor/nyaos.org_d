@@ -1,0 +1,160 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20110521">(2011.05.21)</h2>
+<!-- source: 8223031313e20353e2231392 -->
+<!-- timestamp: 2011-05-21 11:50:43 -->
+<h3 id="lua-lua-%E3%81%A7%E4%BE%8B%E5%A4%96%E5%87%A6%E7%90%86">[Lua] Lua で例外処理</h3>
+<p><a href="http://d.hatena.ne.jp/morchin/20110520#p1">2011-05-20 - プログラミング日記「[一般] クラスの機能に関して」</a>にて</p>
+<blockquote>
+<p>Luaは、そういう意味では軽くて良いが、例外処理がないので、PythonのEAFP機能が実現できるかどうかが、最近気になっている</p>
+</blockquote>
+<p>Lua でも、Perl なみには例外処理できます。
+要は引数付き大域脱出が出来ればいいのです。
+Lua には明示的にエラーを発する error文と、関数内でエラーが起きても処理を止めずに該当関数だけを終了させる pcall文があるので、これで簡単な例外を実現できます。</p>
+<p>というわけで作った、try関数：</p>
+<pre><code>function try(block,catch)
+    local success,error_info=pcall(block)
+    if not success then
+        if type(error_info)=='table' then
+            -- catch節を呼び出す --
+            return catch(error_info)
+        else
+            -- マジエラー --
+            error(error_info,2)
+        end
+    end
+end
+
+function func(n)
+    if n &lt; 0 then
+        error{ class=&quot;Invalid Value&quot; }
+    end
+    print(n)
+end
+
+try( function()
+    print(&quot;*** 例外処理の例 ***&quot;)
+    func(1)
+    func(0)
+    func(-1)
+    func(-2)
+end ,
+function(e)
+    print(&quot;Exception occured: &quot;.. e.class)
+end
+)
+
+try( function()
+    print(&quot;*** こちらはマジエラーの例 ***&quot;)
+    print( non_exist_function() )
+end,
+function()
+    print(&quot;Exception occured: &quot;.. e.class)
+end
+)
+</code></pre>
+<pre><code>$ lua lua_exc.lua
+*** 例外処理の例 ***
+1
+0
+Exception occured: Invalid Value
+*** こちらはマジエラーの例 ***
+lua: lua_exc.lua:33: lua_exc.lua:35: attempt to call global 'non_exist_function' (a nil value)
+stack traceback:
+        [C]: in function 'error'
+        lua_exc.lua:9: in function 'try'
+        lua_exc.lua:33: in main chunk
+        [C]: ?
+</code></pre>
+<p>error関数では通常エラー<strong>文字列</strong> をパラメータとして渡しますが、
+文字列ではなく、テーブルを渡すことも出来ます。
+そして、本当のエラーの時に文字列が渡されることはありません。
+今回はこれを利用して、</p>
+<ul>
+<li>エラーパラメータが文字列の時 ⇒ 通常のエラー</li>
+<li>エラーパラメータがテーブルの時 ⇒ 例外発生</li>
+</ul>
+<p>と判断させているのがポイントです。</p>
+<p>でも、やはり、無理矢理実装なので、見にくいですねぇ。
+次期 Lua で、ちゃんとした例外処理が実装されるのを希望します</p>
+<h3 id="english-%E3%83%87%E3%83%BC%E3%83%96%E3%83%BB%E3%82%B9%E3%83%9A%E3%82%AF%E3%82%BF%E3%83%BC%E3%81%AE%E3%83%84%E3%82%A4%E3%83%BC%E3%83%88httptwittercomdave-spector%E3%81%AF%E5%8B%89%E5%BC%B7%E3%81%AB%E3%81%AA%E3%82%8B">[English] <a href="http://twitter.com/dave_spector">デーブ・スペクターのツイート</a>は勉強になる</h3>
+<p>大半はギャグなんだけれども：</p>
+<blockquote>
+<p>最近よくスキームという言葉を政治家やお役人さんは使いたがりますが英語では「たくらみ」という悪いニュアンスです。英語をカタカナで使うならプランかビジネス・モデルがいいと思います。自称・金髪先生より。( <a href="http://twitter.com/dave_spector/status/70446818768584704">http://twitter.com/dave_spector/status/70446818768584704</a> )</p>
+</blockquote>
+<blockquote>
+<p>そういえばなぜか「ジンクス」という言葉も完全に間違って使われてます。縁起のいいものやラッキーということではなく呪いや縁起が悪い時に使います。正反対の意味。　ECCからのお知らせでした。
+( <a href="http://twitter.com/dave_spector/status/70476814295896064">http://twitter.com/dave_spector/status/70476814295896064</a> )</p>
+</blockquote>
+<blockquote>
+<p>それからライブも日本式の表現。Liveは形容詞なので、PerformanceやConcertを付けないとおかしな感じになります。活け造りじゃあるまいしね。昨日、ロゼッタストーンでイギリス人の美人講師に習いました。
+( <a href="http://twitter.com/dave_spector/status/71246022193577985">http://twitter.com/dave_spector/status/71246022193577985</a> )</p>
+</blockquote>
+<p>via <a href="http://dochikushow.blog3.fc2.com/blog-entry-1949.html">今日の、エアプレーンスピン：島国大和のド畜生</a></p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

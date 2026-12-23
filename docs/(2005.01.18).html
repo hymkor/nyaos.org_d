@@ -1,0 +1,288 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20050118">(2005.01.18)</h2>
+<!-- source: 8223030353e20313e2138392 -->
+<!-- timestamp: 2007-04-10 13:48:31 -->
+<h3 id="d-%E3%82%84%E3%81%9F%E3%83%BC%E3%80%81%E3%83%95%E3%82%A3%E3%83%AB%E3%82%BF%E3%81%A7%E3%81%8D%E3%81%9F%E3%82%88%E3%83%BC">[D] やたー、フィルタできたよー</h3>
+<p>いろいろ手間かけて、調べてくれたみたいで、どうもありがとう＞Ｆ殿。</p>
+<blockquote>
+<p>　 自力解決となると、フルスクラッチでUNICODEなAPIを使うライブラリを
+　 作るしか無いかと思われまする。</p>
+</blockquote>
+<p>と、<a href="http://nyaos.org/d/?date=20050117#c02">Mr.F もおっしゃる</a>ので、
+なんとか根性出して、自力で、標準/ファイル出力する際に SJIS 化する
+フィルタークラス SJIStream を作ってみました。</p>
+<pre><code>private import std.stream;
+private import std.string;
+
+extern(Windows) export int WideCharToMultiByte(
+     uint  CodePage,
+     uint  dwFlags,
+     char* lpWideCharStr,
+     int   cchWideChar,
+     char* lpMultiByteStr,
+     int   cbMultiByte,
+     char* lpDefaultChar,
+     bool* lpUsedDefaultChar );
+
+class SJIStream : Stream {
+    Stream base;
+
+    this( Stream base1 ){
+	base = base1;
+    }
+    uint readBlock(void *buffer,uint size){
+	return base.readBlock(buffer,size);
+    }
+    ulong seek(long offset, SeekPos rel){
+	return base.seek(offset,rel);
+    }
+
+    void write(wchar[] ws){
+	auto ubyte[]   result;
+
+	result.length = WideCharToMultiByte(
+	    0, 0, cast(char*)(ws.ptr), ws.length ,
+	    null, 0, null, null);
+
+	WideCharToMultiByte(
+	    0, 0, cast(char*)(ws.ptr), ws.length ,
+	    cast(char*)( result.ptr ), result.length, null, null);
+
+	base.writeBlock( result.ptr , result.length  );
+    }
+    void write(char[] s){
+	write( std.utf.toUTF16(s) );
+    }
+
+    uint writeBlock(void *buffer,uint size){
+	auto char[] s;
+	s.length   = size;
+	s[0..size] = (cast(char*)( buffer ))[0..size];
+	write( s );
+	return size;
+    }
+    static SJIStream jout;
+    static this(){
+	jout=new SJIStream(std.stream.stdout);
+    }
+}
+alias SJIStream.jout jout;
+
+/++++
+void main(){
+    jout.writeLine(&quot;あいうえお&quot;);
+    SJIStream fp=new SJIStream( new File(&quot;hoge&quot;,FileMode.Out) );
+    // File fp = new File(&quot;hoge&quot;,FileMode.Out);
+    fp.writef(&quot;ほげほげ[%s]\n&quot;,&quot;いひひ&quot;);
+    fp.close();
+}
+++++/
+// vim:set jcode=T
+</code></pre>
+<p>utf8 で「sjistream.d」という名前でセーブして使って欲しい（←誰が？）。
+まぁ、なんつーか、</p>
+<ul>
+<li>メソッド write と writeBlock の主従関係がひっくり返っている</li>
+<li>utf8 → utf16 → SJIS と変換しまくりのオーバヘッドが激しく重そう</li>
+</ul>
+<p>のがアレだが、まぁ、当面の逃げ道としてはよしとしておこう。
+オブジェクトだけ差し変えれば、write , writeLine , writef 等の
+メソッドが一律 SJIS 対応になるわけだし、ソースを書く側の負担は
+これでちょっと減るような気がする。</p>
+<p>しかし</p>
+<blockquote>
+<p>　 正直バグと言い切っても良いと思う、それもかなりしょうも無い類の…(--;）</p>
+</blockquote>
+<p>はショックだなぁ。DigitalMars って、結構、評価していたんだが。
+もっと難しい問題かと思ってたよ。</p>
+<h3 id="%E4%BB%8A%E9%80%B1%E3%81%AE%E3%82%B8%E3%83%A3%E3%83%B3%E3%83%97">今週のジャンプ</h3>
+<p>デスノート急展開。</p>
+<p class="centering block" align="center"> 月の悪人面がすばらしい。\<\<
+<p>オレたちのバカ殿 ―― これ、魁クロマティ学園の
+<strike>パクリ</strike>カバー漫画ですな。</p>
+<h3 id="%E3%81%8A%E3%81%95%E3%82%93%E3%81%BD-%E7%A6%BF%E3%81%97%E3%81%8F%E5%90%8C%E6%84%8F%E3%81%97%E3%81%BE%E3%81%8F%E3%82%8B%E4%BB%8A%E6%97%A5%E3%81%93%E3%81%AE%E3%81%94%E3%82%8D">[おさんぽ] 禿しく同意しまくる今日このごろ</h3>
+<p>&gt;&gt; ぜんざいが食べたい！ &lt;&lt;</p>
+<ul>
+<li>
+<p><a href="http://homepage3.nifty.com/dochikushow/">
+    島国大和のど畜生</a>2005年01月18日：最近の若手芸人の話
+<br />　曰く『他の人をあげつらう事で笑いを取るというタイプの人が
+多くてゲンナリする』
+<br />　―― まったく同感。芸がないし、不愉快だ。
+それに子供のいじめの原因にもなるんじゃないかのぉ。</p>
+</li>
+<li>
+<p><a href="http://sho.tdiary.net/20050114.html#p02">
+    たださん、新銀河帝国興亡史を酷評す</a>
+<br />　よくぞ言ってくださった。
+故アイザック=アシモフが泣いているよ、ほんと。
+キラースリーＢは、読者皆殺しですわ。
+と、ハードカバー版を買った私には批判する資格があると思うが、どうよ。</p>
+</li>
+<li>
+<p><a href="http://tenant.depart.livedoor.com/t/livedoorshop/item_detail?id=346276">
+コレジャナイロボ</a>・
+<a href="http://tenant.depart.livedoor.com/t/livedoorshop/item_detail?id=346280">
+巻物レター</a>・
+<a href="http://tenant.depart.livedoor.com/t/livedoorshop/item_detail?id=346274">
+自爆ボタンDX 通常版</a>・
+<a href="http://tenant.depart.livedoor.com/t/livedoorshop/item_detail?id=346275">
+武器ストラップ</a>
+<br />　なんですか、この livedoor のすばからしいラインナップは！!
+<a href="http://www108.sakura.ne.jp/~fun_bolt/bbsnote.cgi?fc=repost&amp;l=2455">
+    糞ボルト＠落描道場</a>にもコレジャナイロボ登場。</p>
+</li>
+<li>
+<p><a href="http://fuji.sakura.ne.jp/~yada/ruby/20050116.html#p01">
+    Super YADA 週記:「携帯はブルジョア」主義者なら、ヴォダ</a>
+<br />　見たところ、vodafone だめだめですな。海に投げ捨てにまいるか？</p>
+</li>
+<li>
+<p><a href="http://diary.imou.to/~AoiMoe/2005.01/middle.html#2005.01.14_s03">
+    某日記: Unicode はなぜ使われないのか</a>
+<br />　英語圏の人が下手に Unicode を実装すると、
+ASCII と UTF8 の区別をつけず、API をごちゃまぜで使ってしまうので、
+何もしないより遥かに始末が悪いという、
+「下手な実装休むに似たり」の実例に遭遇してしまいましたわ。orz</p>
+</li>
+<li>
+<p><a href="http://www.tetris1d.org/">tetris1d.org</a>
+(<a href="http://nws.2log.net/archives/blog20050118.html">NOT WILD STYLE</a>より)
+<br />　おぉ、新型のテトリスですが…<big>ちょっと待て、おい</big></p>
+</li>
+<li>
+<p><a href="http://pc5.2ch.net/test/read.cgi/pc2nanmin/1106019763/">
+    2ch: Pen4で自作機組むって言ったら兄貴に殴られました 3</a>
+<br />　３スレ目が立ちました。&gt;&gt;1 より：
+『このスレは今世紀最強のお笑いAMD自作伝道師バルケンとその軍団、
+そしてバルケンの弟こと御庭番の伝説を語り継ぐスレです』</p>
+</li>
+<li>
+<p><a href="http://www.mainichi-msn.co.jp/today/news/20050118k0000e040056000c.html">
+    センター試験：問題内容が試験前にネット掲示板に</a>
+(<a href="http://sodium.dnsalias.com/sodium/diary/20050118.html#p04">
+sodium イオンにっき</a>より)
+<br />　何に驚いたかというと、産経新聞に「２ちゃんねる」という名前が出ていたこと。
+今まで NHK<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>との混同を避けてか、
+「インターネットの掲示板」としか表現されていなかったのに。</p>
+</li>
+<li>
+<p><a href="http://www.itmedia.co.jp/news/articles/0501/18/news016.html">
+    ITmediaニュース：Panix.com、「不可能なはず」のドメイン乗っ取りに遭う</a>
+<br />　なんか、1,2日遅れで ITmedia でニュース出てますね。思ったより情報量なし。</p>
+</li>
+<li>
+<p><a href="http://www.epsondirect.co.jp/nt340/detail04.htm#01">
+    EPSON の NT340 のノーブルレッドが X1 turbo っぽくて素敵</a>
+(<a href="http://d.hatena.ne.jp/logion/20050118#p1">tacoworks 活動記録</a>より)
+<br />　FM-7er なので、X1 には思い入れはないものの…、
+普通のマシンでの赤い筐体は非常に魅力があります。
+あとトラックポイントがあればなぁ。
+そして、もうちょっとピンクっぽかったら、
+３ば…げふんげふん…いや、なんでもありません。</p>
+</li>
+<li>
+<p><a href="http://www.geocities.jp/kenichiokuyama/read.science.html">
+    fj の教祖様の蔵書/既読書・科学/数学</a>
+(<a href="http://slashdot.jp/journal.pl?op=display&amp;uid=2487&amp;id=274866">
+okky の日記 (2487)</a>より)
+<br />　読みたくなってきたぞ、読みたくなってきたぞ、読みたくなってきたぞ。</p>
+</li>
+<li>
+<p>[FLASH] <a href="http://www.studio-ipyou.net/project/gyakusai/gks01-large.html">
+    逆転極東裁判 従軍慰安婦問題検証編</a>
+(<a href="http://www.zianplus.net/cgi-bin/zianews/index.cgi">自動ニュース作成</a>より)</p>
+</li>
+</ul>
+<h3 id="phobos-%E3%81%A0%E3%82%81%E3%81%A0%E3%82%81">Phobos だめだめ</h3>
+<p><a href="http://nyaos.org/d/?date=20050118#c01">
+本日のコメント欄</a>で、Ｆ氏が Phobos をいろいろ見てくれている模様。</p>
+<p>&gt;&gt; 乙カレー！ </p>
+Phobos.lib のビルドは、何となく、VC++ ではなく、
+Digitalmars C++ でやったらスムーズにいけてたんじゃないかなー
+という気がするんだが、まぁ、それはおいとくとして。</p>
+<p>もし、これをデバッグできたら、Ｆ氏は D プログラマの神になれるかもしれん。
+が、ちょっと気になるのが、日本で D 言語を触ってられる方は
+たくさんいらっしゃると思うのだが、なんで、誰も Phobos.lib のデバッグを
+試みなかったのだろうか。UTF-8 ベースではなく、完全に SJIS
+ベースにせにゃならんと皆さん思ってらしたん/かしらん。
+それとも、DigitalMars がパッチの受入れを拒否をしたのだろうか。</p>
+<p>とりあえずは、本ページのコメント欄は狭っくるしいと思うので、
+自ページで、のびのびリポートしていただいた方がよろしいような気がするが、
+どうでっしゃろ。</p>
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>関西圏では NHK は 2ch なのです&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

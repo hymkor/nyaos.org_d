@@ -1,0 +1,226 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20070603">(2007.06.03)</h2>
+<!-- source: 8223030373e20363e2033392 -->
+<!-- timestamp: 2007-06-04 02:08:11 -->
+<ul>
+<li>
+<p>ペットは飼主に似るというが、うちのこゐふき君、だいぶと黒くなってきた。</p>
+</li>
+<li>
+<p>[wifky] あーーー、<code>&gt;&gt;{ページ名}{ラベル}</code>、そもそも実装してなかった。
+<code>&lt;&lt;{添付ファイル名}{ラベル}</code> は、やっていたのに。
+テスト漏れはたまにあるが、実装すら漏れていたのははじめてだ。
+「やったつもりになっていた」という驚愕的事実。
+まぁ、また今度(1.1.9の時)やるか…。</p>
+</li>
+<li>
+<p>ブログ開設して、1年で1000フィードほど登録あるって、すごい人がいるもんだ。
+本気出せば、うちも、もうちょっと読者増えるかもしれないけど、
+「やる気がない」のを芸風にしてるので、
+当面は愚痴愚痴路線で参ります。</p>
+</li>
+<li>
+<p>livedoor Reader。そのフィードをどういう経緯で登録したか、よく忘れるので、
+現在ほとんど使っていない「フォルダー」で分けるようにした。
+基本は「★の数」でグルーピングしてるからね。</p>
+</li>
+<li>
+<p>今頃になって、ようやく 攻殻機動隊　STAND ALONE COMPLEX を全部見た。
+もちろん、バンダイチャネルでちゃんとお金払って見たよ。
+最後は「逆襲編」みたいなものがなくて、ちょっと盛り上がり不足だったなぁ。
+次は、S.A.C 2nd をボチボチと見るか。</p>
+<ul>
+<li>しかし、バンダイチャネル。ニコニコや YouTube みたいな、
+引用のためのパーツを公開していないのはどうかと思うよ。</li>
+</ul>
+</li>
+<li>
+<p>[wifky] ブログペットからの投稿するための仲介CGI - cowifky.cgi。
+Perl 5.0 でも使えるように、Encode.pm を排除して、
+Unicode を実体参照の形に変換して代替しようとしたが、
+肝心の UCS ⇔ UTF8 の変換方法が分からね。
+簡単に出来ればと思ったが、実際は誰も欲しがっていないみたいだし、ほっとこ。</p>
+</li>
+<li>
+<p>WZERO3[es] を上司から安く譲ってもらう。
+通信契約をきちんとしていないので、ローカル利用だけなんだが…、
+パームの良さを思い出したりなんかして。
+キーボードは激しくやると、爪が折れそう…(どんだけ入力するつもりやねん)</p>
+</li>
+<li>
+<p>会社の部門向けのニュースの記事を書いているが、どうしても毒が入っちゃうよ。
+どうしよう。</p>
+</li>
+</ul>
+<h3 id="golfpython-%E6%98%8E%E6%97%A5%E3%82%92%E8%A6%8B%E5%A4%B1%E3%81%A3%E3%81%9F%E8%80%85%E3%81%8C%E8%BF%B7%E8%B7%AF%E3%82%92%E8%A7%A3%E3%81%84%E3%81%A6%E3%82%8B%E3%82%88">[golf][python] 明日を見失った者が迷路を解いてるよ</h3>
+<p><a href="http://golf.shinh.org/p.rb?maze+solving">anarchy golf の maze solving</a>に挑戦中。</p>
+<p>アルゴリズムとしては
+「<a href="%282007.05.26%29.html">全ての袋小路を埋めてゆけば、残りが通路である</a>」
+方式。これの小手先の改良だけで、なんとか 222bytes まで切り詰めたが、
+あいかわず、Python で4位のまま。
+3位以上とは30〜50bytes の差がある。</p>
+<p>多分、アルゴリズムが違うんだろうな。</p>
+<hr />
+<p>これまで、Golf系で学んだ、Python のテクをここにメモっておく。</p>
+<ul>
+<li>標準出力への出力方式
+<ol>
+<li>print … 空白や改行が無条件で付く</li>
+<li>os.write(1,〜) … import os しなければいけない</li>
+<li>sys.stdout.write(〜) … import sys しなければいけない。長いので一番使いたくない。</li>
+<li>raw_input() … プロンプトに要出力文字列を入れるという技。
+入力を伴わなくてはいけないが、それさえクリアすると効果大。</li>
+</ol>
+</li>
+<li>標準入力からの入力方式
+<ol>
+<li>raw_input() …
+EOFの判定がネック。
+が、エラーメッセージが stderr に出てしまっても、
+実は Golf 的には問題なかったりする。</li>
+<li>sys.stdin … もっぱらイタレータとして使う。import sys しなくてはいけない。</li>
+<li>os.read(0,〜) … import os しなくてはいけない。行単位で読み込めない。</li>
+</ol>
+</li>
+<li>三項演算子
+<ol>
+<li>[偽値,真値][条件] … 偽値,真値ともに一度評価され、副作用が出てしまうのがネックだが、
+golf 的にはほとんど問題にならず、殆どこれを使う
+(条件式の結果が0 or 1であることが大前提)</li>
+<li>条件and真値or偽値 … 真値が 偽を取る時に偽値になってしまうという問題がある。
+その時は、条件and[真値]or[偽値] みたいに配列化するなど工夫が必要</li>
+<li>真値if条件else偽値… 一番スタンダートな方法。Python 2.5以降でないと使えない。</li>
+</ol>
+</li>
+<li>地道な空白削り
+<ol>
+<li><code>and X==&quot;#&quot;</code> は <code>and&quot;#&quot;==X</code> とする</li>
+<li>and or のかわりに &amp; | の利用すれば空白が削りやすい</li>
+<li>vi系の人はスクリプト自体の EOF をツールなどで除外することを忘れないこと
+(こんな感じで：<code>perl -i -pe 'chomp;if($. &gt; 1){print&quot;\n&quot;}' $1</code>)。
+これで1文字稼げる。</li>
+</ol>
+</li>
+<li>その他
+<ol>
+<li><code>==</code>は2文字と長いので、なるべく &lt; や &gt; といった不等号への置き換える。</li>
+<li>変数は1文字があたりまえだが、英大文字にしとくと分かりやすいかも。</li>
+<li>2次元配列は1次元に直せないか検討する。これでループが一段減ると文字数が稼げる。</li>
+<li>タプルの括弧は省略できる</li>
+<li>長くて何回も使うフレーズは変数に入れとく</li>
+<li><strong>anarchy golf は古い問題のソースが公開されるので、それを見て勉強する</strong>。</li>
+</ol>
+</li>
+</ul>
+<h3 id="python-python-%E3%81%AF%E7%90%86%E6%83%B3%E3%82%92%E7%9B%AE%E6%8C%87%E3%81%97%E3%81%A6%E3%80%81%E8%8B%A5%E5%B9%B2%E7%A0%B4%E7%B6%BB%E6%B0%97%E5%91%B3%E3%81%8B%E3%82%82">[Python] Python は理想を目指して、若干破綻気味かも</h3>
+<p>一般には「そこで Python3000 ですよ」という話になるんでしょうが。</p>
+<ul>
+<li>イタレータ版のメソッド名命名ルールが統一されていない
+<ul>
+<li>例: range→xrange/zip→izip/dict.items→dict.iteritems</li>
+<li>Python3000 では、リスト版の名前が全てイタレータ版になる
+(ので、xrange,izip,iteritems は廃止になる…)</li>
+<li>それにしちゃっても、混沌すぎない？</li>
+</ul>
+</li>
+<li>リスト内包表記は、lambda + filter/map とかぶっている。
+<ul>
+<li>Python3000 では filter/map が廃止される。</li>
+</ul>
+</li>
+</ul>
+<p>同じことをするのに、ただ一つの書き方だけができるようにするというが、
+当初からのポリシーではあったわけですが、
+それを貫くには「言語設計に試行錯誤が無い」という大前提が必要なわけで。
+徐々に改善してゆくと、その過程で複数の手段がやっぱり出来てしまうのですわなー。</p>
+<p>それにしても、x*/i*/iter* バラバラは言いわけできんぞ。
+その辺、開発者バラバラ？</p>
+<h3 id="wifky-%E3%81%97%E3%81%8F%E3%81%98%E3%81%A3%E3%81%A1%E3%81%A3%E3%81%9F">[wifky] しくじっちった</h3>
+<p>NG ワードを検出した時に、しかるべきエラーを出してプレビューに戻るのではなく、
+Internal Server Error になるという問題が発生。
+急遽、対応版 1.1.8_1 をリリース。</p>
+<p>単体のテストは結構してたんだがなー、
+ngwords.pl は wifky.sourceforge.jp にしか入れてなかったので、
+すぐ気付かなかったよ…
+この調子だと、普段わたしが使っていないプラグインはどうなってるか分からんのー。</p>
+<p>基幹系とはいえ、プラグインとの互換性の検証までは、なかなか…
+開発途上のものを、CVS で公開したら、みなさん検証してくれるかのー。</p>
+<ul>
+<li>(追記)
+<ul>
+<li>あー、さらに墓穴。わざわざ flush_header と flush に分けたのは、
+nikky.pl の RSS 出力で支障があるからだった。
+まぁ、Body 部の先端に「<code>Content-type: text/html; charset=EUC-JP</code>」
+と出るだけで、実害は少ないのだが…。
+あっちを立てれば、こっちが立たず。。。</li>
+</ul>
+</li>
+</ul>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20080118">(2008.01.18)</h2>
+<!-- source: 8223030383e20313e2138392 -->
+<!-- timestamp: 2010-09-26 22:46:58 -->
+<h3 id="linux-chroot-%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%A6%E3%81%BF%E3%81%9F">[Linux] chroot を使ってみた</h3>
+<p>ルートディレクトリにディレクトリやら、シンボリックリンクを張りまくる
+シェルをテストしたいんだが、
+そのまま使うと危なっかしくて仕方ねぇ。</p>
+<p>ということで、ルートディレクトリを変更してしまうという
+chroot コマンドを「素」で使ってみた。</p>
+<ol>
+<li>新/bin に、bash + 使いたいコマンドをコピー。</li>
+<li>上のコマンドで利用される共有ライブラリを ldd で確認。</li>
+<li>新/lib に共有ライブラリをコピーする。</li>
+<li>chroot ゴーゴー</li>
+</ol>
+<pre><code>$ su
+Password:
+# mkdir jail
+# cd jail/
+# mkdir bin
+# cp /bin/bash ./bin/.
+# cp /bin/rmdir ./bin/.
+# cp /bin/rm ./bin/.
+# cp /bin/mv ./bin/.
+# ldd ./bin/*
+./bin/bash:
+libtermcap.so.2 =&gt; /lib/libtermcap.so.2 (0x40021000)
+libdl.so.2 =&gt; /lib/libdl.so.2 (0x40025000)
+libc.so.6 =&gt; /lib/i686/libc.so.6 (0x40029000)
+/lib/ld-linux.so.2 =&gt; /lib/ld-linux.so.2 (0x40000000)
+./bin/mv:
+libc.so.6 =&gt; /lib/i686/libc.so.6 (0x40021000)
+/lib/ld-linux.so.2 =&gt; /lib/ld-linux.so.2 (0x40000000)
+./bin/rm:
+libc.so.6 =&gt; /lib/i686/libc.so.6 (0x40021000)
+/lib/ld-linux.so.2 =&gt; /lib/ld-linux.so.2 (0x40000000)
+./bin/rmdir:
+libc.so.6 =&gt; /lib/i686/libc.so.6 (0x40021000)
+/lib/ld-linux.so.2 =&gt; /lib/ld-linux.so.2 (0x40000000)
+# mkdir lib
+# cp /lib/libtermcap.so.2 ./lib/.
+# cp /lib/libdl.so.2 ./lib/.
+# cp /lib/libc.so.6 ./lib/.
+# cp /lib/ld-linux.so.2 ./lib/.
+# /usr/sbin/chroot .
+bash-2.05# ls
+
+</code></pre>
+<p>/dev の以下にデバイスファイルを作らんといかんのかなと思ったが、
+シェルを動かすだけなら、それには及ばないんだねぇ。
+(ターミナルとのパイプは既に open 済みで dup2 するだけだからかな)</p>
+<p>さて、これで、わたしが何をやりたいのかは秘密</p>
+<h3 id="cygwin-%E7%8C%BF%E3%81%A7%E3%82%82%E5%88%86%E3%81%8B%E3%82%89%E3%81%AA%E3%81%8F%E3%81%AA%E3%82%8B-x-window-%E3%81%AE%E8%B5%B7%E5%8B%95%E6%96%B9%E6%B3%95">[Cygwin] 猿でも分からなくなる X-Window の起動方法</h3>
+<p>Oracle for Linux の DB インスタンス作成手順書を作りたいのだが、
+そのツール dbca は X-Window を必要とする。
+が、寒いサーバルームで作業したくねぇ。
+ということで、手元の Windows デスクトップを Cygwin で X-Server にしようかなと
+思ったわけだ。</p>
+<p>最近の Cygwin は setup.exe で X-Window を入れてくれるので、
+インストール自体は簡単だが、いざ起動させるのに難儀した。</p>
+<ul>
+<li>Windows のスタートメニューに起動アイコンらしきものがない。</li>
+<li>なんでじゃろ(わしのインストールの仕方が悪いのか？)</li>
+<li>Cygterm の中から起動できない。</li>
+<li>なんでじゃろ(多分、環境変数未設定とか、ターミナルのせいじゃろ。面倒なので深追いはせん)</li>
+</ul>
+<p>結局「スタート」→「プログラム」→「Cygwin」→「Cygwin Bash Shell」の方で、
+真面目に起動したコマンドラインより、普通に「startx」とコマンドを発行すれば
+よろしいようだ。</p>
+<p>これで起動すると、ウインドウの枠は Windows のフレームをそのまま使う体裁となった。これはこれで構わんのだが、
+「ssh -X oracle@(LinuxServer)」で、Oracle サーバにログインした先から、
+dbca の画面をこちらへ出すことができなかった
+(ウインドウは出るのだが、ノッペラボーになってしまう)。</p>
+<p>「startx /usr/X11R6/bin/wmaker -- -fullscreen」で、
+全画面モードにすると、無事 dbca の画面を出すことができた。</p>
+<p>が、自宅でやると、なんだか、dbca 以前にフォントが化けまくり。何故だ！？</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

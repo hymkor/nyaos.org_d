@@ -1,0 +1,142 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20121229">(2012.12.29)</h2>
+<!-- source: 8223031323e21323e2239392 -->
+<!-- timestamp: 2013-01-07 19:47:49 -->
+<h3 id="mingw-%E3%81%AE%E3%83%A9%E3%82%A4%E3%83%96%E3%83%A9%E3%83%AA%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AB-msvcrtdll-%E3%81%AE-free-%E3%82%92%E6%9C%80%E8%BF%91%E3%81%AE-vc-%E3%81%8B%E3%82%89%E4%BD%BF%E3%81%86">MinGW のライブラリのために MSVCRT.DLL の free を最近の VC++ から使う</h3>
+<p><a href="http://fallabs.com/hyperestraier/">Hyper Estraier</a>
+の
+<a href="http://hyperestraier.sourceforge.net/win/">Windows バイナリは</a>、
+MinGW gcc でビルドされている。</p>
+<p>gcc でそのまま使う分には問題ないんだけど、VisualStudio などの VC++ から呼び出す場合、
+一つ問題が発生する。
+<a href="http://fallabs.com/hyperestraier/pguide-ja.html">プログラミングガイド</a>に</p>
+<blockquote>
+<p>戻り値の領域は <code>malloc' で生成されているので、不要になったら </code>free' で破棄してください。
+とある関数が幾つかあるんだけど、その通りに free すると、落ちてしまう。</p>
+</blockquote>
+<p>これは何故かというと、DLL内で領域確保のために使われている malloc は、
+MSVCRT.DLL の malloc なんだけど、比較的新しい VC++ では
+MSVCRT.DLL の free を使っているわけじゃないからだ。
+(どの DLL を使ってるかは VC++ のバージョンによる)</p>
+<p>ということで、VisualStudio 2008 の VC++ から MSVCRT.DLL の free を使えるように、
+MinGW gcc で「踏台のDLL」をでっちあげた。MinGW の方が慣れてて、たすかったよ。</p>
+<p>まずは MinGW をインストールする。最近は
+<a href="http://sourceforge.net/projects/mingw/files/Installer/mingw-get-inst/">mingw-get-inst</a>
+なんかあるから簡単じゃろ？
+次に、以下のようなテキストファイルを用意する。</p>
+<p>free を呼び出すだけのC言語のソース(<a href="%282012.12.29%29.files/mingwfree.c">mingwfree.c</a>):</p>
+<pre><code>#include &lt;stdlib.h&gt;
+
+void mingwfree(void *p)
+{
+	free(p);
+}
+</code></pre>
+<p>DLL としてエクスポートするために def ファイル(<a href="%282012.12.29%29.files/mingwfree.def">mingwfree.def</a>):</p>
+<pre><code>EXPORTS
+        mingwfree
+</code></pre>
+<p><a href="%282012.12.29%29.files/Makefile">Makefile</a> :</p>
+<pre><code>mingwfree.lib : mingwfree.dll mingwfree.def
+	lib /DEF:mingwfree.def /MACHINE:X86 /out:mingwfree.lib
+
+mingwfree.dll : mingwfree.o
+	$(CC) -shared -o $@ $&lt;
+
+.cpp.o:
+	$(CC) -c $&lt;
+
+
+clean:
+	rm mingwfree.o mingwfree.dll mingwfree.lib mingwfree.exp
+</code></pre>
+<p>おっと、ここで<code>lib.exe</code> は Visual Studio 同梱品なので、
+VisualStudio コマンドプロンプトから実行するか、
+VisualStudio コマンドプロンプトのバッチを、
+NYAOS から cmdsource((fn 一応、最近の NYAOS.EXE の _nya には標準で書いてあるんだが、
+カスタマイズしまくっている人は<a href="%282010.07.22%29.html">(2010.07.22)</a>からコピペしてもらってもいい。
+どういうものかというと、Windowsの環境設定バッチを実行して、
+変更された環境変数を NYAOS に読み込むLuaスクリプトだ。原理はまぁ簡単なんだがね))
+して PATH を通しておこう。</p>
+<pre><code>cmdsource &quot;C:\Program Files\Microsoft Visual Studio 9.0\VC\vcvarsall.bat&quot; x86 &gt;nul
+</code></pre>
+<p>ふむ。で、<code>make</code> とすると、<a href="mingwfree.dll.html">mingwfree.dll</a> と <a href="mingwfree.lib.html">mingwfree.lib</a> ができあがる。</p>
+<p>mingwfree.dll は実行時の %PATH% のどっかに置いておき、
+mingwfree.lib は VisualStudio のプロジェクトかソリューションだかのプロパティーに、
+追加のライブラリとして登録しておいていただきたい。</p>
+<p>で、HyperEstraier を使いたいソースの中で：</p>
+<pre><code>extern void mingwfree(void *);
+</code></pre>
+<p>とか宣言しておけば、あとは mingwfree を free 関数のかわりに使えるという寸法だ。
+なお、あくまで HyperEstraier の戻り値に対して使う代替freeなので、
+自分で malloc したポインタに対して使っちゃいけないよ。</p>
+<p>でも、これ、もっと別の方法ないんかねぇ。
+わざわざ、ラッパDLLを一つかますのは無駄としか言いようがない。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

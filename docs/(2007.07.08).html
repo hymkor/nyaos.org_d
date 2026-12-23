@@ -1,0 +1,166 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20070708">(2007.07.08)</h2>
+<!-- source: 8223030373e20373e2038392 -->
+<!-- timestamp: 2007-07-08 10:16:52 -->
+<ul>
+<li>
+<p>ベルセルクのいいところは、主人公が特殊能力者ではないというところだな。</p>
+</li>
+<li>
+<p>いや、ある意味、特殊能力者だけど。</p>
+</li>
+<li>
+<p>wifky に関係していて、RSS を発信している人は、だいたいは livedoor Reader で補足しています。
+であるからして、要望があったら、にっきでボソッと言ってもらえるだけでも、電波は届きます。</p>
+</li>
+<li>
+<p>Opera のメモ機能。結構使いやすい。
+タブ文字が使えないのがアレだけど。</p>
+</li>
+</ul>
+<h3 id="%E3%81%BE%E3%81%81%E3%80%81%E3%81%AA%E3%82%93%E3%81%A8%E3%81%84%E3%81%86%E3%81%8B%E3%80%81%E3%81%86%E3%81%A1%E3%81%AE%E3%80%8C%E3%81%B6%E3%81%97%E3%82%87%E3%80%8D%E3%81%AB%E3%82%82%E6%96%B0%E4%BA%BA%E3%81%95%E3%82%93%E3%81%8C%E3%82%84%E3%81%A3%E3%81%A6%E3%81%8D%E3%81%9F%E3%82%8F%E3%81%91%E3%81%A0%E3%81%91%E3%81%A9">まぁ、なんというか、うちの「ぶしょ」にも新人さんがやってきたわけだけど</h3>
+<p>進路が一つ違えば、いっぱしの大学の研究者になってたかもしれない方々かも
+しれないわけで先輩ぶって、あまり偉そうにするのもどうかと。
+それに、10年もしたら、彼らはワシの上司になってるかもしれんでのー、はっはっは。</p>
+<p>実際の話、彼らは必ずしも未熟というわけでなく、
+単に新しい環境に適応しきれていないだけである可能性は決して無視できないわけで。</p>
+<p>ほんねの話を言うと、わしは入社当時、そういう扱いを屈辱に感じていたわけですよ。
+だから、そういう扱いを若者はにしたくない。ただ、それだけ。You See？</p>
+<h3 id="wifky-118-2-%E3%81%A7%E4%BD%BF%E3%81%A3%E3%81%A6%E3%81%84%E3%82%8B%E5%86%85%E9%83%A8%E5%88%B6%E5%BE%A1%E3%82%B3%E3%83%BC%E3%83%89">[wifky] 1.1.8_2++ で使っている内部制御コード</h3>
+<h4 id="%E3%83%86%E3%83%B3%E3%83%9D%E3%83%A9%E3%83%AA%E3%81%A7%E4%BD%BF%E3%81%A3%E3%81%A6%E3%81%84%E3%82%8B%E3%83%9E%E3%83%BC%E3%82%AF%E6%96%87%E5%AD%97">テンポラリで使っているマーク文字</h4>
+<p>これらはメモリ上でのみ存在し、ディスク上のソーステキストには記録されない。</p>
+<ul>
+<li>\x01
+<ul>
+<li>凍結させた、<code> ``` 〜 ``` </code> で囲まれた文字列を解凍するためのマーク文字</li>
+</ul>
+</li>
+<li>\x02
+<ul>
+<li>インラインプラグインの引数の <code>&amp;quot;</code> を一時的に1文字のコードに置換するために使用</li>
+</ul>
+</li>
+<li>\x03
+<ul>
+<li>インラインプラグインの引数の <code>((</code> を一時的に1文字のコードに置換するために使用</li>
+</ul>
+</li>
+<li>\x04
+<ul>
+<li>インラインプラグインの引数の <code>))</code> を一時的に1文字のコードに置換するために使用</li>
+</ul>
+</li>
+<li>\x05
+<ul>
+<li>凍結させた、インラインプラグインの引数の &quot;…&quot; を解凍するためのマーク文字</li>
+</ul>
+</li>
+<li>\x1B(outline)
+<ul>
+<li>: アウトラインテキストを展開する場所を示すためのマーク文字列</li>
+</ul>
+</li>
+</ul>
+<p>ちょっと使い過ぎか。</p>
+<h4 id="%E5%B0%86%E6%9D%A5%E7%9A%84%E5%88%A9%E7%94%A8%E3%82%92%E8%80%83%E3%81%88%E3%81%A6%E3%81%84%E3%82%8B%E3%83%9E%E3%83%BC%E3%82%AF%E6%96%87%E5%AD%97">将来的利用を考えているマーク文字</h4>
+<p>現在、本文のソーステキストファイルは、ユーザが TEXTAREA で入力したテキストを
+そのまま保持している。だが、</p>
+<ul>
+<li>規模が大きくなると、テキストファイルの量が尋常ならぬ数となる。</li>
+<li>ソーステキストと同じタイミング(トランザクション)で更新すべき情報は
+同じファイルの方が都合がよい</li>
+</ul>
+<p>ということを考えると、将来的にソーステキストに構造を持たせることが必要になってくるだろう。
+そのために、セクション区切り文字を導入せねばなるまい…か？</p>
+<ul>
+<li>\0 or \f (=^L)
+<ul>
+<li>セクション区切り</li>
+</ul>
+</li>
+</ul>
+<p>ま、現行の 1.1系列ならびに、その安定版となる 1.2 ではありえず、おそらく 1.3以降のお話となろう！</p>
+<h3 id="python-%E5%80%8D%E6%95%B0%E3%81%AB%E3%81%AA%E3%82%8B13%E9%80%B2%E6%95%B0">[python] 倍数になる13進数</h3>
+<ul>
+<li><a href="http://ja.doukaku.org/14/"> 倍数になる13進数 どう書く？org </a></li>
+</ul>
+<pre><code>#!/usr/bin/python
+
+x=10
+while 1:
+    y=reduce(lambda a,b:a*13+b, (int(i) for i in str(x)) )
+    if y % x == 0 :
+        print x
+        exit(0)
+    x += 1
+</code></pre>
+<p>ひねりもなにもない。
+他の人の解答を見るに、y = x.to_s(10).to_i(13) で変換できたようですな。いやはや。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

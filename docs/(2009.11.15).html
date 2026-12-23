@@ -1,0 +1,155 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20091115">(2009.11.15)</h2>
+<!-- source: 8223030393e21313e2135392 -->
+<!-- timestamp: 2009-11-17 00:54:50 -->
+<h3 id="nyaos-nyaos-3000-%E3%83%86%E3%82%B9%E3%83%88%E5%85%AC%E9%96%8B">[NYAOS] NYAOS 3000 テスト公開</h3>
+<ul>
+<li><a href="http://nyaos.org/index.cgi?p=NYAOS+3000">NYAOS 3000</a></li>
+</ul>
+<p>まだまだ、これから、どんどん仕様を作り込んでゆくところでございます。</p>
+<ul>
+<li>[廃止] option +multilinequote
+<ul>
+<li>引用符で改行を囲むことを許可 ⇒ このオプションがなくても許可するようにした。<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+</ul>
+</li>
+<li>lua_e コマンド
+<ul>
+<li>第一引数の lua 文を実行する。</li>
+</ul>
+</li>
+</ul>
+<p>あとは<a href="%282009.11.07%29#p1.html">先日紹介した内容</a>のままでございます。
+ただし、(Lua ではなく、NYAOS内蔵コマンドの)requireはナシの方向で(lua_e 内で require を打てば済む)</p>
+<p>しかし、我ながら、<code>nyaos.command.filter</code> は強力だと思った。</p>
+<pre><code>lua_e &quot;
+    --「%(Lua式)」を処理する Lua コード --
+    function nyaos.filter(cmdline)
+        return cmdline:gsub('%%(%b())',function(m)
+            return loadstring('return '..m)()
+        end)
+    end
+&quot;
+</code></pre>
+<p>とかすると</p>
+<pre><code>$ echo %(1+2+3)
+6
+</code></pre>
+<p>なんて出来るようになるんだから。
+このコードは _nya の中に組み込んである。
+今後、同じ調子で NYAOS.EXE 本体ではなく、
+_nya の中の実装でかなりのことができるようにしていきたいものだ。</p>
+<p>今後の方針は以下のとおり</p>
+<ul>
+<li>Cygterm 経由で使えるようにする
+<ul>
+<li>これ重要。これが実現したら、Cygterm で bash 走らせることが自分的に少なくなるので、モチベーションむっちゃあがる。</li>
+</ul>
+</li>
+<li>一行インタプリタも Lua でハックできるようにする
+<ul>
+<li>Vz みたいに ESC をたたいたら、エディター起動ってこともできるようになるはず。</li>
+</ul>
+</li>
+<li>Lua で実現できたり、もともと非推奨扱いされていた内蔵コマンドは廃止する
+<ul>
+<li>print コマンドとか、sub コマンドとか</li>
+</ul>
+</li>
+</ul>
+<h3 id="nyaosoracle-nyaos-3000-%E3%81%8B%E3%82%89-oluacle-%E5%91%BC%E3%81%B9%E3%81%9F%EF%BC%81">[NYAOS][Oracle] NYAOS 3000 から oluacle 呼べた！</h3>
+<p>oluacle とは、
+<a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+拙作の Oracle 用 Lua ライブラリ</a>なんですが、
+試しにやってみたら、あっさり出来た！</p>
+<pre><code>$ uacle.new('HR','HR'):exec([[select tname from tab]]) do print(rs.TNAME) end&quot;
+REGIONS
+COUNTRIES
+LOCATIONS
+DEPARTMENTS
+JOBS
+EMPLOYEES
+JOB_HISTORY
+EMP_DETAILS_VIEW
+[c:nyaos3k]
+</code></pre>
+<p>横スクロールで切れてるところを補完すると、正確なコマンドラインは以下のとおり</p>
+<pre><code>lua_e &quot;require 'oluacle' ; for rs in oluacle.new('HR','HR'):exec([[select tname from tab]]) do print(rs.TNAME) end&quot;
+</code></pre>
+<p>すげー俺！ 夢がひろがりんぐ【それはもういいって】</p>
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>(2009.11.16) 追記：これ、内部的に呼び出しているCMD.EXEの制約で、外部コマンドでは二行目以降が落ちてしまうという問題がありますので、注意。option +standalone してたら大丈夫なんですが&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

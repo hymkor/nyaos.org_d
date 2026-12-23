@@ -1,0 +1,141 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20070212">(2007.02.12)</h2>
+<!-- source: 8223030373e20323e2132392 -->
+<!-- timestamp: 2007-04-10 13:50:34 -->
+<ul>
+<li>
+<p>[wifky] 結局、機能は TrackBack の送信は一度も出来なかった。
+残念。何が悪いんだろ。TrackBack ping を送る URL が悪いのか、
+SPAM だと判断されてしまったのか。
+症状だけ見ると、ping を送る URL が悪いように見えるんだが。
+はてなの ping-URL って、どう見ても普通のページ表示 URL に見えるし、
+実際、帰ってくるデータもページの HTML だ。わけわからん。</p>
+</li>
+<li>
+<p>結局、マスメディアもチキンだから、
+明らかに「悪」と発覚しない限り、叩かないというのがあるのかな。
+そのかわり「悪」と発覚したら「ここに我あらん」とばかりに大バッシング。
+正直、こんなマスメディアは要らん。</p>
+</li>
+</ul>
+<h3 id="wifky-%E5%88%86%E5%89%B2%E7%B7%A8%E9%9B%86">[wifky] 分割編集</h3>
+<p>ずっと前にセクションごとに分割編集できないかなー
+という相談をいただいていて、
+「検討する」としか回答していないんだけれども、
+正直、個人的にも欲しくなってきた。</p>
+<p>Wiki は、なるべく1ページごとの文章量が小さい方がいいのだけれども、
+実際、にっき用途に使っていると、長くなりがちだしね。</p>
+<p>長い文章を編集する際の問題点は二点ある</p>
+<ul>
+<li>操作性が悪い</li>
+<li>うっかりブラウザを閉じてしまう場合がある。</li>
+</ul>
+<p>w3m + viでやっている分には、
+vi を触っている間に w3m を終了してしまうということはありえないし
+（両方とも Cygterm の下で動かしているので）、
+慣れたエディターであるため、長い原稿を編集する際の苦労もない。
+セーブせずにエディターを終了すると警告も出る。</p>
+<p>が、ちょっと画像を入れたくなった場合、グラフィカルな確認ができないのが問題だ。</p>
+<p>となると、mozex などを使って、ブラウザの中から、
+他のエディターを起動してということになるわけだが、
+この場合「エディタで編集しているのに、元ページの TEXTAREA を編集してしまう」
+というウッカリをしてしまう怖れがある。
+お前だけじゃ、そんなドンクサイことするのは！</p>
+<p>まぁ、そんな事情はわきにおいておいて、
+文章が短かければ、TEXTAREA で編集するのも、
+そうたいへんでもないし、リスクも抑えられる。</p>
+<h4 id="%E6%A1%88%EF%BC%91%EF%BC%9A%E8%BF%BD%E8%A8%98%E6%96%B9%E5%BC%8F">案１：追記方式</h4>
+<p>tDiary のように、追記する際に、追記部分だけ
+編集 → プレビュー → 登録をやってもらう。
+これだと、</p>
+<ul>
+<li>登録の時だけ、アペンドオープンする</li>
+<li>追記モードであることを Hidden でひきまわす</li>
+</ul>
+<p>だけですむ。方法が完全に見えているので実装しやすい。</p>
+<p>でも、この方式は、初回に書く時だけであって、
+後から編集する時、大きな範囲を編集しなくちゃいけないので、
+そもそものニーズを満たしていない(かもしれない)。</p>
+<h3 id="%E6%A1%88%EF%BC%92%EF%BC%9A%E9%83%A8%E5%88%86%E7%B7%A8%E9%9B%86%E3%81%97%E3%81%A6%E3%81%84%E3%82%8B%E3%83%95%E3%83%AA">&lt;案２：部分編集しているフリ</h3>
+<p>実際は、編集対象範囲以外を hidden でページ間で引き継ぎまわし、
+最後につなげて、登録する。</p>
+<p>問題は、ちょっとたいへん。</p>
+<h4 id="%E6%A1%88%EF%BC%93%EF%BC%9A%E9%83%A8%E5%88%86%E3%81%94%E3%81%A8%E3%81%AB%E5%88%A5%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%81%AB%E3%82%82%E3%81%9F%E3%81%9B%E3%82%8B">案３：部分ごとに別ファイルにもたせる</h4>
+<p>「本文ファイル」という概念を捨ててしまい、
+いっそ、本文を複数の添付ファイルに分割保持させ、
+添付のテキストファイルを編集できるようにしてしまう。</p>
+<p>問題は、ファイル大杉。
+今って、全てフラットにファイルを置いているため、
+ls wifky.dat すると、エラいことになる。
+パフォーマンスやら、OS の上限とか無いかも気になるところである。
+いっそのこと、ページごとにディレクトリを設けるというのもアリかもしれない。</p>
+<p>でも、ここまでするなら、もう別の処理系にしてしまわないといかんかも。
+あまりにも現状と違ってしまうからね。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

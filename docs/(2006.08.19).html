@@ -1,0 +1,104 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20060819">(2006.08.19)</h2>
+<!-- source: 8223030363e20383e2139392 -->
+<!-- timestamp: 2007-04-10 13:49:57 -->
+<h3 id="%E3%83%96%E3%83%AD%E3%82%B0%E3%83%9A%E3%83%83%E3%83%88%E3%81%8C%E6%A9%9F%E8%83%BD%E3%81%97%E3%81%AA%E3%81%8F%E3%81%AA%E3%81%A3%E3%81%A6%E3%81%84%E3%81%9F%E4%BB%B6">ブログペットが機能しなくなっていた件</h3>
+<p>wifky の仕様変更のため。</p>
+<p>commit 時に、最初に参照した時のタイムスタンプと、その時のタイムスタンプを比較して、
+ずれていたら conflict 扱いにするロジックがある。
+開発版から、存在新規ページのタイムスタンプを、
+「1970/01/01 00:00:00」から「0000/00/00 00:00:00」へ変更した。
+ところが、ブログペット投稿 CGI(cowifky.cgi)が、これに追従しておらず、
+「1970/01/01 00:00:00」で投稿を続けていたため、
+ずっとはじかれてしまっていた。</p>
+<p>あと、一時的な現象なのだが、ブログペットサーバから送られるデータが
+純粋な UTF8 から、全て ASCII 表現の &amp;#nnnnn; といった形に
+変換されていたのを確認した。
+これなら、EUC-JP のページでも、変換なしにそのまま使えるのではと思ったのだが、
+対応を進めているうちに、いつの間にやら、純粋な UTF8 に戻っていた。</p>
+<p>ふむ、いったい、なんなのだろう。</p>
+<h3 id="lotusnotes-%E3%81%8C%E5%9C%B0%E9%81%93%E3%81%AB%E5%BD%B9%E3%81%AB%E7%AB%8B%E3%81%A3%E3%81%A6%E3%81%84%E3%82%8B%E3%81%AE%E3%81%AB%E3%80%81%E5%8F%B0%E7%84%A1%E3%81%97%E3%81%AB%E3%81%AA%E3%82%8A%E3%81%8C%E3%81%A1%E3%81%AA%E4%BB%B6">LotusNotes が地道に役に立っているのに、台無しになりがちな件</h3>
+<p>職場での、定型業務のやり方などを Wiki にまとめておくことが
+ピンポイントでホットな話題になっているようだ。</p>
+<p>うちの会社は…というと、こういう用途には実はずっと Lotus Notes が使われており、
+これがそれなりの実用ベースになっている。
+実際、このツール自体は、重い事とセンスが悪い事を除けば、そう悪いツールではない。
+ある意味、Wiki 導入の障壁になっているが、こんな障壁ならば別に構わないと思う。</p>
+<p>ただ、DB((fn RDBMS のことではなくて、ノーツ上でのデータ集約単位。
+１階層しかないフォルダーみたいなもんだと思ってください))の位置が
+ちょくちょく変わるため、1年くらい経つと、
+すぐリンク切れみたいな状態になってしまう。</p>
+<p class="centering block" align="center"> あほかと、ばかかと </p>
+業務連絡は流してるみたいだけど、それでフォローできていると思っているところが頭悪い。
+既存記事のリンクまで直るわけなかろう
+（ある程度は転送もしてくれるようだが、失敗の方が多い）。
+DB の位置は URL と同じなので、ホイホイ変えてはいかんのだ。
+<p>とはいえ、一応、運用できている分、うちはいい方なのかな。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

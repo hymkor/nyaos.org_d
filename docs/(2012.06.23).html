@@ -1,0 +1,128 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20120623">(2012.06.23)</h2>
+<!-- source: 8223031323e20363e2233392 -->
+<!-- timestamp: 2012-06-23 11:31:34 -->
+<h3 id="mercurial-%E9%96%8B%E7%99%BA%E7%89%88%E3%81%8B%E3%82%89%E5%AE%89%E5%AE%9A%E7%89%88%E3%81%B8%E3%81%AE%E4%B8%8D%E5%85%B7%E5%90%88%E4%BF%AE%E6%AD%A3%E3%81%AE%E5%8F%8D%E6%98%A0">[Mercurial] 開発版から安定版への不具合修正の反映</h3>
+<p><em>(追記あり)</em></p>
+<p>えーと、もっといい方法があると思うんですがー。
+とりあえず、べたな方法で。
+(安定版から開発版なら、リベース？とやらがあるんですかねー &gt; 識者)</p>
+<pre><code>$ hg log | more
+チェンジセット:   417:ef5652d3c6ec
+タグ:             tip
+ユーザ:           HAYAMA_Kaoru &lt;iyahaya@nifty.com&gt;
+日付:             Tue Jun 19 00:23:33 2012 +0900
+ファイル:         nyados.cpp nyaos_en.txt nyaos_ja.txt
+説明:
+* フリーズ問題についてのドキュメント修正 &amp; バージョン番号更新
+
+
+チェンジセット:   416:c0fdbbc663a3
+ユーザ:           HAYAMA_Kaoru &lt;iyahaya@nifty.com&gt;
+日付:             Mon Jun 18 23:38:44 2012 +0900
+ファイル:         ntcons.cpp
+説明:
+* 「lua_e &quot;print(io.read())&quot;」という内容のファイルを nyaos -f で実行するとフリーズする問題( see issue 10 )を修正
+</code></pre>
+<p>この開発版の「416:c0fdbbc663a3」を、安定版ブランチ「3.2.x」へ反映したい。
+まずはファイルへエクスポート。</p>
+<pre><code>$ hg export -r 416 &gt; tmp.txt
+</code></pre>
+<p>ワーク領域をブランチ 3.2.x へ切り替える。</p>
+<pre><code>$ hg update 3.2.x
+</code></pre>
+<p>ここで一度 make clean ; make してテストする。
+はい、症状(フリーズ)が再現されました。</p>
+<p>んでもって、パッチを反映。ただし、commit はしない。</p>
+<pre><code>$ hg import --no-commit tmp.txt
+tmp.txt を適用中
+ファイル ntcons.cpp をパッチ適用しています
+作業領域への適用
+</code></pre>
+<p>make clean ; make して、テスト。はい、症状が消えました。
+Ok～Ok。</p>
+<pre><code>$ hg commit
+</code></pre>
+<p>同じように、ドキュメントとバージョンナンバー更新の 417:ef5652d3c6ec の方も反映しようかと思いましたが、さすがにコンフリクトして駄目でしたwww</p>
+<h4 id="%E8%BF%BD%E8%A8%98">追記</h4>
+<p>先生に教えていただきました。hg graft というものがあるそうです。ありがとうございました。</p>
+<ul>
+<li><strong>troter</strong>:@zetamatta hg graft使えば良いのでは？ [http://twitter.com/troter/status/216354530999283713]</li>
+<li><strong>zetamatta</strong>:@troter なるほど、キーワードが分かりませんでした。ありがとうございます。こちらの場合、--no-commit がなさそうなので、テストして駄目だったら hg rollback って感じになりそうですね。 [http://twitter.com/zetamatta/status/216355333000536066]</li>
+<li><strong>troter</strong>:@zetamatta mercurial本体の開発では、安定版(stableブランチ)の変更を開発版(default)に取り込む場合はmerge、開発版の変更を安定版に取り込む場合はgraftを使っています。 [http://twitter.com/troter/status/216355815110606850]</li>
+<li><strong>troter</strong>:@zetamatta そうですね。あとは、mq使い始めるとqimportして直すか、stripしちゃいます。graftは移植元の情報も記録されるので便利ですよ。 [http://twitter.com/troter/status/216356959429992449]</li>
+</ul>
+<pre><code>$ hg help graft
+hg graft [OPTION]... REVISION...
+
+別ブランチ上から現行ブランチへの指定リビジョンの複製
+     ：
+</code></pre>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

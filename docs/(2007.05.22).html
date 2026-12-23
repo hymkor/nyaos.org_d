@@ -1,0 +1,120 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20070522">(2007.05.22)</h2>
+<!-- source: 8223030373e20353e2232392 -->
+<!-- timestamp: 2007-05-22 20:38:15 -->
+<ul>
+<li>
+<p>Python の問題点は永久凍土と言われている。
+が、ここはあえてツンドラをツンデレと読み換えてみてはどうだろうか。</p>
+</li>
+<li>
+<p>馬鹿なことを言いました。</p>
+</li>
+<li>
+<p>頭の中で、ムテキングのテーマがずっと鳴りやまず、困っている。</p>
+</li>
+<li>
+<p>技術、技術っていうけど、ぼくらの技術を指して「技術」という単語は、
+なんとなく不適切な気がする。
+東大阪の町工場のおっちゃんがやってるような金属加工の技なんかは、
+体張ってて、いかにも「ありゃ技術だ」という感じがするんだけれども、
+どうも、キーボードたたいて、モノ書いているのは、
+ちょっと違うような気がする。
+技術の技は手偏の感じであるから「体も」使った能力を意味しているイメージがあるんだ。
+Computing は、確かにキーボードたたくけど、ちょっと違うよね。</p>
+</li>
+<li>
+<p><big>自分の明日さえ見失っている俺に、半年先の目標が思い浮ぶはずがあるまいに！</big></p>
+</li>
+<li>
+<p>勉強会なんてたまに開くけど、
+実のところプログラミングを勉強というイメージはあまりない。
+どちらかというと、知的好奇心を満たす高級な遊戯というか。</p>
+</li>
+<li>
+<p>だから「技術」という言葉がしっくりこないのかな。</p>
+</li>
+</ul>
+<h3 id="python-%E5%B8%B0%E3%81%A3%E3%81%A6%E3%81%8D%E3%81%9F-fizzbuzz">[python] 帰ってきた FizzBuzz</h3>
+<p><a href="http://www.kt.rim.or.jp/%7ekbk/zakkicho/07/zakkicho0705.html#D20070520-3">
+HaskellでFizz(ry</a>にヒントを得て、
+改めて「いかにも Python っぽい FizzBuzz」を書いてみた。</p>
+<pre><code>#!/usr/bin/python
+
+from itertools import cycle,izip;
+
+for f,b,i in izip( cycle( (&quot;&quot;,&quot;&quot;,&quot;Fizz&quot;) ) ,
+                   cycle( (&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;Buzz&quot;) ),
+                   xrange(100) ):
+    print f+b or 1+i
+</code></pre>
+<p>range のイタレータバージョンが xrange なのに、
+どうして、zip のそれは izip なのだろう。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

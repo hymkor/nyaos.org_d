@@ -1,0 +1,142 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20100413">(2010.04.13)</h2>
+<!-- source: 8223031303e20343e2133392 -->
+<!-- timestamp: 2010-04-14 03:02:29 -->
+<h3 id="ckw-%E3%81%AE%E6%9C%80%E6%96%B0%E3%83%90%E3%83%BC%E3%82%B8%E3%83%A7%E3%83%B3%E3%81%8C%E6%B7%B7%E6%B2%8C%E3%81%A8%E3%81%97%E3%81%A6%E3%81%84%E3%82%8B%E4%BB%B6%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6">ckw の最新バージョンが混沌としている件について</h3>
+<p>ckw というと、今や NYAOS(NYACUS) と二人三脚で動くターミナルとして、
+Windows のネイティブコンソール愛好者には欠かせない存在なわけだが…</p>
+<p>原作者の「Kazuo Ishii」氏のサイトの消滅とともに:</p>
+<ul>
+<li>三人の開発者
+<ul>
+<li><a href="http://d.hatena.ne.jp/hideden/">id:hideden氏</a></li>
+<li><a href="http://blogs.wankuma.com/shuujin/">「囚人」氏</a></li>
+<li><a href="http://d.hatena.ne.jp/bleis-tift/">id:bleis-tift氏</a></li>
+</ul>
+</li>
+<li>二つの最新ソース
+<ul>
+<li><a href="http://blogs.wankuma.com/shuujin/archive/2008/10/15/158825.aspx">ckw-0.8.10-mod-mod</a>
+by 「囚人」氏</li>
+<li><a href="http://d.hatena.ne.jp/bleis-tift/20091117/1258448920">ckw-0.8.10-mod3</a>
+by id:bleis-tift氏</li>
+</ul>
+</li>
+</ul>
+<p>が入り乱れる混沌状態と化していることを御存知だろうか。</p>
+<p>まぁ、詳しい相関は <a href="http://nyaos.org/index.cgi?p=Where+is+ckw+%3F">これ</a>
+にまとめたが、要するに hideden氏の第一バージョン(mod1)は結構知られているのだが、
+その後、みなさん連携できずに問題解決にあたってしまっちゃってるというわけなんですねぇ。</p>
+<p>で、二つの最新ソースのマージを試みてみたわけだが…</p>
+<p class="centering block" align="center"> 見事にコンフリクトしてますなぁ </p>
+どっちがどういいのか、正直分からんです。
+実害は無いけど、誰か何とかした方がいいんじゃないでしょーか。
+(というか、原作者の人はいったい何処へ？)
+<h4 id="%E8%BF%BD%E8%A8%98">追記</h4>
+<p><a href="http://www.graphviz.org/">Graphviz</a>を使って、バージョンの分岐を図にしてみました。</p>
+<ul>
+<li>黄色：原作、マゼンダ：ヘッドバージョン</li>
+<li>長方形：パッケージ化されているもの、楕円：修正パッチのみ</li>
+</ul>
+<p><img src="%282010.04.13%29.files/ckw-mod.png" alt="ckw-mod.png" /></p>
+<p><a href="%282010.04.13%29.files/ckw-mod.dot">ソース</a>はこんな感じ</p>
+<!-- ((ref_text ckw-mod.dot)) -->
+<h3 id="vimcygwin-skkvim-%E3%81%AE%E5%A4%89%E6%8F%9B%E8%A8%98%E5%8F%B7%E3%81%AE%E4%BB%B6">[vim][Cygwin] skk.vim の変換記号の件</h3>
+<ul>
+<li><a href="%282010.04.11%29#p2.html">どうも、Cygwin 1.7 の UTF8 環境で、日本語の記号を使うとズレやすい傾向にある</a></li>
+</ul>
+<p>ということで、この時は Cygwin 上の vim + skk.vim でズレないように：</p>
+<pre><code>let g:skk_marker_white = '&lt;&gt;'
+let g:skk_marker_black = '&gt;&gt;'
+</code></pre>
+<p>とした。だけど、今一目立たないし、せめて他の環境くらいは▽や▼を使いたい！
+ということで：</p>
+<pre><code>if &amp;encoding == 'utf-8'
+    let g:skk_marker_white = '&lt;&gt;'
+    let g:skk_marker_black = '&gt;&gt;'
+endif
+</code></pre>
+<p>とした。これで、エンコードが utf8 の時だけ、&lt;&gt; や &gt;&gt; が使われる。</p>
+<p>だが、<a href="http://lingr.com/room/vim/archives/2010/04/13#message-294370">lingrにて</a></p>
+<blockquote>
+<p>　 gvimだとset ambiwidth=doubleで直るところを見るとそうなんだろうなと思います。</p>
+</blockquote>
+<p>とあったので、もしやと思い：</p>
+<pre><code>if &amp;encoding == 'utf-8'
+    set ambiwidth=double
+    &quot;let g:skk_marker_white = '&lt;&gt;'
+    &quot;let g:skk_marker_black = '&gt;&gt;'
+endif
+</code></pre>
+<p>としてみたら、Cygwin 1.7×UTF-8表示×TeraTerm でも、
+普通に▽や▼が表示されるようになったヨ！(.vimrc で先頭が「&quot;」で始まる行はコメント)。
+要は、unicode で文字幅が半角・全角が曖昧な奴は全角にしちまえという設定なんでしょうかね。</p>
+<p>かくして地球は平和になった！</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

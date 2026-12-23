@@ -1,0 +1,131 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20050716">(2005.07.16)</h2>
+<!-- source: 8223030353e20373e2136392 -->
+<!-- timestamp: 2007-04-10 13:48:54 -->
+<h3 id="wifky-%E4%BD%95%E6%95%85%E3%81%AB%E7%8B%AC%E8%87%AA%E6%96%87%E6%B3%95%E3%81%8B">[wifky] 何故に独自文法か</h3>
+<p>単に今の「にっき」のフォーマットを使いたいだけではありません。</p>
+<p>実のところ、0.46 にて、アンカーの文法や、見出しの文法(!!!)など、
+だいぶと FSWiki に合わせました。しかしながら、基本的に次の二点：</p>
+<ul>
+<li>原稿にインデントを自由に使いたい。</li>
+<li>文が長くなった時、任意の位置に改行を入れたい（折り返したい）</li>
+</ul>
+<p>を実現する文法ルールについては、ゆずることはできません。
+といいますのも、例えば、箇条書を書く時、箇条書の書く項目が長くなった時、
+原稿(ソース)には</p>
+<pre><code> *  基本的にそれゆえだからなにゆえそんなこといっても
+    であるからしてなんかいいえばくどくどくど
+    しつこくながいぶんしょうのさんぷるを
+    かくのもしんどいなぁ。
+</code></pre>
+<p>と書きたいわけです。ところが、既存 wiki で、この原稿を HTML 化すると：</p>
+<ul>
+<li>基本的にそれゆえだからなにゆえそんなこといっても</li>
+</ul>
+<pre><code>    であるからしてなんかいいえばくどくどくど
+    しつこくながいぶんしょうのさんぷるを
+    かくのもしんどいなぁ。
+</code></pre>
+<p>と、一行目だけ箇条書になって、二行目以降が、
+整形済みテキストになってしまいます。これを回避するには</p>
+<pre><code> *  基本的にそれゆえだからなにゆえそんなこといってもであるからしてなんかいいえばくどくどくどしつこくながいぶんしょうのさんぷるをかくのもしんどいなぁ。
+</code></pre>
+<p>と全て一行に書けばいいんですが、そうするとエディターの折り返しで
+インデントが目立たなくなってしまうのです。
+つまり、既存 wiki の文法で、要素の長い箇条書は書けないと
+考えた方がよいでしょう。</p>
+<p>ここで視点を変え、箇条書はシンプルに書くべきであるから、
+今のような制約された形の方がよい、という考え方もあるかと思います。</p>
+<p class="centering block" align="center"> つーか、それ、わし考えたんだけど \<\<
+<p>確かにその通りなのですが、簡略化させるにも限界があります。</p>
+<p>一つの手として、箇条書きには簡単な標題的を、後の方の段落に、
+詳細内容を書くという方法があります。
+しかし、詳細内容が実はそう多くない場合、
+単にその内容を記述する場所が分断化されるだけで、
+よみにくい文章になってしまいます
+（これは、脚注が多いと読みにくくなるのと同じです）</p>
+<p>つまり、箇条書きされる要素が 100〜200文字程度の場合、
+一行以内に書くという制約は足をひっぱるだけなのです。</p>
+<p>というわけで「メーテル、また一つ方言が出来たよ」と言われつつも、
+独自路線を突っ走るわけです。</p>
+<h3 id="wifky-path-info">[wifky] PATH_INFO</h3>
+<p>今の wifky の URI 表記は、
+「<code>ディレクトリ名/wifky.pl?p=ページ名</code>」
+です。で「<code>ディレクトリ名/wifky.pl/ページ名</code>」
+というような表記での指定もできるように、
+環境変数 PATH_INFO も参照するようにしようとしました。
+(PATH_INFO には「/ページ名」が入るらしい)</p>
+<p>&gt;&gt; これが化けちゃうんだな </p>
+ページ名に日本語が入る場合、%nn (nn=16進文字)という形式に
+エンコードするわけですが、この部分が何故か化けてしまう。
+Windows の ANHTTPD だから、パス名の一部をウェブサーバ側(ANHTTPD)で
+展開してしまうからでしょうかねぇ…。</p>
+<p>うぅむ。%nn 形式を使わなければいいような気もするんですけどね。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

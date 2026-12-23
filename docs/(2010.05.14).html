@@ -1,0 +1,128 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20100514">(2010.05.14)</h2>
+<!-- source: 8223031303e20353e2134392 -->
+<!-- timestamp: 2010-05-14 22:44:58 -->
+<h3 id="lua-lua-52-%E3%81%AE%E3%83%A1%E3%82%BF%E3%83%A1%E3%82%BD%E3%83%83%E3%83%89----pairs--%E3%82%92%E3%80%81514-%E3%81%A7%E8%87%AA%E5%89%8D%E3%81%A7%E4%BD%9C%E3%82%8B">[Lua] Lua 5.2 のメタメソッド <code>__pairs</code> を、5.1.4 で自前で作る</h3>
+<p>Lua は大抵の演算をメタテーブルに関数を定義することでオーバーロードできる。
+が、テーブルの全ての要素を操作する pairs関数だけは 5.1.4 では、
+メタテーブルで置き換えできなかった。</p>
+<p>その点は認識されていたのか、まだ work2 だが Lua 5.2 では <code>__pairs</code>
+という関数をメタテーブルに登録すれば、pairs の動作を置き換えることが
+できるようになったらしい。(詳細は <a href="%282010.01.04%29#p2.html">(2010.01.04)#p2</a> にて)</p>
+<p>が、5.1.4 でも使いたいと思うのが人情。そこで一工夫してみたら、意外と簡単だった。</p>
+<pre><code>pairs = function(t)
+    local m=getmetatable(t)
+    if m and m.__pairs then
+        return m.__pairs(t)
+    else
+        return next,t,nil
+    end
+end
+</code></pre>
+<p>NYAOS の場合だと _nya の中に、さらに</p>
+<pre><code>local a=getmetatable(nyaos.alias)
+a.__pairs = a.__call
+</code></pre>
+<p>という2行を入れておけば、</p>
+<pre><code>$ lua_e &quot;for key,val in pairs(nyaos.alias) do print(key,val) end&quot;
+</code></pre>
+<p>なんてこともできるわけだ。
+これで何が嬉しいかというと、nyaos.alias は本当はテーブルじゃないんだけれども、
+これで見かけ上テーブルと区別がなくなるってことなんだよね。</p>
+<p>とはいえ、実際に嬉しいのは、例外的な扱いについて説明を書かなくて済む自分だけなんだけどね。</p>
+<p>C言語のソースだと次のようになる</p>
+<pre><code>static int extended_pairs(lua_State *L)
+{
+    if( lua_getmetatable(L,-1) ){
+        lua_getfield(L,-1,&quot;__pairs&quot;);
+        if( lua_isfunction(L,-1) ){
+            /* stack: TABLE,METATABLE,FUNCTION */
+            lua_pushvalue(L,-3);
+            lua_call(L,1,3);
+            return 3;
+        }else{
+            lua_pop(L,2); /* drop METATABLE,!FUNCTION */
+        }
+    }
+
+    /* normal pairs behavior */
+    luaL_checktype(L,1,LUA_TTABLE);
+    lua_getglobal(L,&quot;next&quot;);
+    lua_insert(L,-2);
+    lua_pushnil(L);
+    return 3;
+}
+
+/* 中略 */
+
+   lua_pushcfunction(L,extended_pairs);
+   lua_setglobal(L,&quot;pairs&quot;);
+</code></pre>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

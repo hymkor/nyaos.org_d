@@ -1,0 +1,155 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20081101">(2008.11.01)</h2>
+<!-- source: 8223030383e21313e2031392 -->
+<!-- timestamp: 2009-01-10 17:42:15 -->
+<h3 id="pythonperl-python-%E3%81%AE%E6%9A%97%E9%BB%92%E9%9D%A2%E4%BB%A5%E5%89%8D%E3%81%AB%E3%80%81%E6%AD%A3%E8%A6%8F%E8%A1%A8%E7%8F%BE%E3%81%AEo%E3%82%AA%E3%83%97%E3%82%B7%E3%83%A7%E3%83%B3%E3%81%8C%E3%81%AA%E3%81%8F%E3%81%A6%E7%B5%B6%E6%9C%9B%E3%81%97%E3%81%9F">[Python][Perl] Python の暗黒面以前に、正規表現のoオプションがなくて絶望した!</h3>
+<ul>
+<li><a href="http://d.hatena.ne.jp/hakobe932/20081031/1225465056">
+    正規表現のoオプションにPerlの暗黒面を見た - はこべにっき#</a></li>
+<li><a href="http://d.hatena.ne.jp/rubikitch/20081101/1225480737">
+    正規表現のoオプションにRubyの暗黒面を見た 
+        - ’(rubikitch wanna be (a . lisper))</a></li>
+</ul>
+<p>ブクマにも書いたんですが、普通に考えたら変数の評価を2回目以降しないようにするから速くなるわけで、当然の話のような…。期待のような動きをするなら o オプションなんていうオプションはそもそも要らないのではないでしょうか。</p>
+<ul>
+<li>(追記)
+<ul>
+<li>その批判的なブクマに★をくれた筆者のid:hakobe932氏は男前だと思った</li>
+</ul>
+</li>
+</ul>
+<p>Perl の動きを Python でエミュレートしてみましょう。</p>
+<pre><code>import re
+
+_pattern_cache = None
+def match(pattern,text):
+    global _pattern_cache
+    if _pattern_cache is None:
+        # print &quot;(comment) compliled!&quot;
+        _pattern_cache = re.compile(&quot;^%s$&quot; % pattern )
+    return _pattern_cache.search(text)
+
+for text in &quot;vim&quot;,&quot;vim&quot;,&quot;vim&quot;,&quot;vim&quot;,&quot;vim&quot;:
+    if match(&quot;vim&quot;,text):
+        print &quot;match: vim&quot;
+    else:
+        print &quot;not match: vim&quot;
+
+for text in &quot;emacs&quot;,&quot;emacs&quot;,&quot;emacs&quot;,&quot;emacs&quot;,&quot;emacs&quot;:
+    if match(&quot;emacs&quot;,text):
+        print &quot;match: emacs&quot;
+    else:
+        print &quot;not match: emacs&quot;
+</code></pre>
+<p>これは</p>
+<pre><code>match: vim
+match: vim
+match: vim
+match: vim
+match: vim
+not match: emacs
+not match: emacs
+not match: emacs
+not match: emacs
+not match: emacs
+</code></pre>
+<p>こうなります。本当はこう動いて欲しいという結果である：</p>
+<pre><code>match: vim
+match: vim
+match: vim
+match: vim
+match: vim
+match: emacs
+match: emacs
+match: emacs
+match: emacs
+match: emacs
+</code></pre>
+<p>を得たいのであれば、match関数の部分を</p>
+<pre><code>_pattern_cache = (None,None)
+def match(pattern,text):
+    global _pattern_cache
+    if _pattern_cache[0] != pattern:
+        # print &quot;(comment) compliled!&quot;
+        _pattern_cache = (pattern,re.compile(&quot;^%s$&quot; % pattern ) )
+    return _pattern_cache[1].search(text)
+</code></pre>
+<p>と修正する必要があります。
+要は「初回であればコンパイルする」というコードを
+「前回と異なっていたらコンパイルする」と改めるわけです。</p>
+<p>でも、それは
+「oオプションを使うと，その正規表現のコンパイルが1回しか行われなくなります」
+という仕様と明らかに異なります。さすがに、これを</p>
+<blockquote>
+<p>Perlの闇は深すぎて，油断するとすぐに真っ黒に染められてしまうので，
+全力で取り扱い注意ということですね</p>
+</blockquote>
+<p>というのは言い過ぎではないでしょうか？</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

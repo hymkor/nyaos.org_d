@@ -1,0 +1,87 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20110516">(2011.05.16)</h2>
+<!-- source: 8223031313e20353e2136392 -->
+<!-- timestamp: 2011-05-16 21:49:25 -->
+<h3 id="lua-%E3%81%AA%E3%81%9C%E3%80%81lua-%E3%81%A7%E3%81%AF%E3%80%81%E9%96%A2%E6%95%B0%E3%81%AE%E5%BC%95%E6%95%B0%E3%81%8C1%E5%80%8B%E3%81%AE%E6%96%87%E5%AD%97%E5%88%971%E5%80%8B%E3%81%AE%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%E3%81%AE%E6%99%82%E3%80%81%E9%96%A2%E6%95%B0%E3%82%B3%E3%83%BC%E3%83%AB%E3%81%AE%E6%8B%AC%E5%BC%A7%E3%82%92%E7%9C%81%E7%95%A5%E3%81%99%E3%82%8B%E3%81%93%E3%81%A8%E3%81%8C%E3%81%A7%E3%81%8D%E3%82%8B%E3%81%AE%E3%81%8B">[Lua] なぜ、Lua では、関数の引数が1個の文字列/1個のテーブルの時、関数コールの括弧を省略することができるのか</h3>
+<p>えーと「<a href="http://d.hatena.ne.jp/kk6/20110515/1305390117">Luaのチュートリアルやってみた - saudades de Pythonic</a>」の追記部分で言及されていたブクマを書いた張本人ですが、書きっぱなしではあれなので、何故、括弧が省略できる文法があって嬉しいのか、
+理由を書いておく必要があるなと思いましたので、以下で説明します。</p>
+<h4 id="%E9%96%A2%E6%95%B0%E3%81%AE%E5%BC%95%E6%95%B0%E3%81%8C1%E5%80%8B%E3%81%AE%E6%96%87%E5%AD%97%E5%88%97%E3%83%AA%E3%83%86%E3%83%A9%E3%83%AB%E3%81%AE%E5%A0%B4%E5%90%88%E3%80%81%E6%8B%AC%E5%BC%A7%E3%82%92%E7%9C%81%E7%95%A5%E3%81%A7%E3%81%8D%E3%81%A6%E3%80%81%E4%BD%95%E6%95%85%E5%AC%89%E3%81%97%E3%81%84%E3%81%8B">関数の引数が1個の文字列リテラルの場合、括弧を省略できて、何故嬉しいか</h4>
+<p>モジュールを読み込む <code>require</code> も実は関数なんだけれども、
+括弧が省略できると：</p>
+<pre><code>require &quot;hogehoge&quot;
+</code></pre>
+<p>と書けるから。これが <code>require(&quot;hogehoge&quot;)</code> だと、うざくない？</p>
+<h4 id="%E9%96%A2%E6%95%B0%E3%81%AE%E5%BC%95%E6%95%B0%E3%81%8C1%E5%80%8B%E3%81%AE%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%E3%82%B3%E3%83%B3%E3%82%B9%E3%83%88%E3%83%A9%E3%82%AF%E3%82%BF%E3%81%AE%E5%A0%B4%E5%90%88%E3%80%81%E6%8B%AC%E5%BC%A7%E3%82%92%E7%9C%81%E7%95%A5%E3%81%A7%E3%81%8D%E3%81%A6%E3%80%81%E4%BD%95%E6%95%85%E5%AC%89%E3%81%97%E3%81%84%E3%81%8B">関数の引数が1個のテーブルコンストラクタの場合、括弧を省略できて、何故嬉しいか</h4>
+<p>これが出来ると：</p>
+<pre><code>func{ param=1 , param=2 }
+</code></pre>
+<p>のように、あたかも名前付きで引数を渡しているかのように、関数を呼び出せるのです。</p>
+<p>以上、Tips? でした。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20070222">(2007.02.22)</h2>
+<!-- source: 8223030373e20323e2232392 -->
+<!-- timestamp: 2007-04-10 13:50:36 -->
+<h3 id="%E5%8B%89%E5%BC%B7%E4%BC%9A%E3%83%8D%E3%82%BF-%E5%A4%89%E6%95%B0%E3%81%A8%E5%91%BC%E3%81%B0%E3%82%8C%E3%82%8B%E3%82%82%E3%81%AE%E3%81%AB%E3%81%AF%E3%80%813%E7%A8%AE%E9%A1%9E%E3%81%82%E3%82%8B">[勉強会ネタ] 変数と呼ばれるものには、3種類ある</h3>
+<ol>
+<li>「置換」      (シェル変数・環境変数・マクロ定数)</li>
+<li>「器(うつわ)」(多くの言語の変数)</li>
+<li>「参照」      (Java のオブジェクト・Ruby の変数)</li>
+</ol>
+<p>これらの三つは同じ「変数」と言いつつ、
+データの保持の仕方・展開の仕方に差があり、
+同じつもりで――えてして「器」だと誤解して――
+扱って悲劇を呼ぶ。</p>
+<p>スクリプト言語の説明においては、
+実際に必要な「参照」の解説だけで終わりがちになるが、
+ここであえて「置換」の話も持ち込むと、
+「そうか、データの扱い方にはいろいろあるんだ」
+と聴衆の目から鱗を落すことが可能にはなるまいか。</p>
+<h3 id="wifky-%E9%96%8B%E7%99%BA%E8%80%85%E3%81%AE%E6%83%B3%E3%81%84">[wifky] 開発者の想い</h3>
+<p>開発能力のある人が忘れがちな事実として、
+ユーザの大半はバージョンアップなど望んでいないということがあります。
+そのような人にとっては、見知らぬ/望まぬ機能が増えるだけでなく</p>
+<ul>
+<li>システムの動作が鈍くなる</li>
+<li>システム全体の挙動が従来と変わる(それに伴い作業が発生する)</li>
+</ul>
+<p>というのは苦痛以外の何者でもありません。</p>
+<p>ですので、一旦 1.0 となったソフトウェアは基本的に、
+不具合・脆弱性が無い限り、バージョンアップすべきではありません。
+特に wifky の場合、1.0.3 で既に一応の完成を見ており、
+単体で動く分には１バイトも余計なコードは入っていません。</p>
+<p>冗長に見える機能についても、互換性維持のため、やむなく入っていることが多く、
+開発者としては機能を足すよりも、何とか削ることができないかについて、
+頭を搾っています。</p>
+<p>ただ、これはあまりにもきつすぎるのも事実です。
+これでは進化もへったくれもありません。
+このままでは多くの処理系の中で埋もれてゆくのも時間の問題でしょうし、
+何も改変しないでいると、外目には
+「この処理系は開発者が見放している」と思われる怖れがあります。
+なにより、わたくしもプログラマー。
+高機能にしたい誘惑が無いといっては嘘になるでしょう。</p>
+<p>そこで、2つの点でコードを増やす制限を緩めています。</p>
+<ul>
+<li>プラグインで拡張できるポイントを増やすこと</li>
+</ul>
+<p>プラグインは言ってみればオプションです。
+ユーザは気に入らなければ拒否することができます。
+そのためのソケットを増やす分については許容しても
+よいでしょう。
+ただし、無闇やたらと増やして混沌状態になるのも無意味です。
+単体関数のリプレースだけなら、型グロブで済ますようにし、
+多数の差し替えが必要な点についてのみハッシュで
+順番制御が可能なフックを集約して作ります。</p>
+<ul>
+<li>コードを BSD ライセンスとして公開すること</li>
+</ul>
+<p>コードを独占しないことにより、ユーザは「私の思想の強制」から
+解放されます。ただ、昨今のいろんな状況を見ると、GNU GPL
+の方がよかったかなという気もしています。</p>
+<p>実のところ、以上の制約を念頭に入れているにも関わらず、時折、
+わたしはつい小機能を本体に追加してしまっています(sage とか)。
+これについては、
+そのコード自体がさほどのボリュームではないことから、
+まぁいいだろうという言訳していますが、あまり誉められたものでは
+ないのは確かです。正直、誘惑に負けました。</p>
+<p>こういう矛盾した行いをする開発者に必ずしもついてゆく必要はありません。
+そのための BSD ライセンスです。
+わたくしは、あらゆる人の「プログラミングの自由」を尊重したいと思います。
+<em>(とか何とか言って、胡麻化せてるかしらん)</em></p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

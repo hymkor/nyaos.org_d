@@ -1,0 +1,139 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20110208">(2011.02.08)</h2>
+<!-- source: 8223031313e20323e2038392 -->
+<!-- timestamp: 2011-02-08 20:07:12 -->
+<h3 id="%E9%AC%B1%E3%82%92%E3%81%93%E3%81%98%E3%82%89%E3%81%9B%E3%81%A6%E3%80%81%E6%9C%AC%E6%97%A5%E3%80%81%E3%81%8A%E4%BC%91%E3%81%BF">鬱をこじらせて、本日、お休み</h3>
+<ul>
+<li>休んでも誰も困らない</li>
+<li>会議への出席表明をしても、アジェンダの出席予定者に書いてもらえない</li>
+</ul>
+<p>のが、社内ニートの悲しいところ。
+(特に後者は思ったより、ショックだった)</p>
+<p>twitter は会社の人がバリバリに読んでるので、
+とてもこんなことは書けない。
+''(「にっき」は所在は知られているものの、
+あまりチェックはされてなさげ)''</p>
+<hr />
+<ul>
+<li>
+<!-- ((amazon 4150310211 right)) -->
+<ul>
+<li>日曜に買っておいたもの。本伝の<!-- ((amazon 4150309752 text)) -->がグイン・サーガの打ち止め作品かと思っていたら、外伝がありましたか。こちらは、悪く言えば、あちらこちらの雑誌に書下した作品の寄せ集めである。</li>
+<li>標題にもなっている「ヒノプスの回廊」では、ランドックやアウラが登場し、グインの過去の秘密の一端が明らかになる。が、これが最初で最後の登場なのだなぁ。</li>
+</ul>
+</li>
+</ul>
+<h3 id="python-%E6%A7%8B%E9%80%A0%E4%BD%93%E3%81%A3%E3%81%BD%E3%81%84%E3%81%93%E3%81%A8%E3%82%92%E3%81%97%E3%81%9F%E3%81%84">[Python] 構造体っぽいことをしたい</h3>
+<p>こういう場合「辞書」だが、<code>foo[&quot;bar&quot;]</code>と二重引用符を書くのが面倒。
+かと言って、タプルは数値でアクセスするので分かりにくい。
+Perl だったら <code>$foo-\&gt;{bar}</code> と引用符を省略できるんだけどねぇ。</p>
+<p>こういう時のために、Python 2.6 くらいから、
+<a href="http://www.python.jp/doc/release/library/collections.html#collections.namedtuple">名前付きタプル</a>というものが出来たらしい。</p>
+<pre><code>$ cat foo.py
+import collections
+
+Point = collections.namedtuple('Point',['x','y','z'])
+p1 = Point(1,2,3)
+print p1.x, p1.y , p1.z
+[c:hayama]
+$ ./foo.py
+1 2 3
+</code></pre>
+<p>なんか大層だなぁ。
+python.jp によると、どうも動的にクラスを作っているらしい。
+そこまでせんでよろしい。</p>
+<p>もう少し、Perl のハッシュみたいに手軽に構造体を作れんだろうか。
+と思って、ひとクラス書いてみた。</p>
+<pre><code>$ cat structs.py
+class Structs(object):
+    def __init__(self,**kwargs):
+        for key,val in kwargs.iteritems():
+            setattr(self,key,val)
+
+hoge = Structs( ahaha=1 , ihihi=2 )
+print hoge.ahaha
+[c:hayama]
+$ ./structs.py
+1
+</code></pre>
+<p>ふむ、簡単だ。ただ、前にも書いたことがあるような or どこかで他の人が書いているのを見たような気がする。気のせいだろうか。</p>
+<p>ちなみに Perl だと</p>
+<pre><code>my $hoge={ ahaha=&gt;1 , ihihi=&gt;2 };
+print $hoge-&gt;{ahaha};
+</code></pre>
+<p>Lua だと</p>
+<pre><code>local hoge={ ahaha=1 , ihihi=2 }
+print(hoge.ahaha)
+</code></pre>
+<p>となる。
+Lua は元々、foo[&quot;bar&quot;] を foo.bar と書けるという文法だし、
+構造体もハッシュも配列も「テーブル」だから、
+こういう悩みはそもそも無いんだよなぁ。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

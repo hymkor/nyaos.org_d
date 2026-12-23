@@ -1,0 +1,123 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20050612">(2005.06.12)</h2>
+<!-- source: 8223030353e20363e2132392 -->
+<!-- timestamp: 2007-04-10 13:48:49 -->
+<p>土曜は、寝違えて、首が痛いまま、出社。地獄</p>
+<h3 id="wifky-%E8%87%AA%E5%88%86%E7%94%A8-wiki-%E3%81%AE%E5%87%A6%E7%90%86%E7%B3%BB%E5%A4%89%E6%9B%B4">[wifky] 自分用 wiki の処理系変更</h3>
+<p>~~
+FreeStyleWiki で書いていたメモ~~<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>を、wifky へ移動。
+ついでに、nyaos.org/wifky.pl のページのうち、
+自分用メモっぽいものもマージ。</p>
+<p>URL を維持したかったので、以下の手順で、ページの移転を行った。</p>
+<ol>
+<li>FSWiki と同じディレクトリに wifky.pl を wiki.pl という名前で置く
+(この場合、文章ディレクトリは、自動で wiki.dat/ になる)</li>
+<li>FSWiki の文書を、wifky の方へ「手」で移転
+(コンバータを作るほどの量でも…あったかなぁ、本当は)</li>
+<li>wiki.cgi (FSWiki)を wiki_.cgi へリネーム。
+(設定ファイルを直していないので、これで使えなくなってしまったはず)</li>
+<li>wiki.pl (wifky)を wiki.cgi へリネーム。
+(wiki.dat/ ディレクトリは、そのまま使える)</li>
+</ol>
+<p>ちなみに、コンバートした時の vim の置換パターンは次の通り。
+あとは手で編集(あぁ、orz)</p>
+<pre><code>%s/^!!!\(.*\)/&lt;&lt;\1&gt;&gt;
+%s/^!!\(.*\)/&lt;&lt;&lt;\1&gt;&gt;&gt;
+%s/^!\(.*\)/&lt;&lt;&lt;&lt;\1&gt;&gt;&gt;&gt;
+%s/^::/:/
+g/^,/s/,/|/g
+%s/^|/||/
+%s/==\(((lb))^=((rb))*\)==/&lt;strike&gt;\1&lt;\/strike&gt;/
+</code></pre>
+<p><del>h<!-- -->ttp://hpcgi2.nifty.com/hayamatta/wiki.cgi</del> という URL に
+こだわったのは、この URL でないと、会社のアクセス規制が通らないから。</p>
+<p>その昔、社内から Proxy 経由でこのメモを読み書きしたところ、
+二日で掲示板扱いされて、アクセス禁止。
+抗議したところ、wiki.cgi , edit.cgi については規制を外してもらったものの、
+同ディレクトリ以下は未だ規制がかかりっぱなしという次第。</p>
+<p>どこのベンダーのソフトを利用しているかは分からぬが、
+このインターネットフィルター、Google キャッシュをも
+はじいてしまうし、掲示板系((fn 別に読み書きしたいわけではなく、
+Google で検索したら、掲示板にヒントが書かれてそうなんだけども、
+それが見えないということがよくあるんす))は、ねこそぎだめ。
+ウェブで情報を探す時に、これ以上ないというくらい、支障をきたす。
+その割に、どう見ても、これ遊びサイトだろうと思われるところが、
+スカスカ見えていたりするため、なんとも割り切れぬ思いが。</p>
+<p>一応、がたいが大きい企業のはずなのに、
+スケールデメリットしか感じられない今日このごろ。</p>
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://hpcgi2.nifty.com/hayamatta/wiki.cgi</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

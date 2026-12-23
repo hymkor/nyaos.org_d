@@ -1,0 +1,156 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20080120">(2008.01.20)</h2>
+<!-- source: 8223030383e20313e2230392 -->
+<!-- timestamp: 2010-09-26 22:34:15 -->
+<h3 id="wifkyperl-%E4%BF%97%E3%83%BBencode-%E3%81%AE%E8%AC%8E%E3%81%AE%E8%AD%A6%E5%91%8A%E3%83%A1%E3%83%83%E3%82%BB%E3%83%BC%E3%82%B8">[wifky][Perl] 俗・Encode の謎の警告メッセージ</h3>
+<p><a href="%282008.01.19%29#p2.html">(2008.01.19)#p2</a>のエラーだが、自分の環境なら「enc2xs -C」で対応できるが、
+ホスティングサービスのサーバでは root 権限がないので、どーしよーもないことに気がついた。</p>
+<p>まぁ「自分だけなら」SAKURA に依頼を出せば対応できると思うが、
+どこでも「サービス提供会社に依頼を出してくれ」というのは難しい
+と思われる(というか、ユーザに逃げられる)。</p>
+<p>ということで、不本意ながら wifky 側で対応することにした。
+どういう切り口で対応するかについて悩んだが、
+発生ソースの拡張子が .pm の時だけ警告メッセージを捨てることにした。</p>
+<p>と書くと不安をかきたてるようであるが、
+このメッセージング機能は wifky 本体とそのプラグインの
+不具合検知のためのものなので、これで十分なのである。
+どうせ、今までも拾ってなかったのだ。</p>
+<h3 id="perl--%E3%81%AE%E7%BD%A0">[perl] &amp;&amp;= の罠</h3>
+<p>&amp;&amp;= 演算子って、左辺が定義されている時だけ代入されていると思っていたんだが…</p>
+<pre><code>$ cat andandequal.pl
+#!/usr/bin/perl
+
+my %foo=(&quot;ahaha&quot;=&gt;&quot;AHAHA&quot; ,&quot;ihihi&quot;=&gt;&quot;IHIHI&quot; );
+
+$foo{&quot;ihihi&quot;} &amp;&amp;= &quot;12345&quot;;
+$foo{&quot;ufufu&quot;} &amp;&amp;= &quot;67890&quot;;
+
+while( my ($key,$val)=each %foo ){
+printf &quot;%s =&gt; %s\n&quot;,$key,defined($val) ? $val : '(undef)';
+}
+</code></pre>
+<p>これを実行すると、キー：ihihi の項目は上書きされるが、
+ufufu というキーの項目は作成されないはずなのだが：</p>
+<pre><code>$ perl andandequal.pl
+ufufu =&gt; (undef)
+ahaha =&gt; AHAHA
+ihihi =&gt; 12345
+$
+</code></pre>
+<p>がびーん、undef が代入されてやんよ。
+そうかA &amp;&amp;= B は、A = (A &amp;&amp; B)と同じだから、
+そりゃ、undef が入っても仕方ねぇや。</p>
+<p>というわけで、&amp;&amp;= 演算子、使えねぇ。</p>
+<h3 id="perl-ampamp-%E3%81%AE%E7%BD%A0">[perl] &amp;amp;&amp;amp;= の罠</h3>
+<p>livedoor Reader で自分の日記を見たら</p>
+<pre><code>[perl] &amp;amp;&amp;amp;= の罠
+</code></pre>
+<p>だなんて標題に出るから「駄目だなぁ、livedoor Reader バグってるじゃん」
+とか思ったら、我がにっきプラグインのバグだった。</p>
+<p class="centering block" align="center"> 正直、すまんかった \<\<
+<p>で、さっそく直した版を、サーバに Up してみた。
+そして、試験がてら、Up したのが、当記事。</p>
+<p>標題は、わざと&amp;amp;&amp;amp;= の罠 とかしたのだが、
+何故か [perl] &amp;&amp;= の罠 と w3m で表示される。</p>
+<p>&gt;&gt; 何が何だか、分からない </p>
+wifky の本体側のバグなのか！？</p>
+<ul>
+<li>(追記)
+<ul>
+<li>syntax_ex.plという文法拡張プラグインを外したら直った。
+仕様を確認しよう。</li>
+</ul>
+</li>
+<li>(さらに追記)
+<ul>
+<li>なんてことはない。
+~~
+文法拡張プラグイン~~<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>の「&amp;?; などの実態参照を有効にする機能」が
+仕様どおり動作していただけなのだ。あほか、おれは。</li>
+<li>ということで、全てを意図どおりに出すよう書換えたのが、今の表示である。</li>
+</ul>
+</li>
+<li>(さらにさらに追記)
+<ul>
+<li>当初の話題であるところの「&amp; を &amp;amp;amp と出力してしまう問題」だが、
+tDiary (makerss.rb だっけか？)も抱えている雰囲気。
+やった、俺だけじゃないロボ(←喜ぶんじゃねぇ)</li>
+</ul>
+</li>
+</ul>
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/cgi-bin/index.cgi?p=%5Bplugin%5D+%CA%B8%CB%A1%B3%C8%C4%A5+-+%BC%C2%C2%CE%BB%B2%BE%C8%2F%B2%FE%B9%D4%2F%B1%A6%C2%B7%A4%A8</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

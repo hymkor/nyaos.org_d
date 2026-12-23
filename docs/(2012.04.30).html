@@ -1,0 +1,148 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20120430">(2012.04.30)</h2>
+<!-- source: 8223031323e20343e2330392 -->
+<!-- timestamp: 2012-04-30 23:36:31 -->
+<h3 id="%E3%81%AF%E3%81%98%E3%82%81%E3%81%A6%E3%81%AE%E6%B4%BE%E9%81%A3%E7%A4%BE%E5%93%A1">はじめての派遣社員</h3>
+<p>勤務を始めて、5日過ぎましたが：</p>
+<p class="centering block" align="center"> うーむ、しんどい \<\<
+<p>やったことは VMware 上に、過去に構築した本番環境を IP を変えて再現して、
+アプリケーションを動作させるという…書けば一行で終わってしまうようなことなんですが、</p>
+<ul>
+<li>いただいたアーカイブが壊れていてインストール時にエラーになったり</li>
+<li>使ってる端末が二日目に壊れてしまって、代替機をお借りしなければならなかったり</li>
+<li>下手にツールを入れてしまったせいで、ゲストOSを最初から構築しなくてはならなくなったり</li>
+</ul>
+<p>七転八倒でございますよ。</p>
+<p>あと、来て数日でいきなり戦力になるはずがないのは自分でも分かってるのですが、
+子供の使いのような「作業」しかできない自分が<strong>実に齒痒い</strong>。
+いや、別に誰かに責められてるわけじゃないんですが、
+どーしても、自分が駄目駄目に感じられてしまうッ</p>
+<p>そして、発揮されるわたしの弱点：</p>
+<p>&gt;&gt; 人の顔と名前をなかなか覚えられない &lt;&lt;</p>
+<p>克服のため、職場の座席表をこっそり作成中(未完成)。
+オッサン脳は困ったもんだねー。</p>
+<p>さらに…やはり、若干、寝不足気味。
+23時には既に眠ってるようにはしているんですが</p>
+<p>&gt;&gt; 朝5時起きは辛いのー辛いのー </p>
+今のところ、定時帰りさせていただけているのでさほどでもないですが、
+本格的に「仕事」が始まると死ぬかも。
+ぬー、長続きしないかもしれないなー。一応、三ヶ月の契約なんですが。</p>
+<p>幸い、この5月1日,2日は休みなので、めでたく9連休を頂戴することが出来たのですが、
+できれば後にとっておきたい気持ち。</p>
+<h3 id="nyaos-%E5%B8%B0%E3%81%A3%E3%81%A6%E3%81%8D%E3%81%9F%E5%A4%9A%E6%AC%A1%E5%85%83%E9%85%8D%E5%88%97">[NYAOS] 帰ってきた多次元配列</h3>
+<p>えーと、4月15日の変更で、Lua の多重テーブルを COM へ多次元配列として渡せるようになりましたが、
+今日は逆に COM の多次元配列を逆に Lua の多重テーブルとして受け取れるようになりました。</p>
+<p>んでもって、今まで「<code>nyaos -f foo.lua</code>」と書いていたのを
+「<code>nyaos foo.lua</code>」と書けるようにしました。</p>
+<p>参考までに書いてみたデモスクリプト。
+実行すると Excel を起動して、セルにデータを書き込み、
+次に(自分が書き込んだ)セルのデータを読み出します。</p>
+<pre><code>[c:nyaos3k]
+$ type excel.lua
+local excel=nyaos.create_object(&quot;Excel.Application&quot;)
+excel.Visible = true
+local workbook = excel.Workbooks:Add()
+local worksheet = workbook.Worksheets:Item(1)
+worksheet:Range(&quot;A1:D4&quot;).value = {
+    { &quot;東&quot;,&quot;西&quot;,&quot;南&quot;,&quot;北&quot; },
+    { &quot;A&quot;,&quot;B&quot;,&quot;C&quot;,&quot;D&quot; },
+    { 1,2,3,4 },
+    { &quot;W&quot;,&quot;X&quot;,&quot;Y&quot;,&quot;Z&quot; }
+}
+if arg[1] then
+    worksheet:Range(&quot;E1&quot;).value = arg[1]
+end
+
+function print_table(t)
+    for key,val in pairs(t) do
+        if type(val)=='table' then
+            print_table(val)
+        else
+            io.write(string.format('%s(%s),',val,type(val)))
+        end
+    end
+    io.write(&quot;\n&quot;)
+end
+
+foo = worksheet:Range(&quot;A1:C3&quot;).Value
+print_table(foo)
+[c:nyaos3k]
+$ nyaos excel.lua
+東(string),西(string),南(string),
+A(string),B(string),C(string),
+1(number),2(number),3(number),
+
+[c:nyaos3k]
+$
+</code></pre>
+<p>あとは強いて上げるなら「名前付きパラメータ」でしょうかねー。
+まだ、そこまでやらなくていいかなー。</p>
+<p>いつ 3.3.2 をリリースするか、難しいところです。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

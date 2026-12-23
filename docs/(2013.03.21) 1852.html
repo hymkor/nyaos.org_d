@@ -1,0 +1,91 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20130321-1852">(2013.03.21) 1852</h2>
+<!-- source: 8223031333e20333e22313920213835323 -->
+<!-- timestamp: 2013-03-21 19:11:33 -->
+<h3 id="---title-vc-lib-%E3%82%92%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E3%83%89%E3%83%A9%E3%82%A4%E3%83%96%E3%81%AB%E7%BD%AE%E3%81%8F%E3%81%A8%E3%80%81pdm-%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%81%AE%E8%AA%AD%E3%81%BF%E6%9B%B8%E3%81%8D%E3%81%8C%E3%81%A7%E3%81%8D%E3%81%AA%E3%81%84---"><!-- ((title [VC++] *.lib をネットワークドライブに置くと、*.pdm ファイルの読み書きができない)) --></h3>
+<p>Visual C++ 2010 で、とあるライブラリ群をリンクしようとすると</p>
+<ul>
+<li>PDB 'filename' が 'object/library' または 'path' に見つかりません。デバッグ情報がないものとして、オブジェクトにリンクします。</li>
+<li>「LINK : fatal error LNK1318: 予期しない PDB エラー」</li>
+</ul>
+<p>などの警告・エラーが頻発した。
+が、どうも、確率的な問題らしく、ソース・オプションを変更してなくとも、
+5回に1度程度はビルドに成功してしまう。</p>
+<p>PDBファイルというのは、デバッグ情報を格納するものと思っていたので、
+デバッグビルドではなく、リリースビルドしようとすると、
+案の定うまくいった。</p>
+<p>まぁ、それならいいやと思って、それまでネットワークドライブ(V:)においていたライブラリを
+ローカルドライブ(C:)に移動すると…
+デバッグビルドも問題なく通るようになってしまった。</p>
+<p>セキュリティー的な何か？それとも不具合か？
+あるいは、もっと単純にドライブ文字がプロジェクトフォルダーと違うからか？
+それとも、ライブラリパスを絶対パス指定にしていたか、相対パスにしていたかの違いか？</p>
+<p>とりあえず、ググって解決しなかった問題なので、ここに事例として公開しておく。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

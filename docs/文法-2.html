@@ -1,0 +1,181 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="%E6%96%87%E6%B3%95-2">文法-2</h2>
+<!-- source: 6e69786e3b59d223 -->
+<!-- timestamp: 2007-04-10 13:51:46 -->
+<p>【当ページの<del>ソース</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>は、コピー自由です！】</p>
+<h3 id="1-%E6%A4%9C%E7%B4%A2%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0">1. 検索フォーム</h3>
+<pre><code>    ((search))
+</code></pre>
+<p>こんな感じの検索フォームを表示します。</p>
+<!-- ((search)) -->
+<h3 id="2-%E8%84%9A%E6%B3%A8">2. 脚注</h3>
+<pre><code>    こんな感じにマーク((fn テキストはここに出ます))が付きます。
+</code></pre>
+<p>こんな感じにマーク<sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup>が付きます。</p>
+<h3 id="3-%E3%83%9A%E3%83%BC%E3%82%B8%E4%B8%80%E8%A6%A7">3. ページ一覧</h3>
+<pre><code>    ((ls {-オプション} パターン名))
+</code></pre>
+<p>パターンには * や ? が使えます。
+また、オプションには次のようなものがあります。</p>
+<ul>
+<li>-数字
+<ul>
+<li>表示する件数を制限します。</li>
+</ul>
+</li>
+<li>-t
+<ul>
+<li>更新日時でソートします。指定しない場合な名前でソートします。</li>
+</ul>
+</li>
+<li>-r
+<ul>
+<li>ソートの順を逆にします。</li>
+</ul>
+</li>
+<li>-l
+<ul>
+<li>更新日時も表示します。</li>
+</ul>
+</li>
+</ul>
+<h4 id="%E4%BE%8B%EF%BC%9A%E6%97%A5%E4%BB%98%E3%81%8B%E3%82%89%E5%A7%8B%E3%81%BE%E3%82%8B%E3%83%9A%E3%83%BC%E3%82%B8%E3%81%A0%E3%81%91%E3%82%92%E5%87%BA%E3%81%99">例：日付から始まるページだけを出す</h4>
+<pre><code>    ((ls 200*))
+</code></pre>
+<!-- ((ls 200*)) -->
+<h4 id="%E4%BE%8B%EF%BC%9A%E8%BE%9E%E6%9B%B8%E9%A0%86%E3%81%AB%EF%BC%95%E3%83%9A%E3%83%BC%E3%82%B8%E3%81%A0%E3%81%91%E5%87%BA%E3%81%99">例：辞書順に５ページだけ出す</h4>
+<pre><code>    ((ls -5))
+</code></pre>
+<!-- ((ls -5)) -->
+<h4 id="%E4%BE%8B%EF%BC%9A%E3%81%95%E3%82%89%E3%81%AB%E6%9B%B4%E6%96%B0%E6%97%A5%E6%99%82%E3%82%82%E5%87%BA%E3%81%99">例：さらに更新日時も出す</h4>
+<pre><code>    ((ls -l -5))
+</code></pre>
+<!-- ((ls -l -5)) -->
+<h4 id="%E4%BE%8B%EF%BC%9A%E6%96%B0%E3%81%97%E3%81%84%E3%82%82%E3%81%AE%E3%81%8B%E3%82%89%EF%BC%95%E3%83%9A%E3%83%BC%E3%82%B8%E3%81%A0%E3%81%91%E5%87%BA%E3%81%99">例：新しいものから５ページだけ出す</h4>
+<pre><code>    ((ls -l -t -r -5))
+</code></pre>
+<!-- ((ls -l -t -r -5)) -->
+<p>-t -r -l 全てを指定すると、IndexPage と（ヘッダを除いて）同じ内容になります。</p>
+<h3 id="4-%E6%9C%80%E8%BF%91%E6%9B%B4%E6%96%B0%E3%81%97%E3%81%9F%E3%83%9A%E3%83%BC%E3%82%B8">4. 最近更新したページ</h3>
+<pre><code>    ((recent 表示件数))
+</code></pre>
+<p>表示件数を省略すると、全ページ表示します。</p>
+<pre><code>    ((ls -l -t -表示件数))
+</code></pre>
+<p>と同じです。</p>
+<h3 id="5-%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">5. コメント</h3>
+<pre><code>    ((comment))
+    ((comment 1)) … 複数設ける場合
+</code></pre>
+<p>コメントと入力欄を表示します。</p>
+<ul>
+<li>コメントは凍結したページにも付けられます。</li>
+<li>コメントの本文は、comment.0 というファイルに保管されます。</li>
+<li>引数を付けた場合は、comment.引数 というファイルに保管されます。</li>
+</ul>
+<!-- comment(0):begin -->
+<!-- comment not found -->
+<!-- comment:end -->
+<h3 id="6-%E5%BC%B7%E5%88%B6%E6%94%B9%E8%A1%8C">6. 強制改行</h3>
+<pre><code>    ((br))
+</code></pre>
+<p>&lt;br /&gt;になります。</p>
+<pre><code>    ((clear))
+</code></pre>
+<p>&lt;br clear=&quot;all&quot; /&gt;になります。</p>
+<h3 id="7-%E3%82%B5%E3%82%A4%E3%83%88%E5%90%8D--%E3%83%9A%E3%83%BC%E3%82%B8%E5%90%8D">7. サイト名 , ページ名</h3>
+<pre><code>    ((sitename)) ((pagename))
+</code></pre>
+<p>おのおの「MHI 5.0」「<!-- ((pagename)) -->」となります。</p>
+<h3 id="8-%E7%89%B9%E6%AE%8A%E6%96%87%E5%AD%97">8. 特殊文字</h3>
+<p>||| ソース | 結果
+|| <tt> ((lt))</tt> | &lt;
+|| <tt> ((gt))</tt> | &gt;
+|| <tt> ((amp))</tt> | &amp;
+|| <tt> ((lp))</tt> | (
+|| <tt> ((rp))</tt> | )
+|| <tt> ((lb))</tt> | [
+|| <tt> ((rb))</tt> | ]
+|| <tt> ((v quot))</tt> | &quot;
+|| <tt> ((null))</tt> |<br />
+|| <tt> ((ll))</tt> | ((
+|| <tt> ((rr))</tt> | ))</p>
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://hpcgi2.nifty.com/hayamatta/wifky.pl?q=edt&amp;p=%CA%B8%CB%A1%20%A1%DA%A3%B2%A1%DB&amp;u=admin</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:2">
+<p>テキストはここに出ます&#160;<a href="#fnref:2" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

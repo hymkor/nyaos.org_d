@@ -1,0 +1,143 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20041227">(2004.12.27)</h2>
+<!-- source: 8223030343e21323e2237392 -->
+<!-- timestamp: 2007-04-10 13:48:28 -->
+<h3 id="ping-of-heart">Ping of heart</h3>
+<p>ふむ、休日に心臓付近が痛くなってくるのは、
+ストレスが原因かと思っていたが、
+もしかして、ゴロゴロしすぎのせいですか？</p>
+<p>マクラトップＰＣというのは、よろしくないのやもしれん。</p>
+<h3 id="%E3%81%9E%E3%81%8F%E3%81%9E%E3%81%8F-firefox-plugin">ぞくぞく Firefox Plugin</h3>
+<ul>
+<li><a href="http://guide.search.goo.ne.jp/plugin/firefox/">
+    Mozilla Firefox対応 goo サーチプラグイン</a></li>
+<li><a href="http://hatena.g.hatena.ne.jp/hatenaantenna/20041225#1103970237">
+    Firefox Extention 「Hatenabar」について</a></li>
+</ul>
+<p>goo も hatena も Firefox に続々対応ですか。
+hatena はあからさまなツールバーなのに対し、
+goo の方は、既存の検索ボックスに検索エンジンサイト追加だけです。
+それぞれのサイトの性質を考えると、妥当ですね。
+goo の辞書は重宝しているので、これはありがたい拡張です。</p>
+<p>しかし、細かい挙動は Opera の方が馴染んでるんだよなぁ。
+拡張性の Firefox か、必要十分の Opera か。なかなか悩ましい。
+ということで、Opera の検索窓を goo 対応にする方法を調べてみました。</p>
+<ul>
+<li><a href="http://www.moonstone.jp/cgi/sim/">
+    opera Search.ini Maker</a></li>
+<li><a href="http://www14.plala.or.jp/operairc/search.html">
+    Search.ini Customizations</a></li>
+</ul>
+<p>最初、<tt>C:\Program Files\opera\search.ini</tt>の方を触ってしまい、
+反映されんと悩んでいましたが、
+<tt>C:\Documents and Settings(ユーザ名)\Application
+Data\Opera\Opera\profile</tt>でないといかんようですね。
+小一時間悩んでしまったではないですか（馬鹿者）。</p>
+<h3 id="%E5%90%8D%E5%89%8D%E9%87%8D%E8%A6%81---firefox">名前重要 - FireFox</h3>
+<p>ところで、Firefox の躍進は、広告効果もあると思いますが、
+どちらかというと名前効果でしょうね。
+Mozilla / Firebird ともに、名前だけ聞くと、正直ダサダサです。
+特に Mozilla は、マニアックさ丸出しという感じで、
+Hacker ならともかく、お堅い人は受け入れにくいでしょう。</p>
+<p>対して、Firefox。
+これは、どっかの航空機のようでなかなか格好よろしい。
+クリント・イーストウッドあたりが（古っ！）、
+某国の空軍から強奪してきそうです（どこの映画だよ！）。
+まったくもって、名前重要。</p>
+<p>関連リンク：</p>
+<ul>
+<li>(マルチ検索サービスの)<a href="http://blog.livedoor.jp/jdash/archives/8979842.html">
+    9199.jp はNetscape・Operaでも使えます！</a>
+<ul>
+<li>プラグイン自体は IE でしか使えないが、
+サイト側は Firefox , Opera でも対応しているという話題。
+マルチ検索には余り関心はないので、紹介のみ。</li>
+</ul>
+</li>
+</ul>
+<h3 id="d%E8%A8%80%E8%AA%9E-%E7%84%A1%E5%90%8D%E3%82%B3%E3%83%BC%E3%83%AB%E3%83%90%E3%83%83%E3%82%AF%E9%96%A2%E6%95%B0">[D言語] 無名コールバック関数</h3>
+<p>ふむ、<a href="http://www.kmonos.net/alang/d/expression.html#FunctionLiteral">
+無名関数(関数リテラル)</a>が使えるのですか。これは素晴しい。</p>
+<p>delegate キーワードを使うと、Ruby の Iterator 的なことができますね。
+でも、Ruby 以外の言語で、言語機能としてサポートされているにも関わらず、
+無名コールバック関数が活用されていないのは何故なんだろう。</p>
+<h3 id="d%E8%A8%80%E8%AA%9E-jvim-%E3%81%AE-utf8-%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88">[D言語] jvim の UTF8 サポート</h3>
+<p>あー、jvim って、UTF8 サポートしてたのか(<tt>:set jcode=t</tt>)。
+今の今まで知らんかっとった。
+これで、Ｄ言語のソースをコンパイルエラーなく入力することは可能になった，</p>
+<p>しかしながら、UTF8 の文字列リテラルを printf で出力すると、
+当然ながら文字化けしてしまう。
+自然な方法で SJIS に自動変換して出力する方法はないものか。
+OS 側で変換してくれるのが望ましいのだが。</p>
+<p>Shift JIS も、
+<a href="http://www.sun-inet.or.jp/~yaneurao/dlang/Chapter-07.html">
+wysiwyg文字列</a>(r&quot;…&quot;)を使えば通るんで、
+回避できるっちゃあ、できるんだが。 なんかなぁ。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

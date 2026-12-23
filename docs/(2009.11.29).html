@@ -1,0 +1,97 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20091129">(2009.11.29)</h2>
+<!-- source: 8223030393e21313e2239392 -->
+<!-- timestamp: 2009-11-29 16:30:48 -->
+<h3 id="nyaos-nyaos-3000-%E3%82%AD%E3%83%BC%E3%83%9C%E3%83%BC%E3%83%89%E3%83%95%E3%83%83%E3%82%AF%E6%8B%A1%E5%BC%B5">[NYAOS] NYAOS 3000 キーボードフック拡張</h3>
+<p>NYAOS 3000 に、一行入力の際のキーボードフックを追加しました。</p>
+<ul>
+<li><a href="http://nyaos.org/index.cgi?p=NYAOS+3000#p3.4">Keyboard-hook</a></li>
+</ul>
+<p>要は一文字タイプするごとに、Lua の関数を呼び出せるようにしたってことです。
+フック関数で返された戻り値は、そのままキーボードから入力されたものと同等に扱われます。</p>
+<p>ただし、nil を返した時は何もしない、
+true は Enterキー(入力の終結)、false は Ctrl-C(入力の破棄)と同等に扱われます。
+数値は ASCII or SJIS コードとみなされます。</p>
+<p>サンプルは、コマンドラインが空の時に ESC キーを押すと、
+環境変数 EDITOR に定義されているエディターを起動するというものです。</p>
+<pre><code>lua_e &quot;
+    function nyaos.keyhook(t)
+        if t.key == nyaos.key.ESCAPE and t.text == '' then
+            return os.getenv('EDITOR') or 'notepad',true
+        end
+        return nil
+    end
+&quot;
+</code></pre>
+<p>ここでは直接エディタを呼び出すのではなく、戻り値にエディター名を返してやることで、ユーザがエディタ名をタイプしたのと同じ効果を得るようにしています。</p>
+<hr />
+<p>あとは… lua_e コマンドのリダイレクトをちゃんと実装せねば。
+それほど難しくない…と信じたい。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

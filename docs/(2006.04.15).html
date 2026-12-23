@@ -1,0 +1,143 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20060415">(2006.04.15)</h2>
+<!-- source: 8223030363e20343e2135392 -->
+<!-- timestamp: 2007-04-10 13:49:40 -->
+<h3 id="%E6%98%A8%E6%97%A5">昨日</h3>
+<p>ちょっと気軽に始めた調査の先には、実は深い闇が隠されていた。</p>
+<p>んなわけで、本来、ちょっと暇になるはずだったのに、
+また終電帰宅になってしまったよ。
+金曜の終電は、歌う人とか、騒ぐ人が多いから、やなんだよなー。</p>
+<h3 id="%E3%82%B7%E3%83%B3%E3%83%9C%E3%83%AA%E3%83%83%E3%82%AF%E3%83%AA%E3%83%B3%E3%82%AF%E3%81%AE%E3%83%91%E3%83%BC%E3%83%9F%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3%E3%81%A9%E3%81%AA%E3%81%84%E3%81%A9%EF%BC%9F">シンボリックリンクのパーミッションどないど？</h3>
+<p>シンボリックリンクを消されないようにするには、どうすればよいのだろう。
+人に聞かれたのだが、分からんかった。
+(ANT か rsync だから知らんが、ディレクトリの同期ツールが消してしまって困ってるそうな)</p>
+<p>普通に ln -s すると、パーミッションが 777 になってしまう。
+chmod で変更すると、シンボリックリンク自身ではなく、
+リンクの差す先のパーミッションを変更されてしまう。</p>
+<p>info chmod すると</p>
+<blockquote>
+<p>chmod never changes the permissions of symbolic links; the chmod system call  cannot change their permissions.  This is not a problem since the permissions of symbolic links are never used.  However, for  each  symbolic link listed on the command line, chmod changes the permissions of the pointed-to file.  In contrast, chmod ignores symbolic links encountered during recursive directory traversals.
+えーと</p>
+</blockquote>
+<blockquote>
+<p>chmod は、シンボリックリンクのパーミッションを決して変更しない。chmod のシステムコールがリンクのパーミッションを変更出来ないのである。これはシンボリックリンクのパーミッションが利用されないため、問題ではない。
+けれども(?)、コマンドライン上の各シンボリックリンクについて、chmod は差しているファイルのパーミッションを変更する。ディレクトリを再帰的に見ている時は chmod はシンボリックリンクを無視する
+かな（よー訳せん単語は無視無視←こら）</p>
+</blockquote>
+<p>普通はあれ？ シンボリックリンクの置いてあるディレクトリを変更不可にするのか悩</p>
+<h3 id="revisionistwiki-period-6">RevisionistWiki Period 6</h3>
+<p>wifky とだいたい同時期に登場したので、こそーりとヲチし続けている、RevisionistWiki。
+全面的な改装を進められているそうで。
+(← 3/20の情報を今頃「そうで」なんて言ってるワタシ)</p>
+<p>ふむ、たいていのソフトウェアというのは使えるレベルのものが出来た後、
+何らかの形で「再構築」が必要になるものですね。
+tDiary も 1.0 → 1.5/2.0 でデータ構造とか変わったっぽいですし。</p>
+<p>かく言う wifky も、もうとっくに再構築の季節なんですが、
+互換性を損ねると、コンテンツの移行のお願いをしなくちゃいけないし、
+自分の「にっき」で使えなくなりそうなので、今一、腰が上がらないのです。</p>
+<p>しかし、Ruby の強力なクラスの一つ PStore に
+<a href="http://scl.littlestar.jp/revwiki/view.cgi?period5_%E4%BB%A5%E5%89%8D%E3%81%AE%E5%95%8F%E9%A1%8C%E7%82%B9">
+バージョン間(1.6〜1.8)の互換性問題</a>があったとは。
+なかなか、うまいこといかんものですねぇ。</p>
+<h3 id="ecmascript-%E3%81%AE%E9%80%A3%E6%83%B3%E9%85%8D%E5%88%97%E3%81%A3%E3%81%B7%E3%82%8A%E3%81%8C%E7%B4%A0%E6%95%B5">ECMAScript の連想配列っぷりが素敵</h3>
+<p>awk っぽく、「<code>element</code> in <code>container</code>」形式を、
+for でも if でも使えるのがいいですね。
+今日では、どこの WindowsPC でも動くのがよい。</p>
+<p>ということで「sort|uniq」を JScript で書いてみる
+<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>。</p>
+<pre><code>var stdin=WScript.Stdin;
+
+var lines={};
+while( !stdin.AtEndOfStream ){
+    var line=stdin.ReadLine();
+    lines[ line ] = 1;
+}
+
+for(var line in lines){
+    WScript.Echo( line );
+}
+</code></pre>
+<p>でも</p>
+<ul>
+<li>ファイル開くのがメンドイ(よって、標準入力だけ相手にしたのだが)</li>
+<li>Windows のオブジェクトは、一様にシンボルがゴテゴテして、やだ。</li>
+<li>Cygterm だと、コンソールから EOF を送れない…</li>
+<li>たまにウィルス扱いされてしまうことがある。</li>
+</ul>
+<p>うわん</p>
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>同一行をまとめるだけで、sort してねーですけど&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

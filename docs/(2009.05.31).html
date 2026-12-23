@@ -1,0 +1,147 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20090531">(2009.05.31)</h2>
+<!-- source: 8223030393e20353e2331392 -->
+<!-- timestamp: 2009-05-31 20:46:47 -->
+<h3 id="%E3%81%BE%E3%81%A0%E3%80%81%E4%BB%8A%E6%97%A5%E3%81%AF5%E6%9C%88%E3%81%8B%E2%80%A65%E6%9C%88%E7%97%85%E3%81%8C%E7%99%92%E3%81%88%E3%81%AC%E3%81%AE%E3%81%AF%E5%BD%93%E7%84%B6%E3%81%A0">まだ、今日は5月か…5月病が癒えぬのは当然だ</h3>
+<p>この「にっき」を読んでくれてる人で、Oracle ユーザはどんだけいるだろ。</p>
+<p>読者と思わしき人は以下のとおり。</p>
+<ol>
+<li>OS/2 ユーザ(NYAOSユーザ含む)</li>
+<li>NYACUS ユーザ</li>
+<li>wifky ユーザ</li>
+<li>Pythonista</li>
+<li>大学の頃の友達</li>
+<li>弊社関係者(一応隠しているから、2,3名ほど?)</li>
+<li>その他: 他のブログ経由で来てくれた人</li>
+</ol>
+<p>ここに Oracle ユーザがマッチするかというと、むむーん。</p>
+<h3 id="oraclelua-%E3%83%90%E3%82%A4%E3%83%B3%E3%83%89%E5%A4%89%E6%95%B0%E3%81%A8%E3%81%97%E3%81%A6-n-%E3%81%AF%E4%BD%BF%E3%81%88%E3%81%AA%E3%81%84%E3%81%AE%E3%81%8B%EF%BC%9F">[Oracle][Lua] バインド変数として :n は使えないのか？</h3>
+<p>こんな感じのコードを実行できるようにしているんだがね</p>
+<pre><code>n=conn:exec(&quot;update foo set usage=:u where serial &lt;= :n&quot; ,
+          { u=false , n=5 } );
+</code></pre>
+<p>こう出るんだ</p>
+<pre><code>[string &quot;test7.lua&quot;]:25: Error - ORA-01036: 変数の名前/数が無効です。
+</code></pre>
+<p>ところが「<code>:n</code>」を「<code>:m</code>」にして</p>
+<pre><code>n=conn:exec(&quot;update foo set usage=:u where serial &lt;= :m&quot; ,
+          { u=false , m=5 } );
+</code></pre>
+<p>としてみると、<strong>エラーは出なくなってしまう！</strong></p>
+<p>ググってみると、同様の<a href="http://www.shift-the-oracle.com/oerrs/ora-01008.html">
+事例</a>が見付かった。</p>
+<blockquote>
+<ul>
+<li>原因
+<ul>
+<li>理由は良くわからないが CALL(Oracle 9i～) 特有の問題で
+　number を戻すファンクション f と SQL*Plus 上の
+　バインド変数 var n number に対して
+　<code>SQL\&gt; call f(1) into :n; </code>を実行すると、
+バインドされていない旨のエラーが発生した。(Oracle 10.2.0.1.0)</li>
+</ul>
+</li>
+<li>対応
+<ul>
+<li>プレースホルダ名との相性？
+　<code>SQL\&gt; call f(1) into :n   ;</code> のようにセミコロンの前にスペースを設置すると問題なく実行された。
+<code>:n;</code> で１ワードになってしまっているようである。SQL<em>Plus 上の 予約語 に思い当たるものはない…
+　この問題は n 以外の変数名では発生しないようであるが SQL</em>Plus でのバインド変数名は１文字や予約語に似た文字にしない方が良いだろう</li>
+</ul>
+</li>
+</ul>
+</blockquote>
+<p>こちらも、同じように「<code>:n</code>」の後に空白を入れてみると発生しなくなったwww。
+(なお、内部的にセミコロンを足すような処理をしているわけでない。
+セミコロンは SQL の一部ではないからだ)</p>
+<p>苦労した俺の時間を返せ！ (雇ってくれてもいいけどwww)</p>
+<hr />
+<p>実際、これ「変数をバインドするには実は順番があるんじゃねーか？」
+とか疑い始めて、まさに、
+それに対応したコードに書き直そうかと思ってたところだった。
+それをせずに、まず Lua レベルのテストコードで検証した結果、
+たまたま上のようなことが発覚したからいいけど、
+気付かなかったら、さらに1,2時間浪費してたぜ。</p>
+<p>こういう「見えない(手を出せない)仕様/不具合」というのは、
+プロプライエタリなソフトウェア特有で嫌なものだよなぁ。</p>
+<h3 id="%E3%82%B0%E3%82%A4%E3%83%B3%E3%83%BB%E3%82%B5%E3%83%BC%E3%82%AC%E3%81%AE%E7%B5%90%E6%9C%AB">グイン・サーガの結末</h3>
+<p>高校の頃からかな …
+「闇の司祭」が発売されて、しばらく続刊が止まってたころから、
+買い始めて今に至ります。一部の腐女子臭が辛いものを除けば、
+自宅にはほとんど揃ってるかと思われます。(置き場所、グチャグチャだけど)</p>
+<p>結末としては、誰もが予想し、そして、誰もがあって欲しくないと思っていた
+「作者が死んで終了」が的中してしまいました。残念なことです。</p>
+<p>グインの故郷ランドックや、暁の女神？「アウラ・カーン」など、
+いろんなワードが謎のままで終わるのですねぇ。</p>
+<p>とはいえ、アイザック・アシモフのファウンデーションみたいに、
+作家の死後、(遺族の許可があったとはいえ)他人に「辻褄の合わん続編」
+を書かれて、もうやめて状態になるのだけは勘弁して欲しいと思います
+(まぁ、栗本薫自身は辻褄にそれほどこだわる人ではなさそうでしたが)</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

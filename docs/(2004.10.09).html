@@ -1,0 +1,264 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20041009">(2004.10.09)</h2>
+<!-- source: 8223030343e21303e2039392 -->
+<!-- timestamp: 2007-04-10 13:48:12 -->
+<h3 id="uo-%E3%83%96%E3%83%AA%E3%82%BF%E3%83%8B%E3%82%A2%E3%81%8B%E3%82%89%E5%B8%B0%E3%81%A3%E3%81%A6%E3%81%93%E3%82%8C%E3%81%AA%E3%81%84%E3%83%AF%E3%82%BF%E3%82%B7%E3%81%AB%E6%84%9B%E3%81%AE%E6%89%8B%E3%82%92">[UO] ブリタニアから帰ってこれないワタシに愛の手を</h3>
+<p>どうやら、一昨日のアレは、<a href="http://homepage3.nifty.com/kamurai/index.htm">
+<strike>まぬけ時空発生装置</strike>魔法障壁発生装置が、DOOM の奥底の
+モンスターを呼び出してしまったそうです</a>ね。で、こりゃいかんと破壊したと。
+まぁ、なんつーか、かんつーか。</p>
+<p>ところで、一部ギルドが資源(PowerScroll だっけか?)を独占つーのは、
+天下の過疎シャード 北斗だけの話かのぉ？
+他の人の多いシャードはどうなんじゃろ。</p>
+<h3 id="%E7%84%A1%E8%AC%80">無謀</h3>
+<p>無線LAN 経由で、Oracle Client など各種アプリケーションを
+ThinkPad にインストールする。</p>
+<p class="centering block" align="center"> …………… </p>
+やっぱ、素直に USB-CDROM 挿そう。デバドラデバドラ…。
+<h3 id="%E9%80%B1%E6%9C%AB%E3%81%AE%E4%BA%88%E5%AE%9A">週末の予定</h3>
+<p>月曜は大学時代の知人のケコーン式の為、一路、岡山まで。
+早いこと、新幹線の切符を買っておかねばなるまい。</p>
+<h3 id="%E3%81%8A%E3%81%95%E3%82%93%E3%81%BD-%E3%81%86%E3%82%8D%E3%81%86%E3%82%8D">[おさんぽ] うろうろ</h3>
+<ul>
+<li><a href="http://s03.2log.net/home/programmer/archives/blog4.html">
+    帰宅戦隊カエリタインジャー！＠マ板</a>
+(<a href="http://homepage1.nifty.com/maname/log/0410/index.html#1008r2">
+まなめはうす</a>より)
+<br />　<big>君は刻の涙を見る</big></li>
+<li>[UO] <a href="http://asasin_pkk.at.infoseek.co.jp/index.html">暗殺日報</a>
+<br />　ふむ、ギルドハウスは、扉ではなくワープで中に入れた方が安全ですね…。
+扉だとステルスしたまま、ついてこられる。</li>
+<li><a href="http://www.doblog.com/weblog/myblog/7689/575749#575749">
+    Doblogスタッフブログ:
+    PostgreSQLデータベースのチューニングが出来なくてドブログが重いよ</a>
+(<a href="http://www.otsune.com/diary/2004/10/08.html#200410085">
+void GraphicWizardsLair( void ); // </a>より)
+<br />　こういう情報は、PostgreSQL 開発者ではなくとも、参考になりますねぇ。
+プレースホルダ…、これを使わなきゃ、実行計画が安定せんのは当然だ
+（某うちの話）。</li>
+<li><a href="http://www.theyrecoming.com/extras/zombiefest/">theyrecoming - Zombie cake</a>
+(<a href="http://papalagi.org/diary/200410.html#20041008">hard で loxse な 日々</a>より)
+<br />　うぎゃあ、ゾンビケーキっすか。主な素材はチョコなんですね。
+食いたくねーーー。</li>
+</ul>
+<h3 id="ruby-rubyoci8-on-cygwin-and-oracle9i">[Ruby] Ruby/OCI8 on Cygwin and Oracle9i</h3>
+<p>ThinkPad の Cygwin 環境に Oracle Client と Ruby/OCI8 0.1.7
+(Ruby 言語から Oracle を操作する拡張ライブラリ)を入れてみた。
+Oracle Call Interface は、デフォルトでは入らないので、
+明示的に指定する必要がある。</p>
+<ol>
+<li>Oracle Client を「管理者」か「ラインタイム」で導入する。</li>
+<li>もう一度、Oracle Universal Installer を起動し、
+「カスタム」インストールを選択。</li>
+<li>「Oracle Call Interface」にチェックを入れ、
+「次へ」→「インストール」。</li>
+<li>Ruby/OCI8 をコンパイル/インストールする
+(make → make install)</li>
+</ol>
+<p>実は、最初、0.1.8pre にもトライしてみたのだが、SQL*Plus の認識に失敗して、
+そこから進めなかったので、あっさりと 0.1.7 へと乗り換えたのは秘密だ。
+（しかし、前にも手順書を書いたような気がするが…まぁ、いいか）</p>
+<h3 id="ruby-%E7%8F%BE%E5%A0%B4%E9%81%8B%E7%94%A8%E8%80%85%E3%81%8B%E3%82%89%E8%A6%8B%E3%81%9F-ruby-%E3%81%AE%E3%83%A1%E3%83%AA%E3%83%83%E3%83%88%EF%BC%9A%E5%B8%83%E6%95%99%E6%B4%BB%E5%8B%95%E3%81%B8%E3%81%AE%E5%BA%8F%E6%9B%B2">[Ruby] 現場運用者から見た Ruby のメリット：布教活動への序曲</h3>
+<p>ゆとりが出てきたし、教育チームから催促もヤンワリときているので、
+そろそろ、待ちにまった勉強会実施の季節だ。
+ベースはシェルスクリプト入門ではあるが、
+うまいこと Ruby も盛り込みたいところだ。</p>
+<p>とりあえずは、 PowerPoint 資料を書く前に、心の赴くまま、書いてみよう。
+こう書いた方がよいだろうというアドバイス等あれば、大歓迎だ
+（本当は wiki の方がいいんだろうなぁ）。
+なお、聴講者の層は次のような感じだ。よくあるタイプの職場ではなかろうか。</p>
+<ul>
+<li>オブジェクト指向…実は分かっていない人が大半(static の意味を聞けば一目瞭然)。</li>
+<li>スクリプトと言えば、シェルくらい</li>
+<li>英語のドキュメントは読み慣れてなさそう。</li>
+<li>極度の安全指向。</li>
+<li>DB と言えば、Oracle だ。間違いない。</li>
+</ul>
+<p>Linux を採用する等、Open Source Software に対して、
+偏見が無いのはラッキーだと思う。
+ただ…、最近、その信頼がガタついているんだよなー。
+でも、一番ひどい目にあっている私が推しているとなれば、
+まぁ、目をつむってもらえるだろう（もっとひどい目にあったりして）。</p>
+<h4 id="%E3%81%AF%E3%81%98%E3%82%81%E3%81%AB%EF%BC%9A%E3%82%B7%E3%82%A7%E3%83%AB%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88%E3%81%AE%E3%83%AA%E3%83%97%E3%83%AC%E3%83%BC%E3%82%B9%E3%81%A8%E3%81%97%E3%81%A6">はじめに：シェルスクリプトのリプレースとして</h4>
+<p>シェルスクリプトは例外系に弱い。</p>
+<ul>
+<li>エラー検出は $? とログの grep 頼り。</li>
+<li>エラーが発生しても、構わず、次のコマンドに処理が移ってしまう。</li>
+<li>未知の例外があった場合、エラーハンドラから簡単に漏れてしまう。</li>
+<li>未定義の(シェル/環境)変数が登場しても、
+スルーするから、ブルー<tt>(;_;)</tt></li>
+</ul>
+<p>さらには、扱うファイルが多くなり、運用もとても面倒になりがち
+（→ 各ファイルのバージョン不整合・コピー漏れ等を注意しなくてはいけない）。</p>
+<ul>
+<li>どうしても、他の言語(awk,perl)に頼らざるを得ない
+<br />　→ それらのスクリプトが別ファイルとなる。
+それを避けるべく、インラインに書くのが望ましいが、
+注意すべき点もあり<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>、
+それを嫌って、ファイルを分ける人も多い。</li>
+<li>構造を持った設定ファイルを読むだけの機能がない。
+<br />　→ 構造を持たせられないから、設定ファイルを増やす。
+山のような設定ファイルの悪夢。</li>
+</ul>
+<p>言うまでもなく、シェルは実行効率がが史上最悪である
+（下手すると、一行ごとにプロセス生成…）。</p>
+<p>⇒ 何かリプレースできるソリューションを考えるべき
+<sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup>。</p>
+<h4 id="%E3%81%AA%E3%81%9C%E3%80%81perl-%E3%81%A7%E3%81%AF%E9%A7%84%E7%9B%AE%E3%81%8B%EF%BC%9F">なぜ、Perl では駄目か？</h4>
+<p>実はそれほど悪くはない。だが…</p>
+<ul>
+<li>日本語の扱い(特に SJIS)については、Ruby に勝るものはない。
+<br />　SJIS ⇔ EUC ⇔ UTF8 などの相互変換もサポート。
+Perl は SJIS 文字列をスクリプト中に書くと、いろいろ難儀な目にある。
+「表」とか「実」とか！</li>
+<li>外部ライブラリについても、ドキュメントからして、日本語版が整備されている。
+<br />　豊富な外部ライブラリなしには、シェルのリプレースはありえない。
+そのためには、ドキュメントの整備がかかせない。
+Ruby は、ウェブドキュメントはもちろん、印刷された書籍も豊富。</li>
+<li>Oracle DB へのアクセスも、(充実したcallback関数機能のおかげで)非常にシンプル
+<br />　DBデータ修正のために、即興での修正が必要なシーンも某案件では多発！</li>
+<li>Perl は読みにくくなりがちとの噂。
+<br />　なんだかんだ言って、最初から大規模開発をも想定し、
+オブジェクト指向を言語のフレームワークに取り込んでいる
+Ruby 言語は可読性に優れている。</li>
+</ul>
+<p>Perl の後継と目されている Python も悪くない。
+世界で使われている。だが、日本ではどうだろう。</p>
+<h4 id="%E5%AE%9F%E3%81%AF%E3%80%81%E8%BA%AB%E8%BF%91%E3%81%A7%E3%81%9D%E3%82%8C%E3%81%AA%E3%82%8A%E3%81%AB%E5%AE%9F%E7%B8%BE%E3%82%82%E3%81%82%E3%82%8B">実は、身近でそれなりに実績もある</h4>
+<p>いきなり全面使用は危険なので、以下のようなステップを踏んで、
+一部、某おなじみの案件で利用してしまった。</p>
+<ul>
+<li>緊急の本番データ修正
+<br />　即興で、データ修正スクリプトを書く時、経験的に
+Ruby/OCI8 が最も手早く書ける。
+プレーンな SQL だけや PL/SQL はファイルアクセスが駄目駄目。</li>
+<li>コード生成系
+<br />　DB 間同期プログラムのソースコードや、
+Client ⇔ Server間の入力データチェックライブラリの
+ソースコードを「生成する」スクリプトを作成した
+（つまり、コンパイル時のみ使用する）。
+おかげで、テーブルが増えても、設定ファイルに一行増やして、
+再コンパイルするだけでよい。
+<br />　生成ソースは C言語なので、パフォーマンスは問題なし。
+また、障害時は生成ソースの方を Oracle に提出すればよい。</li>
+<li>（結果的に）無茶苦茶工期が短くなってしまった、あの部分に！
+<br />　しゃーないでしょう！（涙）。</li>
+</ul>
+<p>その結果、スクリプトを理解する人間が限られるという懸念以外、
+今日まで特に問題は発生していない。
+さらには Ruby 言語の理解者を増やすことにより、この問題も払拭できる。</p>
+<p>⇒ そのため、勉強会に強引に盛り込んだ。</p>
+<h4 id="%E5%AE%9F%E4%BE%8B%E7%B4%B9%E4%BB%8B%EF%BC%9A%E3%83%87%E3%83%BC%E3%82%BF%E3%83%99%E3%83%BC%E3%82%B9%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AE%E5%8D%B3%E8%88%88%E4%BF%AE%E6%AD%A3">実例紹介：データベースデータの即興修正</h4>
+<p>――細かい文法はおいといて、ソースの短さを印象にもってもらう</p>
+<h4 id="%E5%AE%9F%E4%BE%8B%E7%B4%B9%E4%BB%8B%EF%BC%9A%E5%88%A5%E3%82%B5%E3%83%BC%E3%83%90%E3%81%AE%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%A0%E3%82%92%E3%83%AA%E3%83%A2%E3%83%BC%E3%83%88%E5%AE%9F%E8%A1%8C%E5%91%BC%E3%81%B3%E5%87%BA%E3%81%97">実例紹介：別サーバのプログラムをリモート実行呼び出し</h4>
+<p>――これまたソースを見せて、スクリプトとは思えない、
+きちんとした例外処理ができる点を強調。
+オブジェクトを使った操作が中心という点で、
+Java みたいな「近代言語」だという印象を持ってもらう。</p>
+<p>その他、重要なメリットとして、通信に関するノウハウがあまりなくても、
+ライブラリに頼れば、それなりに出来てしまう点を強調。</p>
+<h4 id="%E3%83%87%E3%83%A1%E3%83%AA%E3%83%83%E3%83%88">デメリット</h4>
+<p>―― Ruby に向かないことや、デメリットも示すことにより、
+公平さを醸し出すことを忘れない。
+さて、どんなデメリットがあるだろう。まぁ、</p>
+<ul>
+<li>フリーソフトウェアにありがちな、保証されませんよ</li>
+<li>パフォーマンスは、(シェルほどではないが)悪いですよ</li>
+<li>OS 標準ではないため、導入には インフラ管理者の承認が必要
+(ユーザ権限でも入れられるが…やはり不自然)</li>
+</ul>
+<p>といったところか。加減が難しい。</p>
+<h4 id="%E3%81%BE%E3%81%A8%E3%82%81">まとめ</h4>
+<p>―― どう、まとめようか？</p>
+<h4 id="%E4%BB%98%E9%8C%B2">付録</h4>
+<p>―― インストールさえできない人がいるので、導入手順書をつければ、
+バッチソだろう。あとは、簡単な URL 集や資料をつけときゃいい。</p>
+<p>さて、以上に関して、実は、とんでもない問題があることが判明した。
+それは…何ら、文法の解説をしていないのだ。
+これでは、まるで勉強会ではなく、プレゼンだ。
+かといって、文法の話をしだしたら、キリがないしな…
+どうしよう！</p>
+<ul>
+<li>P.S.
+<br />　PowerPoint 資料ができたら、PDF で公開する。
+公開しなかったら、結局、勉強会は出来なかったと思っていただきたい。</li>
+</ul>
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>たいした量でもないんだが&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:2">
+<p>偉いさんは、ソリューションという言葉に弱い&#160;<a href="#fnref:2" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

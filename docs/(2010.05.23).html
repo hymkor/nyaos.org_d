@@ -1,0 +1,146 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20100523">(2010.05.23)</h2>
+<!-- source: 8223031303e20353e2233392 -->
+<!-- timestamp: 2010-05-23 20:57:13 -->
+<h3 id="oracle-instant-client-%E3%82%92-colinuxfedora10-%E3%81%AB%E5%85%A5%E3%82%8C%E3%81%A6%E3%81%BF%E3%82%88%E3%81%86">Oracle Instant Client を coLinux(Fedora10) に入れてみよう</h3>
+<p>簡単になったもんだねぇ。</p>
+<h4 id="rpm-%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%82%92%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89%E3%81%99%E3%82%8B">RPM ファイルをダウンロードする</h4>
+<p><a href="http://www.oracle.com/technology/global/jp/software/tech/oci/instantclient/htdocs/linuxsoft.html">http://www.oracle.com/technology/global/jp/software/tech/oci/instantclient/htdocs/linuxsoft.html</a> よりダウンロードできる*(前は違うURLだったんだがなぁ、ころころ変えてくれるな Oracle さんよ)*。ダウンロードの際、Oracle technology network のアカウントが必要みたいだけれども、無料だから入ってない人はこの機会に登録しちまおう。</p>
+<p>自分は OCI アプリケーションをコンパイルしたかったので、以下の3点をダウンロード</p>
+<ul>
+<li>oracle-instantclient11.2-basic-11.2.0.1.0-1.i386.rpm</li>
+<li>oracle-instantclient11.2-devel-11.2.0.1.0-1.i386.rpm</li>
+<li>oracle-instantclient11.2-sqlplus-11.2.0.1.0-1.i386.rpm</li>
+</ul>
+<h4 id="rpm-%E3%81%AE%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB">RPM のインストール</h4>
+<p>ルートにて：</p>
+<p><code># rpm -ihv *RPMファイル名*</code></p>
+<p>わたしの場合、3個分実行ですね。</p>
+<h4 id="%E7%92%B0%E5%A2%83%E5%A4%89%E6%95%B0%E3%82%92%E5%A4%89%E6%9B%B4%E3%81%99%E3%82%8B">環境変数を変更する</h4>
+<p>アプリをコンパイルしたいユーザ(not root)の
+.bashrc に以下を追加して、再ログイン</p>
+<pre><code>export PATH=/usr/lib/oracle/11.2/client/bin:$PATH
+export LD_LIBRARY_PATH=/usr/lib/oracle/11.2/client/lib:$LD_LIBRARY_PATH
+</code></pre>
+<h4 id="%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D">動作確認</h4>
+<p>以上は coLinux(Fedora10)で行ったんだけど、
+データベースインスタンスはホスト側(Windows)で走っている。
+SQL*Plus で、そいつにつながるかテストしてみる。</p>
+<pre><code>$ sqlplus HR/HR@192.168.0.1:1521
+
+SQL*Plus: Release 11.2.0.1.0 Production on Sun May 23 18:32:20 2010
+
+Copyright (c) 1982, 2009, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle Database 10g Express Edition Release 10.2.0.1.0 - Production
+
+SQL&gt;
+</code></pre>
+<p>インスタントクライアントは、tnsnames.ora の管理が不要。
+そのかわり、SQL*Plus などで接続する場合、
+接続文字列を「ホスト名：ポート名」とする必要がある。</p>
+<p>最初の接続の時だけ、ウィルスバスターの警告ダイアログがでるけど、
+一回承認すれば、あとは問題なし。</p>
+<p>Oracle のことだから、Red Hat Enterprise Linux でなかったら動かない
+…なーんてことを想像してたけど、Fedora 10 でも全然問題でないぢゃないか。
+よかったよかった。</p>
+<h3 id="lua-for-oracle-oluacle%E6%9B%B4%E6%96%B0%E3%80%81%E3%81%9D%E3%81%97%E3%81%A6%E3%80%81%E3%83%99%E3%82%AF%E3%82%BF%E3%83%BC%E3%81%B8%E6%8A%95%E7%A8%BF">Lua for Oracle (oluacle)更新、そして、ベクターへ投稿</h3>
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle</a></li>
+</ul>
+<p>今回は Linux 側でのビルド・動作検証もしっかりとやった。環境としては：</p>
+<ul>
+<li>サーバ
+<ul>
+<li>Oracle 10g Express Edition on WindowsXP</li>
+</ul>
+</li>
+<li>クライアント
+<ul>
+<li>Oracle 11g Instant Client on coLinux(Fedora10)</li>
+</ul>
+</li>
+</ul>
+<p>という構成でやった。</p>
+<ul>
+<li>サーバもクライアント同一筐体*(クライアントが仮想環境のゲストOS内ですね)*</li>
+<li>ソフトウェアは全て無料バージョン</li>
+</ul>
+<p class="centering block" align="center"> 何ちゅう、貧乏構成だ </p>
+しかし、まぁ、Instant Client も Express Edition 
+も簡単にインストールできるとは、よい世の中になったもんですねぇ。
+<p>で、今回は日本語ドキュメントを結構更新。
+免責条項から問合せ先まで NYAOS 程度に書きました。
+んでもって、ベクターへ投稿してみた。
+今度は審査通るだろうか。
+<em>(実は前回、連絡先が不明記ということで却下されたのだ)</em></p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

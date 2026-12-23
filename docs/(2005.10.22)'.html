@@ -1,0 +1,121 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20051022">(2005.10.22)'</h2>
+<!-- source: 8223030353e21303e223239272 -->
+<!-- timestamp: 2007-04-10 13:49:12 -->
+<h3 id="wifky-%E9%9D%99%E7%9A%84%E9%A2%A8%E3%81%AAurl-%E3%81%AE%E7%94%9F%E6%88%90-%E2%86%92-%E8%A6%8B%E9%80%81%E3%82%8A">[wifky] 静的風なURL の生成 → 見送り</h3>
+<p>環境変数 PATH_INFO を使うと、
+<a href="http://example.com/wifky.pl/hogehoeg.html">http://example.com/wifky.pl/hogehoeg.html</a>
+みたいな URL が作れるという。
+CGI名より後の部分は環境変数 PATH_INFO で取得できるらしい。</p>
+<p>で、以前、一度だけ挑戦したのだが、どうもローカル実行では、
+ANHTTP が %nn のエンコードを SJIS だと解釈してしまうため、
+EUC-JP 使用を前提にした wifky ではページ名の解釈がうまく
+ゆかない。
+（本番サーバは Apache だから大丈夫という理屈ではない。
+環境によって動かなくなるというのが問題なのである）</p>
+<p>ならばということで、ページ名を MIME エンコード<strong>っぽく</strong>
+変換してはどうだろうと、関数を作ってみた。</p>
+<pre><code>sub mmencode{
+    my $u=pack('u*',shift);
+    $u =~ tr/\040-\140\n\r/A-Za-z0-9_.-/;
+    $u;
+}
+
+sub mmdecode{
+    my $u=shift;
+    $u =~ tr/A-Za-z0-9_.-/\040-\140\n/;
+    unpack('u*',$u);
+}
+</code></pre>
+<p>一番面倒な 8bit x 3bytes ⇔ 6bit x 4文字 という変換部分を
+pack/unpack による uuencode に頼る。ふむ、手抜きだ。</p>
+<p>で、ここまで作ったところで、この変換方式だと、
+エンコードする必要のない ANK 文字のページ名まで
+変換してしまうので、やっぱアレだなぁ…
+ということでボツにした。</p>
+<p>こうして時間は無駄に消費されてゆく。
+でもいいんだ。それが道楽だから。</p>
+<h3 id="wifky-if-%E6%96%87%E3%81%A8%E3%81%8B">[wifky] if 文とか</h3>
+<p>そして、if 文とかも調子にのって作ってみた。</p>
+<p>使えるというのはインパクトはあるんだけど、
+だが、どうも、wiki に必須の機能にも思えない。
+どっちかというと、にっきプラグインとかを使う時にしか使わないので、
+本体から除いて、そっちの方に逃がした。</p>
+<p>で、だんだん、にっきプラグインだけが肥え太ってゆく。</p>
+<h3 id="wifky-%E3%83%86%E3%82%B9%E3%83%88%E3%83%90%E3%83%BC%E3%82%B8%E3%83%A7%E3%83%B3%E3%81%AE%E5%90%8D%E5%89%8D">[wifky] テストバージョンの名前</h3>
+<p>最近、保管もしない、非公開バージョンに、名前を適当につけ始めた。</p>
+<ol>
+<li>test version</li>
+<li>char customed</li>
+<li>draemon(dramichan) powered</li>
+<li>excelent changed</li>
+</ol>
+<p>さて、次はどうしよう。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

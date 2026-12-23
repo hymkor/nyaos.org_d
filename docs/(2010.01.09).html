@@ -1,0 +1,92 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20100109">(2010.01.09)</h2>
+<!-- source: 8223031303e20313e2039392 -->
+<!-- timestamp: 2010-01-09 21:54:58 -->
+<h3 id="lua-lua-%E3%81%A7-golf-%E3%81%AE%E3%82%B3%E3%83%BC%E3%83%89%E3%81%8C%E7%B8%AE%E3%81%BE%E3%81%AA%E3%81%84%E3%81%AE%E3%81%A7">[Lua] Lua で golf のコードが縮まないので</h3>
+<p><a href="http://golf.shinh.org/p.rb?369">anarchy golf - 369</a> に挑戦したんだけれども、
+全然コードが縮まないので、人のコードを見ながら、
+テクを調べてみた。</p>
+<ul>
+<li>引数が文字列1個の場合は丸括弧を省略する</li>
+<li><code>io.read</code>の引数は省略できる</li>
+<li>文字列化は <code>tostring(s)</code> ではなく <code>s..&quot;&quot;</code></li>
+<li><code>string.xxx(&quot;&quot;)</code> は <code>(&quot;&quot;):xxx()</code> と書く</li>
+<li><code>t=table s=string w=io.write</code> などして文字数を節約</li>
+<li><code>a ? b : c</code> が使えないので<code>a and b or c</code></li>
+<li><code>if X then Y end</code> のかわりに <code>Z=X and Y</code></li>
+<li><code>0^0==1</code> だが <code>0^n==0</code> (n~=0の時)</li>
+<li>文脈によっては「;」は省略できる</li>
+<li>1000以上は指数表記(2e3)</li>
+<li><code>loadstring(..)()</code></li>
+<li><code>string.gfind</code> は <code>string.gmatch</code> より一文字少ない</li>
+<li>無限ループは「<code>while''do</code>」が一番短い(空文字も真になる)</li>
+</ul>
+<p>それでも縮まない。根本的なアルゴリズムの問題だにゃあ</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

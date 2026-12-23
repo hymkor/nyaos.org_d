@@ -1,0 +1,226 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20090126">(2009.01.26)</h2>
+<!-- source: 8223030393e20313e2236392 -->
+<!-- timestamp: 2009-01-27 20:15:58 -->
+<h3 id="perl-tie-%E3%81%97%E3%81%9F%E3%83%8F%E3%83%83%E3%82%B7%E3%83%A5%E3%81%AE-each-%E3%81%AE%E5%AE%9A%E7%BE%A9%E3%81%A7%E3%83%8F%E3%83%9E%E3%81%A3%E3%81%9F-%E3%83%81%E3%83%A9%E3%82%B7%E3%81%AE%E8%A3%8F">[Perl] tie したハッシュの each の定義でハマった [チラシの裏]</h3>
+<p>tie を使えば、ハッシュや配列に対する各種動作をクラスで定義してやることができる。
+※註</p>
+<p>each 関数についても例外ではなく、FIRSTKEY,NEXTKEY といった名前のメソッドで、動作を定義することができる。
+だが、何故か、わたしが実装した FIRSTKEY,NEXTKEY のハッシュでは</p>
+<pre><code>while( my ($key,$val)=each %hash){ # %hash は tie されてる
+    ;
+}
+</code></pre>
+<p>というループで</p>
+<p class="centering block" align="center"> $key と $val の内容がひっくり返る </p>
+という怪現象が発生。**約3時間ほど悩むハメに**。
+<p>どうも、wantarray を使って、要求されている戻り値がスカラーコンテキストとか、
+リストコンテキストかをきちんと区別してなかったのが悪かったらしく、
+常に (キー,値)というリストを返していたのを、</p>
+<ul>
+<li>スカラーコンテキストの時はキーだけ</li>
+<li>リストコンテキストの時は (キー,値) のリスト</li>
+</ul>
+<p>と直してみたところ、each は正しく動作するようになった。</p>
+<p>どういう経緯でひっくり返っていたのかは分からんのだけれども、
+端から順にピックアップしてゆく時に１つずれるとかあるんだろうねぇ。きっと</p>
+<p>ここんところ、
+いろんなサンプルソース
+(<a href="http://www.ibm.com/developerworks/jp/linux/library/l-cptied/#code13">
+ IBM のサンプル</a>,/usr/lib/perl5/5.10/Tie/Hash.pm)も見てみたのだけれども、
+each で必要な結果を、別の each で得たりしてたりするので、
+こういったことまで分からんのよね…</p>
+<hr />
+<p>※ tie については、以下の記事が詳しいので、
+Perl の暗黒面に堕ちたい人は熟読するがよろしいかと</p>
+<ul>
+<li><a href="http://blog.livedoor.jp/dankogai/archives/51076010.html">
+    404 Blog Not Found:perl - tie()って何をtieするの?</a></li>
+<li><a href="http://blog.livedoor.jp/dankogai/archives/51074461.html">
+   404 Blog Not Found:perl - Tie::Expression - Let any %hash interpolate any expression.</a>
+<br />(tieの応用例:<code>&quot;$expression{式}&quot;</code>という式展開を可能にする)</li>
+<li><a href="http://www.ibm.com/developerworks/jp/linux/library/l-cptied/">洗練されたPerl: タイ変数 (Tied variables)</a></li>
+<li><a href="http://www.akatsukinishisu.net/itazuragaki/perl/tie_stdin.html">
+   tieでSTDINを置き換える - 徒書</a></li>
+</ul>
+<h3 id="csh-%E9%96%8B%E7%99%BA%E3%81%8A%E3%82%8C%E3%81%8A%E3%82%8C%E3%83%9D%E3%83%AA%E3%82%B7%E3%83%BC%E9%9B%86-%E3%83%81%E3%83%A9%E3%82%B7%E3%81%AE%E8%A3%8F">[C][sh] 開発おれおれポリシー集 [チラシの裏]</h3>
+<p>身内からリクエストされているので、現在まとめ中。</p>
+<h4 id="c-main---sub---subsub-%E3%81%A8%E5%91%BC%E3%81%B0%E3%82%8C%E3%82%8B%E5%A0%B4%E5%90%88%E3%80%81subsubsubmain-%E3%81%AE%E9%A0%86%E3%81%AB%E5%AE%9A%E7%BE%A9%E3%81%99%E3%82%8B">[C] main -&gt; sub -&gt; subsub と呼ばれる場合、subsub/sub/main の順に定義する</h4>
+<p>こういうこと</p>
+<pre><code>void sub(int x);
+void subsub(void);
+
+int main()
+{
+    sub(1);
+}
+void sub(int x)
+{
+    subsub()
+}
+void subsub()
+{
+    ;
+}
+</code></pre>
+<p>より</p>
+<pre><code>void subsub()
+{
+    ;
+}
+void sub(int x)
+{
+    subsub()
+}
+int main()
+{
+    sub(1);
+}
+</code></pre>
+<p>の方がよいということ。
+これにより、関数定義自体でプロトタイプ宣言を兼ねられるので、
+宣言の更新漏れなどがなくなる。</p>
+<p>DRY(DON'T REPEAT YOURSELF)の精神で。</p>
+<h4 id="c-%E9%96%A2%E6%95%B0%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%81%AF%E5%8D%98%E8%AA%9E%E7%86%9F%E8%AA%9E%E3%81%A0%E3%81%91%E3%82%92%E6%9B%B8%E3%81%8B%E3%81%AA%E3%81%84%E3%80%82%E6%96%87%E3%82%92%E6%9B%B8%E3%81%8F">[C] 関数のコメントは単語/熟語だけを書かない。文を書く</h4>
+<ul>
+<li>悪い例
+<ul>
+<li>「戻り値：RET_OK or RET_NG」</li>
+<li>書く意味ねぇ。。</li>
+</ul>
+</li>
+<li>まだ、マシな例
+<ul>
+<li>戻り値：
+<ul>
+<li>RET_OK … 更新成功</li>
+<li>RET_NG … 予期せぬエラーが発生。ただちにエラー終了すべき</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p>できれば</p>
+<ul>
+<li>その関数が何をどうするものか。</li>
+<li>どういうパラメータを放り込めば、どういう結果が得られるか。</li>
+<li>戻り値に応じて、呼び出し元は、どうふるまえばよいか。</li>
+</ul>
+<p>といったところを抑えたい。</p>
+<h4 id="c%E3%80%8C-20080110-khayama-start-%E3%80%8D%E3%81%A8%E3%81%84%E3%81%A3%E3%81%9F%E4%BF%AE%E6%AD%A3%E5%B1%A5%E6%AD%B4%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%81%AF%E3%80%81%E8%A6%8B%E8%8B%A6%E3%81%97%E3%81%8F%E3%81%AA%E3%81%84%E7%AF%84%E5%9B%B2%E3%81%A7">[C]「/* 2008.01.10 K.HAYAMA START */」といった修正履歴コメントは、見苦しくない範囲で</h4>
+<ul>
+<li>本来は、修正箇所は、バージョン管理システムで追うべき。</li>
+<li>が、それなりに目印として有用であるのは確かなので、完全撤廃とまでは言わない。</li>
+<li>が、インデントを崩したり、ソースの見通しが悪くなる書き方は、せめてやめろ。</li>
+</ul>
+<h4 id="c-strcmp-%E3%81%AE%E6%88%BB%E3%82%8A%E5%80%A4%E3%81%AF%E3%80%81%E5%BC%95%E3%81%8D%E7%AE%97%E3%81%AE%E7%B5%90%E6%9E%9C%E3%81%A7%E3%81%82%E3%82%8B%E3%81%8B%E3%82%89-0-%E3%81%A8%E6%AF%94%E8%BC%83%E3%81%99%E3%81%B9%E3%81%8D">[C] strcmp の戻り値は、引き算の結果であるから 0 と比較すべき</h4>
+<p><code>#define RET_OK 0</code> と定義して、strcmp(foo,bar)==RET_OK などと書くべきではない。
+strcmp の戻り値は boolearn ではない。大小の差(int)だ。</p>
+<h4 id="c-%E8%A4%87%E6%95%B0%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%81%8B%E3%82%89%E5%8F%82%E7%85%A7%E3%81%95%E3%82%8C%E3%81%AA%E3%81%84%E9%96%A2%E6%95%B0%E3%81%AF%E3%80%81%E3%83%98%E3%83%83%E3%83%80%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%81%A7%E5%AE%A3%E8%A8%80%E3%81%99%E3%81%B9%E3%81%8D%E3%81%A7%E3%81%AA%E3%81%84">[C] 複数のソースファイルから参照されない関数は、ヘッダファイルで宣言すべきでない</h4>
+<p>関数のパラメータ定義を、複数の場所に書く機会は、できるだけ減らすべき。
+矛盾したり、更新漏れになったりする。</p>
+<p>できれば、定義しているソース内で static 修飾子を付けて、外から見えないようにしておく。</p>
+<h4 id="sh-%E5%AE%9F%E8%A1%8C%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%82%92%E4%B8%8D%E5%BF%85%E8%A6%81%E3%81%AB%E5%88%86%E6%95%A3%E3%83%BB%E5%88%86%E8%A7%A3%E3%81%95%E3%81%9B%E3%81%AA%E3%81%84">[sh] 実行ファイルを不必要に分散・分解させない</h4>
+<p>シェルスクリプトの場合、なるべく「関数」を使う。
+Perl や AWK をシェルスクリプトから呼ぶ場合、インラインで記述する。
+外部に下請けスクリプトを用意すべきでない。</p>
+<p>１つのファイルにしてしまえば、移行・展開漏れの怖れがなくなる。
+そこまで行かずとも、同時に扱わねばならないファイルは少数の方が安全である。</p>
+<p>ただし、下請けスクリプトが汎用的であり、
+他のプログラムからも利用されうる場合を除く。</p>
+<h4 id="%E7%84%A1%E6%84%8F%E5%91%B3%E3%81%AA%E4%BB%AE%E6%83%B3%E5%8C%96%E3%81%AF%E3%81%97%E3%81%AA%E3%81%84">無意味な仮想化はしない</h4>
+<p>変わる可能性がない箇所を、無意味に環境変数で仮想化しない。
+可読性を損うだけである。</p>
+<pre><code>tbl=&quot;TABLES=&quot;
+fil=&quot;FILE=&quot;
+grt=&quot;GRANTS=y&quot;
+idx=&quot;INDEXES=y&quot;
+drt=&quot;DIRECT=y&quot;
+    ;
+    ;
+pgm=&quot;exp &quot;$usr&quot; &quot;$tbl$list&quot; &quot;$fil$file&quot; &quot;$grt&quot; &quot;$idx&quot; &quot;$drt
+$pgm &gt;&amp; /dev/null
+</code></pre>
+<p>これ見て「死ね」と思った。わけわからん。
+exp コマンドのオプション名がホイホイ変わるか！</p>
+<p>Oracle の SID とか、ユーザ名なら、環境変数で定義する意味あるが…</p>
+<h4 id="c-%E7%B4%B0%E3%81%8B%E3%81%8F%E3%82%B3%E3%83%B3%E3%83%91%E3%82%A4%E3%83%AB%E3%81%97%E3%80%81%E6%96%87%E6%B3%95%E3%82%A8%E3%83%A9%E3%83%BC%E3%82%92%E5%90%84%E5%80%8B%E6%92%83%E7%A0%B4%E3%81%99%E3%82%8B">[C] 細かくコンパイルし、文法エラーを各個撃破する</h4>
+<p>修正が 100 箇所あり、1箇所あたり、1個のコンパイルエラーが出るとして</p>
+<ul>
+<li>「1箇所修正するごとにコンパイルして1個のエラーをつぶす」ことを 100回繰り返す</li>
+</ul>
+<p>のと</p>
+<ul>
+<li>全部一度に修正して、いきなり 100個のコンパイルエラーに見舞われる</li>
+</ul>
+<p>のと、どちらがいいかね？ (たいして変わらんけどね)</p>
+<hr />
+<p>眠いので、続きはまたそのうち</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

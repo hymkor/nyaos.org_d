@@ -1,0 +1,164 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20090921">(2009.09.21)</h2>
+<!-- source: 8223030393e20393e2231392 -->
+<!-- timestamp: 2009-09-23 19:21:40 -->
+<h3 id="%E3%81%9F%E3%81%A0%E4%BB%8A%E3%80%81%E5%B8%B0%E7%9C%81%E4%B8%AD">ただ今、帰省中</h3>
+<p>明日、戻るので、二泊三日。短かすぎたなぁと若干後悔。
+新幹線の切符を買ってしまったので、延ばせないのだなぁ。
+シルバーウィークは意外と空席があるので、あわてる必要はなかったのに。</p>
+<p>10月は、会社の制度使って、9日ほど休みたいので、
+その時には、こっちの友達ともゆっくり会いたいと思う。</p>
+<p>今日は１日部屋の掃除(一応、有言実行)。
+とりあえず、えらい埃は排除できた。
+部屋を圧迫する不要な書籍がまだまだあって、
+全然追い出せてないけど、それは10月の宿題にするとしよう。</p>
+<p>あと、風邪を引いてしまった。気が緩んだせいか？</p>
+<h3 id="%E8%B2%B4%E6%A7%98%E3%81%AE%E3%82%BF%E3%83%96%E6%96%87%E5%AD%97%E3%82%92%E5%B1%95%E9%96%8B%E3%81%97%E3%81%A6%E3%82%84%E3%82%8D%E3%81%86%E3%81%8B%EF%BC%81">貴様のタブ文字を展開してやろうか！</h3>
+<p>昨今はタブ文字を使わないのがトレンドになってきた。</p>
+<p>かつて、私は「<strong>8タブ</strong>(=タブ1文字が最大8桁へ展開される)<strong>が標準である</strong>」
+と思っていた。以下が根拠である。</p>
+<ul>
+<li>UNIX,Linux,BSD ⇒  vi,emacs が 8タブ</li>
+<li>DOS,Windows,OS/2 ⇒ type コマンドが 8タブ</li>
+</ul>
+<p>だが、最近は Windows で1タブを4桁扱いするエディターが多いようだ。
+Linux 開発でも、Windows に慣れた人は、Windows でソースを修正して、
+FTP でサーバへ転送する人が多い。
+結果、4タブのテキストファイルが Linux の世界へ侵食してきた。</p>
+<p>この辺の是非はおいとくとして*(時代が変わったのだ!)*、
+結果、タブ文字の見かけの桁数が保証されなくなってきた。
+こうなるとタブ文字を使うのは、よろしいとは言えない。
+だから、最近はタブ文字を使わないようにしている。
+具体的には vim で「set et」を指定して、
+タブはその場でスペースへ展開するようにしている。</p>
+<p>そうもいかないケースがある。それぞれ回避策はあるのだが。</p>
+<ul>
+<li>Makefile には、タブ文字が欠かせない。
+<ul>
+<li>最終行に「# vim:set noet:」を入れて、スペース展開を抑制</li>
+</ul>
+</li>
+<li>TSV ファイル(CSVのタブ版)では、区切りが、タブだ。
+<ul>
+<li>そもそも、TSV をエディターで編集することはないので問題ない。</li>
+</ul>
+</li>
+</ul>
+<p>あと、ソフトウェアによって、タブについて、いろいろアプローチがあるようだ。</p>
+<ul>
+<li>YAML
+<ul>
+<li>「タブ文字を空白文字と認めない」</li>
+<li>思い切ったアプローチだと思うが、誤認識を避けること第一という点では正しい。</li>
+</ul>
+</li>
+<li>Python
+<ul>
+<li>「8タブとみなす」</li>
+<li>伝統を守っているという意味で正しい。が、Windowsな人々には厳しいかも。</li>
+</ul>
+</li>
+</ul>
+<p>そんな、あなたのタブは何タブですか？ <em>(と意味なく質問を投げかけてみる)</em></p>
+<h3 id="%E6%AC%A1%E3%81%AB-wiki-%E3%82%92%E4%BD%9C%E3%82%8B%E3%81%AA%E3%82%89">次に Wiki を作るなら</h3>
+<p>いや、作り直さないけどね。</p>
+<ul>
+<li>「…」『…』に <code>[[…]]</code> 機能を持たせる。
+<ul>
+<li>日本語らしくていいと思う。</li>
+</ul>
+</li>
+<li>ページが無い場合でも、新規ページ作成リンクにつなげる(offも可能)</li>
+<li>markdown 法を採用する
+<ul>
+<li>正直、読みやすい文法だ。</li>
+<li>wifky の文法はソース状態のテキストが読みやすいように…と意識したが、
+案外そうでもない。</li>
+</ul>
+</li>
+<li>改行はデフォルトで <code>&lt;br&gt;</code> に素直に展開</li>
+<li>ページ名 → ファイル名変換は <code>unpack('h*',…)</code> ではなく、
+<code>s/[^a-zA-Z0-9_]/sprintf('%%%02X',ord($&amp;))/eg;</code> とする。</li>
+<li>添付ファイルで構造を持たせる時は TSV を標準にする。</li>
+<li>Python なら、ファイル名をページ名にするんじゃなくて、SQLite を使う
+<ul>
+<li>SAKURA では Python が 2.6 になってて、幸せだ。
+Cygwin はまだ 2.5 だが、SQLite が使えないビルドミスは直っている。</li>
+<li>今のファイル名をページ名にするって方式は、
+ページの属性情報を持たせるのが難しい。</li>
+</ul>
+</li>
+</ul>
+<p>ところで、コード書きたいと言ってる割に、
+まとまったコードがなかなか書くパワーがない。</p>
+<p>NYAOS にしても、Lua内蔵計画(仮称ASTRA-NYAOS) を考えてたりするが、
+考えてるだけで終わっている。</p>
+<p>そんな、わたしに、みなさん、元気ください。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

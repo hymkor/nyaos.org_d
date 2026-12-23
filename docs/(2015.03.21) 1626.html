@@ -1,0 +1,109 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20150321-1626">(2015.03.21) 1626</h2>
+<!-- source: 8223031353e20333e22313920213632363 -->
+<!-- timestamp: 2015-03-21 17:11:01 -->
+<h3 id="thinkpad-sylpheed-%E3%81%A7%E3%83%9B%E3%82%A4%E3%83%BC%E3%83%AB%E3%81%8C%E5%8A%B9%E3%81%8B%E3%81%AA%E3%81%84">[ThinkPad] Sylpheed でホイールが効かない</h3>
+<p>Thunderbird は長年お世話になってきたけど、
+IMAP4 を使い始めてからバックグラウンド処理をやりすぎるところが目立って、
+ちょっとうっとうしくなってきた。</p>
+<p>で、Sylpheed を最近使い始めているんだけど、動作が堅くてよい。
+また、Thunderbird で使っているプラグイン：</p>
+<ul>
+<li>External Editor</li>
+<li>Remove Duplicate Messages</li>
+</ul>
+<p>の二つの機能が最初から内蔵されている点もよろしい。</p>
+<p>ただ、何か使いにくい…なぜかと思ったら、ホイールが効かない。
+でも、これは何か対策があるはずとぐぐったところ、</p>
+<ul>
+<li><a href="http://bourbon-software.seesaa.net/article/128754365.html">ソフトウェアの活用術: ThinkPadのトラックポイントでSylpheedをスクロールする方法</a></li>
+</ul>
+<p>に記されていた。要約すると、こんな感じでよいようだ。</p>
+<hr />
+<pre><code>cd %windir%\System32
+please.vbs notepad `dir /s /b tp4table.dat`
+</code></pre>
+<p><a href="https://gist.github.com/zetamatta/b74b7952aaf9dc1702be">please.vbs</a> は管理者モードでコマンドを起動する VBScript。メモ帳で、最初のセクションなしのところに以下の行を追加</p>
+<pre><code>; Sylpheed
+*,*,sylpheed.exe,*,*,*,VkKeys,0,9
+</code></pre>
+<p>C:\Program Files 以下でも行う</p>
+<pre><code>cd &quot;c:\Program Files
+please.vbs notepad `dir /s /b tp4table.dat`
+</code></pre>
+<p>この後、リブートすれば反映される。</p>
+<p>これでSylpheed でも ThinkPad のトラックポイントによるホイールエミュレーションが効くようになる。
+ただ、表示範囲だけでなく、選択行も合わせて移動するため、
+ちょっとチラツキが見えてしまう。
+まぁ、これは仕方がない。</p>
+<hr />
+<p>しかし、Firefox はもう使ってないし、これで Thunderbird もやめたら、
+もう Mozilla とは全く縁が切れてしまうなぁ。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20051023">(2005.10.23)</h2>
+<!-- source: 8223030353e21303e2233392 -->
+<!-- timestamp: 2007-04-10 13:49:12 -->
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E4%B8%80%E8%A8%80">最近の一言</h3>
+<ul>
+<li>わしも例外ではなく、
+<a href="http://www.sharp.co.jp/ws/index.html">W-ZERO3</a>、
+気になってきたぜ。</li>
+</ul>
+<p>ネーミングがもう少しよければなぁ。
+今のシャープは誰にも止められないのか…。</p>
+<ul>
+<li>昼過ぎに Ｎ○Ｋ から流れる、大阪○気音頭を聞く度に、
+この街から逃げ出したくなるのは、儂だけ？</li>
+</ul>
+<p>ドロくささを決して否定するものじゃなく、
+世の中、そのドロくささによって支えられているという
+一面も十分理解しているつもりではあるけど、
+街全体のカラーとして、ドロくさ〜いというのを前面に出されるのは、
+生理的に<strong>やじゃー</strong>。</p>
+<ul>
+<li>infoseek の URL 「http://○○.hp.infoseek.co.jp/」見る度に、
+どうしても、Hewlet Packard の方を連想してしまう。</li>
+</ul>
+<p>いつまで経っても、どうしても慣れないわ…</p>
+<h3 id="%E3%81%9D%E3%81%86%E3%81%84%E3%81%88%E3%81%B0%E3%80%81%E5%8B%89%E5%BC%B7%E4%BC%9A%E3%81%AF%EF%BC%9F">そういえば、勉強会は？</h3>
+<p>あ…ありのまま 金曜 起こった事を話すぜ！</p>
+<p>『おれは勉強会を始めようと準備してたら、<br />
+　　いつのまにかサーバ障害の対応をしていた』</p>
+<p>な…　何を言ってるのか　わからねーと思うが<br />
+おれも何をされたのかわからなかった<br />
+頭がどうにかなりそうだった…</p>
+<p>被害妄想だとか創作ネタだとか<br />
+そんなチャチなもんじゃあ　断じてねえ<br />
+もっと恐ろしいものの片鱗を味わったぜ…</p>
+<h3 id="wifky-%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%97%E3%83%A9%E3%82%B0%E3%82%A4%E3%83%B3">[wifky] コメントプラグイン</h3>
+<p>((comment))タグ記載漏れを防ぐためのよい手立てが無いなぁ。</p>
+<p>とりあえず、にっきプラグインの複数 include コマンドで、
+目的のページを include した後に、
+DiaryFooter というページを include するようにした。</p>
+<p>これを使って</p>
+<ul>
+<li>ページそのものの表示時は、通常の Footer のコメント欄</li>
+<li>FrontPage で include された時は、DiaryFooter のコメント欄</li>
+</ul>
+<p>を使うようにした。</p>
+<p>でも、何か、やり方がイビツだ。スマートでない。
+やはり、アプローチが間違っているような気がする。
+DiaryFooter というページ名もダサいし。むむむ〜ん。</p>
+<p>まぁ、wifky 本体じゃないから、
+そんなにコダわらなくてもいいという考え方もあるけど。</p>
+<p>しかし、そろそろリリースせにゃいかんだろうなぁ。
+でないと、nyaos みたいに、怖くで出せなくなっちまう。</p>
+<h3 id="wifky-%E7%B5%90%E5%B1%80">[wifky] 結局</h3>
+<ul>
+<li>Footer は、にっき include の際に毎回末尾に付けるようにした。
+これに伴い
+<ul>
+<li>copyright 表記を CSS の div.footer ブロックから追い出した。</li>
+<li>DiaryFooter は、やっぱりヤメ</li>
+</ul>
+</li>
+<li>wifky 本体に @main::history というプラグイン呼び出しの履歴記録配列を用意。
+これを元に下記を実現
+<ul>
+<li>コメントプラグインは同じコメントは二度と表示しない。</li>
+<li>リファラープラグインは、リファラー内容は何回でも表示するが、
+記録は一回しかしない。</li>
+<li>メニューバープラグインも複数呼び出し時の管理を
+@main::history で行うようにした。
+(それまで専用のグローバル変数を使うようにしていた)</li>
+</ul>
+</li>
+</ul>
+<p>としました。</p>
+<p>Header と Footer が非対称になってしまっているのが、みっともないなぁ。</p>
+<h3 id="%E3%83%A1%E3%83%A2%E3%82%92%E3%83%9E%E3%83%BC%E3%82%B8">メモをマージ</h3>
+<p>個人的ノウハウを記していた MAN HIMAZINE MEMO を、当にっきとマージしました
+（元ページは廃棄済み。もうありません）</p>
+<p>会社のプロキシーのネットフィルターで、MEMO のページが弾かれたのが、
+半年くらい前。当時、怒り狂って、抗議文をマージした申請を出し、
+フィルターの例外サイトとして登録させました。</p>
+<p>で、最近になって「継続が必要な例外サイトは登録してください」などと
+通告してきやがったわけですが、もう開いた口がふさがらない。
+デフォルトで削除かよ！
+既にイントラネット内に勝手にウェブサーバ立ち上げて、
+ノウハウのメモは管理してるし、もういいや、無視無視！</p>
+<p>ちなみに、このフィルター、正直、Google キャッシュも弾くし、
+重要な情報源も却下してしまうことが多い。掲示板系はまず全滅。
+正直、調査に支障きたしまくり。
+どうしても必要な場合、おいらは AirＨ”で直接ネット接続よ。</p>
+<p>もちろん、職員が勤務時間中にウェブにウツツに抜かすのを禁じようという
+経営側の考えも十分理解する。
+正直、わしもサボってる奴が自分と同じように給与もらってるかと思うと、
+<big>憤死寸前</big>ですわ。
+しかし、それでかえって業務に支障をきたすようであれば
+本末転倒であろう。</p>
+<p>そこで「<a href="http://www.amazon.co.jp/exec/obidos/ASIN/4334933602/">社員監視時代</a>」
+という本に書いてあるように</p>
+<ul>
+<li>ダメなサイトを見えないようにする</li>
+</ul>
+<p>のではなく</p>
+<ul>
+<li>閲覧状況（ログ）を誰でも見られるようにして、
+「自分がダメなサイトを見ていることは、みんな分かるんだよ」
+ということを知らしめて、職員の自覚を促す</li>
+</ul>
+<p>方向へ持ってゆくべきであろう。</p>
+<p>その辺を、本当は上申すべきなんだろうけれども、
+正直、この会社にそこまでつくすのは、いとアホらしきことかな。</p>
+<p>（ちなみに障害対応は、会社の為というより、
+身近な人の為という感じなんでね…）</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

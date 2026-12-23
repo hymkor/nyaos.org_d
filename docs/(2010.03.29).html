@@ -1,0 +1,120 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20100329">(2010.03.29)</h2>
+<!-- source: 8223031303e20333e2239392 -->
+<!-- timestamp: 2010-03-30 14:17:37 -->
+<h3 id="nyaos-231-0-released">NYAOS 2.31_0 Released!</h3>
+<p>最近、リリースアナウンスばかりですが…
+NYAOS-3000 に適用した問題対応の一部を 2.xx 系列の NYAOS **(すなわち、NYACUS)**の方にも適用しました。安定版としての 2.xx シリーズを完結させておかなくてはいけないなと思いましたので。(いずれ、ベクターへも Up する予定)</p>
+<ul>
+<li>
+<p><a href="http://nyaos.org/index.cgi?p=DOWNLOAD">http://nyaos.org/index.cgi?p=DOWNLOAD</a></p>
+</li>
+<li>
+<p>2.31_0</p>
+<ul>
+<li>E0で始まるコード(「澤」)と制御キー入力を両立できなかった問題への対応 (Windows)</li>
+<li>TeraTerm での動作のサポート(ただし編集はなし) (Windows)</li>
+</ul>
+</li>
+</ul>
+<p>いずれも sava さんからいただいたパッチをまるまる頂戴したものです。
+ありがとうございました。</p>
+<p>なお、不具合報告は、はやまの方へよろしくお願いいたします。
+なにぶん、普段の使用は、もう NYAOS-3000 の方に移っているので、
+自分で使用中に不具合を見付けるというのが難しい状況になってますので。</p>
+<h3 id="mercurial-%E3%83%91%E3%83%83%E3%83%81%E3%82%92%E3%83%90%E3%83%83%E3%82%AF%E3%83%9D%E3%83%BC%E3%83%88%E3%81%99%E3%82%8B%E6%99%82%E3%81%AE%E6%89%8B%E9%A0%86">[Mercurial] パッチをバックポートする時の手順</h3>
+<h4 id="%E6%96%B0%E3%81%97%E3%81%84%E3%83%90%E3%83%BC%E3%82%B8%E3%83%A7%E3%83%B3%E4%BE%8B%EF%BC%9Anyaos-3000%E5%81%B4%E3%81%A7%E3%81%AE%E3%83%91%E3%83%83%E3%83%81%E7%94%9F%E6%88%90">新しいバージョン(例：NYAOS-3000)側でのパッチ生成</h4>
+<ol>
+<li>「<code>hg diff -r○ -r○ \&gt; patch-r○.diff</code>」でパッチを抽出する。</li>
+<li>Windowsの場合「<code>vim patch-r○.diff</code>」「<code>:%s/\r//g</code>」「<code>:wq</code>」で CR を削除しておく。(でないと、パッチ適用がうまくいかんかった記憶がある/勘違いかもしれんけど)</li>
+</ol>
+<h4 id="%E5%8F%A4%E3%81%84%E3%83%90%E3%83%BC%E3%82%B8%E3%83%A7%E3%83%B3%E4%BE%8B%EF%BC%9Anyacus%E5%81%B4%E3%81%A7%E3%81%AE%E3%83%91%E3%83%83%E3%83%81%E9%81%A9%E7%94%A8">古いバージョン(例：NYACUS)側でのパッチ適用</h4>
+<ol>
+<li>「<code>patch -u -p1 &lt; patch-r○.diff</code>」
+<ul>
+<li>hg diff の出力するパッチ形式は  unified diff という形式らしいので -u オプションを付けておく</li>
+<li>hg diff の時点で、ディレクトリ名が付与されているので -p1 オプションで削除しておく。</li>
+</ul>
+</li>
+<li>FAILED となった箇所を一つ一つ手修正してゆく。適用できなかった箇所は *.rej というファイルに出力されている。</li>
+<li>あとは、がんばって、コンパイルだー、わー</li>
+</ol>
+<p>NYAOS の場合、このあと、3プラットフォームでの試験が待っている…
+まぁ、NYADOS は WindowsXP でも動くので、OS 環境は二つで済むけど。</p>
+<h4 id="%E9%96%A2%E4%BF%82%E3%81%AA%E3%81%84%E3%81%A7%E3%81%99%E3%81%91%E3%81%A9">関係ないですけど</h4>
+<p>ソースパッケージを作る時も Mercurial は便利ですなぁ。<code> hg archive -t zip nyaos3k-%1-src.zip</code> てな感じでやれば、パッケージ名を自動で中のファイルにディレクトリ名として付与してくれるところがいい。他のバージョン管理システムもそうなんかな。</p>
+<h4 id="20100331-%E8%BF%BD%E8%A8%98">(2010.03.31 追記)</h4>
+<ul>
+<li>Mercurial は native版(1.4.1+20091201)</li>
+<li>patch は Cygwin版(2.5.8)</li>
+</ul>
+<p>を使ってるから、改行が問題になるのかもしれませんね。
+関係ないかもしれませんが、念の為。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

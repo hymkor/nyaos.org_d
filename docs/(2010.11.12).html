@@ -1,0 +1,131 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20101112">(2010.11.12)</h2>
+<!-- source: 8223031303e21313e2132392 -->
+<!-- timestamp: 2010-11-12 22:27:06 -->
+<h3 id="nyaos-%E3%81%A7%E3%82%AD%E3%83%BC%E3%83%9C%E3%83%BC%E3%83%89%E3%83%9E%E3%82%AF%E3%83%AD">NYAOS でキーボードマクロ</h3>
+<p>こんな風にさくっと実装できる。macro.lua という名前で保存して、source macro.lua してくださいませ。</p>
+<pre><code>function nyaos.keyhook.macro(t)
+    if t.key == nyaos.key.F1 then
+        keyboard_macro_buffer = {}
+    elseif t.key == nyaos.key.F2 then
+        keyboard_macro = keyboard_macro_buffer
+        keyboard_macro_buffer = nil
+    elseif t.key == nyaos.key.F3 and keyboard_macro and 
+        not keyboard_macro_buffer 
+    then
+        return unpack(keyboard_macro)
+    elseif keyboard_macro_buffer then
+        table.insert( keyboard_macro_buffer , t.key )
+    end
+end
+</code></pre>
+<ul>
+<li>F1 でマクロの記録開始、F2 でマクロの記録終了、F3 でマクロ実行</li>
+<li>NYAOS 3.1.2 以降のみ対応</li>
+<li>たくさんのタイプ数を記録すると、再生時に Lua のスタックがオーバーフローして NYAOS が落ちる可能性があります。<strong>(だめじゃん)</strong></li>
+</ul>
+<p>最後の問題が致命的なので「おもちゃ」ですが、今の NYAOS だと、こういうことも出来るということで。</p>
+<ul>
+<li>(追記)
+<ul>
+<li>3.1.4以降向けの完全バージョンは<a href="%282010.12.24%29#p2.html">こちら</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="%E6%9D%B1%E8%8A%9D%E3%82%BD%E3%83%AA%E3%83%A5%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%95%E3%82%A7%E3%82%A2%E3%81%AB%E8%A1%8C%E3%81%A3%E3%81%A6%E3%81%8D%E3%81%9F">東芝ソリューションフェアに行ってきた</h3>
+<p>とある社内システムの製品の採用が縁で、
+営業さんに招待していただいたので、行ってきた！</p>
+<p><img src="%282010.11.12%29.files/m2010111213450000.JPG" alt="m2010111213450000.JPG" />
+<img src="%282010.11.12%29.files/m2010111213470000.JPG" alt="m2010111213470000.JPG" /></p>
+<p>場所はお台場。</p>
+<p><img src="%282010.11.12%29.files/m2010111214570000.JPG" alt="m2010111214570000.JPG" />
+<img src="%282010.11.12%29.files/m2010111111360000.JPG" alt="m2010111111360000.JPG" /></p>
+<p>ホテルグランパシフィックとかいうホテルの、
+地下1Fを借り切って、いろいろセミナーをやってた。</p>
+<p>クラウド等トレンド的なものから、サッカーの監督の講演まで様々。
+個人的には XML DB <a href="http://www.toshiba-sol.co.jp/pro/xml/">TX1</a>
+とかいう製品に関心を持った。</p>
+<p>Web/DB界では今 NoSQL への注目が集ってるけど、
+方向性としては全く逆の XML DB は、
+もっと評価されていいと思うんだけど、どうだろうか。</p>
+<p><img src="%282010.11.12%29.files/m2010111116270000.JPG" alt="m2010111116270000.JPG" /></p>
+<p>いい夕日だ。お台場って景色いいよね。</p>
+<hr />
+<p>ところで、昔(2003年～2005年)、大阪にいた時、
+毎月のように誤検出でクラスターが切り替わって、
+毎回、障害報告書を書いてて苦労したって、よく書いてたよね。</p>
+<p>あれ、東芝ソリューションさんのクラスタ・パーフェクトだったんだ。
+もっとも、クラスタ・パーフェクトという製品の問題だけじゃなくて、
+当時のサーバのファームウェアとか、デバイスドライバとか、
+いろんな要因があって、それらと仕様と相性が悪かったというのかな。
+まぁ、当時はクラッシャー・パーフェクトとか、いろいろ悪態をついていたもんだ。
+でも、今は、かなり安定しているので、ユーザさんは安心してもらっていいと思う…多分。</p>
+<p>しかし、数年経って、全然別のツテでその会社のフェアに行くなんて、何か縁を感じるねぇ。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

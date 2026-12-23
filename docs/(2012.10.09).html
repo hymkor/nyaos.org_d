@@ -1,0 +1,127 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20121009">(2012.10.09)</h2>
+<!-- source: 8223031323e21303e2039392 -->
+<!-- timestamp: 2012-10-10 01:27:01 -->
+<h3 id="%E3%81%A9%E3%81%A3%E3%81%8B%E9%81%A0%E5%87%BA%E3%81%97%E3%82%88%E3%81%86%E3%81%8B%E3%81%AA%E3%81%A8%E6%80%9D%E3%81%A3%E3%81%A6%E3%80%81%E3%81%A8%E3%82%8A%E3%81%82%E3%81%88%E3%81%9A%E3%80%81%E5%A4%A9%E7%8E%8B%E5%AF%BA%E8%A1%8C%E3%81%A3%E3%81%A6%E3%81%8D%E3%81%9F%E3%81%8C">どっか遠出しようかなと思って、とりあえず、天王寺行ってきたが</h3>
+<p><img src="%282012.10.09%29.files/m2012100915250000.JPG" alt="m2012100915250000.JPG" />
+そこからどこかに行こうと思っていたんだが、
+出たのが遅かったので、結局、駅近所の本屋をうろうろするだけにとどまる。</p>
+<p>いや、近場で天王寺動物園とか行こうかとも思ったんだけど、
+行く道中で、何か嫌なオーラを感じたので、引き返したり。</p>
+<p>写真は多分「あべのハルカス」</p>
+<p>結局、何を買わずに帰ってきたよ！
+遠出する時は朝から出なきゃねぇ。
+<br clear /></p>
+<h3 id="%E5%BF%B5%E9%A1%98%E3%81%AE%E3%80%8Cusrbinpython3%E3%80%8D%E3%82%92%E6%89%8B%E3%81%AB%E5%85%A5%E3%82%8C%E3%81%9F%E3%81%9E">念願の「#!/usr/bin/python3」を手に入れたぞ</h3>
+<p>Ubuntu は初めてなので、パッケージ管理コマンドすら、ググってるあり様。
+主に <a href="https://wiki.ubuntulinux.jp/UbuntuTips/Application/PackageManagementSystem">
+パッケージ管理システム - Ubuntu Japanese Wiki</a> とか。</p>
+<p>「<code>sudo aptitude search python3</code>」したところ、
+rackhub で提供されている「Ubuntu 12.04 LTS (GNU/Linux 3.2.0-23-generic x86_64)」
+での最新パッケージは 3.2 っぽい。</p>
+<p>総本山 <a href="http://www.python.org/">python.org</a>で配布されている最新は 3.3 なんで、
+どうしようかなと迷ったが、パッケージだとアンインストールしやすいので、
+とりあえず、パッケージ版の 3.2 を入れとく。</p>
+<pre><code>sudo aptitude install python3-all
+</code></pre>
+<p class="centering block" align="center"> 念願の「#!/usr/bin/python3」を手に入れたぞ </p>
+しかし、デフォルトの /usr 以下が、えらく汚い(ディレクトリやら、シンボリックリンクが無造作にたくさん置いてある)んですが、どこの Ubuntu もこうなんですか？
+<p>その後の作業：</p>
+<ul>
+<li>aptitude で mercurial を入れる。バージョンは 2.0.2。</li>
+<li>ホームディレクトリの環境は hg clone で Bitbucket から取ってくる。
+<ul>
+<li>これで、skk.vim とかも入る</li>
+</ul>
+</li>
+<li>SKK-JISYO.L は scp で手元からコピー。</li>
+<li>だが、vim で日本語が入力できない。
+<ul>
+<li>環境変数LANGが未設定だった。
+<ul>
+<li>.bashrc で export LANG=ja_JP.utf8 をちゃんと記入</li>
+</ul>
+</li>
+<li>だが、~/.bashrc がロードされていない。</li>
+<li>~/.bash_login から ~/.bashrc が source されておらず、
+かわりに $HOME/.rvm/scripts/rvm とか
+~/.nvm/nvm.sh とか
+$HOME/.pythonbrew/etc/bashrc とかを source してる。
+何だ、こりゃ。</li>
+</ul>
+</li>
+</ul>
+<p>続く(かな)</p>
+<h3 id="%E4%BB%8A%E9%80%B1%E3%81%AE%E3%82%81%E3%81%A0%E3%81%8B%E3%83%9C%E3%83%83%E3%82%AF%E3%82%B9%E3%81%AF%E3%80%8C13%E7%B5%84%E3%81%AE13%E4%BA%BA%E3%80%8D%E3%81%AE%E3%83%AA%E3%82%B5%E3%82%A4%E3%82%AF%E3%83%AB%E3%81%A7%E3%81%97%E3%81%9F%E3%81%8B">今週のめだかボックスは「13組の13人」のリサイクルでしたか</h3>
+<p>アニメーション2期に登場するキャラクターを再登場させて、
+てこ入れですかな。
+一方で、安心院さんもあーなっちゃたし、ここいらでキャラクターのガベコレか？</p>
+<p>注目すべきは「岸辺露伴は動かない」。これは嬉しいサプライズですな。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

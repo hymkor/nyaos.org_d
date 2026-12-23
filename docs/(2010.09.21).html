@@ -1,0 +1,117 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20100921">(2010.09.21)</h2>
+<!-- source: 8223031303e20393e2231392 -->
+<!-- timestamp: 2010-09-22 10:15:55 -->
+<h3 id="javascript-%E3%81%8A%E3%81%B9%E3%82%93%E3%81%8D%E3%82%87%E3%81%86">[JavaScript] おべんきょう</h3>
+<!-- ((amazon 4873113296 オライリーのJavaScript本)) -->を買った。
+<p>単なる JavaScript の文法だけでなく DHTML の話とか、
+Java 6 内蔵の JavaScript インタプリタ(Rhino)の話も書いてあり、
+これはお買い得だったぜ。</p>
+<hr />
+<p>大昔に WSH×JScript で</p>
+<pre><code>var a={ a:&quot;ahaha&quot; , b:&quot;ihihi&quot; };
+</code></pre>
+<p>みたいな書き方をしたら、
+(ECMAScript としてのバージョンが低いから)エラーになったような気がしたが、
+昨日やったら、あたり前のように普通に動いた。
+IE が 7 になってるからかなぁ。
+明日、社内の IE 6 の端末で試してみよう。</p>
+<ul>
+<li>(2010.09.22 追記)
+<ul>
+<li>IE6機で試してみたが同じ結果となった。Windows Script Hostのversion は 5.7 だった。駄目なのは、Windows2000機だったのかもしれない。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<p>で、WSH で、いちいち WScript.Echo するのは面倒なので、
+print 文を作ってみた。
+Python 風に、引数を空白で連結して表示する。</p>
+<pre><code>function print(){
+    WScript.Echo( Array.prototype.slice.apply( arguments ).join(&quot; &quot;) );
+}
+</code></pre>
+<p>最初、arguments オブジェクトを Array 同様に join する方法が分からなかったが、
+ググってみたら、
+<a href="http://blog.livedoor.jp/dankogai/archives/51439807.html">dankogai氏のページ</a>
+に載っていた。
+apply は this を差し替えるという関数に対するメソッドらしいのだが、こういう使い方があるのかー。</p>
+<h3 id="%E3%81%AB%E3%81%A3%E3%81%8D-%E5%AE%9F%E3%81%AF%E5%AE%9F%E5%AE%B6%E3%81%AB%E5%B8%B0%E3%81%A3%E3%81%A6%E3%81%9F">[にっき] 実は実家に帰ってた</h3>
+<p>本日(9/22[火]) BOSS が大阪本社を訪ねるので、そのお供にという感じで、
+自分も大阪へ出張させていただく運びとなった。
+帰省費用会社持ちだぜ、きゃほー。
+これは思わぬボーナスと言わざるを得ない。</p>
+<p>で、twitter 読んでる人は御存知かと思うが、
+前々日の9/21[日]に実家に帰って、今日東京へ戻ってきたわけよ。</p>
+<p>元の部署の方々にも挨拶に伺ったが、当然ながら仕事中でみんな忙しいので、
+早々に失礼した。本当はもっと話したかったんだけどなぁ。</p>
+<p>しかし、やっぱり、まだ大阪の方がホーム感があるなぁ。
+東京に戻って来た時、まだちょっとアウェイ感が拭えなかった。うーん</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

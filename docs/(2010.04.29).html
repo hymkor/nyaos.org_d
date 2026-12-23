@@ -1,0 +1,297 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20100429">(2010.04.29)</h2>
+<!-- source: 8223031303e20343e2239392 -->
+<!-- timestamp: 2010-04-30 11:21:11 -->
+<h3 id="%E3%81%93%E3%81%931%E5%B9%B4%E3%81%A7%E3%81%AE%E3%81%8A%E3%81%84%E3%82%89%E3%81%AE%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89%E3%83%A9%E3%82%A4%E3%83%B3%E7%92%B0%E5%A2%83%E3%81%AE%E5%A4%89%E9%81%B7">ここ1年でのおいらのコマンドライン環境の変遷</h3>
+<ul>
+<li>1年前
+<ul>
+<li>CygTerm + bash(cygwin) + vim(cygwin) + SKKIME</li>
+</ul>
+</li>
+<li>現在
+<ul>
+<li>「cmd /c start ckw」 + NYAOS 3000&amp;SKKIME + vim(native)&amp;skk.vim</li>
+</ul>
+</li>
+</ul>
+<p>Cygwin の言語処理系は何かとバージョンが古いので、
+現在のネイティブがための構成にすることにより、
+Python など、常に最新のバージョンを使えるようになった。</p>
+<p>しかし、現在の状況を支えるバッドノウハウの多いことよ…</p>
+<ul>
+<li>vim(native)では SKKIME での入力で化ける文字がある。
+<ul>
+<li>⇒ skk.vim を導入</li>
+<li>ちなみに、それまでは ckw + NYAOS + vim(cygwin) + SKKIME という組合せでやっていた。</li>
+</ul>
+</li>
+<li>vim(native)は xkeymacs に存在をうまく認識してもらえない。
+<ul>
+<li>⇒ ckw の上で使う。</li>
+<li>ckw が認識対象となってくれる。</li>
+</ul>
+</li>
+<li>ckw をショートカットで起動すると、日本語入力ができない。
+<ul>
+<li>⇒「cmd /c start ckw」で起動する</li>
+<li>New!</li>
+</ul>
+</li>
+</ul>
+<h4 id="cygwin-%E3%82%82%E2%80%A6%E3%81%BE%E3%81%A0%E3%81%A0%E3%80%81%E3%81%BE%E3%81%A0%E7%B5%82%E3%82%8F%E3%82%89%E3%82%93%E3%82%88">Cygwin も…まだだ、まだ終わらんよ</h4>
+<ul>
+<li>w3m については未だに CygTerm から使っている。
+<ul>
+<li>コマンドプロンプトから呼び出すと何故か core dump するので</li>
+</ul>
+</li>
+<li>Cygwin も 1.7 になり、ファイル名が unicode 対応した。
+<ul>
+<li>下手なネイティブアプリより、日本語対応度がよくなっていたりして</li>
+</ul>
+</li>
+<li>当初、Lua は Cygwin に入ってなかったが、その後、いつの間にか入っていた(1.7 になる前に)。</li>
+</ul>
+<h3 id="nyaos-294-0-%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E3%81%97%E3%81%9F%E3%81%A7%E3%82%88%E3%81%89">NYAOS 2.94_0 リリースしたでよぉ</h3>
+<ul>
+<li>
+<p><a href="http://nyaos.org/index.cgi?p=NYAOS+3000">Nihongo Yet Another OSes Shell / support page - NYAOS 3000</a></p>
+<ul>
+<li><a href="http://nyaos.org/index.cgi?p=NYAOS+3000;f=nyaos3k-2.94_0-win.zip">nyaos3k-2.94_0-win.zip</a></li>
+<li><a href="http://nyaos.org/index.cgi?p=NYAOS+3000;f=nyaos3k-2.94_0-os2.zip">nyaos3k-2.94_0-os2.zip</a></li>
+<li><a href="http://nyaos.org/index.cgi?p=NYAOS+3000;f=nyaos3k-2.94_0-src.zip">nyaos3k-2.94_0-src.zip</a></li>
+</ul>
+</li>
+<li>
+<p>nyaos.default_complete の設置</p>
+</li>
+</ul>
+<p>NYAOS 内蔵のコマンドライン補完機能を Lua から呼び出せるようにしました。</p>
+<pre><code>    L = nyaos.default_complete( BASESTRING , POS )
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>BASESTRING</th>
+<th>補完されるべきベースの文字列</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POS</td>
+<td>文字列の位置。0 だと、先頭なのでコマンド名補完とみなされる。</td>
+</tr>
+<tr>
+<td>L</td>
+<td>補完候補リストの入った二次元テーブル<br />     L[n][1] … 完全補完された文字列<br />     L[n][2] … L[n][1] のディレクトリを除いた部分</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>nyaos.complete の戻り値を任意の個数の文字列から、テーブルへ変更した。</li>
+</ul>
+<p>Lua のスタックがオーバーフローするので、テーブルにしました。
+また、2.93 では、この戻り値に NYAOS.EXE 側が勝手に、
+従来の補完結果を追加していましたが、それをしないようにしました。</p>
+<p>つまり、nyaos.complete は補完機能の追加ではなく、完全置換えをするフックとなります。</p>
+<p>使用例：</p>
+<pre><code>function nyaos.complete(basestring,n)
+    local list = nyaos.default_complete(basestring,n)
+    table.insert( list , '127.0.0.1')
+    table.insert( list , 'localhost')
+    return list
+end
+</code></pre>
+<p>戻り値はテーブルでなければなりませんが、要素は必ずしも二要素のテーブルである必要はありません。<code>'localhost'</code> という文字列の場合、<code>{ 'localhost' , 'localhost' }</code>
+と等価に扱われます。</p>
+<ul>
+<li>nyaos.eval を設置した。</li>
+</ul>
+<p>nyaos.exec と似てますが、nyaos.exec の戻り値はコマンドの実行結果の数値ステータスです。
+nyaos.eval は逆クォートと同じで標準出力に吐かれる内容を返します。</p>
+<ul>
+<li>%nyatype% の内容を NYAOS3K とした</li>
+</ul>
+<p>_nya の内容が NYACUS と互換性がないので、分岐できるようにという処置です。</p>
+<ul>
+<li>source文で、拡張子が.lua,.luacのファイルは強制的に Lua とみなす
+ようにした (コンパイルバイナリも読み込み可能)</li>
+<li>_nya 内の読み込みメッセージを削除。かわりに、-D オプションで、
+nyaos.exe 本体が読み込み中のスクリプト名を表示するようにした。</li>
+<li>CTRL_SPACE をキーとして認識できるようにした (Windows)</li>
+</ul>
+<p>「bindkey CTRL_SPACE ime-toggle」として、
+Ctrl-SPACE で IME の ON/OFF ができるようになりました。</p>
+<ul>
+<li>[蟲繕] savehist 定義時に Ctrl-Z で終了すると、空行がヒストリに入ってしまう問題を修正。</li>
+</ul>
+<p>lingr で報告があったので。</p>
+<ul>
+<li>[蟲繕] 内蔵コマンドのパイプ出力を中断した時に、出力が止まらない問題を修正(OS/2)</li>
+</ul>
+<p>OS/2 も忘れてません、一応。バグリポート来ないけど。</p>
+<p>以上、よろしくお願い致します。</p>
+<h3 id="python-%E7%B0%A1%E5%8D%98%E3%81%AA-twitter-%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88%E4%B8%80%E3%81%A4%E6%9B%B8%E3%81%8F%E3%81%AE%E3%81%AB%E3%82%82%E3%80%81%E4%B8%80%E8%8B%A6%E5%8A%B4%E3%81%97%E3%81%9F%E3%81%8A%E8%A9%B1">[python] 簡単な twitter クライアント一つ書くのにも、一苦労したお話</h3>
+<p>なぁ、ちょっと聞いてくれよ。
+実はふと、コマンドラインから使う、簡単な twitter クライアントを書こうと思ったんだ。
+立派な手本もあったし。</p>
+<ul>
+<li><a href="http://techno-st.net/2009/07/04/python-twitter.html">python-twitter を使ってみる - trial and error</a></li>
+</ul>
+<p>これを改造させていただいて、ポストも出来るようにしようと思っただけなんだ。</p>
+<h3 id="twitter%E3%83%A9%E3%82%A4%E3%83%96%E3%83%A9%E3%83%AA%E3%82%92-easy-install-s5vg0%E3%81%A7%E5%B0%8E%E5%85%A5%E3%81%97%E3%82%88%E3%81%86%E3%81%A8%E3%81%97%E3%81%9F%E3%82%93%E3%81%A0">&lt;twitterライブラリを easy_install <sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>で導入しようとしたんだ</h3>
+<pre><code>    easy_install twitter
+</code></pre>
+<p class="centering block" align="center"> 違うライブラリが入ってしまった \<\<
+<p>正しくは「<code>easy_install python-twitter</code>」だった。
+素の「twitter」は、何だか違うライブラリのようだ。
+(twitter 互換のAPIを作るライブラリ？分からん！)</p>
+<p>後から入れようとしたけど、先に入れたライブラリが邪魔して、
+うまく import できないようだった。
+どうすれば、アンインストールできるのだろうか。</p>
+<p>ググる → <a href="http://d.hatena.ne.jp/kokiya/20080920/1221931695">pythonモジュールのアンインストール - kokiyaの日記 http://www.visualpharm.com/</a></p>
+<p>ふむ、<code>easy_install -m [plugin name]</code> を実行してから、
+setup.py の [console-script] に書いてある実行ファイルを削除すればいいんですね、
+分かります。</p>
+<p>これで一応 <strong>python-twitter</strong> モジュールはちゃんど動作するようになりました。
+めでたしめでたし。</p>
+<h4 id="%E3%81%95%E3%81%A6%E3%80%81%E5%85%AC%E9%96%8B%E3%81%97%E3%82%88%E3%81%86%E3%81%A8%E6%80%9D%E3%81%A3%E3%81%9F%E3%81%8C%E3%80%81%E3%83%91%E3%82%B9%E3%83%AF%E3%83%BC%E3%83%89%E3%82%92%E6%99%92%E3%81%99%E3%82%8F%E3%81%91%E3%81%AB%E3%81%AF%E3%81%84%E3%81%8B%E3%81%AA%E3%81%84">さて、公開しようと思ったが、パスワードを晒すわけにはいかない</h4>
+<p>聞くところによると、Pit というライブラリがあるらしい。</p>
+<ul>
+<li><a href="http://d.hatena.ne.jp/jYoshiori/20080623/1214219490">Pit リリースしました。 - Djangoへの片思い日記</a></li>
+</ul>
+<p>元々は Ruby のライブラリのようで、~/.pit/ というディレクトリの下に YAML ファイルを置いて、そこに情報を保持するような仕組みになっているらしい。</p>
+<p>さっそく導入して使おうとした…が、</p>
+<p>&gt;&gt; お約束だが、うまく動かんのですよ！！ &lt;&lt;</p>
+<ul>
+<li><a href="http://d.hatena.ne.jp/souta-bot/20100112/1263313759">Pitインスコつまずきメモ - souta-bot log</a></li>
+</ul>
+<p>まず、easy_install 版だと、うまく動かない。上サイトに倣って、ソースから setup.py install することにした。</p>
+<ul>
+<li><a href="http://mattn.kaoriya.net/software/lang/python/20090218173310.htm">Big Sky :: python版pitがWindowsで動かない問題へのパッチを書いた</a></li>
+</ul>
+<p>これは致命的だ。ここに記載されてたパッチを当てたら、確かに直ったけれども、
+<strong>こんなに導入に手間暇かかるなライブラリを使ったツールなど、到底公開できん！</strong></p>
+<h4 id="%E6%B8%A9%E6%95%85%E7%9F%A5%E6%96%B0">温故知新</h4>
+<p>しかし、外部パスワード情報をローカルで管理しようという話など、
+別に Ruby 以前からあったニーズなのだ。
+そんな最近作られたもん使うなら、昔からあるもの使えばいいじゃないか。</p>
+<p>&gt;&gt; それが .netrc </p>
+詳しくは <a href="http://www.linux.or.jp/JM/html/netkit/man5/netrc.5.html">man netrc</a> を読んでくだされ。元々は FTP のパスワードを持っとくための仕組みなのだ。
+これを使うための Python ライブラリも「標準で」存在する</p>
+<ul>
+<li><a href="http://www.python.jp/doc/2.5/lib/module-netrc.html">9.4 netrc -- netrc ファイルの処理</a></li>
+</ul>
+<p>使う際は以下に注意</p>
+<ul>
+<li>環境変数 HOME の定義が必要。Windows だから %USERPROFILE% を %HOME% に読み変えるとか、気の効いたことはしてくれない。<del>_nya あたりに「<code>set HOME=%USERPROFILE%</code>」の一文を入れておこう。</del> <strong>netrcモジュールをコールする前に、次のように読み変えるコードを入れておくのが親切だ {25</strong>(4/30修正)*}</li>
+</ul>
+<pre><code>if &quot;HOME&quot; not in os.environ:
+    os.environ[&quot;HOME&quot;] = os.environ[&quot;USERPROFILE&quot;]
+</code></pre>
+<ul>
+<li>.netrc は当然読まれるとまずい。まぁ、昨今、マルチユーザなマシンで使うことは少ないが、自分以外では読めないようにしといた方がいいだろう。
+<ul>
+<li>UNIX/Linux なら:
+<ul>
+<li><code>chmod 600 .netrc</code></li>
+</ul>
+</li>
+<li>Windows なら:
+<ol>
+<li><code>cacls.exe .netrc /P everyone:n</code></li>
+<li><code>cacls.exe .netrc /P 自アカウント:f</code></li>
+</ol>
+</li>
+</ul>
+</li>
+</ul>
+<p>そんなわけで完成したのが以下のスクリプト(<a href="%282010.04.29%29.files/tw.py">tw.py</a>):</p>
+<!-- ((ref_text tw.py)) -->
+<p>パトラッシュ、ぼくつかれたよ。でも、ちゃんとうごくよ</p>
+<h4 id="%E6%80%9D%E3%81%86%E3%81%A8%E3%81%93%E3%82%8D">思うところ</h4>
+<p>pit は netrc と違って、登録とかも出来る高機能な代物みたいだけれども、
+別段暗号化もしないようだし、そこまで高度なことをしたいなら、
+素直に SQLite とかを使った方が正解のような気がします。</p>
+<p>牛刀をもって鶏を割くという言葉もありますし、
+一個人の自動ログインのためのパスワード管理くらいは netrc で十分でしょう。
+(vim だと、ちゃんとハイライト表示もしてくれる！)</p>
+<p>あと、(問題があるのに)メンテされないライブラリは、百害あって一利なしだと思います。</p>
+<p>&gt;&gt; そんでもって、ライブラリの名前には気を付けような！ &lt;&lt;</p>
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>easy_install については「<a href="http://python.matrix.jp/modules/setuptools.html">EasyInstallを使えるようにする</a>」を参照のこと&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

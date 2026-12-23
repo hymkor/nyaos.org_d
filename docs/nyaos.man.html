@@ -1,0 +1,1368 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="nyaosman">nyaos.man</h2>
+<!-- source: e69716f637e2d616e6 -->
+<!-- timestamp: 2007-04-10 13:52:00 -->
+<h3 id="nihongo-yet-another-oses-shell-tiny-manual">Nihongo Yet Another OSes Shell Tiny Manual</h3>
+<p class="centering block" align="center"> (This document is under the construction) </p>
+* NYADOS - DOS Shell for DOS,Windows95,98,Me
+* NYACUS - CUI Shell for WindowsNT,2000,Xp
+* NYAOS2 - OS/2 Shell for OS/2 Warp
+<p>These are the commandline-shell which run on DOS,Windows,OS/2 Warp.</p>
+<ul>
+<li>Command-line Editing like tcsh</li>
+<li>Filename completion optimally for Windows-filesystem.
+<ul>
+<li>ignore case of filename.</li>
+<li>append double-quotation to filename which has a space.</li>
+<li>select '/' or '' automatically to append as path demilitor .</li>
+</ul>
+</li>
+</ul>
+<p>for instance:</p>
+<pre><code>    cd /prog --[Type TAB]--&gt; cd &quot;/Program Files/&quot;
+    cd \prog --[Type TAB]--&gt; cd &quot;\Program Files\&quot;
+</code></pre>
+<ul>
+<li>colored ls</li>
+<li>history</li>
+<li>alias</li>
+<li>key customizing</li>
+<li>back-quote</li>
+<li>copy from/to clipboard</li>
+</ul>
+<h3 id="how-to-use">How to use</h3>
+<ol>
+<li>Put NYACUS.EXE on the directory pointed %PATH%.</li>
+<li>Put _nya to
+<ul>
+<li>the current directory</li>
+<li>or the directory pointed %HOME%</li>
+<li>or the root directory of the current drive.</li>
+</ul>
+</li>
+</ol>
+<p>_nya is read when NYACUS.EXE start.</p>
+<p>In _nya , your script read NYACUS's parameter with %1,%2...</p>
+<h3 id="options">Options</h3>
+<ul>
+<li><tt>-f SCRIPTFILENAME ARG1 ...</tt>
+<ul>
+<li>Execute SCRIPTFILENAME by NYA<em>S. It does not begin an
+interactive cui-shell. It is the same as `source SCRIPTFILENAME'
+in NYA</em>S but not to load configuration file. ( %HOME%/_nya )</li>
+</ul>
+</li>
+<li><tt>-r SCRIPTFILENAME</tt>
+<ul>
+<li>Execute SCRIPTFILENAME instead of %HOME%/_nya and begin an
+interactive cui-shell.</li>
+</ul>
+</li>
+<li><tt>-e &quot;COMMAND&quot;</tt>
+<ul>
+<li>execute SCRIPTFILENAME. It does not begin an interactive cui-shell.</li>
+</ul>
+</li>
+<li><tt>-o VAR=VALUE</tt>
+<ul>
+<li>let VALUE to shell variable VAR.</li>
+</ul>
+</li>
+<li><tt>-more-unix</tt>
+<ul>
+<li>enable history expansion(= 'option +history' ),
+enable brace expansion(= 'option +bracexp' ),
+enable command substitution(= 'option +backquote' ),
+and set prompt like bash(= 'option prompt &quot;[\w] $ &quot;' ).
+if environment variable HOME is not defined,
+do '<tt>set HOME=%HOMEDRIVE%%HOMEPATH%</tt>'</li>
+</ul>
+</li>
+<li><tt>-futils-alias</tt>
+<ul>
+<li>emulate mv and cp with CMD.EXE build-in command and aliases.
+This option equals to execute commands below :</li>
+</ul>
+</li>
+</ul>
+<pre><code>    alias mv &quot;move /-Y $@&quot;
+    alias cp &quot;copy /-Y /B /V $@&quot;
+    alias rmdir &quot;rmdir $@&quot;
+    alias rm &quot;del $@&quot;
+    alias grep &quot;findstr $@&quot;
+</code></pre>
+<ul>
+<li><tt>-chdir DIRNAME</tt>
+<ul>
+<li>startup with changing directory to DIRNAME.</li>
+</ul>
+</li>
+</ul>
+<h3 id="key-binding">Key-binding</h3>
+<ul>
+<li>^A Home
+<ul>
+<li>move cursor to beginning of the line. [beginning-of-line]</li>
+</ul>
+</li>
+<li>^B Left
+<ul>
+<li>move cursor to a left charactors. [backward-char]</li>
+</ul>
+</li>
+<li>^C
+<ul>
+<li>cancel string you typed [abort]</li>
+</ul>
+</li>
+<li>^D
+<ul>
+<li>delete a charactor on cursor, complete a filename or terminate NYA*S
+[erase-list-or-bye]</li>
+</ul>
+</li>
+<li>^E End
+<ul>
+<li>move cursor to the end of the line [end-of-line]</li>
+</ul>
+</li>
+<li>^F Right
+<ul>
+<li>move cursor one charactor right. [forward-char]</li>
+</ul>
+</li>
+<li>^H Bs
+<ul>
+<li>delete the left charactor of the cursor. [backward-delete-char]</li>
+</ul>
+</li>
+<li>^I Tab
+<ul>
+<li>complete the filename. [complete-or-list]</li>
+</ul>
+</li>
+<li>^K
+<ul>
+<li>delete after cursor [kill-line]</li>
+</ul>
+</li>
+<li>^L
+<ul>
+<li>clear screen and repaint line [clear-screen]</li>
+</ul>
+</li>
+<li>^M Enter
+<ul>
+<li>finish to input [accept-line]</li>
+</ul>
+</li>
+<li>^N DOWN
+<ul>
+<li>insert strings you input in the next.  [next-history]</li>
+</ul>
+</li>
+<li>^P UP
+<ul>
+<li>insert strings you input in the past.  [previous-history]</li>
+</ul>
+</li>
+<li>^T
+<ul>
+<li>swap the charactors near cursor [swap-char]</li>
+</ul>
+</li>
+<li>^U
+<ul>
+<li>delete charactors between beginnning of the line and cursor
+[unix-line-discard]</li>
+</ul>
+</li>
+<li>^V
+<ul>
+<li>insert any charactor you type int the next [quote]</li>
+</ul>
+</li>
+<li>^W
+<ul>
+<li>delete the left word of cursor [unix-word-rubout]</li>
+</ul>
+</li>
+<li>^Y
+<ul>
+<li>paste string of clipboard. [yank]</li>
+</ul>
+</li>
+<li>^Z
+<ul>
+<li>terminate NYA*S [bye]</li>
+</ul>
+</li>
+<li>Del
+<ul>
+<li>delete charactor on cursor [delete-char]</li>
+</ul>
+</li>
+<li>Esc
+<ul>
+<li>delete the whole charactors in the line [kill-whole-line]</li>
+</ul>
+</li>
+<li>^O ^TAB
+<ul>
+<li>complete the file name one by one. [complete-next]</li>
+</ul>
+</li>
+<li><em>(NYACUS)</em></li>
+<li>^UP
+<ul>
+<li>start the scroll-mode [xscript:start]</li>
+</ul>
+</li>
+<li>^RIGHT
+<ul>
+<li>move cursor to the head of the next word [forward-word]</li>
+</ul>
+</li>
+<li>^LEFT
+<ul>
+<li>move cursor to the tail of the previous word [backward-word]</li>
+</ul>
+</li>
+<li><em>(not NYACUS)</em></li>
+<li>^RIGHT ALT-F
+<ul>
+<li>move cursor to the head of the following word [forward-word]</li>
+</ul>
+</li>
+<li>^LEFT ALT-B
+<ul>
+<li>move cursor to the tail of the previous word [backward-word]</li>
+</ul>
+</li>
+</ul>
+<p>At completing the filename with ^O or ^TAB</p>
+<ul>
+<li>DOWN ^TAB ^O ^N
+<ul>
+<li>the next filename which matches the pattern you type
+[complete-next,(vzlike-)next-history]</li>
+</ul>
+</li>
+<li>UP ^P
+<ul>
+<li>the previous filename
+[complete-previous,(vzlike-)previous-history]</li>
+</ul>
+</li>
+<li>TAB ^I ^D
+<ul>
+<li>list the filenames</li>
+</ul>
+</li>
+<li>Enter ^M
+<ul>
+<li>fix the filename</li>
+</ul>
+</li>
+<li>Others
+<ul>
+<li>fix the filename and do function the key has.</li>
+</ul>
+</li>
+</ul>
+<h3 id="built-in-commands">Built-in commands</h3>
+<h4 id="alias">alias</h4>
+<ul>
+<li><tt>alias NAME &quot;DEFINITION&quot;</tt>
+<ul>
+<li>define the alias NAME as DEFINITION.</li>
+</ul>
+</li>
+<li><tt>alias NAME</tt>
+<ul>
+<li>display the definitiion of the alias NAME.</li>
+</ul>
+</li>
+<li><tt>alias</tt>
+<ul>
+<li>display the all definition.</li>
+</ul>
+</li>
+</ul>
+<p>Macros you can use in DEFINITION.</p>
+<table>
+<thead>
+<tr>
+<th>mark</th>
+<th>what is this</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$*</td>
+<td>all parameters</td>
+<td></td>
+</tr>
+<tr>
+<td>$n</td>
+<td>N-th parameter</td>
+<td></td>
+</tr>
+<tr>
+<td>$n*</td>
+<td>parameters after N-th.</td>
+<td></td>
+</tr>
+<tr>
+<td>$$</td>
+<td>`$'</td>
+<td></td>
+</tr>
+<tr>
+<td>$B</td>
+<td>`</td>
+<td>'</td>
+</tr>
+<tr>
+<td>$L</td>
+<td>`&lt;'</td>
+<td></td>
+</tr>
+<tr>
+<td>$G</td>
+<td>`&gt;'</td>
+<td></td>
+</tr>
+<tr>
+<td>$Q</td>
+<td>'`'</td>
+<td></td>
+</tr>
+<tr>
+<td>$@</td>
+<td>Same as $` but convert letters like belows.</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h5 id="s-convert-table">$@'s convert table.</h5>
+<table>
+<thead>
+<tr>
+<th>from</th>
+<th>to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>/</td>
+<td>\</td>
+</tr>
+<tr>
+<td>-WORD</td>
+<td>/WORD</td>
+</tr>
+<tr>
+<td>WORD/</td>
+<td>WORD.</td>
+</tr>
+<tr>
+<td>WORD\</td>
+<td>WORD.</td>
+</tr>
+<tr>
+<td>&quot;...&quot;&quot;...&quot;</td>
+<td>...&quot;...</td>
+</tr>
+</tbody>
+</table>
+<p>for instance</p>
+<pre><code>    alias ll &quot;ls -l $*&quot;
+</code></pre>
+<h5 id="important">IMPORTANT</h5>
+<p>put right values of macro definition into &quot;..&quot; because mark '$'
+is the prefix charactor for environment variable when you executed
+&quot;option +prefixdollar&quot; or &quot;nyacus -more-unix&quot;.</p>
+<h4 id="bindkey">bindkey</h4>
+<pre><code>    bindkey KEYNAME FUNCNAME
+</code></pre>
+<p>KEYNAME is one of these.</p>
+<pre><code>CENTER          CTRL_A          CTRL_AT         CTRL_B
+CTRL_C          CTRL_CENTER     CTRL_D          CTRL_DEL
+CTRL_DOWN       CTRL_E          CTRL_END        CTRL_F
+CTRL_F1         CTRL_F10        CTRL_F11        CTRL_F12
+CTRL_F2         CTRL_F3         CTRL_F4         CTRL_F5
+CTRL_F6         CTRL_F7         CTRL_F8         CTRL_F9
+CTRL_G          CTRL_H          CTRL_HOME       CTRL_I
+CTRL_INS        CTRL_J          CTRL_K          CTRL_L
+CTRL_LEFT       CTRL_M          CTRL_N          CTRL_O
+CTRL_P          CTRL_PAD_ASTERISK               CTRL_PAD_MINUS
+CTRL_PAD_PLUS   CTRL_PAD_SLASH  CTRL_PAGEDOWN   CTRL_PAGEUP
+CTRL_PRTSC      CTRL_Q          CTRL_R          CTRL_RIGHT
+CTRL_S          CTRL_SPACE      CTRL_T          CTRL_TAB
+CTRL_U          CTRL_UP         CTRL_V          CTRL_W
+CTRL_X          CTRL_Y          CTRL_Z          DEL
+DOWN            END             ENTER           ESCAPE
+F1              F10             F11             F12
+F2              F3              F4              F5
+F6              F7              F8              F9
+HOME            INS             LEFT            PAGEDOWN
+PAGEUP          RETURN          RIGHT
+SHIFT_F1        SHIFT_F10       SHIFT_F11       SHIFT_F12
+SHIFT_F2        SHIFT_F3        SHIFT_F4        SHIFT_F5
+SHIFT_F6        SHIFT_F7        SHIFT_F8        SHIFT_F9
+SPACE           TAB             UP
+</code></pre>
+<p>Instead of keyname, you can write asciicode or scancode+256</p>
+<p>about Function-names, refer key-bindings.[xxxx] is FUNCNAME</p>
+<p>for instance</p>
+<pre><code>    bindkey ctrl_h back_and_erase
+    bindkey ctrl_s previous xscript:previous
+</code></pre>
+<h4 id="cd">cd</h4>
+<pre><code>    cd [--basedir] [DIRECTORY-NAME]
+</code></pre>
+<ul>
+<li>When DIRECTORY-NAME has a drive-letter, change drive to there.</li>
+<li>Forward-slash is same as back-slash.</li>
+<li>Without DIRECTORY-NAME, change the current directory to the home directory.</li>
+<li>'-' means the previous directory.</li>
+<li>Postfix '/' or '' is ignored.</li>
+<li>'cd --basedir XXX' same as 'cd <code>basedir XXX</code>'</li>
+<li>able to change directory pointed shortcut(*.lnk) file.</li>
+</ul>
+<h4 id="dirs">dirs</h4>
+<p>Display the directory-stack.</p>
+<h4 id="eval">eval</h4>
+<p>Execute parameters as command line.</p>
+<h4 id="folder">folder</h4>
+<p>bind direcotory as ~xxxxx.</p>
+<pre><code>    folder SPECIAL-FOLDER-NAME REAL-DIRECTORY-NAME
+</code></pre>
+<p>for instance:</p>
+<pre><code>    [c:\] folder prog &quot;C:\Program files&quot;
+    [c:\] cd ~prog
+    [c:\Program Files] pwd
+    c:\Program Files
+</code></pre>
+<p>Default:(Only NYACUS)</p>
+<table>
+<thead>
+<tr>
+<th>REPLACE FROM</th>
+<th>TO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>~desktop</td>
+<td>Your desktop</td>
+</tr>
+<tr>
+<td>~sendto</td>
+<td>Your Sendto</td>
+</tr>
+<tr>
+<td>~startmenu</td>
+<td>StartMenu root</td>
+</tr>
+<tr>
+<td>~startup</td>
+<td>StartUp in StartMenu</td>
+</tr>
+<tr>
+<td>~mydocuments</td>
+<td>Your 'My Document'</td>
+</tr>
+<tr>
+<td>~favorites</td>
+<td>Favorites</td>
+</tr>
+<tr>
+<td>~programs</td>
+<td>Program Menu in StartMenu</td>
+</tr>
+<tr>
+<td>~program_files</td>
+<td>Program Files</td>
+</tr>
+<tr>
+<td>~appdata</td>
+<td>Application Data</td>
+</tr>
+<tr>
+<td>~allusersdesktop</td>
+<td>All Users' Desktop</td>
+</tr>
+<tr>
+<td>~allusersprograms</td>
+<td>All Users' Program Menu</td>
+</tr>
+<tr>
+<td>~allusersstartmenu</td>
+<td>All Users' StartMenu</td>
+</tr>
+<tr>
+<td>~allusersstartup</td>
+<td>All Users' Startup in StartMenu.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="foreach--end">foreach ... end</h4>
+<pre><code>    foreach var X1 X2 X3
+       echo $var
+    end
+</code></pre>
+<p>To</p>
+<pre><code>    echo X1
+    echo X2
+    echo X3
+</code></pre>
+<h4 id="history">history</h4>
+<pre><code>    history [N]
+</code></pre>
+<p>command-line history.</p>
+<h4 id="if">if</h4>
+<pre><code>    if CONDITION COMMAND
+</code></pre>
+<p>or</p>
+<pre><code>    if CONDITION then
+	:
+    [else]
+	:
+    endif
+</code></pre>
+<p>CONDITION :=</p>
+<ul>
+<li>arg1 == arg2</li>
+<li>not arg1 == arg2</li>
+<li>arg1 -eq arg2 ( arg1 == arg2 as number )</li>
+<li>arg1 -ne arg2 ( arg1 != arg2 as number )</li>
+<li>arg1 -lt arg2 ( arg1 &lt; arg2 )</li>
+<li>arg1 -gt arg2 ( arg1 &gt; arg2 )</li>
+<li>arg1 -le arg2 ( arg1 &lt;= arg2 )</li>
+<li>arg1 -ge arg2 ( arg1 &gt;= arg2 )</li>
+<li>errorlevel N</li>
+<li>not errorlevel N</li>
+</ul>
+<h4 id="ls">ls</h4>
+<p>built-in ls(list)</p>
+<pre><code>    ls [OPTION] [FILENAMES]
+    list [OPTION] [FILENAMES]
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>option</th>
+<th>usage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-a</td>
+<td>all files including files begin with dot.</td>
+</tr>
+<tr>
+<td>-l</td>
+<td>long format</td>
+</tr>
+<tr>
+<td>-1</td>
+<td>1 file per 1 line.</td>
+</tr>
+<tr>
+<td>-R</td>
+<td>recursively</td>
+</tr>
+<tr>
+<td>-t</td>
+<td>sort by update-date.</td>
+</tr>
+<tr>
+<td>-r</td>
+<td>sort reversely</td>
+</tr>
+<tr>
+<td>-S</td>
+<td>sort by size.</td>
+</tr>
+</tbody>
+</table>
+<p>Colors are customized with the environment variable LS_COLORS.</p>
+<pre><code>set LS_COLORS=x1=v1:x2=v2:x3=v3…
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>x1</th>
+<th>usage</th>
+<th>default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fi</td>
+<td>Plane file</td>
+<td>37;1</td>
+</tr>
+<tr>
+<td>di</td>
+<td>Directory</td>
+<td>32;1</td>
+</tr>
+<tr>
+<td>sy</td>
+<td>System File</td>
+<td>31</td>
+</tr>
+<tr>
+<td>ro</td>
+<td>Read Only File</td>
+<td>34</td>
+</tr>
+<tr>
+<td>hi</td>
+<td>Hidden File</td>
+<td>33;1</td>
+</tr>
+<tr>
+<td>ex</td>
+<td>Executable File</td>
+<td>35;1</td>
+</tr>
+<tr>
+<td>ec</td>
+<td>Screen Initiate code</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>for instance:</p>
+<pre><code> set LS_COLORS=&quot;fi=37;1:di=32;1:sy=31&quot;
+</code></pre>
+<h4 id="open">open</h4>
+<pre><code>open -/+ACTION FILENAME
+</code></pre>
+<p><em>(NYACUS)</em></p>
+<table>
+<thead>
+<tr>
+<th>option</th>
+<th>usage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-o OR +open</td>
+<td>Open FILENAME with default application.</td>
+</tr>
+<tr>
+<td>-e OR +explore</td>
+<td>Open FILENAME with Explorer.</td>
+</tr>
+<tr>
+<td>-p OR +property</td>
+<td>Open Shortcut's property.</td>
+</tr>
+</tbody>
+</table>
+<p><em>(NYAOS2)</em></p>
+<table>
+<thead>
+<tr>
+<th>option</th>
+<th>usage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-o OR +default</td>
+<td>Open FILENAME with default application.</td>
+</tr>
+<tr>
+<td>-p OR +settings</td>
+<td>Open Property</td>
+</tr>
+<tr>
+<td>+icon</td>
+<td>Open ICON view</td>
+</tr>
+<tr>
+<td>-e OR +tree</td>
+<td>Open TREE view</td>
+</tr>
+<tr>
+<td>+detail</td>
+<td>Open DETAIL view</td>
+</tr>
+</tbody>
+</table>
+<h4 id="option">option</h4>
+<pre><code>    option VARNAME VALUE
+</code></pre>
+<p>set VALUE into variable VARNAME</p>
+<pre><code>    option VARNAME
+</code></pre>
+<p>print the value of VARNAME</p>
+<pre><code>    option +VARNAME
+</code></pre>
+<p>set &quot;(set)&quot; into variable VARNAME</p>
+<pre><code>    option -VARNAME
+</code></pre>
+<p>erase VARNAME</p>
+<ul>
+<li>backquote
+<ul>
+<li>'option +backquote' enable to command substitution with backquote.</li>
+</ul>
+</li>
+<li>bracexp
+<ul>
+<li>'option +bracexp' enable to expand brace expansion.</li>
+</ul>
+</li>
+<li>debug
+<ul>
+<li>debug option</li>
+</ul>
+</li>
+<li>dots
+<ul>
+<li>For DOS and OS/2. Its enabel to substitute below :</li>
+<li>...  -&gt; ....</li>
+<li>.... -&gt; ......</li>
+</ul>
+</li>
+<li>keep_bottom_line (NYACUS)
+<ul>
+<li>Optin for Japanese IME.</li>
+</ul>
+</li>
+<li>lnkexp
+<ul>
+<li>At filename completion, substitute shortcut to the linked target.</li>
+</ul>
+</li>
+<li>mineditwidth
+<ul>
+<li>When (the size of screen) - (the length of prompt) is less</li>
+<li>than this value, output CRLF before prompt.</li>
+</ul>
+</li>
+<li>multilinequote
+<ul>
+<li>With this, you can insert CRLF between double-quotes.</li>
+</ul>
+</li>
+<li>nullcomplete
+<ul>
+<li>With this, you can complete filename with 0-charactor.</li>
+</ul>
+</li>
+<li>nyatype
+<ul>
+<li>set SHELLNAME. NYADOS , NYACUS or NYAOS2.</li>
+</ul>
+</li>
+<li>history
+<ul>
+<li>history substitution.</li>
+</ul>
+</li>
+<li>historyfilesize
+<ul>
+<li>size of the number of history to save. Empty means all.</li>
+</ul>
+</li>
+<li>prompt
+<ul>
+<li>equals to environment variable's.</li>
+</ul>
+</li>
+<li>prefixdollar
+<ul>
+<li>enable to substitute $VAR and ${VAR} to its value.</li>
+</ul>
+</li>
+<li>savehist
+<ul>
+<li>filename to save history.</li>
+</ul>
+</li>
+<li>standalone
+<ul>
+<li>not use CMD.EXE/COMMAND.COM as possible.</li>
+</ul>
+</li>
+<li>tilde
+<ul>
+<li>substitute '~' to the value of the environment variable HOME.</li>
+<li>When %HOME% == c:\foo,</li>
+<li>~/bar -&gt; c:/foo/bar</li>
+<li>~\bar -&gt; c:\foo\bar</li>
+</ul>
+</li>
+<li>uncompletechar
+<ul>
+<li>At filename completion, nyacus recognize the letter included</li>
+<li>%uncompletechar% not used in filename like white spaces.</li>
+</ul>
+</li>
+<li>width
+<ul>
+<li>If you change screen width, please set it into this option.</li>
+</ul>
+</li>
+</ul>
+<h4 id="popd">popd</h4>
+<pre><code>    popd
+</code></pre>
+<p>change the current working directory to the top one of the
+directory stack.</p>
+<pre><code>    pop +N
+</code></pre>
+<p>change the current working directory to the N-th one of the
+directory stack.</p>
+<h4 id="print">print</h4>
+<p>= echo</p>
+<p>(NYACUS)</p>
+<p>able to write ESCAPE SEQUENCE.</p>
+<h4 id="pushd">pushd</h4>
+<ul>
+<li>pushd DIRNAME
+<ul>
+<li>save the current working directory to the directory stack
+and move to DIRNAME.</li>
+</ul>
+</li>
+<li>pushd +N (N is number)
+<ul>
+<li>exchange the current working directory with the N-th of
+the directory stack.</li>
+</ul>
+</li>
+<li>pushd -h DIRECTORY
+<ul>
+<li>If the directory stack is empty, and DIRECTORY is not given,
+do the same behavior with 'push .'</li>
+</ul>
+</li>
+<li>pushd -H DIRECTORY
+<ul>
+<li>If  DIRECTORY is not given, do the same behavior with 'push .'</li>
+</ul>
+</li>
+</ul>
+<h4 id="pwd">pwd</h4>
+<p>print current working directory.</p>
+<h4 id="set">set</h4>
+<ul>
+<li>set ENVNAME=VALUE
+<ul>
+<li>set environment variable ENVNAME the value of VALUE.</li>
+</ul>
+</li>
+<li>set ENVNAME=
+<ul>
+<li>erase variable ENVNAME. same as CMD.EXE/COMMAND.COM</li>
+</ul>
+</li>
+<li>set ENVNAME+=VALUE
+<ul>
+<li>If %ENVNAME% does not have VALUE, do 'set ENVNAME=VALUE;%ENVNAME%'.</li>
+</ul>
+</li>
+</ul>
+<p>for instance:</p>
+<p>(1)</p>
+<pre><code>    [C:\] set PATH=C:\Windows;C:\Borland\bcc55
+    [C:\] set PATH+=C:\lsic\bin
+    [C:\] set PATH+=&quot;C:\Program Files\bin&quot;
+    [C:\] echo %PATH%
+    C:\Program Files\bin;C:\lsic\bin;C:\Windows;C:\Borland\bcc55
+</code></pre>
+<p>(2)</p>
+<pre><code>    [C:\] set PATH=C:\Windows;C:\Borland\bcc55
+    [C:\] set PATH+=C:\Borland\bcc55
+    [C:\] echo %PATH%
+    C:\Borland\bcc55;C:\Windows
+    ('set' replaced the position of 'C:\Borland\bcc55'.)
+
+    set ENVNAME-=VALUE
+</code></pre>
+<p>Remove VALUE from %ENVNAME%.</p>
+<p>for instance.</p>
+<pre><code>    [C:\] set PATH=C:\Windows;C:\Borland\bcc55
+    [C:\] set PATH-=C:\Windows
+    [C:\] echo %PATH%
+    C:\Borland\bcc55
+</code></pre>
+<h4 id="source">source</h4>
+<pre><code>    source FILENAME
+</code></pre>
+<p>Read and execute commands from FILENAME.</p>
+<pre><code>    source -h FILENAME
+</code></pre>
+<p>Read commands from FILENAME and insert them into the history list.</p>
+<h4 id="suffix">suffix</h4>
+<pre><code>    suffix SUFFIX INTERPRETOR
+</code></pre>
+<p>Associate SUFFIX with INTERPRETOR.</p>
+<pre><code>    [C:\] suffix pl perl
+    [C:\] hoge.pl
+=&gt; equals to 'perl hoge.pl'
+</code></pre>
+<ul>
+<li>SUFFIX must not have period.</li>
+<li>Files whose name has .SUFFIX are put into list for the command name completion.</li>
+</ul>
+<h4 id="unalias">unalias</h4>
+<pre><code>    unalias ALIAS
+</code></pre>
+<p>Remove ALIAS from the aliases list.</p>
+<h4 id="unsuffix">unsuffix</h4>
+<pre><code>    unsuffix SUFFIX
+</code></pre>
+<p>Remove SUFFIX from the suffixes list.</p>
+<h4 id="unoption">unoption</h4>
+<pre><code>    unoption
+</code></pre>
+<p>Remove OPTION from the option list.</p>
+<h3 id="command-separetors">COMMAND SEPARETORS</h3>
+<h4 id="--one-space-and-semicolon">' ;' (one space and semicolon)</h4>
+<pre><code>    A.exe ; B.exe
+</code></pre>
+<p>Execute A.exe and B.exe sequentially.</p>
+<h4 id="heading">'&amp;'</h4>
+<pre><code>   A.exe &amp; B.exe
+</code></pre>
+<p>Execute A.exe on the other window, and B.exe on the current window.</p>
+<pre><code>    [C:\] start A.exe
+    [C:\] B.exe
+</code></pre>
+<h3 id="history-expansion">HISTORY EXPANSION</h3>
+<p>Command 'option +history' enable this expansion.</p>
+<table>
+<thead>
+<tr>
+<th>mark</th>
+<th>usage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>!!</td>
+<td>previous commandline string all.</td>
+</tr>
+<tr>
+<td>!N</td>
+<td>the N-th commandline of the history.</td>
+</tr>
+<tr>
+<td>!-N</td>
+<td>the N-th previous commandline of the history.</td>
+</tr>
+<tr>
+<td>!str</td>
+<td>string beginning with `str'.</td>
+</tr>
+<tr>
+<td>!?str?</td>
+<td>string including `str'.</td>
+</tr>
+</tbody>
+</table>
+<p>These suffixes can modify history expansion behavior.</p>
+<table>
+<thead>
+<tr>
+<th>mark</th>
+<th>usage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>:0</td>
+<td>command name</td>
+</tr>
+<tr>
+<td>:N</td>
+<td>the N-th argument</td>
+</tr>
+<tr>
+<td>^</td>
+<td>the first argument</td>
+</tr>
+<tr>
+<td>$</td>
+<td>the last argument</td>
+</tr>
+<tr>
+<td>*</td>
+<td>all arguments</td>
+</tr>
+</tbody>
+</table>
+<h3 id="redirect-of-stderr">REDIRECT of STDERR</h3>
+<ul>
+<li>2&gt; FILENAME
+<ul>
+<li>switch standard-error-output to write FILENAME.</li>
+</ul>
+</li>
+<li>2&gt;&gt; FILENAME
+<ul>
+<li>switch standard-error-output to append FILENAME.</li>
+</ul>
+</li>
+<li>2&gt;&amp;1
+<ul>
+<li>switch standard-error-output to standard output</li>
+</ul>
+</li>
+<li>2&gt;&amp;-
+<ul>
+<li>drop the contents of standard-error-output.  It equals to `2&gt;nul'.</li>
+</ul>
+</li>
+<li>COMMAND1 |&amp; COMMAND2
+<ul>
+<li>link COMMAND2's standard-input with both COMMAND1's
+standard-output and standard-error-output.</li>
+</ul>
+</li>
+</ul>
+<h3 id="command-substitution">COMMAND SUBSTITUTION</h3>
+<p>With <code>option +backquote', replace </code>COMMAND ARGUMENTS..` to
+the strings which they output at executing.</p>
+<p>For instance:</p>
+<p>To back up all files under the current working directory.</p>
+<pre><code>    [C:work] $ option +backquote
+    [C:work] $ foreach i `dir /b /s`
+    [C:work] $    copy %i% %i%-backup
+    [C:work] $ end
+</code></pre>
+<p>Double backquotes `` are replaced to one backquote ` between backquotes.</p>
+<pre><code>    [C:work] $ echo `echo 1``2`
+    1`2
+    [C:work]
+</code></pre>
+<p>To diable replacing, do 'option -backquote'.</p>
+<h4 id="environment-variable">ENVIRONMENT VARIABLE</h4>
+<p>%VARNAME% format like DOS or $VARNAME and ${VARNAME} format like UNIX
+was replaced to the value of the environment variable VARNAME.
+And some operators were provided as below.</p>
+<ul>
+<li>
+<p><tt> %VARNAME.length%</tt></p>
+</li>
+<li>
+<p><tt> ${VARNAME.length}</tt></p>
+<ul>
+<li>replace to the length of the variable.</li>
+</ul>
+</li>
+<li>
+<p><tt> %VARNAME.split%</tt></p>
+</li>
+<li>
+<p><tt> ${VARIABLE.split}</tt></p>
+<ul>
+<li>substitution ';' in the value of the variable to one space.</li>
+</ul>
+</li>
+<li>
+<p><tt> %VARNAME.defined%  or  ${VARNAME.defined}</tt></p>
+<ul>
+<li>replaced to one of belows.</li>
+</ul>
+</li>
+<li>
+<p>1 when VARNAME was set as the command 'option'</p>
+</li>
+<li>
+<p>2 when VARNAME was set as the environment variable name.</p>
+</li>
+<li>
+<p>0 when VARNAME was not set as any variable.</p>
+</li>
+</ul>
+<h4 id="extended-prompt">EXTENDED PROMPT</h4>
+<p>New macro '$W' was available. It was replaced to the last part of the
+current directory. For example, the current directory is c:\foo\bar,
+$W was replaced to 'bar'.</p>
+<h3 id="function">FUNCTION</h3>
+<p>Function was available.</p>
+<pre><code>    FUNCTIONNAME{
+	COMMAND1
+	COMMAND2
+	    ;
+	COMMANDn
+    }
+</code></pre>
+<ul>
+<li>Don't insert space between FUNCTIONNAME and brace-mark '{'</li>
+<li>Parameters can be able to be refered with %1,%2..%<em>, $1...$9,$</em>.</li>
+</ul>
+<p>For example</p>
+<pre><code>    which{
+	foreach dir . ${PATH.split}
+	    foreach ext .com .exe .bat .cmd
+		if exist %dir%\%1%ext% then
+		    echo found %dir%\%1%ext%
+		endif
+	    end
+	end
+    }
+
+    [D:nya]which nyados
+    found .\nyados.exe
+    found C:\usr\bin\nyados.exe
+    [D:nya]
+</code></pre>
+<h3 id="rollupdown-screennyacus">ROLLUP/DOWN-SCREEN(NYACUS)</h3>
+<p>When CTRL-UP was typed, the ROLLUP/DOWN-mode begins.
+Key-bindindings.</p>
+<ul>
+<li><tt>LEFT Ctrl-B (xscript:backward)</tt>
+<ul>
+<li>move cursor left.</li>
+</ul>
+</li>
+<li><tt>UP Ctrl-P (xscript:previous)</tt>
+<ul>
+<li>move cursor up.</li>
+</ul>
+</li>
+<li><tt>RIGHT Ctrl-F (xscript:forward)</tt>
+<ul>
+<li>move cursor right</li>
+</ul>
+</li>
+<li><tt>DOWN Ctrl-N (xscript:next)</tt>
+<ul>
+<li>move cursor down.</li>
+</ul>
+</li>
+<li><tt>Home Ctrl-A (xscript:head)</tt>
+<ul>
+<li>move cursor onto the left edge of screen.</li>
+</ul>
+</li>
+<li><tt>End Ctrl-E (xscript:tail)</tt>
+<ul>
+<li>move cursor onto the right edge of screen.</li>
+</ul>
+</li>
+<li><tt>PGUP Ctrl-Z (xscript:previous-page)</tt>
+<ul>
+<li>move cursor one page of screen up.</li>
+</ul>
+</li>
+<li><tt>PGDN Ctrl-V (xscript:next-page)</tt>
+<ul>
+<li>move cursor one page of screen down.</li>
+</ul>
+</li>
+<li><tt>Ctrl-Home (xscript:heaven)</tt>
+<ul>
+<li>move cursor onto the first line.</li>
+</ul>
+</li>
+<li><tt>Ctrl-End (xscript:earth)</tt>
+<ul>
+<li>move cursor onto the last line.</li>
+</ul>
+</li>
+<li><tt>Shift</tt>
+<ul>
+<li>start the mode to select the rectangle area.</li>
+</ul>
+</li>
+<li><tt>Enter  (xscript:copy)</tt>
+<ul>
+<li>Yank the current rectangle area the to the clipboard.</li>
+</ul>
+</li>
+<li><tt>Escape (xscript:leave)</tt>
+<ul>
+<li>quit.</li>
+</ul>
+</li>
+</ul>
+<p>Key-bindings are customizable with bindkey command.</p>
+<p>for example.</p>
+<pre><code>bindkey CTRL_E xscript:previous
+bindkey CTRL_S xscript:backward
+bindkey CTRL_D xscript:forward
+bindkey CTRL_X xscript:next
+</code></pre>
+<h3 id="emuration-of-escape-sequence">EMURATION OF ESCAPE SEQUENCE.</h3>
+<p>In WindowsNT/2000/XP, NYACUS emurates the escape-sequence
+controling to change cursor-color and position.</p>
+<pre><code>ESC [&lt;ps&gt;;…;&lt;ps&gt;m
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>&lt;ps&gt;</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>30</td>
+<td>Foreground-color to black</td>
+</tr>
+<tr>
+<td>40</td>
+<td>Background-color to black</td>
+</tr>
+<tr>
+<td>0</td>
+<td>Initializing.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>High color</td>
+</tr>
+<tr>
+<td>31</td>
+<td>Foreground-color to red</td>
+</tr>
+<tr>
+<td>32</td>
+<td>Foreground-color to green</td>
+</tr>
+<tr>
+<td>33</td>
+<td>Foreground-color to yellow</td>
+</tr>
+<tr>
+<td>34</td>
+<td>Foreground-color to blue</td>
+</tr>
+<tr>
+<td>35</td>
+<td>Foreground-color to purple</td>
+</tr>
+<tr>
+<td>36</td>
+<td>Foreground-color to light-blue</td>
+</tr>
+<tr>
+<td>37</td>
+<td>Foreground-color to white</td>
+</tr>
+<tr>
+<td>41</td>
+<td>Background-color to red</td>
+</tr>
+<tr>
+<td>42</td>
+<td>Background-color to green</td>
+</tr>
+<tr>
+<td>43</td>
+<td>Background-color to yellow</td>
+</tr>
+<tr>
+<td>44</td>
+<td>Background-color to blue</td>
+</tr>
+<tr>
+<td>45</td>
+<td>Background-color to purple</td>
+</tr>
+<tr>
+<td>46</td>
+<td>Background-color to light-blue</td>
+</tr>
+<tr>
+<td>47</td>
+<td>Background-color to white</td>
+</tr>
+</tbody>
+</table>
+<p>|| ESC [2J | cleaning screen
+|| ESC [&gt;5l | drawing cursor on</p>
+<h3 id="here-document">HERE DOCUMENT</h3>
+<pre><code>COMMAND &lt;&lt;KEYWORD
+    LINE-1
+    LINE-2
+    LINE-3
+	:
+    LINE-n
+KEYWORD
+</code></pre>
+<p>LINE-1 to n was into the standard-input of COMMAND.
+When KEYWORD are quoted,</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

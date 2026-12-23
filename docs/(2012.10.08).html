@@ -1,0 +1,184 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20121008">(2012.10.08)</h2>
+<!-- source: 8223031323e21303e2038392 -->
+<!-- timestamp: 2012-10-08 22:22:07 -->
+<h3 id="%E3%81%82%E3%81%AA%E3%81%9F%E3%81%AE%E4%BA%88%E6%83%B3%E3%81%AB%E5%8F%8D%E3%81%97%E3%81%A6%E3%80%81%E3%81%93%E3%81%AE%E3%83%9A%E3%83%BC%E3%82%B8%E3%81%8C%E8%A1%A8%E7%A4%BA%E3%81%95%E3%82%8C%E3%81%A6%E3%82%8B%E3%81%A7%E3%81%97%E3%82%87%E3%81%86%E3%81%8B">あなたの予想に反して、このページが表示されてるでしょうか</h3>
+<p>いや、表示されてたら、サーバ移転成功なんですけどね。</p>
+<p>ただ、これを書いてる時点では、nyaos.org 変更が各所の DNS に伝わってないみたいなんですよ。</p>
+<h3 id="rackhub-%E7%A7%BB%E8%BB%A2%E3%83%A1%E3%83%A2">rackhub 移転メモ</h3>
+<p>まぁ、素人のやることなので、おかしい点もあると思うんだが、許しておくれ…</p>
+<ul>
+<li>su で root になれなくて、びっくり
+<ul>
+<li>「sudo su」すればいいようだが、su にならない方が良いみたいなので、
+できるだけ su は使わない方向で。</li>
+</ul>
+</li>
+<li>nginx と apache が標準で入っているので、どちらを起動することも可能
+<ul>
+<li>nginx は cgi が使えなくて、敷居が高かったので、安易ながら apache を選択した。</li>
+<li>ちなみに起動は両方とも簡単
+<ul>
+<li>nginx ⇒ 起動:sudo nginx start 、停止:sudo nginx -s stop</li>
+<li>apache ⇒ 起動:sudo apachectl start 、 停止:sudo apachectl stop</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>apache もデフォルトでは CGI は使えない
+<ul>
+<li><code>LoadModule cgid_module modules/mod_cgid.so</code></li>
+<li><code>Options ExecCGI</code></li>
+<li><code>AddHandler cgi-script .cgi</code></li>
+</ul>
+</li>
+<li>apache の設定ファイルは <code>/usr/local/httpd/conf/{httpd.conf,conf.d/*}</code></li>
+<li>rackhub は自由にホスト名を設定できるネームサーバを提供していない模様
+(勘違いだったらごめんなさい)
+<ul>
+<li>コンパネからIPアドレスは分かるので、それを利用できるネームサーバに登録すればよい。
+<ul>
+<li>nyaos.org は<a href="http://muumuu-domain.com/">ムームードメイン</a>に登録していたのだが、
+いつの間にやらコントロールパネルでドメインを設定できるネームサーバ
+が利用できるようになっていたので助かった。
+(昔は、他所のサーバを使う時は他所のネームサーバを登録できるだけだったのだが、
+便利になりましたね)</li>
+<li>ドメイン設定の DNS への反映には3～4時間かかった。
+一度、ムームードメイン側の設定をミスっていたので、さらに倍かかってしまった。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>ホスト名は ServerName にだけ書く。&lt;VirtualHost&gt; には IP アドレスしか書けない。</li>
+<li>rackhub はタイムゾーンが日本(JST-9)ではない
+<ul>
+<li>TZ を変更できる機能を wifky に追加する必要があった。</li>
+</ul>
+</li>
+<li>apache はユーザ「daemon」で稼働する
+<ul>
+<li>ログインユーザと違うので、wifky を置くディレクトリはパーミッション・オーナーに注意
+<ul>
+<li>事前に手動でディレクトリを作って、オーナーを最初から変えてしまうとよいかもしれない。
+<ul>
+<li><code>mv wifky.pl index.cgi ; mkdir index.d ; sudo chown -R daemon index.d</code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p>rackhub で CGI を動かすという、なんか、すごいもったいない使い方をしているが、
+その点については目をつぶっておいてくれ。</p>
+<h3 id="amazon-proxy-%E5%A4%89%E6%9B%B4%E3%83%86%E3%82%B9%E3%83%88">amazon proxy 変更テスト</h3>
+<p>nyaos.org の rackhub への引越しが出来た。
+が、SAKURA Internet を引き払うとなると、forgot.uh-oh.jp が使えなくなるのを忘れていた。
+となると、その上で動いている wifky の amazon proxy が動かなくなる。</p>
+<p>ということで、wifky.sourceforge.jp の方にも amazon proxy を立てたのでテスト。</p>
+<!-- ((amazon B008HTLIWA)) -->
+<p>それにしても、なぜ、最初から sourceforge を使わなかったのか</p>
+<h3 id="rackhub-%E7%A7%BB%E8%BB%A2%E3%80%81%E3%81%B5%E3%82%8A%E3%81%8B%E3%81%88%E3%82%8A">rackhub 移転、ふりかえり</h3>
+<p>十分に検討せず、勢いでやってしまった。それゆえの想定外一覧：</p>
+<ul>
+<li>タイムゾーンが違った。
+<ul>
+<li>wifky でのタイムゾーン対応が予想以上にてこずった。</li>
+</ul>
+</li>
+<li>自由にホスト名を設定できるネームサーバがない
+<ul>
+<li>が、ムームードメインが高機能なので、たすかった。</li>
+</ul>
+</li>
+<li>Ubuntu だった。
+<ul>
+<li>まぁ、慣れの問題。が、一般の SIer は RHEL メインだから、
+慣れても将来的に仕事の役に立つかは不明
+<em>(Ubuntu とか使うのって、ウェブ企業の人でしょ？)</em></li>
+</ul>
+</li>
+<li>forgot.uh-oh.jp のこと忘れてた。
+<ul>
+<li>uh-oh.jp は SAKURA Internet のだから、移転できないんだった。
+amazonプロクシーが置いてあるので、amazonプラグインの
+参照先を変えてもらわないといけなくなってしまった。</li>
+<li>SAKURA Internet の維持は、月500円。どうしようかなぁ…</li>
+</ul>
+</li>
+</ul>
+<p>その他：</p>
+<ul>
+<li>コンテンツの移動は rsync 一発。ね、簡単でしょ。</li>
+<li>apache にするか、nginx にするか、結構長く悩んでしまった。
+fastcgi も勉強して、将来的に wifky も fastcgi 対応できるといいな。</li>
+</ul>
+<p>ねもいなぁ</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20061117">(2006.11.17)</h2>
+<!-- source: 8223030363e21313e2137392 -->
+<!-- timestamp: 2007-04-10 13:50:15 -->
+<h3 id="%E3%83%AD%E3%83%B3%E3%82%B2%E3%82%B9%E3%83%88%E3%83%87%E3%82%A4%EF%BC%9F">ロンゲストデイ？</h3>
+<p>データが出なくなったということで、急遽、2時間弱電車に揺られ、
+わたくしが最初に携わったシステムのあった地へ。</p>
+<p>元々、別件で、来週、月曜に行くつもりだったんだが、
+まだ準備前だったので、大慌て。
+やらんといかんことが収集つかん状態だったので、
+とりあえず、マインドマップ「らしきもの」を書いてみた。
+ふむ、ちょっと整理がついたような気がした。</p>
+<p>いざ、現地。サーバを再起動したところ、応答するようになった。
+原因は不明。ログの類も見たが、サッパリ分からん。
+分かる人に見てもらうべく、回収。
+あとはお客さんから報告されていた警告メッセージへの対処。
+不具合モジュールの差替え等々。
+途中から師匠もヘルプに来てくださり、だいぶと助かった。</p>
+<p>21時に終了⇒解散。莫大に疲れた。</p>
+<h3 id="%E3%81%AA%E3%82%93%E3%81%A7-awk-%E3%82%92%E4%BD%BF%E3%82%8F%E3%81%AA%E3%81%84%E3%81%AE%E3%81%8B%E3%81%A8%E3%81%84%E3%81%86%E3%81%A8">なんで awk を使わないのかというと</h3>
+<p><a href="http://ya.maya.st/d/200611b.html#p20061116_2_1">http://ya.maya.st/d/200611b.html#p20061116_2_1</a></p>
+<blockquote>
+<p>なんで awk を使わんかというと、awk は同じ名前でいろんな実装があってビミョーに挙動が違うから。
+あー、awk って、<strong>おやつにおけるバナナみたいなもんで、シェルスクリプトに含まれない</strong>と思ってた。また、old-awk って、使いもんにならないという認識があって、<strong>普通は nawk か gawk を使うものだ…とばかり思っていたぜ</strong>。</p>
+</blockquote>
+<p>しかし、ポータブルに書くなら、/dev/null を付けるか、BEGIN節で exit しなくちゃいけないというのは知らんかった。確かに言われてみれば、その通りだ。勉強になる。</p>
+<p>ところで、手段を選ばんでいいのであれば、最近のワタシだと下記のとおり：</p>
+<pre><code>python -c 'for i in xrange(1,20): print i'
+</code></pre>
+<p>あるいは、ちょっとイキって<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></p>
+<pre><code>python -c 'print &quot;\n&quot;.join( [str(i) for i in xrange(1,20)] )'
+</code></pre>
+<p>といったところか。</p>
+<h3 id="vim-%E3%81%A7%E3%82%B3%E3%83%94%E3%83%9A%E3%81%97%E3%81%9F%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%E3%81%8B%E3%82%89%E8%A1%8C%E7%95%AA%E5%8F%B7%E3%82%92%E6%B6%88%E3%81%99">vim でコピペしたテキストから行番号を消す</h3>
+<pre><code>:set nowrap
+1G^vG      d
+</code></pre>
+<p>要は、矩形選択してから d で消してるだけ。</p>
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>河内弁。「いきがって」ってところか&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

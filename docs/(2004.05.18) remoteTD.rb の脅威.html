@@ -1,0 +1,164 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20040518-remotetdrb-%E3%81%AE%E8%84%85%E5%A8%81">(2004.05.18) remoteTD.rb の脅威</h2>
+<!-- source: 8223030343e20353e2138392022756d6f647564544e22726023e18ea8e48585e8a18 -->
+<!-- timestamp: 2007-04-10 13:47:47 -->
+<h3 id="tdiary-remotetdrb28200405182920remotetdrb20%E3%81%AE%E8%84%85%E5%A8%81filestmpremotetdzip">[tDiary] <a href="%282004.05.18%29%20remoteTD.rb%20%E3%81%AE%E8%84%85%E5%A8%81.files/../tmp/remotetd.zip">remoteTD.rb</a></h3>
+<p>任意のエディタで tDiary の日記を編集をする
+<a href="%282004.05.18%29%20remoteTD.rb%20%E3%81%AE%E8%84%85%E5%A8%81.files/../tmp/remotetd.zip">スクリプト</a>を書いてみました。
+多分、まだ Windows でしか使えないと思います
+(だって、SJIS を前提にした記述が…)が、
+ちょっと変更すれば、他の OS でも使えるに違いない、きっと。</p>
+<h4 id="%E5%BF%85%E8%A6%81%E3%81%AA%E7%92%B0%E5%A2%83">必要な環境</h4>
+<p>Ruby と、何らかのお気に入りエディタがあれば、それでよろしかろー。
+当然、ruby.exe には PATH は通ってるよね！</p>
+<h4 id="%E8%AA%AC%E6%98%8E%E3%81%9B%E3%81%AD%E3%81%B0%E3%81%AA%E3%82%8B%E3%81%BE%E3%81%84">説明せねばなるまい</h4>
+<ul>
+<li>(1)
+<ul>
+<li>事前に %HOME%.tdiaryrc というファイルに、
+次のような形式で各種情報を書いておきます。
+まだ、テキト〜な作りなので、行頭に余計な空白を入れてはいけません.</li>
+</ul>
+</li>
+</ul>
+<pre><code>url	URL
+user	BASIC認証のユーザ名
+passwd	BASIC認証のパスワード
+editor  使いたいエディタ名
+pager	ページャ名
+</code></pre>
+<p>記述例</p>
+<pre><code>url	http://nyaos.org/d
+user	hayama
+passwd	XXXXXXXXXXXXXX
+editor  gvim
+pager	more.com
+</code></pre>
+<ul>
+<li>(2)
+<ul>
+<li>コマンドプロンプトより
+「<code>ruby remoteTD.rb</code>」を実行します。
+すると、本日の日記がサーバよりダウンロードされ、
+エディタが起動します。
+別の日の日記を編集するには
+引数に「YYYYMMDD」or「MMDD」形式で日付を指定します。
+すると、エディタ上には次のようにテキストが表示されていることでしょう。</li>
+</ul>
+</li>
+</ul>
+<pre><code>To: &lt;hayama&gt; http://nyaos.org/d
+Subject: 無謀な試み
+Date: 2004/05/18
+　
+本文(もしあれば)
+</code></pre>
+<p>Subject: はその日全体のタイトル、Date: は編集している日記の日付けです。
+共に変更可能です。最初の空行以降の行が本文になります。
+なお、To: なんて飾りです、偉い人には(以下略)</p>
+<ul>
+<li>(3)
+<ul>
+<li>編集が終わったら、セーブして、エディタを終了します。
+すると編集内容がコンソールに出力された後、
+「<code>Do you post this article? [Y/N] : </code>」
+と生意気にも問い合わせてきます。
+「<code>y [Enter]</code>」と入力すると、投稿されます。
+それ以外を入力するとキャンセルされます。
+キャンセルされた場合は、書いたテキストは、
+<code>%TEMP%\tdiarytmp.txt</code> に残っているので、
+後からサルベージ可能です。</li>
+</ul>
+</li>
+</ul>
+<p>エディタとの関係が、mnews に似ているなぁと思った人、それは大正解です。
+<a href="http://www.potaway.net/tdiary/20040204.html#p01">
+tdiary.vim</a> が GNUS なら、remoteTD.rb は mnews を目指すということで。</p>
+<p class="centering block" align="center"> （どっちにしても、あんた、古いよ！）</p>
+#### 課題
+<ul>
+<li>tdiary.vim でいうところの、TDiaryNew 相当が無い。
+必ずダウンロードを一回は行ってしまう今日このごろ。</li>
+<li>DOS窓/コマンドプロンプト愛用者以外には使いにくいぜ。
+さらに UNIX/Linux をちょっとくらい知ってる人でないと、
+そもそも上の説明すら分かりにくいという特典付き。</li>
+<li>Date: を間違えて編集すると、他の日付の日記を、うっかり上書きする危険がある。
+Date: は飾りにすべきか(ぉ-ぃ)。</li>
+<li>「とりあえず、セーブだけしといて、続きはまた後で」モード。</li>
+<li>設定ファイルのパラメータチェックをもっとしっかりやれい！
+そもそも、エラー処理、ろくにやってねー。大丈夫か、こいつ。</li>
+<li>プロキシーサーバに未対応。でも、仕事中に日記を書くのは、よくないよね！</li>
+<li>名前がダサダサ。葉山らしく、<strong>もっと</strong>ダサいタイトルにすべき。</li>
+</ul>
+<p>当面は本ページを実験台にしつつ完成度を高めるという無謀な道を、
+本日より爆進中。</p>
+<h3 id="%E3%81%82">あ</h3>
+<p>もしかして、こんなの、とっくの昔に、誰かが既に…</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

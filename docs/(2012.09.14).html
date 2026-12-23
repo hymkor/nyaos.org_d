@@ -1,0 +1,259 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20120914">(2012.09.14)</h2>
+<!-- source: 8223031323e20393e2134392 -->
+<!-- timestamp: 2012-09-21 13:14:22 -->
+<h3 id="upx-%E3%81%84%E3%81%84%E3%81%A7%E3%81%99%E3%81%AA%E3%83%BC%E3%80%82exe%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%81%8C%E3%81%8B%E3%81%AA%E3%82%8A%E5%9C%A7%E7%B8%AE%E3%81%A7%E3%81%8D%E3%81%BE%E3%81%99%E3%81%AD">upx いいですなー。EXEファイルがかなり圧縮できますね</h3>
+<ul>
+<li>zetamatta
+<ul>
+<li>必要最小限のコンテナクラスが使えて、最も配布する実行ファイルのサイズが小さくなるには、何がいいかなぁ。D言語か、それとも、意外と C# か(ライブラリである .NET が大抵インストールされているという意味で) [http://twitter.com/zetamatta/status/246541383085744128]</li>
+</ul>
+</li>
+<li>SaitoAtsushi
+<ul>
+<li>@zetamatta STL を使うことによって増大する分のデータは冗長性が大きいらしく、圧縮率が高いですね。 普通に作って UPX とかで圧縮するというのが簡単で良いかもしれません。 [http://twitter.com/SaitoAtsushi/status/246543744587948034]</li>
+</ul>
+</li>
+</ul>
+<p>試してみますた。まず、upx をゲト → <a href="http://upx.sourceforge.net/">http://upx.sourceforge.net/</a></p>
+<p>サンプルプログラムを作成</p>
+<pre><code>[c:test_pack]
+$ cat add.cpp
+#include &lt;string&gt;
+#include &lt;iostream&gt;
+
+using namespace std;
+
+int main(int argc,char **argv)
+{
+    string result;
+    for(int i=0;i&lt;argc;i++){
+        result += argv[i];
+        result += '\n';
+    }
+    cout &lt;&lt; result;
+    return 0;
+}
+</code></pre>
+<h4 id="%E6%99%AE%E9%80%9A%E3%81%AB%E3%83%93%E3%83%AB%E3%83%89dll%E3%82%92%E4%BD%BF%E3%81%86">普通にビルド(DLLを使う)</h4>
+<pre><code>[c:test_pack]
+$ g++ add.cpp
+[c:test_pack]
+$ ls -l a.exe
+-rwx    51848 2012-09-14 19:18 a.exe*
+</code></pre>
+<p>DLL を使うと、51KB 程度で済む。</p>
+<p>ただ、MinGW の DLL そのものが大きいし、別途インストールして頂戴というのは、
+面倒がられるものなので、今回はナシの方向で。</p>
+<h4 id="%E4%BD%95%E3%82%82%E8%80%83%E3%81%88%E3%81%9A%E3%81%AB%E3%80%81static-%E3%83%AA%E3%83%B3%E3%82%AF%E3%81%99%E3%82%8B">何も考えずに、static リンクする</h4>
+<pre><code>[c:test_pack]
+$ g++ add.cpp -static
+[c:test_pack]
+$ ls -l a.exe
+-rwx  1173403 2012-09-14 19:19 a.exe*
+</code></pre>
+<p>はーい、一気に 1Mバイトを越えました。
+これは勘弁願いたい。</p>
+<h4 id="g-%E5%8D%98%E4%BD%93%E3%81%A7%E5%9C%A7%E7%B8%AE%E7%B3%BB%E3%81%AE%E3%82%AA%E3%83%97%E3%82%B7%E3%83%A7%E3%83%B3%E3%82%92%E4%BB%98%E3%81%91%E3%82%8B">g++ 単体で圧縮系のオプションを付ける</h4>
+<pre><code>[c:test_pack]
+$ g++ -Os -Wl,-s add.cpp -static
+[c:test_pack]
+$ ls -l a.exe
+-rwx   563200 2012-09-14 19:22 a.exe*
+</code></pre>
+<p>ふむ、563KB ですか。まだまだ大きいですねー。</p>
+<h4 id="%E6%99%AE%E9%80%9A%E3%81%ABstatic%E3%83%93%E3%83%AB%E3%83%89%E3%81%97%E3%81%A6%E3%80%81upx%E3%82%92%E3%81%8B%E3%81%91%E3%82%8B">普通にstaticビルドして、UPXをかける</h4>
+<pre><code>[c:test_pack]
+$ g++ add.cpp -static
+[c:test_pack]
+$ ls -l a.exe
+-rwx  1173403 2012-09-14 19:24 a.exe*
+[c:test_pack]
+$ upx a.exe
+                       Ultimate Packer for eXecutables
+                          Copyright (C) 1996 - 2011
+UPX 3.08w       Markus Oberhumer, Laszlo Molnar &amp; John Reiser   Dec 12th 2011
+
+        File size         Ratio      Format      Name
+   --------------------   ------   -----------   -----------
+   1173403 -&gt;    678299   57.81%    win32/pe     a.exe
+
+Packed 1 file.
+[c:test_pack]
+$ ls -l a.exe
+-rwx   678299 2012-09-14 19:24 a.exe*
+</code></pre>
+<p>ありゃ、strip かけた時より、大きいようです。うむむ</p>
+<h4 id="strip%E3%82%AA%E3%83%97%E3%82%B7%E3%83%A7%E3%83%B3%E4%BB%98%E3%81%91%E3%81%A6%E3%80%81%E3%81%95%E3%82%89%E3%81%AB-upx-%E3%81%8B%E3%81%91%E3%82%8B">stripオプション付けて、さらに UPX かける</h4>
+<pre><code>[c:test_pack]
+$ g++ -Os -Wl,-s add.cpp -static
+[c:test_pack]
+$ ls -l a.exe
+-rwx   563200 2012-09-14 19:27 a.exe*
+[c:test_pack]
+$ upx a.exe
+                       Ultimate Packer for eXecutables
+                          Copyright (C) 1996 - 2011
+UPX 3.08w       Markus Oberhumer, Laszlo Molnar &amp; John Reiser   Dec 12th 2011
+
+        File size         Ratio      Format      Name
+   --------------------   ------   -----------   -----------
+    563200 -&gt;    156160   27.73%    win32/pe     a.exe
+
+Packed 1 file.
+[c:test_pack]
+$ ls -l a.exe
+-rwx   156160 2012-09-14 19:27 a.exe*
+</code></pre>
+<p>おー、156KB まで縮みました。これはいい</p>
+<h4 id="upx--9-%E3%81%97%E3%81%A6%E3%81%BF%E3%82%8B">UPX -9 してみる</h4>
+<pre><code>[c:test_pack]
+$ g++ -Os -Wl,-s add.cpp -static
+[c:test_pack]
+$ ls -l a.exe
+-rwx   563200 2012-09-14 19:28 a.exe*
+[c:test_pack]
+$ upx -9 a.exe
+                       Ultimate Packer for eXecutables
+                          Copyright (C) 1996 - 2011
+UPX 3.08w       Markus Oberhumer, Laszlo Molnar &amp; John Reiser   Dec 12th 2011
+
+        File size         Ratio      Format      Name
+   --------------------   ------   -----------   -----------
+    563200 -&gt;    153088   27.18%    win32/pe     a.exe
+
+Packed 1 file.
+[c:test_pack]
+$ ls -l a.exe
+-rwx   153088 2012-09-14 19:28 a.exe*
+</code></pre>
+<p>あー、さすがに、更に縮むのは 3KB 程度ですか。これは仕方がない。</p>
+<p>個人的には、1実行ファイルで100KB台ならば、まぁ許容範囲かなーという気がします。
+ただ、nfutils みたいに、多数の実行ファイルがある場合は、ちょっと悩みどころですが。</p>
+<p>さて、実行ファイル自体は、ここまで縮みましたが、配布サイズはどうなるでしょう。</p>
+<pre><code>[c:test_pack]
+$ gzip -9 a.exe
+[c:test_pack]
+$ ls -al a.exe.gz
+-rw-   150997 2012-09-14 19:28 a.exe.gz
+</code></pre>
+<p>やっぱり二重圧縮になるみたいで、それほど減りませんね。まぁ、仕方ないでしょう。</p>
+<p>@SaitoAtsushi さん、ありがとうございました。</p>
+<h3 id="%E5%90%8C%E3%81%98%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%82%92-c-%E3%81%A7%E6%9B%B8%E3%81%84%E3%81%A6%E3%81%BF%E3%81%9F">同じアプリケーションを C# で書いてみた</h3>
+<p>C++ で書いていたアプリを C# で書き直してみますた。</p>
+<pre><code>using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+
+namespace ConsoleApplication1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            StringBuilder result = new StringBuilder();
+            foreach (string e in args)
+            {
+                result.Append(e);
+            }
+            Console.WriteLine(result.ToString());
+        }
+    }
+}
+</code></pre>
+<pre><code>[C:Release]
+$ ls -l ConsoleApplication1.exe
+-rwx     4608 2012-09-14 21:17 ConsoleApplication1.exe*
+[C:Release]
+$ ConsoleApplication1.exe あ い う え お
+あいうえお
+</code></pre>
+<p class="centering block" align="center"> なにー、たったの 5KB じゃとー </p>
+やっぱり、ライブラリを外出ししてると、つよいなー。
+<p>あ、そうだ、試しに upx をかけてみよう。</p>
+<pre><code>[C:Release]
+$ upx ConsoleApplication1.exe
+                       Ultimate Packer for eXecutables
+                          Copyright (C) 1996 - 2011
+UPX 3.08w       Markus Oberhumer, Laszlo Molnar &amp; John Reiser   Dec 12th 2011
+
+        File size         Ratio      Format      Name
+   --------------------   ------   -----------   -----------
+upx: ConsoleApplication1.exe: CantPackException: .NET files (win32/.net) are not yet supported
+
+Packed 1 file: 0 ok, 1 error.
+[C:Release]
+</code></pre>
+<p>あー、無理かー。まぁ、しゃーないね。</p>
+<p>しかし、やっぱり、きょうび、C言語を使うシーンは、もう無さそうだねぇ。
+UNIX系だと、スクリプト言語。Windows だと、.NET系言語で作るのが正解か。
+まぁ、仕方ないねぇ。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

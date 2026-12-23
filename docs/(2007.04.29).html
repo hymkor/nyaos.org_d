@@ -1,0 +1,130 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20070429">(2007.04.29)</h2>
+<!-- source: 8223030373e20343e2239392 -->
+<!-- timestamp: 2007-04-30 00:43:28 -->
+<ul>
+<li>
+<p><a href="http://www.bousai.go.jp/oshirase/h17/yureyasusa/">地震のゆれやすさ全国マップ</a>
+によると、実家の近辺の計測震度増分が、
+上から二番目の 0.8〜1.0 らしく、一応ショックを受ける。
+近くの中途半端な規模な丘陵のせいかな？</p>
+</li>
+<li>
+<p>InstantRails をインストールしたものの、次どうしたらいいのか分からんので、</p>
+  <!-- ((amazon 4798013951)) --> を買ってきた。
+<p>この後の展開としては「買う」という行為によって、
+妙に安心して、勉強が停滞するというパターンが待ち受けている。</p>
+</li>
+<li>
+<p>セッション管理をしたいんだが、ファイル書き込みするとなると、
+ロックとか、いろいろめんどいので、やっかりだなぁ。</p>
+</li>
+<li>
+<p>会社が提供始めた社内向け SNS &amp; Wiki サービス、
+文法に<code>''''</code>〜<code>''''</code>(巨大文字)があったり、
+CSS をページとして編集できたりと、どっかで聞いたことがあるような特徴が…。
+松本零士ではないので、パクった！などという野暮なことは言わないが、
+ちょっとくらい影響を与えてるのかな？</p>
+</li>
+<li>
+<p>Linux ばっかやってると、BSD や UNIX で作業する時、苦労するね。
+正直、gawk や vim に慣れすぎた。</p>
+</li>
+</ul>
+<h3 id="yeti-%E3%81%AA%E3%82%8B%E3%82%A8%E3%83%BC%E3%82%B8%E3%82%A7%E3%83%B3%E3%83%88%E3%81%8C%E7%B5%90%E6%A7%8B%E3%81%AA%E5%8B%A2%E3%81%84%E3%81%A7%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9%E3%81%97%E3%81%A6%E3%81%84%E3%82%8B%E3%81%AE%E3%81%A7%E9%81%AE%E6%96%AD%E3%81%97%E3%81%9F">Yeti なるエージェントが結構な勢いでアクセスしているので遮断した</h3>
+<p>こういう奴：</p>
+<pre><code>Yeti/0.01 (nhn/1noon, yetibot@naver.com, check robots.txt daily and follows it)
+</code></pre>
+<p>ログを見ると、アクセス数が異常。</p>
+<pre><code>$ grep -ci google access_log_20070429
+87
+$ grep -ci yahoo access_log_20070429
+30
+$ grep -ci yeti access_log_20070429
+1663
+</code></pre>
+<p>robots.txt を毎日見るとか言ってるけど</p>
+<pre><code>$ awk '/Yeti/ &amp;&amp; /\/robot/' access_log_20070429 | wc -l
+     103
+</code></pre>
+<p>明らかに見過ぎです。ということで、今後、相手にしないよう、<code>.htaccess</code> で遮断。</p>
+<pre><code>SetEnvIf User-Agent &quot;Yeti&quot;              ng
+
+order allow,deny
+allow from all
+deny from env=ng
+</code></pre>
+<p>さいなら</p>
+<h4 id="%E5%8F%82%E8%80%83">参考</h4>
+<ul>
+<li><a href="http://memo.jj-net.jp/218">【IT-resucue】Yeti/0.01(yetibot@naver.com) naver.comの新たなクローラ（？）が登場</a></li>
+<li><a href="http://memo.jj-net.jp/164">【IT-resucue】DoS攻撃/DoSアタック対策 : User-agent によるアクセス制御/アクセス拒否</a></li>
+</ul>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

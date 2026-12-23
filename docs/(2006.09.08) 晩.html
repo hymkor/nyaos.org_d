@@ -1,0 +1,136 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20060908-%E6%99%A9">(2006.09.08) 晩</h2>
+<!-- source: 8223030363e20393e2038392026e999a -->
+<!-- timestamp: 2007-04-10 13:50:00 -->
+<ul>
+<li>
+<p>お客さんとこのディスクが壊れたので、話し合いは延期。
+これで月曜の憂鬱さが、通常の３倍に。
+早く赤く塗装しなきゃ、右肩を（違う違う）</p>
+</li>
+<li>
+<p>子共は先生に贔屓されてると、同級生にいじめられないかと、不安に感じるそうです。</p>
+</li>
+<li>
+<p>セキュリティーのためと称して、本部系が「あれもこれも禁止」と言い出してきている。
+「自由を認めるのではなく、禁止することで身を守る」
+というのは、社長がご批判されるところの「官僚的な発想」以外の何者でもないんだが、
+それが分からないという時点で「程度」が知れるというものだ。</p>
+<ul>
+<li>というような「程度」です。</li>
+</ul>
+</li>
+<li>
+<p>というような一連の思いも、行動に加速をかけている要因なのだ。
+まぁ、たぶん、どこも似たような感じなんだろうけどね。</p>
+</li>
+<li>
+<p>とど</p>
+<ul>
+<li>Oracle 試験申し込み</li>
+<li>todo.hta をつくる。</li>
+<li>原稿、早く書け！</li>
+<li>amazon プラグイン、早く作れ</li>
+<li>プラグインマネージャ、早く直せ</li>
+<li>えぇい、Y!BB、戯事はやめろ</li>
+<li>大佐いけません</li>
+</ul>
+</li>
+</ul>
+<h3 id="wifky-%E8%AA%8D%E8%A8%BC">[wifky] 認証</h3>
+<p>wifky の認証って、モードを持たず、最後に証明のサインする方式になっている。
+これは作る方から言うと、お手軽でいいんだけれども</p>
+<ul>
+<li>パスワードを何回もタイプしなくてはいけない</li>
+<li>情報を隠すというのがやりにくい</li>
+</ul>
+<p>ので、ログイン画面を作って、モードを作った方がよい、といえばよい。
+が、モード情報の持たせ方が問題だ。
+一般的には BASIC 認証か、クッキーというところか。</p>
+<p>BASIC 認証の場合、.htaccess に認証を必要とする CGI を指定するわけなんだが、
+wifky は入口が一つなので、認証なしとありを分けられない。
+よって、使えない。</p>
+<p>ということで、クッキーということになるんじゃろが、
+ものの本には、クッキー自身にパスワードの類を入れるのはセキュリティー上やばく
+(理由は理解する)、ランダムな通し番号をセッションID として持たせるべきとある。</p>
+<p>サーブレットなら、その辺、フレームワークがよしなにしてくれるようだが、
+CGI だと、ディスクファイル上に、その ID に紐付く情報を記録し続けねばならぬ。
+毎回ディスクを「読み<strong>書き</strong>」するのは嫌だなぁ。</p>
+<h3 id="%E7%B6%99%E7%B6%9A%E3%81%AF%E5%8A%9B%E3%81%AA%E3%81%97">継続は力なし</h3>
+<p>継続は力なりとか言うけど、わたしにとっちゃ、逆だ。</p>
+<p>既に動いているものを改良は楽だが、新規に作るのは、ごっつしんどい。
+どうやればいいのか、ノウハウが乏しいからね。</p>
+<p>だから、あらたなものを作るよりは、ついつい現状のものの改良に逃げてしまう。
+そっちの方がプチな成果が出しやすいから。
+でも、プチな成果は、プチな評価で終わってしまうことが多い。</p>
+<p>というわけで、わたしはいつも次の新境地を切り開きたいと思っているのだが、
+しんどいので、やっぱり、よく知っているところへ逃げてしまう。
+はやく、nyaos → wifky の次へ飛躍したいな。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

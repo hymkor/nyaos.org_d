@@ -1,0 +1,139 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="%E8%A8%B3-code-golf-%EF%BD%9C-dancing-queens">[訳] Code Golf ｜ Dancing Queens</h2>
+<!-- source: b58e8a3bd50234f646560274f6c66602c7024416e63696e6760215575656e637 -->
+<!-- timestamp: 2007-04-10 13:51:54 -->
+<ul>
+<li><a href="http://codegolf.com/dancing-queens">Code Golf | Dancing Queens</a></li>
+</ul>
+<p>クイーンは何回動けるだろう。</p>
+<h3 id="%E8%AA%B2%E9%A1%8C">課題</h3>
+<p>この挑戦では、たくさんのクイーンを含むチェスボードが与えられる。
+クイーンがチェスボードの縦横斜めに動けるということを考慮した上で、
+いくつの可能な限り異った動きがありえるかを検証するのだ。
+【訳注：examine the board の意味がわからんので省く】</p>
+<p>たとえば、ボードの左上の角(Q=クイーン,_=空のマス)のクイーン：</p>
+<pre><code>Q_______
+________
+________
+________
+________
+________
+________
+________
+</code></pre>
+<p>は、下方向の7つのマスのいずれかと、右方向の7マス、右下の7マスへ移動できる。
+このケースにおいては、21 が探すべき回答だ。</p>
+<p>若干複雑な例：</p>
+<pre><code>Q_______
+_Q______
+________
+________
+________
+________
+________
+________
+</code></pre>
+<p>この場合、角のクイーンは、
+斜め位置の移動を妨げられた位置より、縦横の14マスに移動できる。
+もう一方のクイーンは、上に1マス、左に1マス、左下に1マス、下に6マス、
+右に6マス斜め右下の6マス、右上の1マス、形22マス移動できる。
+それゆえ、このパズルをで探すべき解は 36 である。</p>
+<h3 id="%E8%A9%B3%E7%B4%B0%E6%83%85%E5%A0%B1">詳細情報</h3>
+<ul>
+<li>ボードは、標準入力から得る。
+ボードは改行で区切られた 8行で与えられる。
+各行は 8文字長(改行除く)で、各文字は、
+クイーンがいることを示す大文字の Q か、
+空のマスであることを示すアンダスコア _ のいずれかである。</li>
+<li>どのボードにも、最低1クイーン、最大11クイーンいる。</li>
+<li>プログラムは、提供されたボードにおいて、移動可能マス
+【moves possibleを意訳】が幾つあるか表示する</li>
+<li>諸君のコードは、各ミッションにつき 7 回実行させられることになる。
+成功とみなされるには、7回の実行をパスする必要がある。</li>
+</ul>
+<h3 id="%E8%A9%B3%E7%B4%B0%E4%BE%8B">詳細例</h3>
+<p>上で述べたとおり、諸君のプログラムは 7 回実行される。
+最初の3回では、同じ図が与えられることになる。
+以下のリンクをクリックすれば、入力に対し、どんな出力が期待されているか
+観ることができる。</p>
+<ul>
+<li><a href="http://codegolf.com/competition/run/20/1">Run 1 - Corner Queen.</a></li>
+<li><a href="http://codegolf.com/competition/run/20/2">Run 2 - Opposite Queens.</a></li>
+<li><a href="http://codegolf.com/competition/run/20/3">Run 3 - 4 Queens.</a></li>
+<li><a href="http://codegolf.com/competition/run/20/4">Run 4 - 5 Queens.</a></li>
+</ul>
+<p>5,6,7回目の実行では、異なるようセットアップされたボードを受信することになる。
+<a href="http://codegolf.com/competition/run/20/5">こちらをクリック</a>してもらえば、
+ランダムボードの例を見ることができる。
+ページをリロードすれば、新しい図を得られる。</p>
+<h3 id="%E8%AC%9D%E8%BE%9E">謝辞</h3>
+<p>このチャレンジを提案・提出してくれた、
+<a href="http://markbyers.com/">Mark Byers</a>に改めて、御礼申しあげる。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

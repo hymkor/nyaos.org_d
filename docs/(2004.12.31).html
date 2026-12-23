@@ -1,0 +1,239 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20041231">(2004.12.31)</h2>
+<!-- source: 8223030343e21323e2331392 -->
+<!-- timestamp: 2007-04-10 13:48:28 -->
+<h3 id="%E5%B9%B4%E6%9C%AB%E3%81%AE%E6%AD%A3%E3%81%97%E3%81%8F%E3%81%AA%E3%81%84%E9%81%8E%E3%81%97%E6%96%B9">年末の正しくない過し方</h3>
+<p>30日は、17時起床。だが、頭痛が酷いため、ゴロゴロして過す。</p>
+<p>31日。頭痛が解消されたが、起床が12時頃になってしまったため、
+大掃除の時間が短い。チャッチャッと済まさねばならぬ。
+一般のご家庭はとっくの昔に大掃除など終わらしているに違いない。</p>
+<p>捨てるものは捨てる、残すものは置くべき場所に、とっとと移す。
+でないといつまで経っても終わらぬ。</p>
+<p class="centering block" align="center"> つーか、寒いから、早く終わらせたいんだぁぁぁぁぁぁ！ \<\<
+<p>でも、動いてたら、だんだん暖かくなってきたよ。</p>
+<p>うちの両親は、そろそろ、どこに出しても恥しくない
+立派な「年寄り」になってきたので、やることがトロくなってきた。
+活花とか、そんなの、どうでもいいから、ゴミ増やさないでくれ ＞母上</p>
+<p>とりあえずは、兄貴夫婦が帰ってきた時に目につく範囲（玄関・廊下）について、
+特急ザウルス（古っ！）で終わらせて、本日の大掃除は終了。
+もう自室はいいや、来年で。</p>
+<h3 id="oracle-%E3%83%AA%E3%82%AB%E3%83%90%E3%83%AA%E3%83%A1%E3%83%A2">Oracle リカバリメモ</h3>
+<p>えーと、一昨日、徹夜した時の作業について、
+忘れないうちにメモっておこう。
+なお、ちょっと腕がある Oracle エンジニアの人にとっては、
+こんなの常識の範疇なので、これを見て勉強するのは、かなり危険だ。
+おすすめしない。</p>
+<p>失なわれたデータを復帰させるために、数日前にとった
+Oracle のテープバックアップを別のサーバへ復帰させて、
+そこから、必要なデータを抽出させることにした。</p>
+<p>テープから読み出すのは、NetVault とかいう、
+よー分からんツールなので、そこんとこは分かる奴を
+呼び出してやってもらった。
+さて、ファイルは揃った。ここから Oracle をなんとか
+OPEN 状態に持ってこなくては。</p>
+<p>Oracle の動作状態として、NOMOUNT,MOUNT,OPEN という３状態がある。
+おおざっぱに言うと、</p>
+<ul>
+<li>NOMOUNT
+<ul>
+<li>Oracle はパラメータファイルを読み出す以外、
+ディスク上に何もアクセスしない。</li>
+</ul>
+</li>
+<li>MOUNT
+<ul>
+<li>Oracle は制御ファイルにはアクセスする。
+REDO ログへのアクセスはユーザの発行する SQL 次第だったような気がする。
+データファイルへは一切アクセスできない。
+故に、ここの状態で参照できるテーブル/ビューは
+<tt>V$<em><strong><strong></tt> とかいう奴だけとなる
+(ビュー：<tt>V$</strong></strong></em></tt>の差す本体のテーブルもあったはずだが忘れた）。
+DBA_***** とかは、システム表領域にあるので、ここではアクセスできない。
+また、Perl/DBI や Ruby/OCI では接続すら出来ない。</li>
+</ul>
+</li>
+<li>OPEN
+<ul>
+<li>データファイルにフルアクセスできる。平常状態。</li>
+</ul>
+</li>
+</ul>
+<p>さて、オンラインで取得したバックアップから復帰させる時は、
+いきなり OPEN 状態には出来ない。
+というのも、バックアップを取っている段階でも、刻一刻と
+データファイルは更新されているので、
+最初にとった部分と最後にとった部分で時間差があるからだ。
+故に、データファイルに対して、アーカイブREDOログという
+バイナリ更新差分ファイルを適用させ（ロールフォワードとか言うらしい）、
+全データファイルの時系列的一貫性を合わせる必要がある。
+そのため、まず、SHUTDOWN 状態から、MOUNT 状態にもってゆかなくてはならない。</p>
+<pre><code>    SQL&gt; startup mount;
+</code></pre>
+<p>だが、見事に、MOUNT すら出来ないではないですか！
+（エラーメッセージを載せたいところだが、
+唯一の作業記録たる脳内にすら残っていなおので、勘弁）。
+よく見ると、NetVault のオジサンは制御ファイルを規定された場所に
+復元してくれていないかったようだ。単純に移動させることで、起動した。
+実は、ここで、パスワードファイルらしきものがないという警告が出たのだが、
+「別にそのまま本番運用で使うわけでもない」ので、無視した。</p>
+<p>次に発行したのは</p>
+<pre><code>    SQL&gt; recover database until cancel using backup controlefile
+</code></pre>
+<p>だったような「気がする」。
+バックアップからひっぱってきた制御ファイルを使って、
+明示的にキャンセルするまで、順にアーカイブ REDO ログを当てて、
+とにかく、データベースを直してくれという意味だったような「気がする」。</p>
+<p>&gt;&gt; 「気がする」が多すぎて怖いんですが &lt;&lt;</p>
+<p>まぁ、本番 DB じゃないし。
+ところが、これがうまくいかない。
+というのも、データファイルが足りないのだ。</p>
+<p>バックアップは、全てとればいいというものではない。
+バックアップ処理自体、DB サーバやネットワークに負荷をかけるので、
+捨ててよいものや、作り直しが効くものについては、パスするのも判断だ。
+ということで、実は、作業用で一時的に保持されるようなデータ以外以外が
+入っていない表領域はバックアップをとっていない。
+そいつが無いといって、Oracle は文句を言ってきた。</p>
+<p>そこで儂らが発行したのは</p>
+<pre><code>    SQL&gt; alter database datafile '〜' offline;
+</code></pre>
+<p>というコマンドじゃった。
+そのデータファイルをオフラインにしとけというわけだ。
+これで、recover database は一応実行できた。
+だが、最後の最後、Oracle を OPEN 状態に出来ない。
+メッセージによると、
+「この状態で OPEN すると、(オフライン状態の)データファイルが壊れるぞ」
+ということらしい。正解は</p>
+<pre><code>    SQL&gt; alter database datafile '〜' offline drop;
+</code></pre>
+<p>と(復元しないでよい)データファイルを破棄してしまうことだった。
+書いてしまうと簡単だが、この SQL を確認するのに手間どったよ。
+アーカイブ REDO ログが一個足りないんじゃないかとか、もう試行錯誤しまくり。</p>
+<p>&gt;&gt; おまいは本当に DB エンジニアかと </p>
+と問われそうな状態だが、まぁいいじゃないか。本番DBちゃうんやし。
+というわけで、最後は</p>
+<pre><code>    SQL&gt; alter database open resetlogs;
+</code></pre>
+<p>で完了である。Oracle OPEN できた、やたー。
+（本番 DB であれば、この後、drop したデータファイルを含む表領域も破棄する
+作業が発生するが、所詮、一時的に利用する DB なので、パスした）</p>
+<p>次に復元した DB から、失なわれたデータを抽出し、
+それを本番 DB に戻さねばららぬ。
+今回はエクスポート・インポートを使う…が、
+Oracle のエクスポートは阿呆なので、テーブル単位にか出来んのだ。
+ということで、SQL 的に一時テーブルへコピーしてから、
+それをエクスポート/インポートして、それを戻すことにした。</p>
+<p>ここのところ、一度書いては見たが、別段面白くはないので、省略する。
+一つ学んだテクとしては、同じスキーマのテーブルを作成する SQL：</p>
+<pre><code>    SQL&gt; create table x_foo as 
+	 select * from foo where bar = 'XXX';
+</code></pre>
+<p>くらいだろうか。
+ここで where 以降に決して満たされることのない条件を書くのがポイント。
+これで、レコードは作成されず、テーブルだけ作成される。
+その後、</p>
+<pre><code>    SQL&gt; alter table 〜 move tablespace … ;
+</code></pre>
+<p>などで、容量がある表領域にテーブルを移動させてから使うがよろし。</p>
+<h4 id="%E3%81%BE%E3%81%A8%E3%82%81">まとめ</h4>
+<p>ワールドレポートで有名な、
+ハドソン研究所主席研究員の日高義樹氏風にまとめてみよう。</p>
+<ul>
+<li>Oracle は糞である。センスがない。
+コマンドライン編集機能不在の SQL*Plus はその象徴である。</li>
+<li>こんなテク知ってても、Oracle が滅びたら、いっしょに自滅する。
+技術者は特定の技術に特化しすぎないよう警戒すべきである。</li>
+<li>Ｄ言語向けプリコンパイラでもリリースしたら、ちょっとは見直してやる。</li>
+</ul>
+<p>そんなこと、どこに書いてるねん。</p>
+<h3 id="%E9%9D%99%E7%9A%84%E8%A8%80%E8%AA%9E%E3%81%AE%E5%BE%A9%E6%A8%A9">静的言語の復権</h3>
+<p><a href="http://www.rubyist.net/~matz/20041229.html#p02">
+Matz にっき</a>より：</p>
+<blockquote>
+<p>Prototype版PythonことProthonの作者、Mark Hahnが、
+その後、.NET上の動的言語の開発を始めたが、
+<br>：(中略)
+<br>というようなことから、
+動的言語への「信仰」を失ってしまった、とかいう話。</p>
+</blockquote>
+<p>これは、私にとってのD言語に「ちょっとだけ」似てるなぁ。
+連想配列・可変長配列・例外処理・ガベージコレクタを標準で装備するＤ言語は、
+gawk なみの機能は既に十分カバーしている。
+実行ファイル単体で配布できるし、今後のライブラリの充実を考えると、
+用途によっては、Perl を置き替えることも可能だろう。</p>
+<p>Java や Ruby の成功により、インタプリタばかり注目を浴びてきた昨今であるが、
+今後は、D言語や C-- により、ネイティブコードベースのコンパイラ言語も
+見直されることであろう、きっと。</p>
+<h3 id="%E4%BF%BA%E9%81%94%E3%81%AE%E5%B9%B4%E6%9C%AB%E3%81%AF%E3%81%BE%E3%81%A0%E7%B5%82%E3%82%8F%E3%81%A3%E3%81%A1%E3%82%83%E3%81%84%E3%81%AD%E3%81%87%EF%BC%81">俺達の年末はまだ終わっちゃいねぇ！</h3>
+<p>とりあえず、今年はまだ 12月34日まであると考えております。
+件の大作業が終わらない限り、我々の新しい年は始まりません。
+というわけで、私への新年の挨拶は、世間で言うところの、
+1月4日までお待ちくださいません。</p>
+<p>それでは皆様、よいお年を！</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20051026">(2005.10.26)</h2>
+<!-- source: 8223030353e21303e2236392 -->
+<!-- timestamp: 2007-04-10 13:49:14 -->
+<h3 id="%E7%94%9F%E6%B4%BB%E3%81%AE%E7%9F%A5%E6%81%B5">生活の知恵</h3>
+<p>前の日の晩に「ひとりうぃき」に次の日にやることの手順書を書いとくと、
+朝、頭のエンジンが全くかからなくても、それなりに仕事が進みますなぁ。</p>
+<p class="centering block" align="center"> おまえは、新卒の新人か！！ </p>
+いやね、ほら、下手に晩に作業して、しくじると、夜中に呼び出されるでしょ。
+それに、うちは進捗会を夕方にやるから、TO DO もばっちり頭に残ってるしね。
+<p>&lt;&lt;[ChangeLog はオープンデータ
+|http://nais.to/%7Eyto/clog/2005-10-25-4.html]&gt;&gt;</p>
+<p>「wifky だってオープンデータだぜ!!」と大声で言いたいところですが、
+たいていの wiki も何となくそのような気がするので、
+小声でこっそりと隅の方で穴掘って言っときます。</p>
+<p>なお、一応、解説しときますと、ワークディレクトリ(wifky.dat)の中に
+あるファイルは次の４種類「だけ」です。</p>
+<ul>
+<li>ページテキストファイル（/^[0-9a-f]+$/ にマッチするファイル名）
+<ul>
+<li>TEXTAREA から入力されたテキストが無加工のまま入っている。
+pack(&quot;h*&quot;,&quot;ファイル名&quot;) でページ名(ただしEUC)が得られる。</li>
+</ul>
+</li>
+<li>添付ファイル（/^([0-9a-f]+)__([0-9a-f]+)$/ にマッチするファイル名）
+<ul>
+<li>__ の前がページ名。後が添付ファイルの UP 時の名前。
+ファイル名の変換方法はページ名と同じ。
+pack(&quot;h*&quot;,$1) でページ名(EUC)、pack(&quot;h*&quot;,$2) でファイル名(EUC)が得られる。</li>
+</ul>
+</li>
+<li>パスワードファイル ( __0716373777f62746 の１個だけ)
+<ul>
+<li>符号化されたパスワードを始めとして、設定情報が入っている。</li>
+</ul>
+</li>
+<li>プラグインスクリプトファイル (*.pl)
+<ul>
+<li>ユーザが FTP で置く以外、勝手に作られることは無い。
+wifky はこれを起動時に読み込む(require する)だけ。</li>
+</ul>
+</li>
+</ul>
+<p>基本的に wifky のポリシーとして、
+パスワードファイル以外にユーザに見えない隠しファイルは作りません。
+これはプラグインも例外ではありません。</p>
+<p>例えば、コメントデータは comment.0 という添付ファイル、
+リファラーデータは referer.txt という添付ファイルに保管されます。
+（コメントは comment.txt の方がよかったなぁ…）</p>
+<p>これらのデータは、ユーザがアップロードした添付ファイルと同様に
+ダウンロード／削除がウェブオペレーションで可能です。
+便利っしょ？（自慢するほど、便利なのかなぁ…）</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

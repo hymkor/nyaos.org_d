@@ -1,0 +1,167 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20110220">(2011.02.20)</h2>
+<!-- source: 8223031313e20323e2230392 -->
+<!-- timestamp: 2011-02-20 17:17:48 -->
+<h3 id="%E6%9C%9D%E3%81%8B%E3%82%89%E7%96%B2%E3%82%8C%E3%81%9F">朝から疲れた</h3>
+<p>大阪の実家に佐川急便がYahoo!BB のADSLモデムの交換に来たらしい。
+といっても、こちらは申し込んだ覚えもなく、
+何を交換に来たのかも当初分からなかったので、
+両親は一度佐川にお引き取り願ったらしい。</p>
+<p>こちらから問い合わせるにしても、両親は要領を得なくて、
+佐川の伝票に書いてある情報一つ、なかなか、こちらに伝えられない。
+せめて写メでも使えたらなぁ
+<em>(携帯持ってるけど、純粋な電話としてしか使えない)</em>。
+年寄だから仕方ないけど。</p>
+<p>そこを何とか聞き出したところ、送り主の電話番号などはなかったが、
+佐川急便の問合せ先電話番号と店番と配送番号は分かった(ぜいぜい…)。</p>
+<p>で、佐川急便に問い合わせて、Yahoo! の送り主の番号をゲット。
+だが… かけてみたところ、全て機械応答。
+自動音声で説明してくる選択肢は、関係ないケースばかり。
+<em>(「その他」があればいいんだけど、それが無い)</em></p>
+<p>仕方無いので、ウェブで、こういう場合にかける電話番号が無いか調べてみたが…
+やはり、ナッシング。Yahoo!BB の問合せ窓口は最悪だ(前も苦労した)。
+唯一、例外的にウェブフォームだけが何でも書いてよさそうなので、
+状況の確認の依頼を書いてみる。</p>
+<pre><code>こちらから申し込んだ覚えは無いのに、佐川急便経由で、
+新品のADSLモデム？を現行使用品と交換という形で配送されてきましたが、
+何かの間違いではないでしょうか？
+
+わたくし設置場所の住所に居住しておらず、現在は両親がいるだけなので、
+詳細は分からないのですが「配送された接続機器一覧」のページを見て
+はじめて：
+
+◎レンタル    トリオ3-Gplus      2269041094052   2011/02/18
+
+とあり、送られてきたのが、御社のモデムと分かりました。
+
+その時は、結局、佐川急便の方にはお引き取りいただいたため、
+現在、新品の方は佐川急便預りとなっております。
+本件について、特に御社から何も連絡はいただいておらず、
+こちらも故障した等の連絡をした覚えがございません。
+
+おそれいりますが、ご確認の上、どういうことが、
+ご連絡の程、よろしくお願い致します。
+</code></pre>
+<p>オウム返しの自動返信メールがすぐ来たので、一応、受理はされたようだが…、
+もし本当に要交換なら、次の週末に実家に帰らんといかんな。
+それは避けたいなー*(交通費がね…)*</p>
+<p>そんなわけで、朝からヘトヘト</p>
+<h3 id="willcom%E8%A7%A3%E7%B4%84">Willcom解約</h3>
+<p>ついに解約した。</p>
+<p>山奥の工場で、会社とデータのやりとりをするのに「AirH&quot;」は
+非常に重宝していたんだが、東京転勤以来、
+ほとんどそういうのは無くなってしまっており、
+通信の固定費用は完全にお金の無駄になってしまっていた。</p>
+<p>歴代機器は以下の通り。もう7,8年くらい使ってたんじゃなかろうか</p>
+<ol>
+<li>初代AirH&quot;カード → ほぼ故障</li>
+<li>W-ZERO3[es] → 液晶が線欠陥だらけになった</li>
+<li>I-O DATA の USB-WSIM</li>
+</ol>
+<p>せめて、Android 搭載機が出てきてくれれば、
+そちらの購入というのは充分ありえたんだが…。</p>
+<p>嫌な顔一つせずに対応してくれたショップのおねいさん、
+ごめんなさいね。</p>
+<h3 id="python-%EF%BC%91%E5%9B%9E%E3%81%97%E3%81%8B%E5%91%BC%E3%81%B0%E3%82%8C%E3%81%AA%E3%81%84%E9%96%A2%E6%95%B0">[Python] １回しか呼ばれない関数</h3>
+<ul>
+<li><a href="http://d.hatena.ne.jp/nagoya313/20110220/1298182311">一回しか呼ばれない関数 - 名古屋３１３の日記</a></li>
+</ul>
+<p>C++ でやるのはすごいなー。Python だと、デコレータ使って、こうかな：</p>
+<pre><code>[c:tmp]
+$ cat once.py
+def runonceonly(func):
+    first=[ True ]
+    def func_(*args):
+        if first[0]:
+            first[0]=False
+            func(*args)
+    return func_
+
+@runonceonly
+def foo(n):
+    print &quot;n=%d&quot; % n
+
+@runonceonly
+def bar(s):
+    print &quot;s=%s&quot; % s
+
+foo(1)
+foo(2)
+foo(3)
+
+bar(&quot;a&quot;)
+bar(&quot;b&quot;)
+bar(&quot;c&quot;)
+[c:tmp]
+$ python once.py
+n=1
+s=a
+</code></pre>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

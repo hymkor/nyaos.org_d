@@ -1,0 +1,123 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20040516-%E3%81%95%E3%82%89%E3%81%B0%E3%82%B3%E3%82%B3%E3%83%AD%E3%82%B0">(2004.05.16) さらばココログ</h2>
+<!-- source: 8223030343e20353e2136392023e18593e28983e180b3e283b3e283b3e38da3e280b -->
+<!-- timestamp: 2007-04-10 13:47:47 -->
+<h3 id="%E3%82%B3%E3%82%B3%E3%83%AD%E3%82%B0%E8%A7%A3%E7%B4%84">ココログ解約</h3>
+<p>今年の1月に、ちょっとだけ利用していた
+@nifty のココログ版「抗鬱機動隊」ですが、
+tDiary 上にコンバートしました。</p>
+<p>簡単なスクリプトと、テキストファイルの手編集でゴテゴテやったのですが、
+幸い、なんとかコメントもうまいこと変換できたようです。
+(といっても、ねういちさんから 1 回いただいただけですが ^^)。</p>
+<p>ということで、元のココログのサイトですが、
+今、分散したサイトを集約する意味で、解約してしまいました。
+こうやって、@nifty から徐々に撤退してゆくのでございます。</p>
+<p>でも、一番の問題はメールアドレスだよなぁ。
+ほとんどの契約を @nifty のアカウントでやってるからなぁ。</p>
+<h3 id="%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9E%E3%83%BC%E5%B1%B1%E9%A0%AD%E7%81%AB">プログラマー山頭火</h3>
+<p>吐きたいぐちが…つまって出せない</p>
+<h3 id="tdiary-%E3%83%86%E3%82%B9%E3%83%88%E7%92%B0%E5%A2%83">[tDiary] テスト環境</h3>
+<p>テスト環境を構築した。
+といっても、本番サーバに別のディレクトリに
+tDiary をインストールしただけだが
+（←こいつ、なんか仕事でも同じように、
+同一筐体にテスト環境作ってやがりますよ。
+なんとか言ってやってください）。
+これで、読者に迷惑をかけずに、いろいろ出来るわい。</p>
+<p>しかし、telnet 可能なアカウントがないのは、きついなぁ＞lolipop。
+Windows で編集して、ftp 転送ってことやってると、
+うっかり改行/漢字コードが変えたり、変えなかったりするといった、
+コードの統一し忘れというヘマをやってしまう。
+telnet(ssh か)できれば、vi で編集できるので、そんな心配はないのだが。
+しまったなぁ。ここまで考えてなかったよ。
+cron が使えない以外に、こんな(私しか感じないような)使い勝手の悪さがあったとは。</p>
+<p>ところで、結城さんの Wiki も、
+実は入れたのだが、今一活用するネタがない。
+NYAOS 関係もあまり需要ないしのー。</p>
+<h3 id="%E3%81%8A%E3%81%95%E3%82%93%E3%81%BD-%E6%83%85%E7%B7%92%E4%B8%8D%E5%AE%89%E5%AE%9A">[おさんぽ] 情緒不安定</h3>
+<ul>
+<li><a href="http://www.apa-apa.net/kok/news/kok198.htm">悲劇の島エロマンガ島</a>
+(<a href="http://mil.chu.jp/commu/modules/pukiwiki/index.php?cmd=read&amp;page=%5B%5BFrontPage%2F2004-05-16%5D%5D">Winds_from_OZ - FrontPage/2004-05-16 (PukiWiki)</a>より)
+<ul>
+<li>………</li>
+</ul>
+</li>
+</ul>
+<h3 id="tdiary-%E3%82%A2%E3%83%83%E3%83%97%E3%83%AD%E3%83%BC%E3%83%89%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%8828200404122920%E3%81%BD%E3%81%99%E3%81%A8%E3%81%AC%E3%82%8B%E3%81%AC%E3%82%8Bhtml-%E3%81%9D%E3%81%AE%E5%BE%8C">[tDiary] <a href="%282004.04.12%29%20%E3%81%BD%E3%81%99%E3%81%A8%E3%81%AC%E3%82%8B%E3%81%AC%E3%82%8B.html">アップロードスクリプト</a> その後</h3>
+<p>以前、ちょっと騒いでいた、replace なのに、変な append に
+なってしまうと騒いでいた件ですが、原因判明しました。
+CGI パラメータの old に空白が入っていました。
+(「<code>old=20040421</code>」となるべきところが
+「<code>old=2004 421</code>」になっていた)</p>
+<p>なんともまぁ、初歩的なミス…もうね、阿呆かと、馬鹿かと。
+誰か、小一時間、問いつめてください。
+正座して、お待ち申し上げております。</p>
+<p>とりあえず、何か役立つモノが出来たら、公開しますです</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

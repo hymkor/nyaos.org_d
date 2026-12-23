@@ -1,0 +1,119 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20090501">(2009.05.01)</h2>
+<!-- source: 8223030393e20353e2031392 -->
+<!-- timestamp: 2009-05-01 11:43:38 -->
+<h3 id="excel-vba-%E3%81%A7-linux-%E3%81%AE%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%82%92%E7%94%9F%E6%88%90%E3%81%99%E3%82%8B%E6%99%82%E3%81%AF">Excel-VBA で Linux のファイルを生成する時は</h3>
+<p>改行コードを最初から LF にしておいてもらうようにしなくちゃな。</p>
+<p>というか、Linux のテキストファイルを Excel で自動生成するのって、
+どうにも「邪道」に思えて仕方がない。</p>
+<p>いや、それなりに合理的な方法なんだけどね。</p>
+<h1 id="%E3%81%9D%E3%82%8C%E3%80%81%E5%8D%98%E3%81%AB-visualbasic-%E3%81%8C%E5%AB%8C%E3%81%84%E3%81%AA%E3%81%A0%E3%81%91%E3%81%8B%E3%81%A8%E6%80%9D%E3%81%86-%EF%BC%9E-%E8%87%AA%E5%88%86">それ、単に VisualBasic が嫌いなだけかと思う ＞ 自分</h1>
+<h3 id="%E3%80%8C2%E9%80%B2%E3%81%AE%E6%B5%AE%E5%8B%95%E5%B0%8F%E6%95%B0%E7%82%B9%E6%95%B0%E3%81%A7%E3%80%8100000005%E3%81%AF%E6%AD%A3%E7%A2%BA%E3%81%AB%E8%A1%A8%E7%8F%BE%E3%81%A7%E3%81%8D%E3%81%BE%E3%81%9B%E3%82%93%E3%80%8D%E3%81%AF%E3%81%A9%E3%81%86%E3%82%84%E3%81%A3%E3%81%9F%E3%82%89%E8%A8%BC%E6%98%8E%E3%81%A7%E3%81%8D%E3%82%8B%E3%81%AE%E3%81%A7%E3%81%97%E3%82%87%E3%81%86%E3%81%8B%EF%BC%9F">「2進の浮動小数点数で、0.0000005は正確に表現できません」はどうやったら証明できるのでしょうか？</h3>
+<ul>
+<li><a href="http://okwave.jp/qa4899489.html">四捨五入関数を作りたい -OKWave</a></li>
+</ul>
+<p>ある数 S を 2進数で表現する場合、各桁の数字と対応する数列 a<sub>k</sub> は</p>
+<blockquote>
+<p>＋∞<br />
+S=Σa<sub>k</sub>2<sup>k</sup> (a<sub>k</sub>=0 or 1)<br />
+k=-∞</p>
+</blockquote>
+<p>となる。ここで  Sは、有限の桁数 n の2進数で「正確に表現できる」とすると</p>
+<blockquote>
+<p>　 n<br />
+S=Σa<sub>-k</sub>2<sup>-k</sup><br />
+k=1<br />
+<br />
+S=2<sup>-n</sup>Σa<sub>-k</sub>2<sup>n-k</sup><br />
+1/S = 2<sup>n</sup>/Σa<sub>-k</sub>2<sup>n-k</sup></p>
+</blockquote>
+<p>S=0.0000005 を代入すると</p>
+<blockquote>
+<p>2000000 = 2<sup>n</sup>/Σa<sub>-k</sub>2<sup>n-k</sup><br />
+5<sup>7</sup> = 2<sup>n-9</sup> / Σa<sub>-k</sub>2<sup>n-k</sup><br /></p>
+</blockquote>
+<p>ここで：</p>
+<ul>
+<li>左辺は自然数であるから、右辺も自然数である必要がある。</li>
+<li>そのためには、Σa<sub>-k</sub>2<sup>n-k</sup> は、
+2<sup>n-9</sup>  の約数である必要がある。</li>
+<li>2<sup>n-9</sup> には、2の累乗しか約数がないから、
+2<sup>n-9</sup> の約数は、2<sup>m</sup> (m=0,1…n-9)と表せる</li>
+</ul>
+<p>より</p>
+<blockquote>
+<p>5<sup>7</sup> = 2<sup>n-m-9 </sup></p>
+</blockquote>
+<p>と表現できる。
+だが、5<sup>7</sup> は 2の倍数ではない。これは矛盾する。</p>
+<p>したがって、0.0000005 は 有限の桁数 n の2進数で「正確に表現できない」</p>
+<hr />
+<p><strong>なんか、非常に馬鹿なことを書いた気がするが、気にしないことにしよう。</strong></p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20060203">(2006.02.03)</h2>
+<!-- source: 8223030363e20323e2033392 -->
+<!-- timestamp: 2007-04-10 13:49:27 -->
+<ul>
+<li>諸般の事情により、会社の機関誌を真面目に読んだ。
+他部門は、すげーな。うちもがんばらねば。</li>
+</ul>
+<h3 id="wifky-safari-%E3%81%A7%E3%81%AE%E8%A1%A8%E7%A4%BA%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF%E3%81%8C-knoppix-%E3%81%A7%E5%87%BA%E6%9D%A5%E3%82%8B%E4%BB%B6%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6">[wifky] Safari での表示チェックが KNOPPIX で出来る件について</h3>
+<p>すごいよ、<a href="http://d.hatena.ne.jp/lukewarm/20060201#p2">id:lukewarm</a>さん！</p>
+<p>しかし、こんな時に限って、KNOPPIX の CD-ROM が会社だ。</p>
+<h3 id="revisionistwikihttpscllittlestarjprevwikiviewcgi%E3%81%AE%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%9A%E3%83%BC%E3%82%B8%E3%81%8C%E8%8D%92%E3%82%89%E3%81%95%E3%82%8C%E3%81%A6%E3%81%84%E3%81%9F%E3%80%82%E3%80%82"><a href="http://scl.littlestar.jp/revwiki/view.cgi">RevisionistWiki</a>のホームページが荒らされていた。。</h3>
+<p>が、そこは履歴管理のしっかりとした WikiEngine でのこと。
+元ページとの差違もきっちりと記録されているし、
+なにより、荒らした奴の IP アドレスがしっかりと抜かれている！
+（armindra って誰よ）</p>
+<p>凍結という Wiki としてはやや邪道(?)な方法で防衛する wifky とは違う、
+まさにこれが王道なのだなぁと思い知らされた今日このごろでございます。</p>
+<ul>
+<li>(2006.02.05) 追記
+<ul>
+<li>感心してばかりいて何もしないのもどうかと思われたので、
+復元を試みると共に開発者/管理人の人にメールを入れておいた。
+というわけで、今見ても、荒らされた形跡は過去のリビジョンにしか残っていないはず。</li>
+</ul>
+</li>
+</ul>
+<h3 id="wifky-wiki-%E3%83%A1%E3%82%B8%E3%83%A3%E3%83%BC%E5%BA%A6%E9%81%B8%E6%89%8B%E6%A8%A9">[wifky] Wiki メジャー度選手権</h3>
+<p>「<a href="http://digit.que.ne.jp/work/index.cgi?Wiki%A5%A8%A5%F3%A5%B8%A5%F3%2F%A5%A4%A5%F3%A5%C7%A5%C3%A5%AF%A5%B9">Wikiエンジン/インデックス - Walrus,Digit.</a>
+にwifky が載ってる、わーい」と自意識過剰人の私は素直に喜ぶかというと、
+とりあえず喜ぶのだが（喜ぶのかよ）、
+ただ、このインデックスは単なるリストなので、利用度などは分からない。</p>
+<p>ということで、メジャー度測定シェルを書いてみた！</p>
+<pre><code>#!/bin/sh
+
+while read keyword
+do
+    w3m -dump &quot;http://www.google.co.jp/search?q=${keyword}+Wiki&quot; | perl -ne '/([0-9,]+) 件/ and print $1,&quot;\n&quot;'
+done
+</code></pre>
+<p>「何この awk っぽい Perl 入りのシェルは」とか、
+「出力整形しないのかよ」とか、そこ言わない！
+整形くらい vi でやるべし。その結果：</p>
+<table>
+<thead>
+<tr>
+<th>MediaWiki</th>
+<th>185,000,000</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PukiWiki</td>
+<td>3,090,000</td>
+</tr>
+<tr>
+<td>Tiki</td>
+<td>1,870,000</td>
+</tr>
+<tr>
+<td>YukiWiki</td>
+<td>441,000</td>
+</tr>
+<tr>
+<td>Hiki</td>
+<td>384,000</td>
+</tr>
+<tr>
+<td>紙Wiki+KamiWiki</td>
+<td>359,000+367</td>
+</tr>
+<tr>
+<td>FSWiki+FreeStyleWiki</td>
+<td>201,000+78,900</td>
+</tr>
+<tr>
+<td>Wikiもどき</td>
+<td>98,200</td>
+</tr>
+<tr>
+<td>wema</td>
+<td>96,100</td>
+</tr>
+<tr>
+<td>RWiki</td>
+<td>45,600</td>
+</tr>
+<tr>
+<td>PyukiWiki</td>
+<td>19,400</td>
+</tr>
+<tr>
+<td>PassWiki</td>
+<td>5,520</td>
+</tr>
+<tr>
+<td>wifky</td>
+<td>248</td>
+</tr>
+</tbody>
+</table>
+<p>あ、足元にも及ばねぇ！（あたりまえですってば）</p>
+<p>MediaWiki は海外や Wikipedia の存在が大きいので別格としても、
+PukiWiki が、やっぱり伝説巨神だなぁ。</p>
+<ul>
+<li>P.S
+<ul>
+<li>上結果の信憑性は微妙です。時間とともに変わるし、Google のことだから、妙なところに単語境界とか入れてるかもしれないし。。あまり本気でとらえないこと。</li>
+</ul>
+</li>
+</ul>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

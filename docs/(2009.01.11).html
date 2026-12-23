@@ -1,0 +1,139 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20090111">(2009.01.11)</h2>
+<!-- source: 8223030393e20313e2131392 -->
+<!-- timestamp: 2009-01-12 09:27:39 -->
+<h3 id="wifky-euc-jp-%E3%82%B3%E3%83%B3%E3%83%86%E3%83%B3%E3%83%84%E3%82%92%E3%81%8B%E3%81%8B%E3%81%88%E3%81%A6%E3%81%84%E3%82%8B-wifky-15-%E3%81%A7-utf-8-%E3%82%92%E4%BD%BF%E3%81%86%E6%96%B9%E6%B3%95%E3%82%92%E6%A8%A1%E7%B4%A2">[wifky] EUC-JP コンテンツをかかえている wifky 1.5 で UTF-8 を使う方法を模索</h3>
+<p>日本語コードを変換するには、(かの dankogai の代表作の)Encode モジュールを使用する。</p>
+<p>が、Encode は Perl 5.8 以降のモジュールであるため、wifky で内蔵するわけにはいかなかった
+(もちろん本体を太らせたくなかったというのもあったけどね)。
+そんなわけで、EUC-JP コンテンツを UTF-8 で出力するという機能は外出しした次第。</p>
+<p>さて、これを今後どうするか。</p>
+<h4 id="%E6%89%8B%E5%8B%95%E3%82%B3%E3%83%B3%E3%83%90%E3%83%BC%E3%83%88">手動コンバート</h4>
+<p>シェル上で手動コンバートするスクリプト：</p>
+<p class="centering block" align="center"> 尊い犠牲の元で完成 \<\<
+<p>ただ、sourceforge.jp とか、suexec がされてない上に、
+root権がなく、chown もできない環境では、これは使えない。</p>
+<h4 id="%E8%87%AA%E5%8B%95%E3%82%B3%E3%83%B3%E3%83%90%E3%83%BC%E3%83%88">自動コンバート</h4>
+<p>リクエストがあった時、UTF-8 コンテンツがなかった時、
+EUC-JP コンテンツをさがしにゆくという方法。</p>
+<p>&gt;&gt; でも、予想どおり、面倒くさい </p>
+しかも、たぶん遅い。やる気も枯渇してきた…(がんばれ＞俺)</p>
+<h4 id="%E4%BD%95%E3%82%82%E3%81%97%E3%81%AA%E3%81%84">何もしない</h4>
+<p>EUC-JP だと何が困るかというと</p>
+<ul>
+<li>文字コード変換できないので、
+JavaScript で UTF-8 データをクロスドメインでひっぱってきても
+文字化けしてしまう</li>
+</ul>
+<p>というくらいか。サーバサイドの処理は Encode で済むが、
+ブラウザ側はそうはいかんよというお話。</p>
+<p>一方、UTF-8 だと嬉しい点というと</p>
+<ul>
+<li>Firefox で日本語ページを見ると、URL が読める日本語で表示される
+<br />(が、コピペすると %nn 形式に戻してくれる。演出がにくい)</li>
+<li>世界中の言語で使えるぜ、いやっほーい</li>
+</ul>
+<p>ってところか。まぁ、実は気分的なもんなので、
+無理に変える必要はねーんじゃねーのというのも立派な判断かと思われる。
+(わしも最初そのつもりだったんだけどね…シクシク)</p>
+<h4 id="%E3%81%A8%E3%81%93%E3%82%8D%E3%81%A7">ところで</h4>
+<p>1.5 で新規に導入した <code>6&lt; … &gt;9</code> だけど、</p>
+<pre><code>&lt;blockquote&gt;
+&lt;p&gt;
+    :
+&lt;/p&gt;
+&lt;/blockquote&gt;
+</code></pre>
+<p>になって、ちょっとみっともないなぁ。なんとかしてー</p>
+<h3 id="perl-why-perl-complex-code-requires-less-lines--mind-tree">[Perl] Why Perl Complex Code requires less lines | Mind Tree</h3>
+<ul>
+<li><a href="http://www.kt.rim.or.jp/%7ekbk/zakkicho/09/zakkicho0901b.html#D20090111-3">
+    ときどきの雑記帖 i戦士篇 2009年01月11日</a>
+<ul>
+<li><a href="http://www.hurricanesoftwares.com/why-perl-complex-code-requires-less-lines/">
+Why Perl Complex Code requires less lines | Mind Tree</a></li>
+</ul>
+</li>
+</ul>
+<pre><code>第一段階レンズマン
+while ($line = &lt;STDIN&gt;) {
+    print $line;
+}
+</code></pre>
+<p>あれ、これは「0」と入力された時、EOF と誤検知されるのではなかろーか…
+と思ったが、そんなことなかった。</p>
+<pre><code>$ perl -e 'print &quot;0\n&quot; ? &quot;true&quot; : &quot;false&quot;;'
+true
+</code></pre>
+<p>「0」でも末尾に &quot;\n&quot; が入ってると、false になるのね。</p>
+<p>いや、<code>while(\&lt;\&gt;){...}</code> が <code>while( defined($_=\&lt;\&gt;) ){...}</code>
+と解釈されるのは知ってはいたんですけどね。
+代入文を入れると、そういう読み換えがされなくなるから、だめかと思ってた。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

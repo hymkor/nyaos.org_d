@@ -1,0 +1,137 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20120327">(2012.03.27)'</h2>
+<!-- source: 8223031323e20333e223739272 -->
+<!-- timestamp: 2012-04-01 02:30:35 -->
+<h3 id="python-%E3%83%A6%E3%83%BC%E3%82%B6%E3%83%87%E3%82%A3%E3%83%AC%E3%82%AF%E3%83%88%E3%83%AA%E3%81%ABeasy-install%E3%81%97%E3%81%9Fegg%E3%83%A2%E3%82%B8%E3%83%A5%E3%83%BC%E3%83%AB%E3%81%AF%E5%8D%98%E7%B4%94%E3%81%ABsyspath%E3%81%AB%E5%8A%A0%E3%81%88%E3%81%A6%E3%82%82import%E3%81%A7%E3%81%8D%E3%81%AA%E3%81%84%E5%A0%B4%E5%90%88%E3%81%8C%E3%81%82%E3%82%8B">[Python] ユーザディレクトリにeasy_installしたEGGモジュールは単純にsys.pathに加えてもimportできない場合がある</h3>
+<p><a href="http://sakura.ne.jp/">SAKURA Internet</a>のレンタルサーバに、tweepy モジュールを入れようとしたところ、
+コマンドラインでは動くが、cron では動かないという現象が発生した。</p>
+<p>SAKURA Internet の FreeBSD サーバには Python 2.7 と easy_install がプリインストールされているが、
+私の契約では root 権限はない。
+そこで tweepy は、自分のホームディレクトリ以下に easy_install した。</p>
+<pre><code>$ easy_install --install-dir=~/local/lib/python2.7 tweepy
+</code></pre>
+<p>コマンドラインでテストする時は .bashrc に次のような行を追加して、PYTHONPATH を設定した。</p>
+<pre><code>export PYTHONPATH=$HOME/local/lib/python2.7:$HOME/local/lib/python2.7/site-packages:$HOME/src/pythonlib
+</code></pre>
+<p>この状態の python で import tweepy したところ、問題なく動作した。</p>
+<hr />
+<p>さて、cron の場合、.bashrc が読み込まれないので、Python スクリプトの中でライブラリの検索パスを追加してやる必要がある。ということで、以下のようなコードを書いた。</p>
+<pre><code>import os.path
+import sys
+
+for d in [
+    &quot;~/src/pythonlib&quot;,
+    &quot;~/local/lib/python2.7&quot;,
+    &quot;~/local/lib/python2.7/site-packages&quot; ]:
+    sys.path.append(os.path.expanduser(d))
+
+import tweepy
+</code></pre>
+<p>結果を言うと、どうしても import tweepy だけがエラーになってしまう。
+import できる他のモジュールと比較してみると、</p>
+<ul>
+<li>Mercurial などは、site-packages の下に mercurial というディレクトリが存在する。</li>
+<li>インストールディレクトリ($HOME/local/lib/python2.7/)以下を見ると、
+そこに <code>__init__.py</code> などが存在する。</li>
+<li>$HOME/src/pythonlib に置いた、自作のモジュール twit_profile.py は問題なく、import できる。</li>
+<li>tweepy については、tweepy.py というファイルや tweepy/ というディレクトリは存在せず、
+tweepy-1.9-py2.7.egg という EGG ファイルだけが存在している。</li>
+</ul>
+<p>つまり、import できないのは EGG ファイルだけということになる。</p>
+<p>EGG ファイルについては詳しくは知らないのだが、Java で言うところの jar ファイルのようなもので、
+パッケージのまま実行可能な実行ファイルらしい。</p>
+<p>実際、less などで見てみると、ヘッダ「PK」がついている。ZIP形式だ。
+unzip -l してみると：</p>
+<pre><code>$ unzip -l tweepy-1.9-py2.7.egg
+Archive:  tweepy-1.9-py2.7.egg
+  Length     Date   Time    Name
+ --------    ----   ----    ----
+        1  03-17-12 02:00   EGG-INFO/dependency_links.txt
+      268  03-17-12 02:00   EGG-INFO/PKG-INFO
+      361  03-17-12 02:00   EGG-INFO/SOURCES.txt
+        7  03-17-12 02:00   EGG-INFO/top_level.txt
+        1  03-17-12 02:00   EGG-INFO/zip-safe
+      705  03-17-12 01:54   tweepy/__init__.py
+     1264  03-17-12 02:00   tweepy/__init__.pyc
+    23252  03-17-12 01:52   tweepy/api.py
+    15285  03-17-12 02:00   tweepy/api.pyc
+  :以下省略
+</code></pre>
+<p>もしかして、展開してみたら動くかな？</p>
+<pre><code>$ cd site-packages/
+$ unzip ../tweepy-1.9-py2.7.egg
+$ rm -rf EGG-INFO/
+</code></pre>
+<p class="centering block" align="center"> 動きました </p>
+理由は明確ではないが、EGG ファイルを検索していると思わしき、site.py をざっと見たところ、
+EGG ファイルを検出するのは Python インタープリタ起動直後のみらしい。
+<p>まぁ、きょうび、お安く仮想サーバが借りられて、root権限も手に入って普通だろうから、
+こんな問題で苦労する人はもう居ないんでしょうねぇ。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

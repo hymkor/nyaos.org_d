@@ -1,0 +1,165 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20081207">(2008.12.07)</h2>
+<!-- source: 8223030383e21323e2037392 -->
+<!-- timestamp: 2009-01-10 17:12:41 -->
+<h3 id="%E3%81%93%E3%81%AE%E3%82%A8%E3%83%B3%E3%83%88%E3%83%AA%E3%81%AF%E6%B6%88%E3%81%88%E3%81%A1%E3%82%83%E3%81%84%E3%81%BE%E3%81%97%E3%81%9F">このエントリは消えちゃいました</h3>
+<h3 id="%E3%82%BD%E3%83%BC%E3%82%B9%E8%87%AA%E5%8B%95%E7%94%9F%E6%88%90%E3%81%AE%E5%8A%9F%E7%BD%AA">ソース自動生成の功罪</h3>
+<p>言語機能自体が貧弱な言語において、
+面倒なコーディングを要する場合、
+プログラムによるソース生成は、
+工数を大幅に省くことを可能とする。</p>
+<p>しかしながら、この方法は：</p>
+<ul>
+<li>生成ロジックのメンテナンスが困難な場合がある</li>
+<li>生成過程で少なからず手間がかかる</li>
+<li>生成コード自体に問題が発生することがある</li>
+<li>自動生成とは別経路で最終成果物を改変された時、逆反映が困難。</li>
+</ul>
+<p>といった問題を内在する。</p>
+<h4 id="%E7%94%9F%E6%88%90%E3%83%AD%E3%82%B8%E3%83%83%E3%82%AF%E3%81%AE%E3%83%A1%E3%83%B3%E3%83%86%E3%83%8A%E3%83%B3%E3%82%B9%E3%81%8C%E5%9B%B0%E9%9B%A3%E3%81%AA%E5%A0%B4%E5%90%88%E3%81%8C%E3%81%82%E3%82%8B">生成ロジックのメンテナンスが困難な場合がある</h4>
+<p>たとえば、ソースを生成する方法が</p>
+<ul>
+<li>Excel VBA</li>
+<li>m4</li>
+<li>eruby</li>
+<li>自前スクリプト</li>
+</ul>
+<p>である場合、その生成ツールを理解するものでないと、
+何か問題が発生した場合の生成ロジックの修正が難しくなる。</p>
+<h4 id="%E7%94%9F%E6%88%90%E9%81%8E%E7%A8%8B%E3%81%A7%E5%B0%91%E3%81%AA%E3%81%8B%E3%82%89%E3%81%9A%E6%89%8B%E9%96%93%E3%81%8C%E3%81%8B%E3%82%8B">生成過程で少なからず手間がかる</h4>
+<p>生成ツールが Windows 上で動くが、生成コードは Linux/UNIX で利用するといった場合、「原本」に修正が入った度に、毎回 転送しないとけない。これは、</p>
+<ul>
+<li>Samba などが無く、毎回 FTP で転送しなくてはならない。</li>
+<li>原本を試行錯誤で修正して、生成コードの動作結果をフィードバックして、
+原本を最適化してゆきたい</li>
+</ul>
+<p>といった場合、その手間は大きなコストとなる。</p>
+<p>さらに、最も大きな問題は、その手間を省くため、
+開発者が以下のような行動をとりがちになってしまうことである。</p>
+<ul>
+<li>原本を変えるのではなく、コードの利用方法で対応する
+<br />⇒ 設計の最適化を阻害する大きな要因となる</li>
+<li>反映回数を減らして、未テストな状態を長期間保持しがちになる
+<br />⇒ 何らかの問題があっても、早期発見ができない</li>
+</ul>
+<h4 id="%E7%94%9F%E6%88%90%E3%82%B3%E3%83%BC%E3%83%89%E8%87%AA%E4%BD%93%E3%81%AB%E5%95%8F%E9%A1%8C%E3%81%8C%E7%99%BA%E7%94%9F%E3%81%99%E3%82%8B%E3%81%93%E3%81%A8%E3%81%8C%E3%81%82%E3%82%8B">生成コード自体に問題が発生することがある</h4>
+<p>これは生成システムの種類に大きく依存するので一概に言えない。
+例を上げると</p>
+<ul>
+<li>SQLを m4 で生成したが、思わぬところに空行が生成され、
+それが SQL の終結と誤認識されてしまった。</li>
+<li>C言語のマクロ <code>#define max(x,y) ((x)&gt;(y)?(x):(Y))</code> のように
+同じ文字列を二回・三回と展開するために発生する問題</li>
+<li>ある処理系向けコードを出力するようにしているツールを別の処理系向けに転用した。
+微妙な仕様の違いにより、生成コードのコンパイルが通らない。
+<br>(それ、そもそも品質が悪いんじゃねーの)</li>
+</ul>
+<p>などがある。</p>
+<h4 id="%E8%87%AA%E5%8B%95%E7%94%9F%E6%88%90%E3%81%A8%E3%81%AF%E5%88%A5%E7%B5%8C%E8%B7%AF%E3%81%A7%E6%9C%80%E7%B5%82%E6%88%90%E6%9E%9C%E7%89%A9%E3%82%92%E6%94%B9%E5%A4%89%E3%81%95%E3%82%8C%E3%81%9F%E6%99%82%E3%80%81%E9%80%86%E5%8F%8D%E6%98%A0%E3%81%8C%E5%9B%B0%E9%9B%A3">自動生成とは別経路で最終成果物を改変された時、逆反映が困難</h4>
+<p>そもそも、別経路で最終成果物を改変すること自体 NG であるが、
+実際問題として、その経路一本だけにすることがナンセンスな場合がある。</p>
+<p>例えば、Excel シートから DDL (DBテーブルを作成する SQL)を生成する場合がある。
+ここで DB テーブルにカラムを追加することになった場合、
+ルールを遵守するならば、</p>
+<ul>
+<li>シートを修正して、DDL を作り直す</li>
+<li>元のテーブルのデータをバックアップ</li>
+<li>元テーブルを DROP</li>
+<li>新テーブルを作成した DDL で再作成</li>
+<li>新テーブルにバックアップしたデータを戻す</li>
+</ul>
+<p>ということになる。
+本番稼働系で比較的よく参照されるテーブルでこれを行うとすると、
+顧客相談の上、業務を計画停止した上での実施となる。
+それなりに大掛かりである。</p>
+<p>このルールを無視するのであれば、
+ALTER TABLE 文を発行すれば、別段停止は必要ではなくなる。
+が、そのかわり、原本(Excelシート)と本番スキーマに、
+同じになるはずの修正を合わせて人間が行う必要がある。
+これはミスの温床となる。</p>
+<p>ところで、最近のちゃんとした DB メンテツールは、DB のスキーマの改変を
+原本へ逆反映させてくれる機能を持ってるものが多い
+(例：SI Object Browser ER)。
+また、ALTER TABLE 相当の処理も、生成ツールが用意してくれる場合もある。
+<strong>要はツール次第：下手な素人が中途半端なツールを作ると
+悲劇になるだけの話と言えなくもない。</strong></p>
+<h4 id="%E3%81%BE%E3%81%A8%E3%82%81%E3%81%AA%E3%81%84">まとめない</h4>
+<p>こういった問題点を解消するには次のことが肝要と考える。</p>
+<ul>
+<li>生成する手間がかからないようにする (make 一発)</li>
+<li>できるだけ、ありふれた技術・ツールを使う</li>
+<li>逆反映を可能とするか、あるいは逆反映しないで済むように、機能を充実させる</li>
+</ul>
+<p>また「自動生成」という手法自体が言わば、
+「いびつな技術の迂回路」ということを十分認識しておく必要がある。</p>
+<p>それは本来は言語機能やクラスライブラリでもって解決すべき問題ではないか？</p>
+<p>基本は他の効率のよい方法が無いか探し、どうしても無い場合に限り、
+「やむをえず使う」という姿勢を忘れてはいけないと考える次第である。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

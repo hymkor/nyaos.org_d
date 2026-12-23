@@ -1,0 +1,129 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20070610">(2007.06.10)</h2>
+<!-- source: 8223030373e20363e2130392 -->
+<!-- timestamp: 2007-06-11 03:07:43 -->
+<h3 id="perl-%E3%81%B2%E3%82%8D%E3%81%97%E3%81%A7%E3%81%99%E3%80%82%E6%9C%AA%E3%81%A0%E3%81%AB%E3%83%A2%E3%82%B8%E3%83%A5%E3%83%BC%E3%83%AB%E3%82%92%E4%BD%9C%E3%81%A3%E3%81%9F%E3%81%93%E3%81%A8%E3%81%8C%E3%81%82%E3%82%8A%E3%81%BE%E3%81%9B%E3%82%93">[Perl] ひろしです。未だにモジュールを作ったことがありません</h3>
+<p>積極的にモジュールの作り方を調べようとしないのは、
+C++ で NYAOS 1.x を作った時、</p>
+<p class="centering block" align="center"> ライブラリは作るものではなく使うもの </p>
+と悟ったつーのが大きいんですけどね。
+標準品を使うことが大切なんですよね。
+こういうのって。
+<h3 id="wifky-%E3%81%AB%E3%81%A3%E3%81%8D%E3%83%97%E3%83%A9%E3%82%B0%E3%82%A4%E3%83%B3-0220-%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9">[wifky] にっきプラグイン 0.22.0 リリース</h3>
+<ul>
+<li>コメントを RSS に出せるようにした。</li>
+<li>普通の Wiki と同じように、(YYYY.MM.DD) 形式以外のページを
+更新順に RSS に出せるオプションを追加。</li>
+</ul>
+<p>@nifty 上の、wifky 1.0.3_1 の試験環境もパスしたし、多分、問題なかろー。
+（この検証のためだけに、@nifty のウェブ付きアカウントをキープしているのだ！）</p>
+<p>しかし、そろそろ 1.0 にすべき頃かもしれませぬな。</p>
+<h3 id="perlpythonruby-%E5%90%84%E8%A8%80%E8%AA%9E%E3%81%AE-cygwin-%E3%81%AB%E3%81%8A%E3%81%91%E3%82%8B-win32-%E3%81%AE-ole-%E3%82%AA%E3%83%BC%E3%83%88%E3%83%A1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E5%AF%BE%E5%BF%9C%E7%8A%B6%E6%B3%81">[Perl][Python][Ruby] 各言語の Cygwin における Win32 の OLE オートメーション対応状況</h3>
+<p><strong>Ruby は最初から入っている</strong>のでパス（これは大きい）</p>
+<p>Perl の場合、Win32::OLE のソースを
+<a href="http://search.cpan.org/~jdb/libwin32-0.27/">search.cpan.org(libwin32-0.27)</a>
+からとってきて、いつもの手順でビルドしてみる。</p>
+<pre><code>$ tar zxvf libwin32-0.26.tar.gz
+$ perl Makefile.PL
+$ make
+$ make install
+</code></pre>
+<p>「<code>use Win32::OLE;</code>」だけのソースがエラーなく流れるし、とりあえずはいけた感じ。
+やるな、ブライト。</p>
+<p>さて、同じような感じで、Python もと思い、
+<a href="http://sourceforge.net/projects/pywin32/">SourceForge.net(Python for Windows extensions)</a>
+から、ソースをダウンロードして、コンパイルしようとした。</p>
+<pre><code>$ unzip ./pywin32-210.zip
+$ python setup.py
+Traceback (most recent call last):
+  File &quot;setup.py&quot;, line 65, in &lt;module&gt;
+    import _winreg
+ImportError: No module named _winreg
+</code></pre>
+<p>README.txt に</p>
+<pre><code>these extensions require MSVC7 for Python 2.4 and later, otherwise MSVC6.
+</code></pre>
+<p>ってあるから仕方ないか…。
+でも、こうした微妙な差が蓄積して、トータルで負けているのが、
+悲しいかな、現在の Python の実情だと思う。</p>
+<h3 id="%E3%81%8C%E3%82%89%E3%81%AB%E3%82%82%E3%81%AA%E3%81%8F%E3%80%81%E8%87%AA%E5%AE%85%E3%81%A7%E4%BB%95%E4%BA%8B">がらにもなく、自宅で仕事</h3>
+<p>和名の DB スキーマに英名をつけてる。</p>
+<p>Excel シートなんだが、これを SI ObjectBrowser に読み込ませる方法はないかな。</p>
+<p>Oracle でテーブルを作ってしまってから、実体ベースで SI ObjectBrowser で
+読み込ませるのは、ちょっとダサイな。</p>
+<p>でも、それしかないか…。</p>
+<h4 id="oracle-%E3%83%A1%E3%83%A2%EF%BC%9Acomment%E6%96%87">Oracle メモ：COMMENT文</h4>
+<p>テーブルやカラムにコメントを打つ。</p>
+<ul>
+<li>COMMENT ON TABLE schema.table IS 'text';</li>
+<li>COMMENT ON COLUMN shema.table.column IS 'text';</li>
+</ul>
+<p>和名は、これで text として各テーブル・カラムに設定すればよいはず。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

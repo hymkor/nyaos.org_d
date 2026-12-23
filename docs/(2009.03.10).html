@@ -1,0 +1,175 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20090310">(2009.03.10)</h2>
+<!-- source: 8223030393e20333e2130392 -->
+<!-- timestamp: 2009-03-11 01:30:41 -->
+<h3 id="vimlua-jvim-30-meets-lua-1">[vim][Lua] jvim 3.0 meets Lua [1]</h3>
+<p>jvim 3.0 に Lua を組み込んでみようというシリーズ</p>
+<h4 id="%E4%BD%95%E3%81%8C%E4%B8%8D%E6%BA%80%E3%81%AA%E3%82%93%E3%81%A0%E3%82%88">何が不満なんだよ</h4>
+<ul>
+<li>
+<p>vim 6 は高機能。</p>
+</li>
+<li>
+<p>だが、vimscript は正直いけてない</p>
+</li>
+<li>
+<p>Python拡張/Ruby拡張は、gvim でしか動かんっぽい。</p>
+</li>
+<li>
+<p>Cygterm の中でも結構 vim 使うんだけどな…</p>
+</li>
+<li>
+<p>jvim 3 は速い。日本語コードの自動判断も結構優秀</p>
+</li>
+<li>
+<p>が、特に組み込み言語はなさげ。拡張性に未来なさげ</p>
+</li>
+</ul>
+<p>そんなところへ Lua を組み込む方法を勉強中のおいらが来ましたよ。</p>
+<h4 id="%E5%B7%AE%E5%88%86">差分</h4>
+<p>引用できるくらい小さい。
+ベースは vim 3.0 + 日本語パッチ j2.1b</p>
+<pre><code>Only in vim: readme.1st
+Only in vim.lua/src: Makefile
+diff -r vim/src/cmdline.c vim.lua/src/cmdline.c
+23a24,44
+&gt; #include &quot;lua.h&quot;
+&gt; #include &quot;lualib.h&quot;
+&gt; #include &quot;lauxlib.h&quot;
+&gt; 
+&gt; static lua_State *lua = NULL;
+&gt; static void vimlua_close()
+&gt; {
+&gt;     if( lua != NULL ){
+&gt;         lua_close(lua);
+&gt;         lua = NULL;
+&gt;     }
+&gt; }
+&gt; static int lua2vim(lua_State *lua)
+&gt; {
+&gt;     const char *cmdline = lua_tostring(lua,1);
+&gt;     if( cmdline != NULL ){
+&gt;         docmdline( cmdline );
+&gt;     }
+&gt;     return 0;
+&gt; }
+&gt; 
+3692a3714,3725
+&gt;         if( len == 0 &amp;&amp; memcmp((char *)IObuff,&quot;--&quot;,2)==0 ){
+&gt;             /* source lua-source */
+&gt;             if( lua == NULL ){
+&gt;                 lua = luaL_newstate();
+&gt;                 atexit( vimlua_close );
+&gt;             }
+&gt;             lua_register(lua,&quot;vim&quot;,lua2vim);
+&gt;             luaL_openlibs(lua);
+&gt;             luaL_dofile(lua,fileconvsto(NameBuff));
+&gt;             break;
+&gt;         }
+&gt; 
+Only in vim/src: cmdtab.h
+Only in vim/src: vim.ico
+</code></pre>
+<p>Makefile は makjunix.mak をベースにして、
+Cygwin 向けの行を以下のようにして、
+lua のライブラリをリンクするようにした。</p>
+<pre><code>TARGET=vim.exe
+MACHINE = -DBSD_UNIX
+CC=gcc -O
+LIBS = -ltermcap -llua
+</code></pre>
+<h4 id="%E4%BD%95%E3%81%8C%E3%81%A7%E3%81%8D%E3%82%8B%E3%81%8B%EF%BC%9F">何ができるか？</h4>
+<ul>
+<li>.jvimrc などの vim が読むソースファイルが「--」
+(ハイフン二つ。Lua のコメントマーク)で始まっていたら、
+読み込みを中断し、かわりに lua インタープリタが読むようにする。
+(これは OS/2 の CMD.EXE への REXX の組み込み方を真似た)</li>
+<li>lua の中から vim(ex)コマンドを発行できる vim という関数を作った。
+こんな感じで使える。</li>
+</ul>
+<pre><code>$ cat ~/.jvimrc
+---
+vim(&quot;set ts=10&quot;)
+</code></pre>
+<p>この状態で Lua 組み込み vim を起動し、そして「:set」と入力してみる。</p>
+<pre><code>~
+~
+--- Parameters ---
+  tabstop=10
+Press RETURN or enter command to continue
+</code></pre>
+<h4 id="%E3%81%93%E3%82%8C%E3%81%8B%E3%82%89%E3%81%AE%E8%AA%B2%E9%A1%8C">これからの課題</h4>
+<ul>
+<li>vim から lua の関数を呼べるようにする(「<code>:lua なんちゃら</code>」みたいに)</li>
+<li>lua から vim のオブジェクト(テキスト自身・レジスタ)などを
+操作できるようにする。</li>
+</ul>
+<p>はたして、そんなにうまくゆくのか！？</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

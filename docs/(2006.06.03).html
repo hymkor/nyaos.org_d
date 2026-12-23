@@ -1,0 +1,143 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20060603">(2006.06.03)</h2>
+<!-- source: 8223030363e20363e2033392 -->
+<!-- timestamp: 2007-04-10 13:49:47 -->
+<h3 id="wifky-">[wifky] ~~</h3>
+<p>ルビプラグイン~~<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></p>
+<p>&lt;RUBY&gt;タグを使って、テキストにルビをうつためのプラグインです。
+<del>当サイトでは導入していませんので、表示結果についてはリンク先をご覧ください。</del>
+(追記：便利そうなので、やっぱり<!-- ((ruby 導入 どうにゅう)) -->してしまいました)</p>
+<p>Firefox では&lt;RUBY&gt;タグが機能しないという問題がありますが、
+<a href="http://blog.livedoor.jp/dankogai/archives/50516570.html">
+404 Blog Not Found</a>で紹介されていた、
+CSS を使う方法を使わせていただきました！</p>
+<p>しかし、CSS でこんな技を考えついた akatsukinishisu 氏は化け物か！(ほめ言葉)</p>
+<p>&lt;&lt;[wifky] 週刊プラグイン紹介：
+<a href="http://bauxite.sakura.ne.jp/wiki/mypad.cgi?p=plugin%2Farchive.pl">archive.pl</a> -アーカイブ プラグイン&gt;&gt;</p>
+<p>wifky はページのバックアップも更新履歴を取りませんが、
+不可能というわけではありません。
+ページの確定時に関数を呼び出すためのフックが用意されており、
+確定前のページ内容等をプラグインで操作することができるのです。</p>
+<p>で、これの一例として、<del>RCS を使った履歴記録プラグイン</del><sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup>
+を作ってみたわけですが、今日 RCS を載せたホスティングサービスもほとんどなく、
+ローカル環境で「わー記録された!された!」と喜ぶだけとなってしまいました。
+(でも、自前サーバの人は、それなりに使えると思いますよ…もっと、まじめに拡張したら←だめじゃん)</p>
+<p>そんな折に、<a href="http://bauxite.sakura.ne.jp/wiki/mypad.cgi">bauxite</a>にて公開されたのが「
+<a href="http://bauxite.sakura.ne.jp/wiki/mypad.cgi?p=plugin%2Farchive.pl">archive.pl</a>」。
+これを見た時「やられたーーー(=先を越されたーー)」と思いました。</p>
+<ul>
+<li>更新前のページ本文を、別途設けたバックアップ用のページに添付する。
+<ul>
+<li>そのページを凍結しておけば、悪意ある第三者にバックアップを
+潰される心配なし。</li>
+<li>添付ファイルという形にすることで、
+管理者がウェブオペレーションで自由に削除・ダウンロードできる。</li>
+</ul>
+</li>
+<li>ただし、常にバックアップするわけではなく、変更前の日付が昨日までのものとする。
+<ul>
+<li>変更の都度、バックアップファイルが発生するわけではないので、
+更新が多い日も安心。</li>
+</ul>
+</li>
+<li>データは差分ではなく、本文まるごと。
+<ul>
+<li>差分を取るためのライブラリを要求しないので、wifky 的で Good!</li>
+<li>手動リカバリの場合は、マージ処理が不要な分、かえって好都合。</li>
+<li>人間の書いたテキストなんて、量しれてるっしょ？</li>
+</ul>
+</li>
+</ul>
+<p>実は「更新前のページをそのまま添付ファイルに残す」というところまでは、
+わたくしも考えていました。
+でも、その添付する先のページは変更ページ自体…と考えていたため、
+それを削除されてしまうという危険性を排除できませんでした。
+それに更新される度にバックアップを…と考えていたため、
+あっという間に添付ファイルだらけになりそうです。</p>
+<p>archive.pl は、この辺を上記のように、うまいことクリアしており、
+設計センスのよさを感じます。
+ということで、さっそく本家サイトに導入です。
+(←さっそくと言ってるわりには公開からキャッチまで時間経ってねぇ？)</p>
+<p><del>ところてん</del>ところで、hook_submit の仕様ですが、まず、1.0 系列では変えません
+(というか、1.0 系列は今後バグフィクスのみ)。
+陰も形もない 1.1系列では、もしかしたら変更するかもしれませんが、
+なるべく現行フックも残すようにしときますです、はい。</p>
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://hpcgi2.nifty.com/hayamatta/wifky.pl?p=%5Bplugin%5D+%A5%EB%A5%D3%CA%B8%BB%FA</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:2">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://hpcgi2.nifty.com/hayamatta/wifky.pl?p=%5Bplugin%5D+RCS%A4%CB%A4%E8%A4%EB%CD%FA%CE%F2%B4%C9%CD%FD</del>&#160;<a href="#fnref:2" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

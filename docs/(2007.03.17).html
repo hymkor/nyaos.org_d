@@ -1,0 +1,187 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20070317">(2007.03.17)</h2>
+<!-- source: 8223030373e20333e2137392 -->
+<!-- timestamp: 2007-04-10 13:50:40 -->
+<ul>
+<li>
+<p>はじめて amazon でお買いもの。ギフト券ありがとうございました。
+500円分使って、親に料理本買ってやりました。
+送料を無料にすべく、さらに1000円分くらい使って、
+ハルヒの小説を買ったのはミスったかな。</p>
+</li>
+<li>
+<p>「できるできないのひみつ」の購読者は意外と多いことに驚愕。
+できることを追及する日本人児童「やっ太」と
+謎のアルゼンチン人「デキッコナイス」を、みんな知ってるか？</p>
+</li>
+<li>
+<p><a href="http://d.hatena.ne.jp/naoya2k/20070317/p1">電卓</a>といえば、最近は
+Python のインタラクティブモードを使うことが多いなぁ。
+Emacs ほど柔軟性はないけど、ヒストリも使えるしね。
+でも、できたら、vim 内に電卓が欲しいなぁ。</p>
+</li>
+</ul>
+<h3 id="opera-%E5%86%8D%E3%81%B3%E3%80%81%E4%B8%89%E5%BA%A6%E7%9B%AE%E3%80%81%E5%9B%9B%E5%BA%A6%E7%9B%AE%E2%80%A6%E3%81%88%E3%83%BC%E3%81%A8%E6%95%B0%E3%81%88%E3%81%8D%E3%82%8C%E3%82%93">Opera 再び、三度目、四度目…えーと数えきれん</h3>
+<p>Firefox は、いろんな拡張機能(アドオン)があって便利なんだけど、
+Opera のデザインが格好よさに魅かれて、
+試験的に、また Opera を使ってみることにする。</p>
+<p>困る点：</p>
+<ul>
+<li>Mozex が無い。
+<ul>
+<li>まぁ、xkeymacs のおかげで TEXTAREA 入力の苦労がないし、実際、そうすることが多いので、まぁいいような気もする。</li>
+</ul>
+</li>
+<li>以前は Gmail の TEXTAREA がズレまくっていた。
+<ul>
+<li>が、Opera 9 では直ったっぽい。</li>
+</ul>
+</li>
+<li>はてなツールバーが無い。
+<ul>
+<li>ブックマークレットで代用。</li>
+</ul>
+</li>
+<li>AdBlock がない
+<ul>
+<li>ポップアップはブロックされるので、ページ中の広告のみ。
+とりあえず「気にしない」ことにする。</li>
+</ul>
+</li>
+<li>あ、2ch Reader がないな。そういえば。</li>
+</ul>
+<p>良い点：</p>
+<ul>
+<li>デザインが秀逸
+<ul>
+<li>(な気がする。感覚的なものなので、どこがとは言いにくいけど)</li>
+</ul>
+</li>
+<li>さっくり動く。</li>
+<li>デフォルトのタブの挙動がなかなかよろしい。
+<ul>
+<li>最初から多段タブ</li>
+<li>タブの幅は一定(Firefox は妙に延びるので、ミットモナイ)</li>
+<li>タブが固定できる(マウスジェスチャーでも、うっかり消すことがない!)</li>
+<li>タブをサイドバーに縦に並べたりもできる(やらないけど)</li>
+</ul>
+</li>
+<li>再起動せんでも、スキンをどんどこ変更できる。</li>
+<li>amazon との相性もよろしい
+<ul>
+<li>(Firefox では IE-TAB を使わんとうまくアクセスできんかった…わしだけ？)</li>
+</ul>
+</li>
+</ul>
+<p>タブの使い方として「あとでよむ」ページをとにかくタブでためこんでおく
+というものがあるようだが、Firefox はどうも向いているとは言いがたい状況だった。
+試しに今日1日やってみる。</p>
+<h3 id="wifky-%E6%90%BA%E5%B8%AF%E9%9B%BB%E8%A9%B1%E5%AF%BE%E5%BF%9C">[wifky] 携帯電話対応</h3>
+<p><a href="http://cgi38.plala.or.jp/lowtech/index.cgi?p=wifky%E3%82%92au%E6%90%BA%E5%B8%AF%E3%81%8B%E3%82%89%E5%88%A9%E7%94%A8%E3%81%99%E3%82%8B">
+こちら</a>によると、
+&lt;form&gt;タグに enctype=&quot;multipart/form-data&quot; を付けているために、
+携帯電話からページ登録ができなくなっているそうだ。</p>
+<p>ここで multipart にしているのは、
+同じフォーム(name=editform)から添付ファイルをアップロードするためである。
+編集用フォームとアップロード用フォームを分離すれば、
+前者を非multipart に変えられるのだが、
+そうするとアップロードした時、
+編集用フォームで直前の Preview 以後に編集した内容が
+Preview 時点に戻ってしまう。</p>
+<p>回避策：</p>
+<ol>
+<li>JavaScript を使って、アップロードフォームの hidden に
+editform の値を複写するようにする。
+<ul>
+<li>(問題点) w3m などアップロードできるけど、JavaScript サポートしていない
+というようなブラウザが対応しきれない。</li>
+</ul>
+</li>
+<li>UserAgent が携帯電話の時だけ multipart をやめるという方法がある。
+<ul>
+<li>(問題点)
+管理用の設定項目(<code>$::config{mobileagents}</code>)を用意するなどして、
+UserAgent のリストを管理しなくちゃいけない。</li>
+</ul>
+</li>
+<li>アップロードフォームに _target 属性を付ける。
+<ul>
+<li>(問題点) これまた w3m の問題があるし、また、アップロードのウインドウの方が
+最後に余ってしまう。自動クローズさせるとなると、また JavaScript ?</li>
+</ul>
+</li>
+<li>必ず、一度、Preview してから、アップロードさせるよう<strong>注意書き</strong>を書く。
+<ul>
+<li>(問題点) 意外と堅いかな？</li>
+</ul>
+</li>
+</ol>
+<p>どうしたもんかなぁ。。。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

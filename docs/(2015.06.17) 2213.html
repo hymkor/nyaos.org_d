@@ -1,0 +1,126 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20150617-2213">(2015.06.17) 2213</h2>
+<!-- source: 8223031353e20363e21373920223231333 -->
+<!-- timestamp: 2015-06-17 22:47:16 -->
+<h3 id="nyagos-409-%E3%81%A8%E3%81%9D%E3%81%AE%E7%8B%82%E6%B0%97">NYAGOS 4.0.9 とその狂気</h3>
+<p>パイプラインを実行するとクラッシュする不具合に苦しめられてました。
+それはもう発狂するくらいに。</p>
+<ul>
+<li><a href="https://github.com/zetamatta/nyagos/issues/73">
+    nyagos.exec() panic? at redirecting #73</a></li>
+</ul>
+<p>事の発端は svn のサブコマンドを勝手に拡張するコード：</p>
+<pre><code>nyagos.alias.svn = function(args)
+    if args[1] == &quot;amdc&quot; then
+        return &quot;svn.exe status | findstr ^[AMDC]&quot;
+    end
+    args[0] = &quot;svn.exe&quot;
+    if args[1] == &quot;exclude&quot; then
+        args[1] = &quot;update&quot;
+        table.insert(args,2,&quot;--set-depth=exclude&quot;)
+    elseif args[1] == &quot;emptyup&quot; then
+        args[1] = &quot;update&quot;
+        table.insert(args,2,&quot;--depth=empty&quot;)
+    elseif args[1] == &quot;emptyadd&quot; then
+        args[1] = &quot;add&quot;
+        table.insert(args,2,&quot;--depth=empty&quot;)
+    end
+    return args
+end
+</code></pre>
+<p>を使うと、よくクラッシュすることでした。</p>
+<p>でも、よくよく調べてみると、別にこの svn エイリアスを
+使わない場合でも普通に発生するんですよね。</p>
+<p>自分ではもう何が何やら分からんで情緒不安定になっていたんですが、
+そんな折 <a href="https://github.com/nocd5">@nocd5</a> さんが
+調べてくださったところ、
+（拡張子に応じてインタプリタ名を挿入するために設けたフックである）
+nyagos.argsfilter という Luaフィルターを呼ぶ箇所で
+クラッシュしていたことが判明しました。
+（それまで、ずっと違うところだと勘違いしていた）</p>
+<p>どうやら、コマンドラインでパイプラインを使った時に、
+それぞれのパイプラインごとのゴルーチンで「同時に」
+nyagos.argsfilter を呼び出していたようでした。
+これをゴルーチンを走らせる前の段階で、個別に逐次呼び出すようにしたところ、
+普通にパイプラインを使う分にはクラッシュしないようになりました。</p>
+<p>もう、それでどれだけ安堵したことやら…</p>
+<p>ただ、パイプライン上の「コマンド」として、
+Luaエイリアスを複数書くと「理論上」また発生するはずなんですよね。
+対策としては、コマンドごとに Lua のインスタンスを分けるか、
+そもそも Lua エイリアスの複数起動を仕様としてできないようにするか、
+いずれかなんですがー… でも</p>
+<ul>
+<li>Lua のインスタンスを分けるのなら、Lua のデータも複写しなければいけないので、そのコストが大きい (こういう時 fork がある UNIX はいいなぁ)</li>
+<li>仕様を制限するのはあまりスマートな解決法でもないような気もする</li>
+</ul>
+<p>という感じで、致命的でないのをいいことに、対応を先送りしてます。</p>
+<p>しかし、プログラミングは楽しいけど、理解を越える不具合が出ると、
+本当にあたまがおかしくなります、割とまじで。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

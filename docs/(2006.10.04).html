@@ -1,0 +1,109 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20061004">(2006.10.04)</h2>
+<!-- source: 8223030363e21303e2034392 -->
+<!-- timestamp: 2007-04-10 13:50:08 -->
+<ul>
+<li>
+<p>天は儂を見放したような気になっていたが、
+どうやら、放り出してたオモチャの存在を思い出して、
+イジり出しやがった。</p>
+</li>
+<li>
+<p>最近、“Ｆ”氏は、mixi ばかり書いている。
+監視役の“Ｙ”殿や、Dr.H も mixi に入っといた方がいいんでないかい。</p>
+</li>
+</ul>
+<h3 id="wifky-fswiki%E3%82%A8%E3%83%9F%E3%83%A5%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%97%E3%83%A9%E3%82%B0%E3%82%A4%E3%83%B3%E3%82%92%E6%9B%B8%E3%81%8D%E5%A7%8B%E3%82%81%E3%81%9F">[wifky] FSWikiエミュレーションプラグインを書き始めた</h3>
+<p>いやね。会社のプロジェクトWiki。実は FSWikiLite なんすよ。</p>
+<p class="centering block" align="center"> wifky の開発者が、会社では FSWiki 使ってるなんて、洒落にならん \<\<
+<p>でも、もうそこそこ文章もたまってるし、
+みんなも FSWiki の文法なれてるしってことで、
+今更変更できんのですよ。</p>
+<p>&gt;&gt; 出た！ リーダーシップのない俺 </p>
+ということで、今日は本当は早帰り日なのに、ついつい会社に残って、
+FSWiki の文法をエミュレーションするプラグインなんか
+書き始めちゃったりして。
+なぁに、どうせ、儂は残業代が出ない身だし、
+今は仕事が混んでないので、上に怒られる心配はないのだ。</p>
+<ul>
+<li>データの移行は手動でやる。ファイル名のコンバートだけで済んだっぽい。</li>
+<li>行指向ではなく段落指向である点は、さすがに変えられないので、そのまま。
+「適宜、空行入れてね」と言うしかない。</li>
+<li>表・定義リストは、ブロック文法の拡張フック(%block_syntax_plugin)
+でリプレース。</li>
+<li>プラグイン呼び出しは、インライン文法の拡張フック(%inline_syntax_plugin)
+でリプレース。</li>
+<li>段落中の「全ての行」が空白で始まっていたら、その段落は、
+整形済みテキストと見做すという、ブロック文法を追加</li>
+<li>最終的にこれらは、設定画面で文法単位で、
+差し替えの有無を切り替えられるようにする。</li>
+</ul>
+<p>さて、できるかな！？</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20130511-0713">(2013.05.11) 0713</h2>
+<!-- source: 8223031333e20353e21313920203731333 -->
+<!-- timestamp: 2013-05-16 00:36:04 -->
+<h3 id="---title-lua-%E3%82%A4%E3%83%B3%E3%82%BF%E3%83%97%E3%83%AA%E3%82%BF%E7%84%A1%E6%94%B9%E9%80%A0%EF%BC%81-lua-on-windows-%E3%81%A7-shebang-%E6%B1%BA%E5%AE%9A%E7%89%88---"><!-- ((title [Lua] インタプリタ無改造！ Lua on Windows で shebang 決定版)) --></h3>
+<p>2年前にも似たような<a href="http://nyaos.org/d/index.cgi?p=%282011.07.31%29#p1">記事</a>を書いたんだけど、起動時に</p>
+<pre><code>c:\Documents and Settings\hayama&gt;rem = 0 --[[
+</code></pre>
+<p>と画面に表示されてしまう問題があった。そこで、これである！</p>
+<pre><code>::rem:: --[[
+@lua &quot;%0&quot; &amp; exit
+]]--
+print &quot;* Lua Executed *&quot;
+-- vim:set ft=lua:
+</code></pre>
+<pre><code>[C:hayama]
+$ hoge
+* Lua Executed *
+[C:hayama]
+$ hoge.cmd
+* Lua Executed *
+[C:hayama]
+$ cmd /c hoge.cmd
+* Lua Executed *
+[C:hayama]
+$
+</code></pre>
+<p class="centering block" align="center"> CMD.EXE は 「:ラベル」名を echo しないのか！</p>
+Lua ではラベルは「::ラベル::」なんだよな。だいたい同じなのが都合がいい！
+また、エラーになった時でも、ちゃんとファイル名、行番号が正しく表示されるのもよい。
+今後、これを使おう！
+<hr />
+<p>どこの記事を見て、これに気付いたのか分からんようになってしまったが、これかな？</p>
+<ul>
+<li><a href="http://d.hatena.ne.jp/m-hiyama/20110729/1311910095">Windowsのcmd.exeとbashのどちらでも実行できるバッチファイルの書き方 - 檜山正幸のキマイラ飼育記</a></li>
+</ul>
+<p>以上、よろしくお願い致します。</p>
+<h4 id="%E8%BF%BD%E8%A8%9820130516">追記(2013.05.16)</h4>
+<p>NYAOS ではなく、CMD.EXE から実行する時は「exit」を「exit /b」と書かなくちゃいかんようですね。
+でないと、呼び出し元の CMD.EXE まで終了してしまうようです。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

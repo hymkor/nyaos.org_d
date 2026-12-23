@@ -1,0 +1,141 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20080416">(2008.04.16)</h2>
+<!-- source: 8223030383e20343e2136392 -->
+<!-- timestamp: 2009-01-12 23:12:49 -->
+<h3 id="%E7%89%9B%E5%88%80%E3%81%A7%E9%B6%8F%E3%82%92%E3%81%95%E3%81%8F">牛刀で鶏をさく</h3>
+<p>Oracle の接続確立の速度が遅いことを検出するのであれば、
+tnsping のリポートに出る応答時間(msec)を拾うのが一番速くて軽いのだが、
+「上意」により「(結構な量のある)通信ログの日時の部分を拾って、
+毎分のアプリの応答時間の分布を CSV で出力するスクリプト」
+の結果を拾って、過去1?4分間に応答時間4秒以上かかったアプリが50個以上あれば
+メール通知するというスクリプトを糞寒いサーバルームでえいやっと書いた。</p>
+<p>あまり検出プロセスを複雑にすると、検出漏れ・誤検出が発生する余地があるし、
+余計な負荷をサーバに与えるのでよろしくないのだなぁ。
+<strong>コード書かん人は、その辺の感覚が鈍いので困る</strong>。
+彼らは自分の目で見える指標でそのままチェックすることにこだわりがちである。
+そこのところの誤解を正すのが SE 本来の仕事であるが、
+<strong>冷蔵庫のようなサーバルームで凍てついた脳では無理な話である</strong>。</p>
+<p>なお、メールを送信するのには、Mail::Sendmail という CPAN モジュールを使っている。
+このモジュールは、DBI、DBD::Oracle と共に、うちのサーバの標準装備である。</p>
+<h3 id="ssh-%E9%95%B7%E5%B9%B4%E3%81%AE%E8%AC%8E%E3%81%8C%E8%A7%A3%E3%81%91%E3%81%9F">[ssh] 長年の謎が解けた</h3>
+<p>サーバ間連携を行うバッチ処理のために、
+「ssh でパスワードなしのログインする」設定を
+これまで幾度となく試みてきた。
+が、テスト環境で出来ても本番環境では出来なかったりと、
+どうやってもうまくゆかず、敗北を重ねる日々であった。</p>
+<p>が、今日になってようやく原因が判明した。
+chmod g+w ~/ がまずかった。この状態だと：</p>
+<pre><code>cd ~xxxx/
+mv .ssh .ssh-bak
+mkdir .ssh
+</code></pre>
+<p>と別の新たな ~/.ssh を作成できてしまうわけだから、そりゃ駄目だよ。
+注意は ~/.ssh や、その下のファイルのパーミッションばかりにいっており、
+~/ はまったくの盲点となっていた。</p>
+<p>そこんとこをちゃんとチェックして、公開鍵認証を却下する ssh は偉いなぁ。</p>
+<h4 id="%E5%8F%82%E8%80%83%E3%83%AA%E3%83%B3%E3%82%AF">参考リンク</h4>
+<ul>
+<li><a href="http://blog.livedoor.jp/dankogai/archives/50922070.html">
+    404 Blog Not Found:tips - sshでパスワード無しログイン</a></li>
+<li><a href="http://b.hatena.ne.jp/zetamatta/ssh/">
+    はてなブックマーク - MAN HIMAZINE BOOKMARK / ssh</a></li>
+</ul>
+<h3 id="%E6%B9%BF%E3%82%8A%E3%81%8D%E3%81%A3%E3%81%9F%E9%AD%82">湿りきった魂</h3>
+<p>組織の技術力が下がるのは</p>
+<ul>
+<li>「ものを作る」より「ものを買い漁って売りさばく」方が儲かる法則</li>
+</ul>
+<p>に従った結果としては「当然」のような気がします。</p>
+<p>優秀な技術者を自ら教育してプロパー化するより、
+外部から雇い入れた方が経済的で、
+彼らのやり方を見極めるための目とコントロールするマネージメント力さえ
+養えば十分といったところでしょうか。
+本音としては「そんなにうまいこといくかい」でありまして、
+実際うまくいかなかったわけですが。</p>
+<p>クラスター障害の時でも、自分で原因を見極めようとログを読んでも、
+最初のうちは余りよい顔をされませんでした。
+が、サポートがあまりにも適当なことを言いやがるので、
+最終的にはこっちの方が信頼されるようにはなりましたけども。</p>
+<p>とはいえ、一方で「誰しもよいコードが書けて、
+機械の声が聞こえるわけではないしねぇ」とも思うようになりました。
+あまりに「プログラマという人種」として孤独であり続けたため、
+まわりがそんなであることが普通であたりまえと
+感じるようになってしまいました。</p>
+<p>今となっては、自分のあり方を口先で認められようが、評価されようが、
+「何を今さら」という思いになるだけで、
+せいぜい話半分としか思えなくなってしまいました。
+(それでも、まだコードを書く楽しさを忘れなかったのは、
+不幸中の幸いかもしれません)</p>
+<p>そんな、わたしには、最近登場した
+「技術を軽視する風潮に対して断固意義を唱える方々」はまぶしすぎます。
+彼らと接触しても、わたしの湿りきった魂は、
+少々湯気を出すだけで一向に燃え上がる気配がありません。
+もう少し早くお会いしたかったものです。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

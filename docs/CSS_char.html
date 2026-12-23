@@ -1,0 +1,450 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="css-char">CSS_char</h2>
+<!-- source: 343535f536861627 -->
+<!-- timestamp: 2007-04-10 13:47:25 -->
+<p>/*</p>
+<h3 id="%E3%82%B7%E3%83%A3%E3%82%A2%E5%B0%82%E7%94%A8-css">シャア専用 CSS</h3>
+<p>「ぱるま」で使われていた CSS を改造し、シャア専用色に改造したものです。</p>
+<table>
+<thead>
+<tr>
+<th>明かるい赤</th>
+<th>#CB1234</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>紫部分</td>
+<td>#840531</td>
+</tr>
+<tr>
+<td>青</td>
+<td>#2b2b43</td>
+</tr>
+<tr>
+<td>モノアイピンク</td>
+<td>#e57583</td>
+</tr>
+</tbody>
+</table>
+<p>画像を表示する箇所をコメント化しています。
+下記コメントは、原文そのままです。</p>
+<h3 id="%E5%8E%9F%E4%BD%9C%E3%81%AE%E8%91%97%E4%BD%9C%E6%A8%A9%E8%A1%A8%E8%A8%98">原作の著作権表記</h3>
+<pre><code>.css: Hiki theme for Rubyist Magazine.
+
+ただただしさんの「ruby-lang.css: tDiary theme for ruby-lang.org.」を
+ベースに作成しました。
+オリジナルテーマ作者のただただしさんに感謝します。
+
+You can redistribute it and/or modify it under the same term as Ruby.
+
+Copyright 2004 (C) by TADA Tadashi &lt;sho@spc.gr.jp&gt;
+Copyright 2004 (C) by Yamamoto Dan &lt;dan@dgames.jp&gt; 
+</code></pre>
+<p>span.htmlcode_3{
+text-align:center;
+}</p>
+<p>body {
+margin-top: 0px;
+margin-left: 0.4em;
+color: #fff;
+background-color: #840531;
+}</p>
+<p>div.adminmenu {
+text-align: right;
+margin-top: 0.3em;
+padding-right: 0.5em;
+font-size: 10px;
+}</p>
+<p>div.adminmenu br { display: none; }</p>
+<p>span.adminmenu {
+/*	color: #2b2b43;	 */
+background-color:#cb1234;
+border-style: solid;
+border-width: 0px 1px 1px 0px;
+border-color: #2b2b43;
+padding: 1px;
+}</p>
+<p>.adminmenu a { 		color : #2b2b43 ; text-decoration:none; }
+.adminmenu a:visited{ 	color : #2b2b43 ; }
+.adminmenu a:hover { 	color : #e57583 ; text-decoration:none; }</p>
+<p>h1 {
+/*	margin-top: 128px; */
+margin-bottom: 0.4em;
+margin-right: 0em;
+margin-left: 0.4em;
+text-align: right;
+color: #efd7a5;
+}</p>
+<p>a{ color: #e57583; background-color: transparent; }
+a:visited { color: #e57583; background-color: transparent; }
+a:hover { color: white; background-color: transparent; }</p>
+<p>.sidebar a{ color:white; text-decoration:none; background-color: transparent; }
+.sidebar a:hover { color: #e57583; text-decoration:none;background-color: transparent; }</p>
+<p>table.calender a{ color: #e57583; background-color: transparent; }
+table.calender a:visited { color: #e57583; background-color: transparent; }
+table.calendar a:hover { color: white; background-color: transparent; }
+table.calender span.today { background-color:#e57583; }</p>
+<p>div.body h3 a {	text-decoration:none; }
+div.body h4 a {	text-decoration:none; }</p>
+<p>/* main <em>/
+div.main {
+/</em>	background-image: url(perlish_logo.png); background-repeat: no-repeat; <em>/
+background-position: 0px 44px;
+margin-top: 0px;
+margin-left: 200px; /</em> original 150px <em>/
+margin-right: 0.6em;
+padding: 0.0em;
+padding-top: 0em;
+padding-left: 0em;
+/</em> max-width: 40em; */
+min-width: 480px;
+}</p>
+<p>div.day hr {
+width: 96%;
+color: #2b2b43;
+background-color: transparent;
+}</p>
+<p>div.day hr.sep {
+display: none;
+margin: 0px;
+}</p>
+<p>div.day h2 {
+margin-top: 0.8em;
+margin-bottom: 0.8em;
+font-size: 110%;
+padding-left: 0.6em;
+padding-top: 0.2em;
+padding-bottom: 0.2em;
+color: #ffffff;
+background-color: #000000;
+}</p>
+<p>div.day p img {
+margin: 0.2em;
+margin-right: 0.8em;
+margin-bottom: 0.8em;
+float : left;
+}</p>
+<p>div.day p em img {
+margin: 0.2em;
+margin-right: 0.8em;
+margin-bottom: 0.8em;
+float : none;
+}</p>
+<p>div.day p strong img {
+margin: 0px;
+padding: 0px;
+float : none;
+clear : both;
+}</p>
+<p>div.day dt img {
+margin: 0.6em;
+float : left;
+}</p>
+<p>div.day dd img {
+margin: 0.2em;
+margin-right: 0.8em;
+margin-left: 0.6em;
+margin-bottom: 0.6em;
+float : right;
+}</p>
+<p>div.day dl {
+clear : none;
+}</p>
+<p>div.main div.day,h2,h3,h4,h5,h6 hr {
+clear : both;
+}</p>
+<p>div.day h2 a:link, div.main h2 a:visited {
+color: #ffffff;
+background-color: transparent;
+text-decoration: none;
+}</p>
+<p>div.day {
+margin-right: 0em;
+font-size: 90%;
+}</p>
+<p>div.day div.section {
+margin-left: 1em;
+}</p>
+<p>div.day h3 {
+font-size: 110%;
+border-color: #cb1234;
+border-width: 0px 0px 1px 0px;
+border-style: solid;
+}</p>
+<p>div.day h4 {
+margin-left: 0.6em;
+border-color: #cb1234;
+border-width: 0px 0px 1px 0px;
+border-style: dashed;
+font-size: 100%;
+}</p>
+<p>div.day h5,h6 {
+margin: 0.0em;
+padding: 0.4em 1em;
+font-size: 100%;
+}</p>
+<p>div.day p {
+margin-top: 0px;
+margin-bottom: 0.5em;
+margin-left: 1em;
+line-height: 1.5;
+}</p>
+<p>div.day li {
+line-height: 1.5;
+}</p>
+<p>div.day ul, div.day dl {
+margin-top: 0.2em;
+margin-left: 3em;
+padding-left: 0em;
+}</p>
+<p>div.day dt {
+margin-top: 0.5em;
+font-weight: bold;
+}</p>
+<p>div.day dd {
+margin-left: 2em;
+line-height: 140%;
+}</p>
+<p>div.day pre {
+white-space: -moz-pre-wrap; /* Mozilla <em>/
+white-space: -pre-wrap;     /</em> Opera 4-6 <em>/
+white-space: -o-pre-wrap;   /</em> Opera 7 <em>/
+white-space: pre-wrap;      /</em> CSS3 <em>/
+word-wrap: break-word;      /</em> IE 5.5+ */
+background-color: #2b2b43;
+margin-left: 2em;
+padding: 4px;
+clear : both;
+}</p>
+<p>div.day blockquote {
+white-space: -moz-pre-wrap; /* Mozilla <em>/
+white-space: -pre-wrap;     /</em> Opera 4-6 <em>/
+white-space: -o-pre-wrap;   /</em> Opera 7 <em>/
+white-space: pre-wrap;      /</em> CSS3 <em>/
+word-wrap: break-word;      /</em> IE 5.5+ */
+border-style: solid;
+border-width: 1px 2px 2px 1px;
+border-color: #2b2b43;
+color: #333333;
+background-color: #f0f0f0;
+padding: 8px;
+padding-top: 8px;
+padding-bottom: 0px;
+clear : both;
+}</p>
+<p>div.day table {
+margin: 1em;
+border-collapse: collapse;
+}</p>
+<p>div.day td {
+padding: 2px;
+padding-left: 0.6em;
+padding-right: 0.6em;
+border: thin solid #2b2b43;
+}</p>
+<p>div.form {
+clear: right;
+}</p>
+<p>span.corres {
+font-size: 80%;
+font-weight: lighter;
+}</p>
+<p>div.day span.footnote a {
+font-size: x-small;
+text-decoration: none;
+}</p>
+<p>div.day p.footnote {
+font-size: small;
+}</p>
+<p>div.day p.footnote a {
+text-decoration: none;
+}</p>
+<p>/* sidebar <em>/
+div.sidebar {
+background-color: #cb1234;
+/</em>	background-image: url(perlish_sidebar.png); background-repeat: no-repeat; <em>/
+position: absolute;
+top: 0em;
+left: 0px;
+width: 200px;
+/</em>	padding-top: 164px; */
+padding-bottom: 5em;
+color: #fee;
+word-break: break-all;
+}</p>
+<p>div.sidebar h4 {
+font-size: small;
+padding-right: 8px;
+margin-bottom: 0.2em;
+margin-top: 1em;
+margin-left: 6px;
+}</p>
+<p>div.sidebar h5 {
+font-size: small;
+padding-right: 8px;
+margin-bottom: 0.2em;
+margin-top: 1em;
+margin-left: 6px;
+}</p>
+<p>div.sidebar ul {
+margin-top: 0em;
+margin-left: 0em;
+padding-left: 10px;
+padding-right: 8px;
+}</p>
+<p>div.sidebar li{
+font-size: x-small;
+list-style-type: none;
+margin: 6px 0px;
+line-height: 100%;
+}</p>
+<p>div.sidebar hr {
+color: #fff;
+background-color: transparent;
+width: 80%;
+margin-bottom: 1em;
+}</p>
+<p>div.sidebar p {
+margin: 0px;
+padding: 0px;
+font-size: x-small;
+}</p>
+<p>div.sidebar form {
+margin-top: 0em;
+margin-left: 0.5em;
+margin-right: 4px;
+padding-right: 8px;
+font-size: x-small;
+line-height: 110%;
+}</p>
+<p>div.sidebar img {
+margin-left: 8px;
+border-style: none;
+}</p>
+<p>div.sidebar img.rubynokai {
+margin-left: 8px;
+border-style: none;
+}</p>
+<p>div.sidebar img.rubima_logo {
+position: absolute;
+top: 49px;
+left: 0px;
+margin-left: 0px;
+border-style: none;
+}</p>
+<p>/* rightbar */</p>
+<p>div.footer {
+font-size: 90%;
+text-decoration: none;
+text-align: right;
+margin-right: 1em;
+margin-bottom: 1em;
+padding-top: 36px;
+clear: both;
+}</p>
+<p>/* hide sanchor */
+div.day span.sanchor {
+display: none;
+}</p>
+<p>div.main h2 {
+color: #ffffff;
+background-color: #cb1234;
+}</p>
+<p>div.sidebar a:hover {
+color: #e57583;
+}</p>
+<p>th {
+white-space: nowrap;
+border: thin solid #2b2b43;
+}</p>
+<p>table.calender{
+font-size:small;
+}</p>
+<p>div.terminator{
+margin-left: 2em;
+background-color:#2b2b43;
+font-size:80%;
+padding:4pt;
+clear:both;
+}
+.commentator{
+font-weight:bold;
+}</p>
+<p>.centering,big{
+font-size:200%;
+}</p>
+<p>div.update textarea{
+width:90%;font-size:small;
+height:10cm;
+}</p>
+<p>/*</p>
+<p>&gt;8</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

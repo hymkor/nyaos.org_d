@@ -1,0 +1,198 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20120323">(2012.03.23)</h2>
+<!-- source: 8223031323e20333e2233392 -->
+<!-- timestamp: 2012-03-24 03:46:28 -->
+<h3 id="twitter-%E3%82%84%E3%81%A3%E3%81%9F%E3%80%81%E5%83%95%E3%82%82-oauth-%E3%81%A7%E3%81%8D%E3%81%9F%E3%82%88%E3%83%BC">[twitter] やった、僕も OAuth できたよー</h3>
+<p>別にウェブアプリケーションじゃなくて、
+何か作業した時にバッチで自動的にツイートできたらいいなーと思って。</p>
+<h4 id="twitter-%E3%81%A7%E3%81%AE%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E7%99%BB%E9%8C%B2">twitter でのアプリケーション登録</h4>
+<p>まず、https://dev.twitter.com/apps/new から、アプリケーション登録をする。</p>
+<p>内容は適当でいいんだが、Callback URL は
+<code>http://127.0.0.1:7777</code> を設定することにする。</p>
+<p>これは何を意図しているかというと、
+通常、非ウェブアプリケーションの場合、
+Twitter の認証後に表示される PIN コードを
+ユーザがアプリケーションにコピペするという作業が入るのだが、
+これが面倒なので、ローカルウェブサーバを立ち上げて、
+ウェブアプリみたいに、そちらで受け取らせようというわけである。</p>
+<p>Python なら、ローカルウェブサーバを立ち上げるのも、
+ウェブブラウザを立ち上げるのも簡単!</p>
+<p>さて、登録が済むと「Consumer key」と「Consumer sercret」が表示されるので、
+これは控えておく*(これは仕方がない)*。
+で、Setting タブ から Access level を「Read and Write」に変更する。</p>
+<h4 id="tweepy-%E3%83%A9%E3%82%A4%E3%83%96%E3%83%A9%E3%83%AA%E3%81%AE%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB">tweepy ライブラリのインストール</h4>
+<p>Python の場合、easy_install で Ok。コマンドプロンプトより次のように入力する。
+easy_install が導入されていない時は…導入してくれッ! <em>(ざわざわ)</em></p>
+<pre><code>   easy_install tweepy
+</code></pre>
+<ul>
+<li>参考
+<ul>
+<li><a href="http://d.hatena.ne.jp/Number6/20100116/1263631863">twitterAPI用pythonライブラリtweepyを使えるようになるまで。 - Number6の「あーあ、俺に狐の嫁さんできねぇかなぁ！！」</a></li>
+<li><a href="http://blog.kzfmix.com/entry/1266577646">tweepyでOAuthを試してみた</a></li>
+<li><a href="http://d.hatena.ne.jp/Yoshiori/20100929/1285727199">やる夫と Python で学ぶ Twitter の OAuth - YoshioriのBlog</a></li>
+</ul>
+</li>
+</ul>
+<h4 id="%E3%82%93%E3%81%A7%E3%82%82%E3%81%A3%E3%81%A6%E3%80%81%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%A0">んでもって、プログラム</h4>
+<pre><code>import BaseHTTPServer
+import re
+import tweepy
+import webbrowser
+
+oauth_token    = None
+oauth_verifier = None
+
+class Handler(BaseHTTPServer.BaseHTTPRequestHandler):
+    def do_GET(self):
+        global oauth_token , oauth_verifier
+
+        p = {}
+        for m in re.finditer(r&quot;([^\&amp;\?\/\=]+)\=([^\&amp;\?\/\=]+)&quot;,self.path):
+            p[ m.group(1) ] = m.group(2)
+
+        out = self.wfile
+        self.send_response(200)
+        self.end_headers()
+        try:
+            oauth_token    = p[&quot;oauth_token&quot;]
+            oauth_verifier = p[&quot;oauth_verifier&quot;]
+        except KeyError:
+            out.write(&quot;&lt;html&gt;&lt;body&gt;&lt;h1&gt;Twitter OAuth Failure&lt;/h1&gt;&quot;)
+            out.write(&quot;&lt;/body&gt;&lt;/html&gt;&quot;)
+            return
+
+        out.write(&quot;&lt;html&gt;&lt;body&gt;&lt;h1&gt;Twitter OAuth Success&lt;/h1&gt;&quot;)
+        out.write(&quot;&lt;/body&gt;&lt;/html&gt;&quot;)
+
+def local_webserver():
+    httpd = BaseHTTPServer.HTTPServer( ('',7777),Handler )
+    httpd.handle_request()
+
+def do_auth(consumer_key,consumer_secret):
+    auth = tweepy.OAuthHandler( consumer_key , consumer_secret )
+    webbrowser.open( auth.get_authorization_url() )
+    local_webserver()
+    auth.get_access_token( oauth_verifier )
+    return tweepy.API(auth)
+
+def _test():
+    from datetime import datetime
+    consumer_key    = &quot;(ここに consumer_key を書く)&quot;
+    consumer_secret = &quot;(ここに consumer_secret を書く)&quot;
+
+    twitter = do_auth( consumer_key , consumer_secret )
+
+    twitter.update_status( 'Test-Tweet at ' + str(datetime.now()) )
+
+_test()
+</code></pre>
+<p>当スクリプト「twit_batch.py」を実行すると、ブラウザが勝手に起動して、
+twitter の認証画面が出るので「連携アプリを認証する」を選択。
+すると、ローカルに立ち上げたウェブ画面に自動的に遷移して、
+アクセストークンをスクリプトがウェブサーバ経由で受け取ってくれる。</p>
+<p>その後、そのアクセストークンを使って、ツイートを投稿するというわけだ。</p>
+<h4 id="%E3%82%AA%E3%83%81">オチ</h4>
+<p>twitter の自分のアプリケーション一覧ページ
+(<code>https://dev.twitter.com/apps/…/show</code>)
+を見るとですねぇ、
+「Create my access token」なるボタンがあるんですよ。</p>
+<p>これ押すと、自ユーザのアクセストークンについては、その場で作れちゃうような雰囲気で。</p>
+<p>Consumer key や Consumer secret も同じ画面からコピペすることを考えると、
+自分用に作る分については、わざわざ認証のために、
+サーバとブラウザを立ち上げる必要なんてなかったんじゃね？</p>
+<pre><code>import tweepy
+
+def do_auth(consumer_key ,
+            consumer_secret ,
+            access_token ,
+            access_secret ):
+    auth = tweepy.OAuthHandler( consumer_key , consumer_secret )
+    auth.set_access_token( access_token , access_secret )
+    return tweepy.API( auth )
+
+def _test():
+    from datetime import datetime
+    consumer_key    = &quot;(ここにconsumer_keyを書く)&quot;
+    consumer_secret = &quot;(ここにconsumer_secretを書く)&quot;
+    access_token    = &quot;(ここにaccess_tokenを書く)&quot;
+    access_secret   = &quot;(ここにaccess_secretを書く)&quot;
+
+    twitter = do_auth( consumer_key ,
+                       consumer_secret ,
+                       access_token ,
+                       access_secret )
+
+    twitter.update_status( 'Test-Tweet at ' + str(datetime.now()) )
+
+_test()
+</code></pre>
+<p>ふむ、普通に出来ましたねぇ。やれやれだぜ。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

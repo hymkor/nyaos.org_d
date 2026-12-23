@@ -1,0 +1,121 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20100212">(2010.02.12)</h2>
+<!-- source: 8223031303e20323e2132392 -->
+<!-- timestamp: 2010-02-14 17:16:50 -->
+<h3 id="vim-skkvim-%E3%82%92%E5%B0%8E%E5%85%A5%E3%81%97%E3%81%A6%E3%81%BF%E3%81%9F">[vim] skk.vim を導入してみた</h3>
+<p>気紛れで入れてみた。元々、Windows へは SKKIME を入れており、これはこれで不満がなかったし。だが、結果として、脱 Cygwin することができそうな雰囲気だ。</p>
+<p>コマンドプロンプトで、IME 経由(<del>SKKIME含む</del> <strong>主にSKKIME</strong>)で日本語を入力すると：</p>
+<ul>
+<li>ネイティブの vim (非gvim) だと、文字によっては化ける</li>
+<li>Cygwin の vim だと化けない。</li>
+<li>(2010.02.14) 画像追加
+<ul>
+<li><img src="%282010.02.12%29.files/IMEandVIM.PNG" alt="IMEandVIM.PNG" /></li>
+</ul>
+</li>
+</ul>
+<p>それゆえ、NYAOS の上で Cygwin を動かすということもよくやっていた。
+だが、skk.vim を導入して：</p>
+<ul>
+<li>ネイティブ vim でも支障なく日本語を入力できるようになった。</li>
+</ul>
+<p>さらに：</p>
+<ul>
+<li>Ctrl-J というホームポジションに近いキーバインドでIME の ON/OFF ができる。
+<ul>
+<li>GUI系アプリでは、xkeymacs で変換/無変換で、IME の ON/OFF をしているが、コマンドプロンプトだけはこのキーバインド変更が効かなかった。</li>
+</ul>
+</li>
+<li>gvim だと、三種類にカーソル色が変わる。
+<ul>
+<li>Off:緑、skk.vim:on=空色、WindowsのIMEがON:紫</li>
+</ul>
+</li>
+</ul>
+<p>すばらしい。</p>
+<h4 id="%E8%87%AA%E5%88%86%E7%94%A8%E3%83%A1%E3%83%A2">自分用メモ</h4>
+<h5 id="%E5%8F%82%E8%80%83url">参考URL</h5>
+<ul>
+<li><a href="http://www.vim.org/scripts/script.php?script_id=1589">skk.vim - Japanese SKK : vim online</a></li>
+<li><a href="http://d.tir.jp/pw?skk.vim">skk.vim</a></li>
+</ul>
+<h5 id="%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%81%AE%E9%85%8D%E7%BD%AE">ファイルの配置</h5>
+<ul>
+<li>アプリケーション ⇒ c:\usr\vim72-kaoriya-w32j\runtime\plugin\skk.vim</li>
+<li>フル辞書⇒ c:\c:\usr\vim72-kaoriya-w32j\SKK-JISYO.L (SKKIME とは別とした)</li>
+<li>学習辞書⇒ ~/.skk-jisyo</li>
+</ul>
+<h5 id="vimrc-%E3%81%B8%E3%81%AE%E8%BF%BD%E5%8A%A0">.vimrc への追加</h5>
+<pre><code>let skk_jisyo = '~/.skk-jisyo'
+let skk_large_jisyo = $VIM . '/SKK-JISYO.L'
+let skk_auto_save_jisyo = 1
+</code></pre>
+<p>意外とお手軽</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

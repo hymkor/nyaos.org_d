@@ -1,0 +1,119 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20130315-1251">(2013.03.15) 1251</h2>
+<!-- source: 8223031333e20333e21353920213235313 -->
+<!-- timestamp: 2013-03-15 13:11:44 -->
+<h3 id="---title-nyaoslua-nyaos%E3%81%AE%E3%82%AA%E3%83%96%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E3%83%96%E3%83%A9%E3%82%A6%E3%82%B6%E3%82%92%E4%BD%9C%E3%81%A3%E3%81%9F---"><!-- ((title [NYAOS][Lua] NYAOSのオブジェクトブラウザを作った)) --></h3>
+<p>標準出力にただ表示するだけですけどね。</p>
+<pre><code>[c:bin]
+$ source _nya.d\opt\browse.lua
+[c:bin]
+$ nyaos.browse
+nyaos
+├─version = &quot;3.3.6_1&quot;
+├─default_complete = function
+├─dirstack = userdata
+├─putenv = function
+├─suffix = userdata
+│　├─awk = &quot;awk -f&quot;
+│　├─jar = &quot;java -jar&quot;
+│　├─lua = &quot;lua&quot;
+│　├─vbs = &quot;cscript //nologo&quot;
+│　├─rb = &quot;ruby&quot;
+│　├─pl = &quot;perl&quot;
+│　├─py = &quot;python&quot;
+│　├─ny = &quot;nyaos -f&quot;
+│　└─js = &quot;cscript //nologo&quot;
+├─const_load = function
+├─getkey = function
+├─folder = userdata
+│　├─program_files = &quot;C:\Program Files (x86)&quot;
+│　├─allusersstartup = &quot;C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Startup&quot;
+│　├─startmenu = &quot;C:\Users\Hayama\AppData\Roaming\Microsoft\Windows\Start Menu&quot;
+│　├─allusersstartmenu = &quot;C:\ProgramData\Microsoft\Windows\Start Menu&quot;
+│　├─allusersdesktop = &quot;C:\Users\Public\Desktop&quot;
+│　├─mydocuments = &quot;C:\Users\Hayama\Documents&quot;
+│　├─sendto = &quot;C:\Users\Hayama\AppData\Roaming\Microsoft\Windows\SendTo&quot;
+│　├─appdata = &quot;C:\Users\Hayama\AppData\Roaming&quot;
+│　├─startup = &quot;C:\Users\Hayama\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup&quot;
+│　├─programs = &quot;C:\Users\Hayama\AppData\Roaming\Microsoft\Windows\Start Menu\Programs&quot;
+│　├─allusersprograms = &quot;C:\ProgramData\Microsoft\Windows\Start Menu\Programs&quot;
+│　├─desktop = &quot;C:\Users\Hayama\Desktop&quot;
+│　└─favorites = &quot;C:\Users\Hayama\Favorites&quot;
+├─filter3 = table
+（以下略）
+</code></pre>
+<p>nyaos. 以下のオブジェクトについては、
+nyaos_ja.txt に一応書いてはいるんだけど、
+なにぶんでかすぎるので、
+これで直接変数名と値を見た方が早いかもね。</p>
+<p>ソースは以下のとおり。</p>
+<p>※ ShiftJISの漢字を使ってるので、以下では罫線の文字が化けてます。
+コピペせず、<a href="https://bitbucket.org/zetamatta/_nya.d/raw/2ca7937487b6/opt/browse.lua">raw file</a> からダウンロードした方がいいでしょう。</p>
+<!-- ((bitbucket _nya.d/src/2ca7937487b683aea17fd648a27e305339e5a380/opt/browse.lua)) --></div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20091012">(2009.10.12)</h2>
+<!-- source: 8223030393e21303e2132392 -->
+<!-- timestamp: 2009-10-13 15:10:01 -->
+<h3 id="%E6%98%8E%E6%B2%BB%E3%81%AE%E3%82%B5%E3%83%97%E3%83%AA%E3%83%A1%E3%83%B3%E3%83%88%E3%80%8C%E9%89%84%EF%BC%8B%E8%91%89%E9%85%B8%E3%80%8D%E3%81%AF">明治のサプリメント「鉄＋葉酸」は</h3>
+<p>よく読むと</p>
+<p class="centering block" align="center"> 「ビタミンB1」が含まれてなかった </p>
+「目覚爽快」の後継製品だと思っていたのに裏切られた！
+山程、買ったのに！
+<br />(どこにも B1 含まれてると書いてないので、それは逆恨みです、はい)
+<p>さて、疲労回復物質たる、ビタミンB1 が入ってないのに、
+効いてると信じていたコレはプラシーボ効果か？否や。
+最近、確かに早く起きれていないので、
+別にプラシーボでも何でもなかったという物語でした。</p>
+<p>仕方がないので、アリナミンEX でも買うか！</p>
+<h3 id="python-%E3%81%AA%E3%81%9C%E3%80%81none-%E3%81%AF-is-%E3%81%A7%E5%88%A4%E5%AE%9A%E3%81%97%E3%81%AA%E3%81%91%E3%82%8C%E3%81%B0%E3%81%84%E3%81%91%E3%81%AA%E3%81%84%E3%81%AE%E3%81%8B">[Python] なぜ、None は is で判定しなければいけないのか</h3>
+<ul>
+<li>(2009.10.13)
+<ul>
+<li>末尾に検証コード追記</li>
+</ul>
+</li>
+</ul>
+<p>今まで、とんと見当がつかなかった。</p>
+<p>だって、None は一応シングルトンだけれども、
+別に None を継承したクラスのインスタンスがあったっていいだろうし
+<em>(根拠はないので、よくないかも)</em>、
+そいつらと判定して、None 互換を振舞いをすることを考えると、
+等価式を使った方がいいんじゃないかと思ってた。</p>
+<p><a href="http://tabesugi.net/memo/2009/aa.html#122155">新山さんのメモ</a>に、
+<a href="http://www.python.org/dev/peps/pep-0290/#testing-for-none">
+PEP-290 に is を使え</a>と書いてあるとのお言葉が！</p>
+<p>以下、適当訳：</p>
+<blockquote>
+<p>None オブジェクトは一つしかないため、同一性のテスト(is)で等式(==)を使うことができる。
+同一性テストは等式テストより僅かに速いし、
+比較を多重定義しているオブジェクトだと、
+等式のテストははるかに遅くなってしまうかもしれない。</p>
+</blockquote>
+<p>逆に言うと、「==」を多重定義するメソッドがバグってたりすると、
+None でもないのに、None と判定されてしまうことがあるってことですよね。
+そういうことを考えると、多重定義できない「is」演算子を使った方がいいと。</p>
+<p>奥が深い</p>
+<pre><code>$ cat equaltest.py
+class Nise(object):
+    def __eq__(x,y):
+        return True
+
+nise = Nise()
+
+print &quot;(Nise == None?)=%s&quot; % repr(nise == None)
+print &quot;(Nise is None?)=%s&quot; % repr(nise is None)
+$ python equaltest.py
+(Nise == None?)=True
+(Nise is None?)=False
+</code></pre>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

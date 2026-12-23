@@ -1,0 +1,106 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20100611">(2010.06.11)</h2>
+<!-- source: 8223031303e20363e2131392 -->
+<!-- timestamp: 2010-06-11 23:50:11 -->
+<h3 id="nyaos-3000-298-0-%E3%82%92%E5%85%AC%E9%96%8B%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F">NYAOS-3000 2.98_0 を公開しました</h3>
+<h4 id="%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89">ダウンロード</h4>
+<ul>
+<li><a href="http://nyaos.org/index.cgi?p=NYAOS+3000">
+    Nihongo Yet Another OSes Shell / support page - NYAOS 3000</a>
+<ul>
+<li><a href="http://nyaos.org/index.cgi?p=NYAOS+3000;f=nyaos3k-2.98_0-win.zip">nyaos3k-2.98_0-win.zip</a></li>
+<li><a href="http://nyaos.org/index.cgi?p=NYAOS+3000;f=nyaos3k-2.98_0-os2.zip">nyaos3k-2.98_0-os2.zip</a></li>
+<li><a href="http://nyaos.org/index.cgi?p=NYAOS+3000;f=nyaos3k-2.98_0-src.zip">nyaos3k-2.98_0-src.zip</a></li>
+</ul>
+</li>
+</ul>
+<h4 id="%E5%A4%89%E6%9B%B4%E7%82%B9">変更点</h4>
+<ul>
+<li>option +glob でワイルドカード展開をシェル側でするようにした。</li>
+<li>拡張子 CMD/BAT を省略できるようにした。</li>
+<li>nyaos.command/command2 で定義したコマンドもコマンド名補完の対象に入れた。</li>
+<li>nyaos.folder を追加</li>
+<li>echo &quot;<code>dir | sort</code>&quot; は出来ていたのに、echo <code>dir | sort</code> が出来なかった
+点を解消(パイプ記号で分断されていた)</li>
+<li>逆クォートの引用の最大文字数を 1024 から 8192 に引き上げた。</li>
+<li>「{}」で関数一覧を出力できるようにした。</li>
+<li>nyaos.complete の第三引数で、コマンライン全文字列、カーソル位置を渡すようにした。</li>
+<li>英語のドキュメント(nyaos_en.txt)を追加。日本語版は nyaos_ja.txt とした。</li>
+<li>[蟲繕] 逆クォートで引用されたコマンド出力中の &amp; や &gt; が、機能しないようにした。</li>
+<li>[蟲繕] 二重引用符で囲まれた逆クォートによる引用で、改行を含む複数の空白文字が1個の空白文字へ縮められていた不具合を修正</li>
+</ul>
+<h4 id="%E5%82%99%E8%80%83">備考</h4>
+<ul>
+<li>ワイルドカード展開をシェル側してしまうと、自前でワイルドカード展開をするコマンドが誤動作を起こす場合がありますが、_nya の中で、そういったコマンドの実行前に option -glob する「関数」を定義することで回避しました。<em>(このため、関数のパラメータだけは、ワイルドカード展開されない)</em></li>
+<li>拡張子の省略は、一部の方々が Lua スクリプトで対応くださっている例は存じていましたが、一般ユーザにそれらを使えというわけにもいかないと思いましたので、本体側で対応するようにしました。結果、2.97 では Ruby/Perl と同列のインタプリタに過ぎなかった CMD.EXE は「特別扱い」に戻りました。</li>
+<li>ようやく、英語ドキュメントを書き上げました。変更履歴や FAQ などは省略してしまいましたが、一応、これでワールドワイドなツールになれたと思います。</li>
+</ul>
+<p>以上、よろしくお願い致します。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

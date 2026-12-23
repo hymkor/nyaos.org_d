@@ -1,0 +1,141 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20091205">(2009.12.05)</h2>
+<!-- source: 8223030393e21323e2035392 -->
+<!-- timestamp: 2009-12-05 16:39:38 -->
+<h3 id="nyaos-3000-%E3%81%A7-lua-for-windows-%E3%81%AE%E3%83%A9%E3%82%A4%E3%83%96%E3%83%A9%E3%83%AA%E3%82%92%E6%8B%9D%E5%80%9F%E3%81%97%E3%82%88%E3%81%86%E3%81%A8%E3%81%97%E3%81%9F%E3%82%93%E3%81%A0">NYAOS 3000 で Lua for Windows のライブラリを拝借しようとしたんだ</h3>
+<p>うまいこといかん。</p>
+<pre><code>$ lua_e &quot;require 'luacom'&quot;
+[string &quot;require 'luacom'&quot;]:1: module 'luacom' not found:
+        no field package.preload['luacom']
+        no file '.\luacom.lua'
+        no file 'C:\usr\BIN\lua\luacom.lua'
+        no file 'C:\usr\BIN\lua\luacom\init.lua'
+        no file 'C:\usr\BIN\luacom.lua'
+        no file 'C:\usr\BIN\luacom\init.lua'
+        no file 'C:\Program Files\Lua\5.1\lua\luacom.luac'
+        no file '.\luacom.dll'
+        no file 'C:\usr\BIN\luacom.dll'
+        no file 'C:\usr\BIN\loadall.dll'
+</code></pre>
+<p>これは、想定の範囲内。パスとか、もろもろ通さないとね。</p>
+<p>ということで、_nya に次の文を書いてみた。</p>
+<pre><code>set LUA_PATH+=&quot;c:\Program Files\Lua\5.1\lua\?.lua&quot;
+set LUA_PATH+=&quot;c:\Program Files\Lua\5.1\lua\?\init.lua&quot;
+set LUA_PATH+=&quot;c:\Program Files\Lua\5.1\?.lua&quot;
+set LUA_PATH+=&quot;c:\Program Files\Lua\5.1\?\init.lua&quot;
+set LUA_PATH+=&quot;C:\Program Files\Lua\5.1\lua\?.luac&quot;
+set LUA_CPATH+=&quot;C:\Program Files\Lua\5.1\clibs\?.dll&quot;
+set PATH+=&quot;C:\Program Files\Lua\5.1\lib&quot;
+</code></pre>
+<p>(<code>set XX+=YY</code> という文法は NYAOS の文法拡張ね)</p>
+<p><code>require 'ほげ'</code> とすると「ほげ」の部分が環境変数 LUA_PATH , LUA_CPATH のところに置き換えて、ファイルが無いかを検索してくれるらしい。
+やるなブライト。</p>
+<pre><code>$ lua_e &quot;require 'luacom'&quot;
+error loading module 'luacom' from file 'C:\Program Files\Lua\5.1\clibs\luacom.dll':
+        指定されたモジュールが見つかりません。
+</code></pre>
+<p>ふむ。思いあたるところもなくはない。</p>
+<ul>
+<li>NYAOS は Lua をスタティックリンクしているのに対し、Lua for Windows の lua.exe はダイナミックリンクしている。</li>
+<li>Lua for Windows に添付されているライブラリは、lua51.dll を使う前提になっているから、ライブラリからインタプリタ内蔵ルーチンをコールバックできない</li>
+</ul>
+<p>のではないかと。</p>
+<p>アデブレーデ オブリガード</p>
+<h3 id="nyaos-dll-%E3%81%8C%E8%AA%AD%E3%82%81%E3%82%93%EF%BC%9F">[NYAOS] DLL が読めん？</h3>
+<pre><code>$ objdump -x nyaos.exe | grep &quot;DLL Name:&quot;
+        DLL Name: msvcrt.dll
+        DLL Name: msvcrt.dll
+        DLL Name: KERNEL32.dll
+        DLL Name: OLE32.dll
+        DLL Name: SHELL32.DLL
+        DLL Name: USER32.dll
+        DLL Name: lua5.1.dll
+</code></pre>
+<pre><code>$ objdump -x &quot;c:\Program Files\Lua\5.1\lua.exe&quot;  | grep &quot;DLL Name:&quot;
+        DLL Name: lua5.1.dll
+        DLL Name: MSVCR80.dll
+        DLL Name: KERNEL32.dll
+</code></pre>
+<p>NYAOS は msvcrt.dll 、lua.exe は MSVCR80.dll を使ってるってことは…
+なんとなく MSVCR80.dll をリンクできるようにすればいいような気がする。</p>
+<p>MSVCR80.dll のあるパスを %PATH% に足してみた。</p>
+<pre><code>set PATH+=&quot;c:\Program Files\Lua\5.1\install\support\Microsoft.VC80.CRT&quot;
+set PATH+=&quot;c:\Program Files\Lua\5.1\install\support\Microsoft.VC80.CRT.SP1&quot;
+</code></pre>
+<p><code>lua_e &quot;require 'luacom'&quot;</code> をやってみると…</p>
+<p><img src="%282009.12.05%29.files/20091205_R6034.PNG" alt="20091205_R6034.PNG" /></p>
+<p>にょー。まぁ、よう分からんが、いきなりパス指定しても、
+だめってことだけは分かった。</p>
+<p>でも、症状が変わったってことは、
+DLL の依存関係あたりに原因があるって線は外れてないってことだよね、ララァ
+実際、Mingw で作った oluacle.dll なんかは、NYAOS から何ら問題なく、
+使用できているわけだし。</p>
+<p>むーん、困ったもんだなぁ。というか、面倒くさくなってきた。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

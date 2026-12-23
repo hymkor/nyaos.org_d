@@ -1,0 +1,172 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20130224">(2013.02.24)</h2>
+<!-- source: 8223031333e20323e2234392 -->
+<!-- timestamp: 2013-02-24 16:37:03 -->
+<h3 id="nyaos-336-0-%E3%82%92%E5%85%AC%E9%96%8B%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F">NYAOS 3.3.6_0 を公開しました</h3>
+<p><a href="http://www.nyaos.org/index.cgi?p=NYAOS+3000">http://www.nyaos.org/index.cgi?p=NYAOS+3000</a></p>
+<h4 id="%E5%86%85%E8%94%B5-lua-%E3%81%AE%E6%96%87%E5%AD%97%E5%88%97%E3%83%AA%E3%83%86%E3%83%A9%E3%83%AB%E3%82%92-dbcs-%E5%AF%BE%E5%BF%9C%E5%8C%96">内蔵 Lua の文字列リテラルを DBCS 対応化</h4>
+<p>今まで内蔵Luaの中で使用する文字列リテラルに「ソ」や「ゾ」など、
+2バイト目に \ や ] を使用する文字が含まれていると、
+パースエラーになっていました。</p>
+<p>今回、Lua ソース本体に手を入れて、文字列リテラルについてのみ、
+DBCS<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>
+対応を行いました。
+差分は<a href="http://www.nyaos.org/index.cgi?p=DOWNLOAD;f=lua-5.2.1-dbcspatch-20130221.diff.gz">こちら</a>です。</p>
+<h4 id="nyaossub--nyaoslen-%E8%BF%BD%E5%8A%A0"><code>nyaos.sub</code> , <code>nyaos.len</code> 追加</h4>
+<p>Luaの「パターン」については DBCS 対応がたいへんですし、
+<a href="%282013.02.22%29.html">COMのVBScript.RegExp</a>を使っていただいたらいいとしても、
+部分文字列切り出しと文字列の長さ取得くらいは DBCS 版がほしいので、作りました。</p>
+<ul>
+<li><code>nyaos.splitknj</code> 削除</li>
+</ul>
+<p>以前からあった「DBCSの1文字単位で、文字列をテーブルにバラす」という関数ですが、
+今一なので削除・廃止しました。</p>
+<h4 id="-nya-%E3%81%AE%E4%B8%AD%E8%BA%AB%E3%82%92%E6%A9%9F%E8%83%BD%E5%8D%98%E4%BD%8D%E3%81%A7%E5%88%86%E5%89%B2%E3%81%97%E3%81%A6%E3%80%81-nyad-%E3%81%B8%E7%A7%BB%E5%8B%95"><code>_nya</code> の中身を機能単位で分割して、<code>_nya.d\</code> へ移動</h4>
+<p>中に格納されている <code>*.ny</code> , <code>*.lua</code> を <code>_nya</code> からロードするようになっています。
+今後、有用な Lua スクリプトは、ここに格納して、nyaos のパッケージに同梱したいと思います。</p>
+<p><a href="https://bitbucket.org/zetamatta/_nya.d">https://bitbucket.org/zetamatta/_nya.d</a> でレポジトリを公開していますので、
+<strong>皆様方でよい Lua スクリプトが出来ましたら、pull-request ください</strong>。
+取り込ませていただきます。</p>
+<h4 id="os2-pm%E3%82%A2%E3%83%97%E3%83%AA%E3%81%8C%E5%AE%9F%E8%A1%8C%E3%81%A7%E3%81%8D%E3%81%AA%E3%81%84%E5%95%8F%E9%A1%8C%E3%81%8C%E8%A6%8B%E4%BB%98%E3%81%8B%E3%81%A3%E3%81%9F%E3%81%AE%E3%81%A7%E3%80%81emxdll-%E3%82%92%E5%86%8D%E3%81%B3%E4%BD%BF%E7%94%A8%E3%81%99%E3%82%8B%E3%82%88%E3%81%86%E3%81%AB%E3%81%97%E3%81%9F%E3%80%82">[OS/2] PMアプリが実行できない問題が見付かったので、emx.dll を再び使用するようにした。</h4>
+<p>ビルドに使っている emx/gcc の仕様で、emx.dllなしのモードでは
+spawn*関数で PM アプリケーションが起動できないようです。
+仕方がありませんので、再び、emx.dll を使用するようにして、
+PMアプリケーションを呼び出せるようにしました。</p>
+<p>で、ここが問題なのですが、この不具合は2011年7月10日以降に発症したはずで、
+比較的大きい問題にも関わらず、これまで特にバグリポートはありませんでした。
+つまり、NYAOS 3.x for OS/2 は、やはり誰も使ってなかったようです。
+毎回のビルドも面倒なので、特にリクエストや問題がなければ、
+OS/2版バイナリ公開はこれを最後にしたいと思います。</p>
+<hr />
+<p>以上、よろしくお願い致します。</p>
+<h3 id="mruby-%E6%9A%87%E3%81%AA%E3%81%AE%E3%81%A7-mruby-%E3%82%92%E3%83%93%E3%83%AB%E3%83%89%E3%81%97%E3%81%A6%E3%81%BF%E3%81%9F-lua">[mruby] 暇なので mruby をビルドしてみた [Lua]</h3>
+<ul>
+<li><a href="http://mattn.kaoriya.net/software/lang/ruby/20130221172829.htm">
+Big Sky :: mruby から正規表現が消え、正規表現がやってきた。</a></li>
+</ul>
+<blockquote>
+<p>だんだん CRuby に近づいてきましたね。</p>
+</blockquote>
+<p>個人的には mruby が CRuby に近付くのはデメリットなんじゃないかという気がする。
+機能を増やして FAT になるのは、Matz 氏も望んでないのではないだろうか。</p>
+<p>で、今、Lua と比べるとどんな按排なのかと思って、MinGW+MSYS でビルトしてみた。
+うろ覚えだが、こんな感じだったかな。</p>
+<pre><code>$ git clone https://github.com/mruby/mruby.git
+$ cd mruby
+$ ruby ./minirak
+</code></pre>
+<p>ビルドには bison と Ruby がいるが、うちの環境には幸い両方入っていた。
+さて、サイズを確認すると</p>
+<pre><code>[C:mruby]
+$ cd bin\
+[C:bin]
+$ ls -l
+-rwx  1804746 2013-02-24 16:01 mirb.exe*
+-rwx  1787499 2013-02-24 16:01 mrbc.exe*
+-rwx  1809147 2013-02-24 16:01 mruby.exe*
+</code></pre>
+<p class="centering block" align="center"> でかいよ </p>
+全部 static リンクしてるのは分かるが、それでもでかい。せめて、strip してみよう。
+<pre><code>[C:bin]
+$ ls -l mruby.exe
+-rwx   525326 2013-02-24 16:13 mruby.exe*
+</code></pre>
+<p>まともなサイズになった。それでも 500KB か。
+一方、Lua は…</p>
+<pre><code>$ ls -l *.exe
+-rwx   232757 2013-02-24 16:15 lua.exe*
+$ strip lua.exe
+$ ls -l *.exe
+-rwx   176128 2013-02-24 16:16 lua.exe*
+</code></pre>
+<p>半分以下だぜ…</p>
+<hr />
+<p>元々、正規関係のコードは #if 0 されていたような話なので、
+committer の方は理解しているかと思うが、
+組込みを意識するなら、軽薄短小が命だ。
+mruby も安易な機能追加は自重すべきであろう。</p>
+<p>今の機能構成については全く知らないけど、あまりゴテゴテ多機能を目指さず、
+コンパクトかつポータブルな処理系を目指していただきたいものだ。</p>
+<p>まぁ、わしは使わんけどね。</p>
+<hr />
+<p>ちなみに Lua には正規表現はない。
+が、正規表現のサブセット的な機能として「パターン」というものがある。
+よほど複雑なマッチングでなければ、たいていのケースでは「パターン」で十分だろう。</p>
+<p>なお、NYAOSの場合は、COMの正規表現を使えばよろしい。
+<em>(くわしくは<a href="%282013.02.22%29.html">(2013.02.22)</a>のにっきを参照のこと)</em></p>
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Double Byte Charactor System: 文字が1バイトか2バイトの文字コード。UTF8除くMBCS&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

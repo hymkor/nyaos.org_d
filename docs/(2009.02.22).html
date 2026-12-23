@@ -1,0 +1,238 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20090222">(2009.02.22)</h2>
+<!-- source: 8223030393e20323e2232392 -->
+<!-- timestamp: 2009-02-22 13:24:25 -->
+<h3 id="lua-lua-iconv-%E3%81%A3%E3%81%A6%E3%81%AE%E3%81%8C%E3%81%82%E3%81%A3%E3%81%9F">[Lua] lua-iconv ってのがあった</h3>
+<p>Lua には EUC-JP/SJIS 間の文字変換ライブラリは無さげって書いてしまいましたが、
+LuaＦorge を見たら、<a href="http://luaforge.net/projects/lua-iconv/">lua-iconv</a>ってのが
+ありました。</p>
+<p>でも、Makefile が Debian/Ubuntu にしか対応しておらず、
+Cygwin でのビルドには一苦労でした。</p>
+<ul>
+<li>pkg-config があることを前提にしている
+<ul>
+<li>setup.exe で pkg-config をインストール</li>
+<li>lua 用のパッケージファイルを
+<a href="http://d.hatena.ne.jp/tullio/20071009">こちら</a>から頂戴して、
+/usr/lib/pkgconfig ディレクトリに lua5.1.pc として保存。</li>
+</ul>
+</li>
+<li>リンクオプションが足りない
+<ul>
+<li>「<code>`pkg-config $(LUAPKG) --libs` -liconv</code>」をリンク行の末尾に追記</li>
+</ul>
+</li>
+<li>テストスクリプト(test_iconv.lua)で、
+iconv -l で表示されない(サポートされない)言語名を指定していて、必ずコケル
+<ul>
+<li>「utf8」「utf16」ではなく、「utf-8」「utf-16」
+とハイフンを付ける。</li>
+<li>「EBCDIC-CP-ES」など要らんので、コメントアウト</li>
+</ul>
+</li>
+<li>make install すると、ルートディレクトリに iconv.so がコピーされてしまう。
+<ul>
+<li>後から自分で、/usr/local/lib/lua/5.1 へ mv</li>
+</ul>
+</li>
+</ul>
+<p>ソースの直修正が無いだけ手間がかかってない方なんですが、
+正直なんだか興が削がれた気分です。</p>
+<h3 id="javascript-%E3%81%AE%E5%BE%A9%E6%A8%A9%E3%81%A8-perl-%E3%81%AE%E4%B8%8D%E5%B9%B8">JavaScript の復権と Perl の不幸</h3>
+<p>世界で最も誤解された言語と言えば JavaScript が有名ですが、
+それでも、誤解を解くのに Ajax という最適な技術があります。
+また、何より他に選択肢がない分、JavaScript はまだ幸福だったかもしれません。</p>
+<p>それに比べ、Perl は未だに 素人からのオモチャ言語の誤解/汚名を
+払拭できないばかりではなく、ギーク「らしき人々」からも
+disられる運命を免れないようです。</p>
+<ul>
+<li><a href="http://blog.pasonatech.co.jp/sugiura/9524.html">Perlはもう終り？ | | プログラマ2.0日報 | あすなろBLOG</a></li>
+</ul>
+<blockquote>
+<p>1.言語仕様が汚い。厳格にはサブルーチンの「引数」という概念がないし、変数はすべてグローバルで特に宣言した場合だけローカルになる...というあたりの仕様は、そりゃインタプリタの実装は楽チンだろうけども、美意識（とミスしにくさ）には欠けるよね。</p>
+</blockquote>
+<p>引数の件については、当サイトのエントリ「
+<a href="%282008.11.09%29#p1.html">Perl は古いわけじゃない。アトミックなだけなんだ</a>
+」を参照のこと。Perl は AWK からいろいろモノを取り込んだが、なぜ function 文を取り込まなかったか、理由をよく考えていただきたい。引数を @_ という配列にすることにより、いろいろと応用が効くことが分かっていたからです。</p>
+<p>変数は特に宣言した場合にだけローカルになるのは、
+変数スコープ(有効範囲)を細かく制御しやすいからです。
+変数スコープを「関数と関数の外部という境界だけで十分」と考えてしまうと、
+クロージャーを使う時、いろいろ支障が生じます。
+Python の nonlocal キーワードや、Ruby で導入が検討された<code>:=</code>を見ると、
+my 相当のものがないと逆に不自然な形になってしまう明らかです。</p>
+<p>また実際「うっかりグローバルを使う」件については、use strict; use warning; で警告が出るので実害はありません。(グローバル変数を使うには our 宣言するか、変数にパッケージ名を付与しないといけないんですよ)</p>
+<p>ちなみに Lua では function はありますが、(Perlの my に相当する) local もあります。</p>
+<blockquote>
+<ol start="2">
+<li>後付けのオブジェクト指向。何かヘンテコなやり方です...神の祝福が要る（bless）わけですが、「神の祝福」って何だろ？</li>
+</ol>
+</blockquote>
+<p>class 文がなければ、オブジェクト指向言語でないというのであれば、
+Lua も JavaScript も出来損ないのオブジェクト指向言語ということになるし、
+一方、C++ は満足なオブジェクト指向言語という話になってしまいます。
+Perl は変数名に「$」「@」「%」を付けていますから、
+class という単語を導入するのに何ら支障はなかったはずです。
+それなのに、<strong>なぜ class キーワードを使わなかったのか？</strong></p>
+<p>それは「既存の仕組みを使って、オブジェクトを構築する」ようにすると、
+'''「その既存の仕組み」そのもので、
+オブジェクトという枠組み自体を操作できる'''ようになるから。
+つまり「言語ハックの余地を作るため」と言えば、分かりやすいでしょうか。</p>
+<p>オブジェクトのメンバーの一覧ひとつにしても、オブジェクトはハッシュリファレンスの拡張ですから、each 文で容易にリストアップすることができます。
+また、ライブラリ側でのメンバーの初期化が面倒であれば、</p>
+<pre><code>my $hoge=Foo-&gt;new(ahaha=&gt;1,ufufu=&gt;2);
+print $hoge-&gt;{ahaha},&quot;\n&quot;;
+
+package Foo;
+sub new{
+    my $class=shift;
+    my %member=@_;
+    bless \%member,$class;
+}
+</code></pre>
+<p>と「ユーザ側に押しつける」という芸当もできるのです。
+(「押しつけるのがよい」ということではなく、
+「<strong>運用でどうとでも書ける</strong>」点が重要。誤解なきよう)</p>
+<blockquote>
+<ol start="3">
+<li>5.8（2002年） でマルチエンコーディングに（実質上Unicodeに）ようやく対応。
+これはタイミング的にはちょっと遅れを取った感が否定できなかったです....</li>
+</ol>
+</blockquote>
+<p>事実誤認が2点</p>
+<ul>
+<li>日本語に限って言うと、jperl / jcode.pl / jcode.pm が大昔から存在していた。</li>
+<li>Encode.pm がリリースされたのは Perl 5.7.3 からですので、
+マルチエンコード対応は 5.7.3 から
+<br />(まぁ、開発版を入れるのは、どうかとは思いますが)</li>
+</ul>
+<blockquote>
+<p>そりゃ Perl6、という話もないわけではないのですが、これだけＣＧＩ（そりゃMovableTypeだって...）が書かれちゃうと、下手すれば
+Perl6 は登場（そりゃ現在でも Haskell で実装された Pugs はありますが...）しても全然普及せずに、Perl5 だけ「レガシー資産」扱いで細々とメンテされる
+状態になる可能性も否定しきれないようにも感じます</p>
+</blockquote>
+<p>別に Perl に限った話じゃありません。</p>
+<ul>
+<li>Perl 5 vs Perl 6</li>
+<li>Python 2 vs Python 3</li>
+<li>Ruby 1.8 vs Ruby 1.9</li>
+</ul>
+<p>ある程度成功した言語は、仕様として直したいと開発者が思う点をかかえていて、
+それを互換性を捨てたバージョンアップで乗り越えようとしています。
+(Java はそうではありませんが、仕様選定に時間をかけているため、
+進化が遅くなっています)</p>
+<p>結果として、複数のバージョンをサポートしなくてはいけないので、
+使えるリソースが半減です。</p>
+<hr />
+<p>Perl の不幸とは、まさにこういうことです。</p>
+<p>JavaScript の誤解は GMail の操作性を見せれば一掃できますが、
+Perl はクドクドと説明して、それでもなお納得させられるか、
+あやしいところです。
+また、mixi や hatena が使ってるといっても、
+下手すると Perl の先進性のアピールどころか、
+mixi や hatena が遅れてるととられかねません。</p>
+<p>まったくもって、困ったもんです。</p>
+<h3 id="nyaos-lukewarm-%E3%81%95%E3%82%93%E3%81%AB%E3%82%88%E3%82%8A-mingw-%E3%81%AB%E5%AF%BE%E5%BF%9C%E3%81%97%E3%81%A6%E3%82%82%E3%82%89%E3%81%88%E3%81%9F%E4%BB%B6">[nyaos] lukewarm さんにより mingw に対応してもらえた件</h3>
+<ul>
+<li><a href="http://d.hatena.ne.jp/lukewarm/20090221#p1">
+  NYAOS(NYACUS) 2.22a mingw 向け Makefile と若干のパッチ - DOS | OS/2 memo</a></li>
+</ul>
+<p>すみません。断りもなく、<strong>勝手においしく召し上がってしまいました</strong>。</p>
+<p><em>(実は、twitter で mingw版のパッチ作ったーというメッセージを拝見してたんですが、「それ欲しいなぁー」と申し上げるタイミングを逸してしまって、 指を加えて待っていたのでした)</em></p>
+<p>というわけで、Mercurial のデフォルトブランチにマージ済みでございます。</p>
+<ul>
+<li><a href="http://nyaos.org/repository/">nyaosrepository: changelog</a></li>
+</ul>
+<p>Mercurial お使いの方は、ソースは</p>
+<pre><code>$ hg clone http://nyaos.org/repository/ nya
+</code></pre>
+<p>で、ダウンロード可能です。ビルド時、実行ファイルの圧縮に
+<a href="http://upx.sourceforge.net">upx</a>と
+いうソフトウェアを使うようになっているようですので、
+入手しておいた方がよいでしょう
+(なくても実行ファイル作れますけどね)。
+Cygwin の setup.exe でもインストールできます(Mercurialも)。</p>
+<p>ちなみに、本件を含め、2.22a から、以下の修正点が入ってます。</p>
+<ul>
+<li>lukewarm さんによる、 mingw 対応</li>
+<li>hideden さんによる、[サイズ変更時に自動でwidth設定
+|http://d.hatena.ne.jp/hideden/20071125/1196015990]対応</li>
+<li>[[%HOME% の他、%USERPROFILE% をホームディレクトリ扱いするようにした。
+|(2009.02.04)]]</li>
+</ul>
+<p>現状、ちょっと、Warning も残っているようなので、
+それを直したら、仮公開いたします。</p>
+<ul>
+<li>(追記)
+<ul>
+<li><a href="%282009.02.22%29.files/../index.cgi?p=TEST+VERSION">仮公開</a>しました。</li>
+</ul>
+</li>
+</ul>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

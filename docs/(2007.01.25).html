@@ -1,0 +1,158 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20070125">(2007.01.25)</h2>
+<!-- source: 8223030373e20313e2235392 -->
+<!-- timestamp: 2007-04-10 13:50:30 -->
+<ul>
+<li>
+<p>来週、一週間、休めそうだ。</p>
+<ul>
+<li>油断すると、家で発酵DIE往生しそうなので、一人旅を考えてみる。</li>
+<li>まずは、<a href="http://www.biopark.co.jp/">長崎バイオパーク</a>に行きてぇ。
+すなわち、<a href="http://www.biopark.co.jp/cgi-bin/animal/result.pl?hash_key=18">
+   カピパラ、カピパラ</a></li>
+<li><a href="http://www.nagasaki-lantern.com/">長崎ランタンフェスティバル</a>に
+一度行ってみたかったが、まだ半月以上も先の話か…ちっ</li>
+<li>関東方面もよいが、どこへ行ったらいいか、正直分からん。
+なにせ、わしって社会不適合者だからな！</li>
+</ul>
+</li>
+<li>
+<p>ただ、1日だけ、出社しないといけない上に、その日も決まってないので
+予定が立てにくい…。</p>
+</li>
+<li>
+<p>わたしをとりまく指揮系統</p>
+<ul>
+<li>Ａマネージャ → わし</li>
+<li>Ｈマネージャ → わし</li>
+<li>Ｔリーダー   → わし</li>
+<li>顧客Ｍ → わし</li>
+<li>顧客Ｎ → わし</li>
+</ul>
+</li>
+<li>
+<p>これ、全部、違う案件。。。<big>誰か、なんとかしてくれ！</big></p>
+</li>
+</ul>
+<h3 id="python---%E3%81%AB%E7%9B%B8%E5%BD%93%E3%81%99%E3%82%8B%E5%A5%B4">[python] &quot;#{ }&quot; に相当する奴</h3>
+<p>が無いなぁと思っていたが、フォーマット演算子 <code>%</code> と、
+全てのグローバル変数/ローカルを保持する辞書 globals()/locals() を
+組み合わせれば、等価なことが出来るではないか。</p>
+<p>8&lt;
+&gt;&gt;&gt; a=&quot;AHAHA&quot;
+&gt;&gt;&gt; b=&quot;IHIHI&quot;
+&gt;&gt;&gt; &quot;%(a)s %(b)s&quot; % globals()
+'AHAHA IHIHI'
+&gt;&gt;&gt; &quot;%(a)s %(b)s&quot;
+'%(a)s %(b)s'
+&gt;8</p>
+<p>よくよく考えれば、文字列の中の変数名が展開されるというのは、
+変態文法以外の何者でもないんだが、
+Python は、その「変態」処理を % 演算子に背負わせることにより、
+文字列を永遠不変の清らかなものに浄化することに成功したのだ！</p>
+<p>(↑馬鹿の発想なので、本気にしないように)</p>
+<h3 id="%E3%82%B0%E3%83%BC%E3%82%B0%E3%83%AB%E3%83%87%E3%82%B9%E3%82%AF%E3%83%88%E3%83%83%E3%83%97%E5%86%8D%E3%81%B3">グーグルデスクトップ再び</h3>
+<p>βが取れた頃に、一度、会社の Windows2000 PC に
+インストールしようとしたが、途中エラー終了して、
+どうしてもインストールできなかった。</p>
+<p>で、今日になって、ふと
+「Google Desktop もだいぶとバージョンアップしたみたいだし、
+もしかしていけるかなー」と思ってやってみたら…いけた！</p>
+<ul>
+<li>途中、Microsoft の GDI なんちゃらを入れろという指示が表示されるようになった。
+<ul>
+<li>前回、導入できなかったのは、そういう必須ライブラリ(DLL)がなかったから
+かもしれない。</li>
+</ul>
+</li>
+<li>何もしなくても、Thunderbird との連携が自動で出来るようになった！
+<ul>
+<li>メール検索できるか出来ないかは非常に大きい。以前は Outlook だけだった。</li>
+</ul>
+</li>
+</ul>
+<p>こうやって、どんどん Google に侵食されてゆくのね。
+そういえば、普通にインストールできていた WindowsXP のノートから、
+アンインストールしたのは何故だろう(思い出せん)。</p>
+<h3 id="%E3%83%87%E3%82%B8%E3%82%BF%E3%83%AB%E3%83%87%E3%83%90%E3%82%A4%E3%83%89%E3%81%A3%E3%81%A6%E4%BA%8C%E9%9A%8E%E5%B1%A4%E3%81%98%E3%82%83%E3%81%AA%E3%81%84%E3%82%88%E3%81%AD">デジタルデバイドって二階層じゃないよね</h3>
+<p>PC を使える/使えないという区切りだけでは、大雑把すぎる。</p>
+<ol>
+<li>PC を使えない人
+<br />(そもそも、情報ハイウェイに入れない)</li>
+<li>PC を使えて、ウェブやメール程度を使っている人
+<br />(情報ハイウェイに入れるが、渋滞する地帯までたどりついていない)</li>
+<li>RSS リーダや SBS などを駆使して情報を取り入れている人
+<br />(渋滞地帯に辿りついた!)</li>
+<li>＋αの何かで差を付けている人
+<br />(あ、あるふぁぶろがー？)</li>
+</ol>
+<p>IT業界つーても、せいぜい 2. までの人が多いのよね〜。
+ということを、知人と話をしていて思った。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

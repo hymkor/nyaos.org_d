@@ -1,0 +1,112 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20130307-2240">(2013.03.07) 2240</h2>
+<!-- source: 8223031333e20333e20373920223234303 -->
+<!-- timestamp: 2013-03-10 15:47:51 -->
+<p>今更だけど1記事 = 1ページの方が、プログラム的にも、操作的にも扱いやすいねぇ。</p>
+<hr />
+<!-- ((title コマンドラインからの UAC 昇格の方法は~~3種類~~ **4種類**確認したけど、一長一短があるなぁ)) -->
+<ol>
+<li><a href="%282013.03.07%29%2019%EF%BC%9A03.html">sudo.exe を使う方法</a>
+<ul>
+<li>× nyaos.exe 単独ではできない。sudo.exe をゲットする必要あり。</li>
+<li>○ 同一ウインドウで実行できる</li>
+<li>○ 昇格ダイアログが普通に出る</li>
+</ul>
+</li>
+<li><a href="%282013.03.07%29%2011%EF%BC%9A18.html">runas を使う方法</a>
+<ul>
+<li>× 組込みアカウント administrator を有効にする手間がかかる*(大した手間ではないけど)*</li>
+<li>× コマンド出力が別ウインドウになってしまう</li>
+<li>？ 昇格ダイアログが出ず、パスワード入力になる(個人的には、sudo っぽくていいけど)</li>
+</ul>
+</li>
+<li><a href="https://gist.github.com/DeaR/5105751">nyaos.create_object('Shell.Application'):ShellExecuteを使う方法</a>
+<ul>
+<li>○ 導入の手間は Lua スクリプトだけだけ</li>
+<li>× コマンド出力が別ウインドウになってしまう</li>
+<li>× 昇格ダイアログが何故か前面に出ない問題がある。</li>
+</ul>
+</li>
+<li><strong>(3/9 追記)</strong> <a href="http://hebikuzure.wordpress.com/2012/07/15/%e3%82%b3%e3%83%9e%e3%83%b3%e3%83%89-%e3%83%97%e3%83%ad%e3%83%b3%e3%83%97%e3%83%88%e3%81%8b%e3%82%89%e7%ae%a1%e7%90%86%e8%80%85%e3%81%a8%e3%81%97%e3%81%a6%e3%82%b3%e3%83%9e%e3%83%b3%e3%83%89%e3%82%92/"> Microsoft PowerToys の elevate コマンドを使う方法</a>
+<ul>
+<li>詳しいことは分かりませんが、<del>多分、上の sudo.exe に準じると思います</del> <strong>{0</strong>}。</li>
+</ul>
+</li>
+</ol>
+<p>なかなか、うまいこといかないもんですね。
+昇格ダイアログとパスワード入力、どっちがいいかは好みかな。
+まぁ、UAC そのものを解除しちゃうのも手ではありますけどね。</p>
+<p><strong>(3/9追記) 参考</strong></p>
+<p>sudo 的な処理をアプリケーションに組み込む時は、以下のような方法があるらしい(ただし、.net)</p>
+<ul>
+<li><a href="http://dobon.net/vb/dotnet/system/asadmin.html">UACが有効の時、アプリケーションを管理者に昇格させて起動する: .NET Tips: C#, VB.NET</a></li>
+<li><a href="http://dobon.net/vb/dotnet/system/runelevated.html">UACが有効の時、必要な処理だけ管理者に昇格させて実行する: .NET Tips: C#, VB.NET</a></li>
+</ul>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

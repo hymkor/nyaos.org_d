@@ -1,0 +1,119 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20100821">(2010.08.21)</h2>
+<!-- source: 8223031303e20383e2231392 -->
+<!-- timestamp: 2010-08-22 00:14:54 -->
+<h3 id="wifky-154-%E3%81%A8%E3%81%8B">wifky 1.5.4 とか</h3>
+<p>公開は東京へ戻った日の話で、ちょいと日が経っちゃてますが…</p>
+<ul>
+<li><del>A single file wiki - wifky! - (2010.08.17) wifky 開発版 1.5.4_0 を公開しました</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><del>A single file wiki - wifky! - (2010.08.21) バックアッププラグインを公開しました</del><sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup></li>
+</ul>
+<p>あと、プラグイン開発者の VOYAGER さんが、wifky 1.5.4のタグ機能に対応したプラグインを1日後に公開されてます。早いですねー、びっくりしました。</p>
+<ul>
+<li><a href="http://cgi.geocities.jp/scriptonwikipage/wiki.pl?p=%A5%D7%A5%E9%A5%B0%A5%A4%A5%F3+%3E+ls%2B%2B">Script on WikiPage - プラグイン &gt; ls++</a></li>
+</ul>
+<hr />
+<p>1.5.4 以前の wifky は、タグ的なものはページ名の接頭語として付けようというポリシーだったんですが、そうすると、</p>
+<ul>
+<li>分類([…])を変えるだけなのにリンク切れが発生する</li>
+<li>複数のタグを付けるとページ名/URL が無用に長くなる</li>
+</ul>
+<p>など、いろいろ不都合があったんですよね。</p>
+<p>で、1.5.4 では、タグは「\0を名前の頭に持つ、0バイトの添付ファイル」として、ディスク上で表現しています。正規表現で表すと</p>
+<pre><code>([0-9a-f]+)__00([0-9a-f]+)
+</code></pre>
+<p>にマッチするファイルがあった場合、<code>pack('h*',$1)</code> がページ名、
+<code>pack('h*',$2)</code> がタグ名となります。</p>
+<hr />
+<p>そんな感じで、久しぶりにリリースした wifky ですが、
+そろそろ構造的にもう限界かなーという感じがしてます。</p>
+<p>一番の問題は、API を整備していないこと。
+wifky.pl 内で、どれが public で、どれが private な関数か、
+それをシステムで明示していない。
+まぁ、ドキュメント上は解説を付けているのは public ということにはなってるんですけどね。更新もしてなきゃ、誰も守っていないし。</p>
+<p>そもそも、オブジェクト指向にもなってないし。
+<strong>(驚愕の事実: bless文を一切使ってねぇ!)</strong></p>
+<p>次のメジャーバージョンの際は、プラグインの互換性を捨てるくらいでないと、
+厳しいような気がします。が、そこまで抜本的に書換えても、
+目に見えていいことも、そう無いしねぇ。</p>
+<p>うーん。まぁ、そう無理して、改良する必要ないかなとかも思ったり。
+どうなんでしょうねぇ。</p>
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/cgi-bin/index.cgi?p=%282010.08.17%29+wifky+%B3%AB%C8%AF%C8%C7+1.5.4_0+%A4%F2%B8%F8%B3%AB%A4%B7%A4%DE%A4%B7%A4%BF</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:2">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/cgi-bin/index.cgi?p=%282010.08.21%29+%A5%D0%A5%C3%A5%AF%A5%A2%A5%C3%A5%D7%A5%D7%A5%E9%A5%B0%A5%A4%A5%F3%A4%F2%B8%F8%B3%AB%A4%B7%A4%DE%A4%B7%A4%BF</del>&#160;<a href="#fnref:2" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

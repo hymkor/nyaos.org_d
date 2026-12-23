@@ -1,0 +1,103 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20090226">(2009.02.26)</h2>
+<!-- source: 8223030393e20323e2236392 -->
+<!-- timestamp: 2009-02-27 07:00:01 -->
+<h3 id="lua-%E5%BC%B1%E7%82%B9%E2%80%A6%E3%81%8B%EF%BC%9F">[Lua] 弱点…か？</h3>
+<p>よく考えると、Lua には <code>use strict;</code> に相当するものが無いんだよな。</p>
+<p>Perl で <code>use strict;</code> を宣言すると
+my 宣言していない変数をパッケージ名無しで利用した時に、エラーになる。
+だから、my を忘れて、うっかりグローバル変数を使っちゃうということは
+実は滅多にない。</p>
+<ul>
+<li>[急募!]
+<ul>
+<li>Lua で local 宣言していない変数を使うと、エラーになるようにする方法</li>
+</ul>
+</li>
+</ul>
+<hr />
+<p>ところで自分はよく<code>use strict;</code> と<code>use warnings;</code>、
+どっちがどっちだったか分からんようになるので、
+上記ももしかしたら逆かもしれん。</p>
+<p>未定義値(undef)で演算するとエラーになるのは <code>use warnings;</code> の方だっけ？
+ちなみに、Lua は未定義値(nil)で演算すると、普通にエラーになります。</p>
+<pre><code>&gt; print(a+4)
+stdin:1: attempt to perform arithmetic on global 'a' (a nil value)
+stack traceback:
+        stdin:1: in main chunk
+        [C]: ?
+&gt; print(a..&quot;x&quot;)
+stdin:1: attempt to concatenate global 'a' (a nil value)
+stack traceback:
+        stdin:1: in main chunk
+        [C]: ?
+</code></pre>
+<p>その辺は、ぬかりがなくてよかった。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

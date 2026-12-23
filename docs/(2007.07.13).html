@@ -1,0 +1,145 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20070713">(2007.07.13)</h2>
+<!-- source: 8223030373e20373e2133392 -->
+<!-- timestamp: 2011-02-07 00:21:13 -->
+<p>最近、やたらとたいへんな wifky の開発者です。
+本日は、2000と7年7月★フィーバー★な13日の金曜日に相応しい地獄の一日でした。
+別にキリコにつきあっているつもりは無いんですが。</p>
+<ul>
+<li>正直、台風に救われた。
+<ul>
+<li>台風がこなくて、警報の懸念がなければ明日も客先だった。
+それでも月曜行くけど。
+だが、2日連続で休めるのは、ほんと久しぶりだ。散髪に行こう。</li>
+</ul>
+</li>
+<li>日本語のコードを統一したい。
+<ul>
+<li>EUC, SJIS がソースの中で入り乱れている。
+ちなみにデータベースは UTF8 だ。</li>
+</ul>
+</li>
+<li>サーバソースなのに、改行コードに CRLF が入っている。
+<ul>
+<li>Windows で編集するのはいいけど、バイナリ転送するな！
+Linux ではそう問題なかったけど、AIX の make が
+CRLF についてお気に召さないようなので、
+地道に :%s/^M// した。</li>
+</ul>
+</li>
+<li>サーバソースの面倒を最後まで見られるのは、現状わたくしだけ。
+<ul>
+<li>仕様書がおかしいので、パートナーさんには不具合として返せない
+二年目のジョニー（仮名）には、コードの神様はついてくれていないようだ。
+データの流れを感じるんだ、ジョニー！</li>
+</ul>
+</li>
+<li>タブが4桁なのが気に入らない。
+<ul>
+<li>それは許すが(というか、全て空白置換するのは、わしだけのようだ)、
+1行ごとに空行入れるのは、どうかと思うぞ、ジョニー。</li>
+</ul>
+</li>
+<li>strncpy は末尾に '\0' を付けてくれない時があり、
+利用には注意が必要なのに、普通に素で使われている。
+<ul>
+<li>memset で初期化することでカバーしているが、
+strncpy なんぞ使わなければ、本来不要である。</li>
+</ul>
+</li>
+<li>SQL を発行する関数ソースを自動で生成してくれる Excelシートがあるのだが、
+<ul>
+<li>正直「糞」。存在しない、外部の Excel ファイルを開けとほざく。
+Excel 2003 では起こらないらしいが、おれが使ってるのは Excel 2000 なんだよ！</li>
+<li>上の strncpy の件についてもしっかりと '\0' をつけてくれていない。</li>
+<li>Windows から毎回 FTP で UNIX へ転送するという手間を考えれば、
+サーバサイドでスクリプト組んだ方が 100倍よい。
+が、「Windowsっこ」は、そういうの苦手らしい。</li>
+</ul>
+</li>
+</ul>
+<p>続く</p>
+<h3 id="%E3%81%AF%E3%81%A6%E3%81%AA%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%86%E3%82%B9%E3%83%88">はてなスターテスト</h3>
+<p>rawhtml/2 で貼ってみたけど、これって &lt;h3&gt; タグの末尾に対して、
+☆マークが付くんだねぇ。</p>
+<p>すなわち、wifky だと、
+ゼロセクション(最初の&lt;&lt;?&gt;&gt; より前の位置のセクション)
+の記事については☆が付けられないと。</p>
+<p>当にっきの場合、そこは愚痴愚痴領域だから、支障ないことにしよう。</p>
+<h4 id="01-%E5%8F%82%E8%80%83">0.1. 参考</h4>
+<ul>
+<li><a href="http://s.hatena.ne.jp/">はてなスター</a></li>
+<li><a href="http://sho.tdiary.net/20070711.html#p01">tDiary: はてなスタープラグイン
+- ただのにっき (2007-07-11)</a></li>
+<li><a href="http://mala.nowa.jp/entry/a211303a57">辛辣インターフェース評議会 - そろそろはてなスターと外部ドメインに対するセッションcookie送信について一言いっておくか</a></li>
+<li><a href="http://sho.tdiary.net/20070712.html#p01">tDiary: はてなスタープラグイン(2)
+- ただのにっき (2007-07-12)</a></li>
+</ul>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

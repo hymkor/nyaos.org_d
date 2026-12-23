@@ -1,0 +1,198 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20121107">(2012.11.07)</h2>
+<!-- source: 8223031323e21313e2037392 -->
+<!-- timestamp: 2012-11-08 01:26:31 -->
+<h3 id="c-%E7%B6%9A%E3%83%BB%E5%88%86%E6%95%A3%E3%83%91%E3%83%83%E3%82%B1%E3%83%BC%E3%82%B8%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%80%E3%83%BC%E3%82%92%E4%BD%9C%E3%82%8D%E3%81%86%E3%81%A8%E3%81%97%E3%81%A6%E3%81%BE%E3%81%99">[C#] 続・分散パッケージダウンローダーを作ろうとしてます</h3>
+<p>まぁ、基本的なロジックは Python版の作成でだいたい見えてきたので、
+C# (VS2008) で作り始めました。</p>
+<p>いきなり全部作るのはしんどいので、まずはウェブにアクセスするところだけ先に作りました。
+えぇ、もちろん、コンソールアプリですよ。</p>
+<pre><code>using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+
+namespace Summon
+{
+    class Program
+    {
+        static string purename(string uri)
+        {
+            uri = uri.TrimEnd(new char[] { '/' });
+            int lastroot = uri.LastIndexOf('/');
+            return uri.Substring(lastroot + 1);
+        }
+        static void wget(string uri,string fname)
+        {
+            var browser = new System.Net.WebClient();
+            browser.DownloadFile(uri, fname);
+            browser.Dispose();
+        }
+        static string search_latest(string index_uri_, string pattern_)
+        {
+            var index_uri = new Uri(index_uri_);
+            var pattern = new System.Text.RegularExpressions.Regex(pattern_);
+
+            var browser = new System.Net.WebClient();
+            var html = browser.DownloadString(index_uri_);
+            browser.Dispose();
+
+            var mc = System.Text.RegularExpressions.Regex.Matches(
+                html, &quot;&lt;a[^&gt;]+href=\&quot;([^\&quot;]+)\&quot;&quot;);
+
+            string hit_uri = &quot;&quot;;
+            foreach (System.Text.RegularExpressions.Match m1 in mc)
+            {
+                string g1 = m1.Groups[1].Value;
+                string uri = new Uri(index_uri, g1.Replace(&quot;&amp;amp;&quot;,&quot;&amp;&quot;)).AbsoluteUri;
+                if (pattern.IsMatch(uri))
+                {
+                    if (string.Compare(uri, hit_uri) &gt; 0)
+                    {
+                        hit_uri = uri;
+                    }
+                }
+            }
+            return hit_uri;
+        }
+        static string where_to_redirect(string uri)
+        {
+            var browser = new System.Net.WebClient();
+            string html = browser.DownloadString(uri);
+            browser.Dispose();
+            var mc = System.Text.RegularExpressions.Regex.Matches(html, &quot;&lt;meta[^&gt;]*url=([^\&quot;&gt; ]+)\&quot;&quot;,
+                System.Text.RegularExpressions.RegexOptions.Singleline |
+                System.Text.RegularExpressions.RegexOptions.IgnoreCase );
+            foreach(System.Text.RegularExpressions.Match m1 in mc)
+            {
+                return new Uri(new Uri(uri),m1.Groups[1].Value.Replace(&quot;&amp;amp;&quot;,&quot;&amp;&quot;)).AbsoluteUri;
+            }
+            return null;
+        }
+
+        static void Main(string[] args)
+        {
+            bool redirect = false;
+            int argsbase = 0;
+
+            if ( args.Length &gt; 0 &amp;&amp; args[0] == &quot;-r&quot;)
+            {
+                redirect = true;
+                argsbase = 1;
+            }
+            
+            if (args.Length-argsbase &lt; 2)
+            {
+                Console.Write(&quot;Usage: Summon.exe [-r] INDEX-URL PATTERN\n&quot;);
+                return;
+            }
+
+            Console.WriteLine(&quot;Searching &quot; + args[argsbase]);
+            string target_uri = search_latest(args[argsbase], args[argsbase+1]);
+            string fname = purename(target_uri);
+            Console.WriteLine(&quot;Download: &quot; + target_uri);
+            if (redirect)
+            {
+                target_uri = where_to_redirect(target_uri);
+                if (target_uri == null)
+                {
+                    Console.WriteLine(&quot;redirected url not found.&quot;);
+                    return;
+                }
+                Console.WriteLine(&quot;Redirect to &quot; + target_uri);
+            }
+            
+            Console.Write(&quot;Save as &quot; + fname);
+            wget(target_uri,fname);
+            Console.WriteLine(&quot; done&quot;);
+            return;
+        }
+    }
+}
+</code></pre>
+<p>''ライブラリが充実してて、俺、大歓喜。
+でも、一つ一つググらないと、どんなクラスがあるか分からないから、もどかしいわ。''</p>
+<pre><code>[c:Release]
+$ summon -r http://sourceforge.jp/projects/ttssh2/releases/ /teraterm-.*\.zip/
+Searching http://sourceforge.jp/projects/ttssh2/releases/
+Download: http://sourceforge.jp/projects/ttssh2/downloads/56762/teraterm-4.75.zip/
+Redirect to http://sourceforge.jp/frs/redir.php?m=jaist&amp;f=%2Fttssh2%2F56762%2Fteraterm-4.75.zip
+Save as teraterm-4.75.zip done
+[c:Release]
+</code></pre>
+<p>実行ファイル名は暫定的に「summon.exe」。
+アプリケーションを召喚する的な意味で。
+とりあえず「ZIPファイルのURLが書かれたページの URL」と
+「ダウンロードURLのパターン」をパラメータで指定する形にしてます。</p>
+<p>あとは、アプリケーション名と各URLの対応関係を記したレポジトリ的なファイルを読み込む部分と、
+例外関係を作り込めばよいでしょう。
+人間が編集しやすいレポジトリ的なファイルを読み込む方法としては、
+どういうもの(方法)が一番いいんでしょうね、C# 的に。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

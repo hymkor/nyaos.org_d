@@ -1,0 +1,159 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20060617">(2006.06.17)</h2>
+<!-- source: 8223030363e20363e2137392 -->
+<!-- timestamp: 2007-04-10 13:49:49 -->
+<ul>
+<li>
+<p>「<a href="http://blog.livedoor.jp/dankogai/archives/50531152.html">地球が滅亡したって、別に宇宙がおかしくなるわけではない。まったく影響ないだろう</a>」というフレーズにほれた！なんか、仏教の精神のようだ。でも、下手したらオウム。</p>
+</li>
+<li>
+<p>Gmail むしろ有料化してくれまいか。
+その方が、Google がサービスの保証の義務を負うので、安心して使えるというものだ。</p>
+</li>
+<li>
+<p>こういう時、トラックバックできないのはくやしいなぁと思いました。
+コメント欄にこっちの URL を書いたけど、やってることは、まるでスパマー。
+こうなったら、トラックバックがんばって実装します。
+まずは、参考資料探しから始めないといかんなぁ。</p>
+</li>
+<li>
+<p>wifkyNews(なんだそれ)での標題は、その語尾で誰がリリースしたか分かる。
+「しました」→ わし。「されています」→ わし以外の誰か。
+述語の活用で主語が推定できるのが古来の日本語。
+でも、そういう配慮なしに主語不明な馬鹿な日本語を書く馬鹿がいて、
+困ったもんだ。そういうのを社訓にされ、あまつさえ暗唱まで強いられて、
+危うく発狂するところだった。あぶないあぶない。</p>
+</li>
+</ul>
+<h3 id="%E3%82%AD%E3%83%9F%E3%81%AA%E3%82%89%E3%81%A9%E3%81%86%E6%9B%B8%E3%81%8F20x0020%E2%80%95x0020lightweightx0020languagex0020ringhttplljusorjp2006blogcategoriesdoukaku20-oracle---plsql%E7%B7%A8"><a href="http://ll.jus.or.jp/2006/blog/categories/doukaku2.0/">キミならどう書く2.0 ― Lightweight Language Ring</a> Oracle - PL/SQL編</h3>
+<p>(<a href="http://gauc.no-ip.org/wiki.cgi/private?page=Blog%2F2006%2D6%2D15">
+Rocco の日記</a>より)</p>
+<p>軽々しい貴様らに、この俺様が特別に
+エンタープライズなソリューションというものを見せてくれよう！</p>
+<pre><code>SET SERVEROUTPUT ON SIZE 100000;
+DECLARE
+    TYPE T_FURUI IS TABLE OF BOOLEAN INDEX BY PLS_INTEGER;
+    A_FURUI T_FURUI ;
+    I       PLS_INTEGER;
+    J       PLS_INTEGER;
+    IMAX CONSTANT PLS_INTEGER := 100;
+BEGIN
+    FOR I IN 2..IMAX LOOP
+        IF NOT A_FURUI.EXISTS(I) THEN
+            DBMS_OUTPUT.PUT(TO_CHAR(I) || ' ');
+            J := I+I;
+            WHILE J &lt;= IMAX LOOP
+                A_FURUI(J) := TRUE;
+                J := J + I ;
+            END LOOP;
+        END IF;
+    END LOOP;
+    DBMS_OUTPUT.NEW_LINE;
+END;
+/
+</code></pre>
+<p>うりゃ！</p>
+<pre><code>SQL&gt; @furui
+2 3 5 7 11 13 17 19 23 29 31 37 41 43 47 53 59 61 67 71 73 79 83 89 97
+
+PL/SQLプロシージャが正常に完了しました。
+
+SQL&gt;
+</code></pre>
+<p>SQL が一つも入ってない PL/SQL の、何と馬鹿馬鹿しいことよ。くっくっく。</p>
+<h3 id="%E7%A7%BB%E8%BB%A2%E9%80%9A%E7%9F%A5%E3%83%A1%E3%82%BD%E3%83%83%E3%83%89">移転通知メソッド</h3>
+<p>wifky のホームページ移転に際して、以前「移転通知のポータルサイトがあったらなぁ」
+と言っていたことがあるが(、言ってなかった？)、
+はてなブックマークを書き変えれば、要が足りることに気がついた。
+ということで、早速実践。</p>
+<ul>
+<li><del>はてなブックマーク - (wifky.sourceforge.jp に移転しました→)A single file wiki - wifky! - FrontPage</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><del>はてなブックマーク - (wifky.sourceforge.jpに移転しました→)A single file wiki - wifky! - FrontPage</del><sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup>(こっちは p=FrontPage の引き数がついている)</li>
+</ul>
+<p>はてなブックマークの場合、URLは変えられないが、
+タイトルは書き変え可能で、しかも、
+ある人の変更が全ての人のブックマークへ反映する。
+だから、「移転しました」というメッセージをタイトルに入れてやれば、
+ブックマーカー全員に伝わるというわけだ。</p>
+<p>もっとも、これはブックマークされているページが特定できたらの話。
+だから、できるのは、せいぜいトップページだけですけどね。
+それでもやらないよりマシかも。</p>
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://b.hatena.ne.jp/entry/http://hpcgi2.nifty.com/hayamatta/wifky.pl</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:2">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://b.hatena.ne.jp/entry/http://hpcgi2.nifty.com/hayamatta/wifky.pl?p=FrontPage</del>&#160;<a href="#fnref:2" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

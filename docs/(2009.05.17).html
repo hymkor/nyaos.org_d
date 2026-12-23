@@ -1,0 +1,128 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20090517">(2009.05.17)</h2>
+<!-- source: 8223030393e20353e2137392 -->
+<!-- timestamp: 2009-05-17 17:42:20 -->
+<h3 id="wifky-amazon%E3%81%AEoss%E3%81%AB%E5%AF%BE%E3%81%99%E3%82%8B%E6%8C%91%E6%88%A6%E3%81%A7%E3%80%81%E6%9C%80%E5%88%9D%E3%81%AB%E6%BB%85%E3%81%BC%E3%81%95%E3%82%8C%E3%82%8B%E3%81%AE%E3%81%AFwifkyamazonpl%E3%81%A3%E3%81%BD%E3%81%84%E3%81%AA">[wifky] AmazonのOSSに対する挑戦で、最初に滅ぼされるのはwifky/amazon.plっぽいな</h3>
+<ul>
+<li><a href="http://sho.tdiary.net/20090512.html#p01">
+  AmazonのAPI認証導入はOSSに対する挑戦だよなぁ - ただのにっき(2009-05-12)</a></li>
+</ul>
+<p>まったくもって同感。</p>
+<p>しかも、wifky の場合、Perl の標準ライブラリしか使わないという縛りがあり、
+どちらかというと、SHA256 などを取り扱うライブラリを使わないといけない
+という点の方が致命的。</p>
+<ol>
+<li>Pure Perl でないライブラリは、
+シェルアカウントの無いホスティングサービスではビルドできない。</li>
+<li>Pure Perl なライブラリは大丈夫だが、それでもなお導入手順が繁雑。</li>
+<li>自分でやる分にはがんばればいいだけだが、
+ユーザに繁雑な作業を強いるのは困難。
+<br />(wifky は Perl製だけど、Perl Hacker が使うようなツールではないため、
+tDiary みたいにユーザが自分の力で乗り越えるのを期待してはいけない)</li>
+</ol>
+<p>今までは何とか手組みで逃げてきたんですけどね。</p>
+<p>まぁ、まだ何ら手を動かしてないので、結論を出すのは早いかもしれませんけどね。
+(意外と簡単かも)</p>
+<h3 id="luaoracle-oluacle-%E3%81%A0%E3%81%84%E3%81%9F%E3%81%84%E3%81%A7%E3%81%91%E3%81%9F">[Lua][Oracle] oluacle だいたいでけた</h3>
+<p>oluacle とは、Oracle にアクセスできる Lua 処理系を作ろうという
+一人プロジェクトである。</p>
+<p>Oracle 用のライブラリはいろいろあるが、
+Oracle の API(OCI) とメソッドが 1:1 の対応になっていて、
+今一使い辛いものが多い。
+例外は <a href="http://ruby-oci8.rubyforge.org/ja/index.html">Ruby/OCI8</a>で、こちらは</p>
+<pre><code>ruby -r oci8 -e &quot;OCI8.new('scott', 'tiger').exec('select * from emp') do |r| puts r.join(','); end&quot;
+</code></pre>
+<p>という 1-linear で書ける手軽さ。
+イタレータをうまく使い、接続とSQL発行の2アクションで済むようになっているわけだ。
+(3アクションくらいは他にもあるが、ここまで手数を減らせているのは稀だ)</p>
+<p>Lua でも、この水準の手軽さで SQL を発行できないものかと、
+この一週間ほど、奮闘してみた。
+結果、なんとか SELECT 文だけでも、動くもんがでけた</p>
+<pre><code>$ cat test1.lua
+conn,err=olua.connect(&quot;HR&quot;,&quot;HR&quot;,&quot;XE&quot;);
+
+for rownum,tname,tabtype in conn:query(
+    &quot;select rownum,tname,tabtype from tab where tname &lt;= :j &quot;,&quot;JOBS&quot;)
+do
+    print((&quot;&lt;%d&gt;[%s][%s]&quot;):format(rownum,tname,tabtype))
+end
+
+$ ./olua test1.lua
+&lt;1&gt;[COUNTRIES][TABLE]
+&lt;2&gt;[DEPARTMENTS][TABLE]
+&lt;3&gt;[JOBS][TABLE]
+&lt;4&gt;[EMPLOYEES][TABLE]
+&lt;5&gt;[EMP_DETAILS_VIEW][VIEW]
+&lt;6&gt;[CDEMO81_EMP][TABLE]
+</code></pre>
+<p>まだ、エラー処理が全然でけてないし、たまに挙動があやしい(だめじゃん)。
+LuaとOracle 、双方のAPIの挟み撃ちにあって、非常にめんどくさいが、
+あともう少しだ。がんばろう。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

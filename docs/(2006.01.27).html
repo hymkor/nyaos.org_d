@@ -1,0 +1,199 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20060127">(2006.01.27)</h2>
+<!-- source: 8223030363e20313e2237392 -->
+<!-- timestamp: 2007-04-10 13:49:26 -->
+<ul>
+<li>
+<p>やはり、このまま朽ちるわけにはいかない。</p>
+</li>
+<li>
+<p>いつまでも俺が貴様等のオダテに乗って、
+言いなりになっていると思ったら、大正解だ。</p>
+</li>
+</ul>
+<h3 id="heading">[</h3>
+<p>    ミッションクリティカルはLinux?、Windows?](<a href="http://slashdot.jp/linux/article.pl?sid=06/01/27/0851237">http://slashdot.jp/linux/article.pl?sid=06/01/27/0851237</a>)</p>
+<p class="centering block" align="center"> ミッションクリティカルで、そもそも PC Server を使ってはいけません！ \<\<
+<p>デバイスドライバ・カーネル・BIOS・ファームウェア、
+提供元バラバラで、満足ゆくサポートが得られると思ったら、大間違い。
+（メーカーが満足ゆくトータルサポートを提供してくれるという考えは、
+練乳のように甘い）</p>
+<p>PC Server も、hatena とか google みたいな、
+一台一台は壊れてもいいようなクラスタ構成ならいいと思うんですけどね。
+お宝サーバに使うもんじゃありませんよ、ほんとに…（泣）。</p>
+<h3 id="%E5%99%82%E3%81%AEfoldersharecomhttpswwwfoldersharecom">噂の<a href="https://www.foldershare.com/">FOLDERSHARE.COM</a></h3>
+<p>を試しに使ってみた。</p>
+<p>Firewall の向こう側にあるオフィスの自分 PC の内蔵ディスクの中身を
+自宅から覗けてしまうのには驚いた。これはすごいツールだ。
+Microsoft が買収するのも頷ける。</p>
+<p>でも、１日でアンインストールした。
+痛い腹、もとい、痛くもない腹を探られたくないからね。</p>
+<p>原理的には、PC は定期的に foldershare.com に対し、
+https リクエストを発行しているに違いない。
+そんな目立つパケットをインフラまわりを管理している部署が
+見逃さないわけがない。</p>
+<p>うちは USB メモリの持ち込み/持ち出しさえ禁止しているくらいだから、
+一応、ファイル共有ソフトであるところの同ソフトを使っていることが知れたら、
+えらいことになるだろう。</p>
+<p>しかし、世の中、どんどん不便になってゆくな…。
+そのうち、退職時にはバールのようなもので殴られて、
+記憶の返却を要求されるようになるに違いない。</p>
+<h3 id="wifky-%E3%83%95%E3%83%AC%E3%83%BC%E3%83%A0%E8%BB%A2%E9%80%81%E3%81%97%E3%81%A6%E3%81%AF%E3%81%A9%E3%81%86%E3%81%A0%E3%82%8D%E3%81%86">[wifky] フレーム転送してはどうだろう</h3>
+<p>infoseek のサイトは、外部からいきなり CGI を呼ぶことができない。
+どうも、infoseek 内の html ファイルからのリファラーがついていない
+CGI 向けリクエストは拒否されてしまうようだ。
+そのため、infoseek 内の wifky 利用者は転送用の html を一つ置いて、
+そこへリンクを張って誘導されていることが多い。</p>
+<p>ふと思ったが、こんな html (<code>http://○○.infoseek.co.jp/index.html</code>)
+を用意してフレーム転送してはどうだろうか。
+(<a href="http://domain.nifty.com/domain/urlfwd_shosai.htm">
+@nifty でもドメインURL転送方法として使われているようだ</a>)</p>
+<pre><code>&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;タイトル&lt;/title&gt;
+&lt;/head&gt;
+&lt;frameset cols=&quot;*&quot;&gt;
+    &lt;frame src=&quot;http://○○.infoseek.co.jp/cgi-bin/wifky.cgi&quot; /&gt;
+&lt;/frameset&gt;
+&lt;/html&gt;
+</code></pre>
+<p>infoseek のアカウントが無いので、実環境での検証はできないが、
+手元の anhttpd で実験してみたところ、
+元htmlファイルの URL のリファラー情報が
+CGI へのリクエストに付くので、おそらく問題ないだろう。</p>
+<p>これで「(infoseek の制限上)リンクは
+<code>http://○○.infoseek.co.jp/index.html</code> に
+張ってください（でないとエラーになってしまう）」
+と明記せずとも URL欄が
+<code>http://○○.infoseek.co.jp/index.html</code> になってくれるので、
+面倒が無いはずだ。</p>
+<p>なお、このままだと、外部リンクをたどっても、
+URL 欄が変わってくれなかったりするが、<strong>こんなこともあろうかと</strong>
+Tools ページに「target value for external link.」
+という設定を用意しておいた。
+ここに「_top」と書いておけば、回避できる。</p>
+<p>さて、誰か、infoseek で実際に検証してくれないかな…（← 自分でやれ）</p>
+<h3 id="oracle-%E3%81%AE-proc-%E8%A8%80%E8%AA%9E%E3%81%AE%E9%85%B7%E3%81%95%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E8%AA%9E%E3%82%8B%E4%BA%BA%E3%81%8C%E3%81%84%E3%81%AA%E3%81%84%E3%81%AE%E3%81%AF%E4%BD%95%E6%95%85%E3%81%8B%EF%BC%9F">Oracle の Pro*C 言語の酷さについて語る人がいないのは何故か？</h3>
+<p>Pro*C というのは、C言語中に SQL をインラインで記述するために、
+拡張された C 言語だ。
+具体的には「プリコンパイラ」というプリプロセッサをコンパイルの前に
+かますことにより、 SQL 処理を具体的なコール処理に展開する。</p>
+<p>この言語の酷いのは文字列変数の持ち方だ。
+SQL で直接扱う文字列を保持するのに varchar という拡張型使うのだが、
+これの宣言は次のようなものである。</p>
+<pre><code>    EXEC SQL BEGIN DECLARE SECTION;
+	varchar foo[10];
+    EXEC SQL END DECLARE SECTION;
+</code></pre>
+<p>これをプリコンパイラにかけると</p>
+<pre><code>    struct {
+	unsigned short len;
+	unsigned char  arr[10];
+    } foo;
+</code></pre>
+<p>と展開される。arr の末尾は <code>'\0'</code> がついていない、Pascal 型の文字列である。</p>
+<p>ここで、カンのよい人なら想像つくかもしれないが、
+構造体にタグがついていない。
+つまり、この構造体は関数のパラメータにすることができないも同然なのだ。
+（正確に言えば可能なのだが、Warning まみれになってしまう）</p>
+<p>これではコンテナライブラリに放り込むこともできない。
+仕方なしに、基本は char型配列にもって、必要な時だけ、</p>
+<pre><code>int hoge(char *foo)
+{
+    EXEC SQL BEGIN DECLARE SECTION;
+	varchar v_foo[100];
+    EXEC SQL END DECLARE SECTION;
+
+    strcpy( v_foo.arr , foo );
+    v_foo.len = strlen(foo);
+
+    ; /* 以下省略 */
+}
+</code></pre>
+<p>みたいなことをいちいちしている。馬鹿馬鹿しい
+（実際は #define マクロ使って、ちょっと楽してるけども）。
+ただでさえ</p>
+<ul>
+<li>文字列型(クラス)がねぇ</li>
+<li>コンテナライブラリも使えない</li>
+<li>例外処理も使えない。</li>
+</ul>
+<p>という三重苦環境に置かれているのに、
+文字列の操作だけでこれだけステップ数をとっていては、
+ビジネスロジックが文字列操作のコードの中に埋没してしまう。</p>
+<p>こんなもん使ってるのはウチだけじゃないかと思う。
+実際、巷に Pro*C の情報はあまり転がっていない。
+本当に使ってるとこあるのだろうか。</p>
+<p>&gt;&gt; 使ってたら手を挙げてほしい </p>
+ところで、Pro<em>C の SQL パーサは Oracle 9i においても
+8i 相当のものしか装備していないらしい
+（サポートが言ってたんだから、間違いない）。
+Oracle 自身すら、Pro</em>C に見切りを付けている気配がするぞ。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

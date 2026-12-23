@@ -1,0 +1,142 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20051218">(2005.12.18)</h2>
+<!-- source: 8223030353e21323e2138392 -->
+<!-- timestamp: 2007-04-10 13:49:21 -->
+<h3 id="wifky-%E3%81%93%E3%82%90%E3%81%B5%E3%81%8D%E5%90%9B%E3%81%8C%E6%9D%A5%E3%81%BE%E3%81%97%E3%81%9F%E3%82%88">[wifky] こゐふき君が来ましたよ</h3>
+<p class="centering block" align="center">おいらも[忠犬すぎうち](http://www.kmonos.net/wlog/56.php#_2040051207)欲しぃ\<\<
+<p>と思ったが吉日、さっそく、
+<a href="http://www.blogpet.net/">ブログペット</a>飼育プラグインを作成しました
+（けど、まだ未公開）。</p>
+<p>鹿がいなかったので、かわりにウサギ。名付けて「こゐふき君」。
+RSS を読んで言葉を覚えてくれるそうで、クリックすると、
+確かにどっかで自分が書いた単語をしゃべってくれます。</p>
+<p>ブログシステムが投稿APIを持っていれば、
+かわりに記事を書いてくれるそうですが、
+今は表示させるのが精一杯。</p>
+<p>さて…飼育プラグインを作るにあたって、ID とか、管理者権限でのみ
+設定できるようにするのが望ましいのですが、
+その為に設定画面を作るのは大変です。
+かといって「スクリプトを直接触って」は、wifky のポリシーに反します。
+プラグインの引数に書いては…、ちょっと不安。</p>
+<p>というわけで、Preferences の画面に、設定項目を追加するための、
+プラグイン向けのインターフェースを用意しました（けど、まだ未公開）。</p>
+<pre><code>$main::preferences{'セクション名'} = [
+    { desc=&gt;'説明',name=&gt;'キー名',type=&gt;'型',size=&gt;桁数 },
+	:
+] ;
+</code></pre>
+<p>のような形式で簡単に設定項目を追加できます。
+値は<code>$main::config{項目名}</code> で取り出します。</p>
+<p>&gt;&gt; これで wifky はあと十年は戦える &lt;&lt;</p>
+<p>キーがセクション毎ローカルではないのが、ちと痛いんですけどね。
+互換性の都合、ごめんなさい。</p>
+<h3 id="wifky-%E3%81%9D%E3%81%AE%E4%BB%96%E3%81%AE%E4%BB%B6">[wifky] その他の件</h3>
+<p>ブログペットの投稿ＡＰＩについての調査が今後の課題ですな。
+趣味の問題なので、あわてず、ぼちぼちやります。
+それよりは、<a href="http://d.hatena.ne.jp/lukewarm/20051218#p1">
+「東京新聞にリンクが張れないよ」問題</a>の方が急務ですね。。</p>
+<p>昨日のエゴサーチの結果、新たにプラグインを
+製作いただいている方を<del>拘束</del>捕捉。
+<del>こっち</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>にまとめました。
+凍結させていないので、他にもいらっしゃっるようでしたら、
+断固追加いただきたい（←何故か、無意味に強気）</p>
+<p><a href="http://d.hatena.ne.jp/lukewarm/20051218#p1">先生よりご提言ありました</a>
+「キーワード登録して、言及をにっき一網打尽だぜ、くっくっくっ大作戦」ですが、
+さっそく実践してみたものの、何故か、Submit ボタン押しても、
+反映されてなさそう…。</p>
+<p>&gt;&gt; はてな市民権が無いせいかしらん  &lt;&lt;</p>
+<p>日頃利用しているブックマークとかだと説明ページへの編集結果が
+普通に反映されてたのにん。</p>
+<p>そういえば、wifky って、何のツールだったっけ（ぉ-ぃ）</p>
+<h3 id="wifky-%E3%81%AB%E3%81%A3%E3%81%8D%E3%83%97%E3%83%A9%E3%82%B0%E3%82%A4%E3%83%B3%E6%94%B9%E5%96%84%E4%B8%AD">[wifky] にっきプラグイン改善中</h3>
+<p>簡単に設定項目が追加できるようになったので、
+にっきプラグイン用として、著者名を追加した。
+しかし、その内容を <code>&lt;author&gt;〜&lt;/author&gt;</code> に出力させても、
+Headline-Reader の作者フィールドに出てこない。</p>
+<p>&gt;&gt; なぜだ！ </p>
+<del>坊やだからさ</del> 分からんので、前に買った Software Design 誌別冊やら、
+ひとんちの RSS を<code>w3m -dump</code>したものを読んでみる。
+ふむ、Dublin Core モジュールとやらの要素である、
+<code>&lt;dc:creator&gt;〜&lt;dc:creator&gt;</code> というフィールドに出せばよいのか。</p>
+<p>ということで猿真似して出力させてみたところ、
+見事作者欄に出てくるようになりましたよ。
+ついでに更新日時を <code>&lt;dc:date&gt;〜&lt;/dc:date&gt;</code> にも出力するようにしたら、
+@nifty で更新マークが消えないという例の問題も解消しました！</p>
+<p>しかし、XML のことについて、ろくろく勉強せぬに、
+実装しちゃっていいもんだろうか。</p>
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://hpcgi2.nifty.com/hayamatta/wifky.pl?p=%A5%D7%A5%E9%A5%B0%A5%A4%A5%F3%A5%EA%A5%B9%A5%C8</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

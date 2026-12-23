@@ -1,0 +1,132 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20090114">(2009.01.14)</h2>
+<!-- source: 8223030393e20313e2134392 -->
+<!-- timestamp: 2009-01-15 13:13:43 -->
+<h3 id="perl-tie-%E3%81%AE%E5%8B%89%E5%BC%B7">[Perl] tie の勉強</h3>
+<pre><code>#!/usr/bin/perl
+
+use strict;
+use warnings;
+use Foo;
+
+tie my $foo,'Foo';
+
+$foo = &quot;hogehoge\n&quot;;
+</code></pre>
+<p>実行結果：</p>
+<pre><code>hogehoge
+</code></pre>
+<p>代入しただけで表示される。なんというフリーダム言語。</p>
+<p>Foo.pm の中身は以下のとおり：</p>
+<pre><code>package Foo;
+
+sub TIESCALAR{
+    my $class=shift;
+    bless {value=&gt;''},$class;
+}
+
+sub STORE{
+    my ($self,$value)=@_;
+    print $value;
+    $self-&gt;{value} = $value;
+}
+
+sub FETCH{
+    my ($self)=@_;
+    $self-&gt;{value};
+}
+
+1;
+</code></pre>
+<h3 id="perl-%E3%81%97%E3%81%8B%E3%81%97-perl-%E3%81%AE%E6%81%90%E3%81%97%E3%81%84%E3%81%A8%E3%81%93%E3%82%8D%E3%81%AF">[Perl] しかし Perl の恐しいところは</h3>
+<p>Perl 4 の時の「そんな機能、言語に組み込むなよ！」っていう仕様を、
+Perl 5 で互換性を損ねないような形で「より汎用な機能」
+に置き換えているところがスゴイねぇ。</p>
+<ul>
+<li>dbmopen
+<ul>
+<li>dbm ファイルをハッシュにバインドする機能。
+tie という、「変数のインターフェイスを関数でバインドする汎用機能で
+置き換えられている。
+互換性のためだけに dbmopen という名の関数だけラッパーとして残している</li>
+</ul>
+</li>
+<li>map とか grep
+<ul>
+<li>同等の表現を関数プロトタイプで実現可能。タイムリーなことに、
+関連記事<a href="http://perl-mongers.org/2009/01/map.html">(1)</a>
+<a href="http://perl-mongers.org/2009/01/re_map.html">(2)</a>あり。</li>
+</ul>
+</li>
+</ul>
+<p>たぶん、他にもイロイロあるんだろうけれども、今ぱっと書けるのは
+こんなところか。
+梵天丸もかくありたい</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

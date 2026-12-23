@@ -1,0 +1,152 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20050529">(2005.05.29)</h2>
+<!-- source: 8223030353e20353e2239392 -->
+<!-- timestamp: 2007-04-10 13:48:48 -->
+<h3 id="age">age++</h3>
+<p>認めたくないものだな…</p>
+<h3 id="wifky-%E8%AA%8D%E8%A8%BC%E7%AF%84%E5%9B%B2%E5%A4%89%E6%9B%B4">[wifky] 認証範囲変更</h3>
+<p><del>wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>の認証の仕方(?)を
+<a href="http://www.hyuki.com/yukiwiki/">YukiWiki</a> と同じ方式に改めた。</p>
+<p>これまではパスワードを設定すると、
+パスワードを知らない者は、全てのページにわたって、閲覧しか出来なくなる。
+つまり、この時 wifky は特定できる個人/団体のみによるページ作成ツールになる
+（あまり、Wiki とは言いにくいような気がする）。</p>
+<p>一方、パスワードを設定しないと、誰でも編集できる。
+それが Wiki というものなので、それはそれでよいのだが、
+内容的にもう十分と判断されるページは保護したいものだ。
+適宜自分でバックアップするというのがポリシーといえども、
+自動化せんと、やはり、忘れる。</p>
+<p>ということで、YukiWiki にあったページの凍結という概念を導入し、</p>
+<ul>
+<li>ページの凍結/解除</li>
+<li>凍結ページの編集</li>
+<li>凍結ページに対する添付ファイルの追加/削除</li>
+<li>凍結ページの改名</li>
+</ul>
+<p>の時のみパスワード入力を要求するようにした。つまり</p>
+<ul>
+<li>非凍結ページの編集</li>
+<li>非凍結ページに対する添付ファイルの追加/削除</li>
+<li>非凍結ページの改名</li>
+<li>新規ページの作成</li>
+</ul>
+<p>は、パスワードを知らなくても出来るわけだ。</p>
+<p>結果として、より本来の Wiki には近付いたと思われる。
+スクリプトを分けなくても、SandBox も作れるようになったし。</p>
+<p>だが、個人ページ作成ツールとしては「新規ページの作成」を
+許した時点で、セキュリティーが甘くなったと言えなくもない。
+これについては、ちょっと何か考えよう。</p>
+<p>ところで、実は最初、凍結/解除の時のみパスワードを要求するようにして、
+凍結ページは閲覧以外、何も出来ないようにしようとしていた。
+つまり、凍結ページを管理者が編集する時は、
+解除→編集→再凍結という手続きを踏む。
+だが、これでは、管理者が解除した隙に、
+パスワードを知らない第三者がページを修正できてしまう。</p>
+<p>普通、この手のことは、すぐ気付きそうなもんだ。
+だが、わたしは、テストするまで気付かなかった。
+まったく、脳の劣化が激しすぎる。</p>
+<p>絶望した私は、ドラマに登場する陶芸家のごとく
+<big>「こんなものだめだ！」</big>と、
+ソースを前バージョンまで rollback させたのであった。</p>
+<h3 id="%E6%98%9F%E3%82%92%E7%B6%99%E3%81%90%E8%80%85httpslashdotjpjournalplopdisplayuid3084id299797"><a href="http://slashdot.jp/journal.pl?op=display&amp;uid=3084&amp;id=299797">星を継ぐ者</a></h3>
+<p>KAMUI さんのリポートを見て、本日、舞台挨拶があったということを思い出す。</p>
+<p>日程が日程だけに（笑）「これは儂に来いと言っているようなものだ」と
+思ってはいたのだが、いつもの「それどころではない」状態ゆえに、
+またパスしてしまった。まったく精神の余裕がなさすぎる。
+このままでは結局 DVD 化されるまで観ぬということもありうるので、
+来週の日曜には観にゆくことをここに誓っておこう。</p>
+<p>しかし、まさか、Ｚ が今頃映画化されるとは思わなかった。</p>
+<ul>
+<li>メカニックデザインの素晴らしさ</li>
+<li>背景世界の画期的真面目さ<sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup></li>
+<li>ファーストガンダムの直系の続編であること</li>
+</ul>
+<p>などの点で、個人的には、かなり好きな作品ではあった
+（ZZ を邪険にする富野監督も、Z は小説を真面目に書いたり、
+それなりに思い入れもあったようだ）。だが、</p>
+<ul>
+<li>その暗さ</li>
+<li>何かというとすぐ感情で暴走するキャラクター達</li>
+<li>救いがあまりない結末</li>
+</ul>
+<p>に、みんな離れていってしまったんだねぇ。</p>
+<p>さて、その点、映画版ではどう改められたか。期待することにしよう。</p>
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://hpcgi2.nifty.com/hayamatta/wifky.pl</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:2">
+<p>なぜ一年戦争が始まったかの原点に戻って、スペースノイド vs アースノイド間のそもそもの対立に立ち戻ったのは大正解だったはず&#160;<a href="#fnref:2" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

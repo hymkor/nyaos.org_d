@@ -1,0 +1,158 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20051119">(2005.11.19)</h2>
+<!-- source: 8223030353e21313e2139392 -->
+<!-- timestamp: 2007-04-10 13:49:18 -->
+<h3 id="%EF%BC%91%EF%BC%91%E6%9C%88%E7%A5%AD%E3%81%A0%E3%82%88%E3%80%81%E3%83%89%E3%83%A9%E3%81%88%E3%82%82%E3%82%93">１１月祭だよ、ドラえもん</h3>
+<p>そういえば、そろそろ NF である。</p>
+<table>
+<thead>
+<tr>
+<th>イベント</th>
+<th>日時</th>
+<th>場所</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="http://yes.kazamidori.net/">唯一神又吉イエス</a>京大講演会</td>
+<td>11/26 13〜15時</td>
+<td>吉田南4号館　4共30講義室</td>
+</tr>
+<tr>
+<td>[</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>    カレッジ・ベンチャー・フォーラム in 京都大学](<a href="http://www.npo-kgc.or.jp/forum/index.html">http://www.npo-kgc.or.jp/forum/index.html</a>)     <br />（パネリストとして、はてな近藤氏が出席）</td>
+<td>11/26 13〜19時</td>
+<td>法経第五教室</td>
+</tr>
+</tbody>
+</table>
+<p>行くつもりはない（行く体力もない）が…見事にカブっとりますなぁ。</p>
+<h3 id="wifky-javascript-%E9%9B%A3%E3%81%97%E3%81%84%E3%81%AA%E3%81%81">[wifky] JavaScript 難しいなぁ</h3>
+<p>「にっき」用途だと、編集画面に至るまで
+[Admin] → [Edit as Administrator] と、
+二回もサーバ間通信が発生するのがウザい。</p>
+<p>かといって、メニューバーが太るのも嫌である。</p>
+<p>そこで、JavaScript を駆使して、
+[New] とか [Admin] を押下すると、プルダウンメニューを
+「にょにょ」と出すようにしようと、</p>
+<p class="centering block" align="center"> 今闘っている \<\<
+<p>もうね、Perl と混ざって、エラーの原因がワケワカラン。
+それでも、だいたい出来つつあるのだが、
+「JavaScript が稼働しない環境(w3m)では、従来と同じ動作をする」
+がクリアできていない。ううむ。具体的には、JavaScipt の起動アンカーで</p>
+<pre><code> &lt;a href=&quot;javascript:void(0)&quot; onClick=&quot;foo()&quot;&gt;[Admin]&lt;/a&gt;
+</code></pre>
+<p>となっているところを</p>
+<pre><code> &lt;a href=&quot;http:…/wifky.pl?a=adminmenu&quot; onClick=&quot;foo()&quot;&gt;[Admin]&lt;/a&gt;
+</code></pre>
+<p>とかやって、JavaScript が動かない時だけ、
+画面遷移をするようにできれば嬉しいんだけど…</p>
+<p>&gt;&gt; そうは問屋が卸さない &lt;&lt;</p>
+<p>JavaScript が動く環境でも、画面遷移は裏で実行。ぐふぅ。</p>
+<p>しかし、仮にこれを何とかしたとしても、
+元々 Perl で書かれた、メニューバーの実装の汚さが
+ひっかかってるんですよね〜。
+何かお蔵入りになる悪寒。</p>
+<h3 id="%E6%8A%80%E8%A1%93%E3%82%92%E5%BF%85%E8%A6%81%E3%81%A8%E3%81%99%E3%82%8B%E7%8F%BE%E5%A0%B4%E3%81%AF-geek-%E3%82%92%E8%A9%95%E4%BE%A1%E3%81%97%E3%81%A6%E3%81%8F%E3%82%8C%E3%81%AA%E3%81%84">技術を必要とする現場は geek を評価してくれない</h3>
+<ul>
+<li><a href="http://column.chbox.jp/home/kiri/archives/blog/main/2005/11/19_095934.html">
+    〜 俺様キングダム 〜 本当に技術が必要とされる現場に geek がいない</a></li>
+<li>(参考) <a href="http://www.alles.or.jp/~spiegel/200511.html#d19_t2">
+ 本当 geek なんか必要なの？</a></li>
+</ul>
+<p>ところが、そういう現場は、はたして geek を「歓迎」しているかというと…
+表向きはどうであれ、実際はそれほど歓迎していない。
+技術があることは評価してもらえるが、最先端を追い求めようという姿勢は、
+やや疎んじられる傾向が「ある」。</p>
+<p>いや、正直言うとね、（うちは医療系ではなく、産業系だけど）
+「そんなマニアックな技使って」とか言われたのも、一度や二度やないし。
+他の人間が保守できないからという理由で、
+なんぼの技を禁じ手にせざるを得なかったことやら。</p>
+<p>&gt;&gt; LAMP とか Ajax・RoR なんて、ほんと、違う世界の話ですよ </p>
+そういう現状を打開すべく、勉強会とか開いたりしてますが、
+まぁ、目に見えて、進まんもんです。
+人望不足で、人来ないしね（しくしくしくしく）</p>
+<p>で、ここで考えてみる。
+「歓迎」されていないということは、
+やはり、そもそも「必要」としていないのではないか…と。
+思うに確かに平時は必要ないのだろう。
+効率が悪いけど、慣れたやり方で、OS / ミドルウェアの
+バージョンだけ上げていって、石橋を叩いて進むことを彼らは望んでいるのだ。</p>
+<p>おそらく、ここでは、危機に陥って、今のやり方が（部分的にでも）否定され、
+何らかの改革が要求された時にこそ、初めて、Geek は必要とされるのかもしれない</p>
+<p>なんてな。</p>
+<h3 id="wifky-%E3%82%AB%E3%83%AC%E3%83%B3%E3%83%80%E3%83%BC%E3%83%97%E3%83%A9%E3%82%B0%E3%82%A4%E3%83%B3%E3%81%8C%E6%AC%B2%E3%81%97%E3%81%84">[wifky] カレンダープラグインが欲しい</h3>
+<p>が、任意の日の、曜日の出し方とか分からん。
+どっか、よそのツールのプラグインでも覗いてみるか。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

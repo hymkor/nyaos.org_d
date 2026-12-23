@@ -1,0 +1,224 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20100926">(2010.09.26)</h2>
+<!-- source: 8223031303e20393e2236392 -->
+<!-- timestamp: 2010-09-26 22:08:20 -->
+<h3 id="c0x-%E3%81%AE-lambda-%E5%BC%8F%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%A6%E3%81%BF%E3%81%9F">C++0x の lambda 式を使ってみた</h3>
+<p>MinGW をバージョンアップしたら、gcc が 4.5 になったので、
+サポートされているという C++0x の新機能「lambda 式」を試してみた。</p>
+<pre><code>#include &lt;iostream&gt;
+#include &lt;functional&gt;
+
+void fivetime( void (*func)() ){
+    func();
+    func();
+    func();
+    func();
+    func();
+}
+
+int main(){
+    fivetime( [](void)-&gt; void {
+            std::cout &lt;&lt; &quot;ahaha&quot; &lt;&lt; &quot;\n&quot;;
+            }
+            );
+}
+</code></pre>
+<pre><code>$ ./foo.exe
+ahaha
+ahaha
+ahaha
+ahaha
+ahaha
+</code></pre>
+<p>おぉ、すばらしい。クロージャ的な使い方は出来るだろうか？</p>
+<pre><code>#include &lt;iostream&gt;
+#include &lt;functional&gt;
+
+void fivetime( void (*func)() ){
+    func();
+    func();
+    func();
+    func();
+    func();
+}
+
+int main(){
+    int i=0;
+    fivetime( [&amp;i](void)-&gt; void {
+            std::cout &lt;&lt; &quot;ahaha &quot; &lt;&lt; i &lt;&lt; &quot;\n&quot;;
+            }
+            );
+}
+</code></pre>
+<p>呼び出し元から、lambda関数へ変数を引き渡す(「キャプチャする」と呼ぶらしい)には <code>[]</code> の中に、変数名をリストすればいいらしい
+(<code>=</code> とか <code>\&amp;</code> を書くと、全部変数指定にもなるらしい)。
+さて、どうかな</p>
+<p>8&lt;
+gcc -std=c++0x ng.cpp -static -lstdc++ -o ng.exe
+ng.cpp: In function 'int main()':
+ng.cpp:17:13: error: cannot convert 'main()::&lt;lambda()&gt;' to 'void (<em>)()' for argument '1' to 'void fivetime(void (</em>)())'
+mingw32-make: *** [ng.exe] Error 1
+&gt;8</p>
+<p>コンパイルエラーになってしまった。うぅむ、これは
+『<strong>キャプチャする変数の組合せというのは呼び出し元ごとでバラバラなので、「普通の関数」では「キャプチャがあるラムダ関数」はパラメータとして受け取れず、テンプレート関数にしなくてはいけない</strong> 』ということなんだろうか。試してみよう。</p>
+<p>8&lt;
+#include &lt;iostream&gt;
+#include &lt;functional&gt;</p>
+<p>template &lt;class T&gt; void fivetime( T func ){
+func();
+func();
+func();
+func();
+func();
+}</p>
+<p>int main(){
+int i=0;
+fivetime( <a href="void">&amp;i</a>-&gt; void {
+std::cout &lt;&lt; &quot;ahaha &quot; &lt;&lt; i &lt;&lt; &quot;\n&quot;;
+++i;
+}
+);
+}
+&gt;8</p>
+<p>8&lt;
+$ bar
+ahaha 0
+ahaha 1
+ahaha 2
+ahaha 3
+ahaha 4
+&gt;8</p>
+<p>うまくいった。上の解釈でいいんだろーか。</p>
+<ul>
+<li>参考
+<ul>
+<li><a href="http://ja.wikipedia.org/wiki/C%2B%2B0x#.E3.83.A9.E3.83.A0.E3.83.80.E9.96.A2.E6.95.B0.E3.81.A8.E3.83.A9.E3.83.A0.E3.83.80.E5.BC.8F">C++0x - Wikipedia : ラムダ関数とラムダ式</a></li>
+</ul>
+</li>
+<li>(追記)
+<ul>
+<li>だいたい合ってたみたいです → <a href="http://togetter.com/li/53940">Togetter - 「C++0x で、ラムダ関数をパラメータとして受け取る関数はテンプレート関数でないといけないんだろうーか」</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="%E7%B6%9A%E3%83%BBc0x-%E3%81%AE-lambda-%E5%BC%8F%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%A6%E3%81%BF%E3%81%9F">続・C++0x の lambda 式を使ってみた</h3>
+<p>テンプレート以外に、<code>std::function</code> を使うという方法もあるようだ。</p>
+<p>8&lt;
+#include &lt;iostream&gt;
+#include &lt;functional&gt;</p>
+<p>void fivetime( std::function&lt;void()&gt; func ){
+func();
+func();
+func();
+func();
+func();
+}</p>
+<p>int main(){
+int i=0;
+fivetime( <a href="void">&amp;i</a>-&gt; void {
+std::cout &lt;&lt; &quot;ahaha &quot; &lt;&lt; i &lt;&lt; &quot;\n&quot;;
+++i;
+}
+);
+}
+&gt;8</p>
+<p>こちらだとコンパイルエラーにならない。</p>
+<p>8&lt;
+$ gar
+ahaha 0
+ahaha 1
+ahaha 2
+ahaha 3
+ahaha 4
+&gt;8</p>
+<p>いったい、どういう仕組みになってるんだろう！？</p>
+<h3 id="crontab%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%82%92%E3%81%86%E3%81%A3%E3%81%8B%E3%82%8A%E6%B6%88%E3%81%95%E3%81%AA%E3%81%84%E3%82%88%E3%81%86%E3%81%AB%E3%81%99%E3%82%8B%EF%BC%9A%E3%81%8A%E3%81%84%E3%82%89%E3%81%AE%E5%A0%B4%E5%90%88">crontabファイルをうっかり消さないようにする：おいらの場合</h3>
+<ul>
+<li><a href="http://d.hatena.ne.jp/tyru/20100926/crontab_i_option">crontabファイルをうっかり消さないようにする - Humanity</a></li>
+</ul>
+<p>自分は ― というか「自分が前にいたチーム」では、
+~/crontab.txt という定義の原本のテキストファイルを別途用意して、変更は</p>
+<p>8&lt;
+$ vim ~/crontab.txt
+$ crontab ~/crontab.txt
+&gt;8</p>
+<p>という二段階で「常に」やるようにしてました。
+その後、さらに Mercurial で ~/ 直下をバージョン管理するようにしまして</p>
+<p>8&lt;
+$ vim ~/crontab.txt
+$ crontab ~/crontab.txt
+$ hg commit
+$ hg push
+$ ssh USER@STANDBYSERVER 'hg update'
+&gt;8</p>
+<p>という風にしました。
+(実際は <code>hg push</code> と <code>ssh</code> の部分は <code>hg commit</code> のフックで自動実行するようにしてましたが)</p>
+<p>これで履歴管理とスタンバイサーバへの同期処理も、.bashrc 等と合わせてやってたわけです。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

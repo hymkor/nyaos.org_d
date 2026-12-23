@@ -1,0 +1,208 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20070623">(2007.06.23)</h2>
+<!-- source: 8223030373e20363e2233392 -->
+<!-- timestamp: 2007-06-24 11:23:26 -->
+<ul>
+<li>
+<p>えーとね、残業しすぎてね、<big>そろそろ法律違反寸前</big>っぽい。</p>
+</li>
+<li>
+<p>発言を遮られると殺意が湧くけど、飲み込むから大丈夫だよ！♥</p>
+</li>
+<li>
+<p>偉いさんはコードの品質をバグ票の数でしか測れない。</p>
+</li>
+<li>
+<p>今更だけど、rsync って便利だねぇ。今日 nyaos.org のバックアップに初めて使った。
+cygwin なら setup.exe でインストールできるのもいい。</p>
+</li>
+<li>
+<p>どうもね… 身内は、ぬるい考え方の人が多いと思うんだ。
+でないと、○○○社をライバルだなんて言えないよ。
+規模が全然違うじゃん。</p>
+</li>
+</ul>
+<h3 id="perlpython-%E3%82%BD%E3%83%BC%E3%82%B9%E4%B8%AD%E3%81%AE%E9%9D%9E%E8%8B%B1%E8%AA%9E%E5%9C%8F%E6%96%87%E5%AD%97">[Perl][Python] ソース中の非英語圏文字</h3>
+<p>Perl は「<a href="http://blog.livedoor.jp/dankogai/archives/50857509.html">
+UTF-8以外の文字列リテラルは極力ソース中には置かず</a>」がスタンスだそうで、
+Windows環境では正直辛い。</p>
+<p class="centering block" align="center"> というか、Linux/UNIX のことしか考えてねーんじゃね？ </p>
+Python は別に Shift_JIS がソースにあっても構わないらしい。
+<pre><code>#!/usr/bin/env python
+# coding:shiftjis
+
+import re,fileinput
+for line in fileinput.input():
+    if '表' in line :
+        print &quot;in&gt;%s&quot; % line
+    if re.search(unicode('表','shiftjis'),unicode(line,'shiftjis')) :
+        print &quot;re&gt;%s&quot; % line
+</code></pre>
+<p>「表」「ソ」といった文字は ShiftJIS では 2byte目が \ と同じコードなので、
+この文字の箇所で文法エラーになることが多いのだ。</p>
+<pre><code>[mahershalal study] $ python shiftjistest.py
+a
+b
+c
+d
+表
+.
+in&gt;表
+
+re&gt;表
+
+</code></pre>
+<p>さすがに正規表現は、\ をライブラリが特殊な扱いをするので、
+UNICODE へ変換しなくちゃいけないけど、
+単純にバイトコードとして含まれるかを見る分なら、
+「coding:shiftjis」を付けるだけでよい(ように思われる)。</p>
+<p>「いやいや、それは間違ってるぜ、ジョニー」ということであれば、ツッコミよろしく。</p>
+<h3 id="oracle-%EF%BD%8D%EF%BC%99%EF%BC%88%E3%83%BB%E2%88%80%E3%83%BB%EF%BC%89%E6%97%A5%E4%BB%98%E3%82%92-char8-%E3%81%AB%E3%81%99%E3%82%8B%EF%BC%9F">[Oracle] ｍ９（・∀・）日付を CHAR(8) にする？</h3>
+<p>違う会社のエンジニアの人に、日付は CHAR(8) にすべきだという話を聞いた。曰く：</p>
+<ul>
+<li>DATE 型だと、時刻が含まれてしまう
+<ul>
+<li>アプリケーションのバグで時刻が入ってしまうと、等号で日付比較ができない。</li>
+<li>回避するには TRUNC(FOO_DT) == TO_DATE('日付文字列','YYYYMMDD') のように
+せざるを得ず、インデックスが効かない。</li>
+<li>使用容量的にも不利</li>
+</ul>
+</li>
+</ul>
+<p>わたしは：</p>
+<ul>
+<li>CHAR(8)型だと、6月45日などという架空の日付や、数字以外の文字列が入ってしまう。
+<ul>
+<li>時刻部分が 00:00:00 以外になってしまうリスクより、そちらの方が大きいような気がする。</li>
+<li>日付単位で検索するにしても、不等号で、今日 ≦ 〜 ＜ 明日にすればいい。
+そうすればインデックスは普通に効く。</li>
+</ul>
+</li>
+<li>DATE は明かに日付であると分かりやすい。</li>
+</ul>
+<p>だから、DATE 型の方がよいと思う。</p>
+<p>が、よく考えたら、CHAR(8) だと、ユニークインデックス普通に張れるねぇ。</p>
+<h3 id="python-xmlparsersexpat-%E3%81%8C%E4%BD%BF%E3%81%84%E3%81%AB%E3%81%8F%E3%81%84%E4%BB%B6%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6">[Python] xml.parsers.expat が使いにくい件について</h3>
+<p>Python で使える XML パーサライブラリ：
+<a href="http://www.python.jp/doc/release/lib/module-xml.parsers.expat.html">Expat</a>
+を使ってみようとしたが、I/F が微妙に使い辛い。</p>
+<p>要素の開始の時に呼び出されるフック関数の仕様が次のとおりだからだ。</p>
+<pre><code>    StartElementHandler(name, attributes)
+</code></pre>
+<p>name は要素の名前 , attributes は属性の辞書(ハッシュ)。
+呼び出されるのはよいとして、その XML 要素の解析結果をどこに残せばいいのだ。</p>
+<ol>
+<li>グローバル変数に残す</li>
+<li>StartElementHandler に関数そのものではなく、関数オブジェクトを設定する。</li>
+</ol>
+<p>関数オブジェクトというのは、<code>__call__(self,…)</code>
+<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>
+を定義したクラスオブジェクトのことである。
+このオブジェクトは関数のように振舞えるので、
+本来関数が要求されるところへもそのまま渡すことができる。</p>
+<p>今回の場合だと、解析結果の内容を self に渡してやればよいというわけだ。</p>
+<pre><code>def parseEDM( fd ):
+    class EDMObject:
+        def __call__(self,name,attrs=None):
+            ;
+            self.result = { …解析結果… }
+    
+    xmlparser = xml.parsers.expat.ParserCreate(&quot;UTF-8&quot;)
+    edmobject = EDMObject()
+    xmlparser.StartElementHandler = xmlparser.EndElementHandler = edmobject
+    xmlparser.ParseFile( fd )
+    return edmobject
+</code></pre>
+<p>でも、普通のプログラマって、あんまり関数オブジェクトなんて知らないよね。
+そうすると、ダサダサなグローバル変数を使うはめになる。これ不親切じゃね？
+せめて：</p>
+<pre><code>    StartElementHandler(hash , name, attributes)
+</code></pre>
+<p>てな感じで、解析結果を格納するハッシュを持たせてくれれば、
+そういう事態は回避できるのになーと。</p>
+<p>それとも、もしかして、XML解析なんぞやろーという輩は、
+関数オブジェクトくらい使えて常識だろということなんだろーか。</p>
+<ul>
+<li>(追記)
+<ul>
+<li>Perl とか Ruby だったら、クロージャーが親関数の変数を引き継いてくれるので、
+こういう面倒な引き渡しはいらないはずなんじゃがのー。</li>
+</ul>
+</li>
+</ul>
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>C++風に言うと、<code>operator()(…)</code>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

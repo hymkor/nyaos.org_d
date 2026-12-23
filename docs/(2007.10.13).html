@@ -1,0 +1,93 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20071013">(2007.10.13)</h2>
+<!-- source: 8223030373e21303e2133392 -->
+<!-- timestamp: 2011-02-12 20:49:20 -->
+<h3 id="pin-%E3%83%90%E3%83%BC%E3%82%B8%E3%83%A7%E3%83%B3%E3%82%A2%E3%83%83%E3%83%97">[pin] バージョンアップ</h3>
+<h4 id="csv-%E3%82%A8%E3%82%AF%E3%82%B9%E3%83%9D%E3%83%BC%E3%83%88%E6%A9%9F%E8%83%BD">CSV エクスポート機能</h4>
+<p>XML とか YAML とか、JSON とかがもてはやされる昨今。
+でも、なんだかんだいって、CSV は堅いよ、スレッガーさん。</p>
+<p>最初は csv モジュールを使おうとしたが、改行コードを強制的に CRLF にするため、
+標準出力をバイナリ化せねばならぬ等、いろいろ面倒な措置を施さねばならぬ雰囲気だったので、
+普通にカンマで区切って print した。</p>
+<h4 id="%E9%A9%9A%E6%84%95%E3%81%AE%E4%BA%8B%E5%AE%9F">驚愕の事実</h4>
+<p>Python 2.4 のドキュメンより</p>
+<blockquote>
+<p><a href="http://www.python.jp/doc/release/tut/node10.html#SECTION0010600000000000000000">
+try 文には、一個以上の except 節か、または一個の finally 節を持たねばなりませんが、'''両方持つことはできません'''。</a></p>
+</blockquote>
+<p>Python 2.5 では、この両方持てるようになったらしく、ローカルでは、
+両方持つ try文 がエラーにならず、通っていた。</p>
+<h4 id="%E3%81%9D%E3%81%AE%E3%81%BE%E3%81%BE%E3%83%A9%E3%82%A4%E3%83%96%E3%83%A9%E3%83%AA%E5%8C%96">そのままライブラリ化</h4>
+<pre><code>if __name__ == '__main__':
+   main()
+</code></pre>
+<p>という一文を入れたので、他のプログラムからも
+import pin すれば、今回の資産をそのまま流用可能。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

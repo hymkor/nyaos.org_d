@@ -1,0 +1,207 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20100319">(2010.03.19)</h2>
+<!-- source: 8223031303e20333e2139392 -->
+<!-- timestamp: 2010-03-19 12:20:00 -->
+<h3 id="lua-%E7%B6%9A%E3%83%BBstrictlua-%E3%81%AE%E4%BB%95%E6%A7%98%E3%82%92%E8%AA%BF%E3%81%B9%E3%81%A6%E3%81%BF%E3%81%9F">[Lua] 続・strict.lua の仕様を調べてみた</h3>
+<p><a href="%282010.03.18%29#p2.html">昨日の続き</a>：
+カウントを取るだけのプログラムで例を書いてみる。</p>
+<h4 id="----ex----strictlua-%E3%82%92%E4%BD%BF%E3%82%8F%E3%81%AA%E3%81%84"><!-- ((# ex)) -->. strict.lua を使わない</h4>
+<pre><code>function count()
+    counter = (counter or 0)+1
+
+    return counter;
+end
+
+for i=1,10 do
+    print( count() )
+end
+</code></pre>
+<p>⇒ エラーにならない。</p>
+<pre><code>[c:strict_test]
+$ lua ok0.lua
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+</code></pre>
+<h4 id="----ex----strictlua-%E3%82%92%E4%BD%BF%E3%81%86"><!-- ((# ex)) -->. strict.lua を使う</h4>
+<pre><code>require 'strict'
+
+function count()
+    counter = (counter or 0)+1
+
+    return counter;
+end
+
+for i=1,10 do
+    print( count() )
+end
+</code></pre>
+<p>⇒ エラーになる</p>
+<pre><code>$ lua ng1.lua
+lua: ng1.lua:4: variable 'counter' is not declared
+stack traceback:
+        [C]: in function 'error'
+        C:\Program Files\Lua\5.1\lua\strict.lua:31: in function &lt;C:\Program Filelua\strict.lua:29&gt;
+        ng1.lua:4: in function 'count'
+        ng1.lua:10: in main chunk
+        [C]: ?
+</code></pre>
+<h4 id="----ex----%E3%83%81%E3%83%A3%E3%83%B3%E3%82%AF%E3%82%BD%E3%83%BC%E3%82%B9%E3%81%AE%E3%83%A1%E3%82%A4%E3%83%B3%E9%83%A8%E3%81%A7%E3%80%81%E4%BA%8B%E5%89%8D%E3%81%AB%E4%BB%A3%E5%85%A5%E3%81%97%E3%81%A6%E3%81%8A%E3%81%8F"><!-- ((# ex)) -->. チャンク(ソース)のメイン部で、事前に代入しておく</h4>
+<pre><code>require 'strict'
+
+counter = nil
+function count()
+    counter = (counter or 0)+1
+
+    return counter;
+end
+
+for i=1,10 do
+    print( count() )
+end
+</code></pre>
+<p>⇒ エラーは消える (つまり、<strong>代入する場所が重要</strong>)</p>
+<pre><code>$ lua ok1.lua
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+</code></pre>
+<h4 id="----ex----%E9%96%A2%E6%95%B0%E5%86%85%E9%83%A8%E3%81%8B%E3%82%89-global-%E5%AE%A3%E8%A8%80%E3%82%92%E3%81%99%E3%82%8B"><!-- ((# ex)) -->. 関数内部から global 宣言をする</h4>
+<pre><code>require 'strict'
+
+function count()
+    global 'counter'
+    counter = (counter or 0)+1
+
+    return counter;
+end
+
+for i=1,10 do
+    print( count() )
+end
+</code></pre>
+<pre><code>$ lua ok2.lua
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+</code></pre>
+<p>こちらもエラーにならない。global 関数は、どちらかというと C言語の extern 修飾子みたいなものだから、普通はメイン部に書くものなのでしょうねぇ。
+global 関数使っちゃうと、require 'strict' を外すと動かなくなっちゃいますし。</p>
+<h4 id="%E3%81%9D%E3%81%AE%E4%BB%96">その他</h4>
+<ul>
+<li>strict.lua は Lua の標準仕様ではなくて、Lua for Windows の添付ライブラリです。</li>
+<li>でも、Pure Lua だから、そのまま Linux とかに持っていっても使えると思います。</li>
+<li>このグローバル変数のリストは、getmetatable(_G).__declared というテーブルに格納されているみたいです。</li>
+<li>使うと、グローバル変数を参照する度に関数が呼ばれるので、それなりのコストかかります。(local 宣言していたら、大丈夫)</li>
+</ul>
+<h3 id="nyaos-290-1-released">[NYAOS] 2.90_1 Released.</h3>
+<p>OS/2 で PM アプリケーションを起動できなかった点を修正したのみでございます。
+(Windows版は、まーたく変わっとりません)</p>
+<ul>
+<li><a href="http://nyaos.org/index.cgi?p=NYAOS+3000">Nihongo Yet Another OSes Shell / support page - NYAOS 3000</a>
+<ul>
+<li><a href="http://nyaos.org/index.cgi?p=NYAOS+3000;f=nyaos3k-2.90_1-win.zip">
+nyaos3k-2.90_1-win.zip</a></li>
+<li><a href="http://nyaos.org/index.cgi?p=NYAOS+3000;f=nyaos3k-2.90_1-os2.zip">
+nyaos3k-2.90_1-os2.zip</a></li>
+<li><a href="http://nyaos.org/index.cgi?p=NYAOS+3000;f=nyaos3k-2.90_1-src.zip">
+nyaos3k-2.90_1-src.zip</a></li>
+</ul>
+</li>
+</ul>
+<p>emxランタイムレスとするのは、当面先かなぁ。</p>
+<ul>
+<li>spawn がPM起動に対応していないから、かわりに OS/2 の API を直接たたく</li>
+<li>ライブラリアンがうまく動かんので、Lua の Makefile 無視して、オブジェクトファイルをリンクするようにする</li>
+</ul>
+<p>などの対応が必要となってきますから。
+そこまでやる意義/必要性も感じられませんし。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

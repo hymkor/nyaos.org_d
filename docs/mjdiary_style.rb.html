@@ -1,0 +1,236 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="mjdiary-stylerb">mjdiary_style.rb</h2>
+<!-- source: d6a64696162797f5374797c656e22726 -->
+<!-- timestamp: 2007-04-10 13:57:22 -->
+<p>この文章は現在執筆中です。</p>
+<h3 id="mjdiary-stylerb-%E3%81%A8%E3%81%AF">mjdiary_style.rb とは</h3>
+<p>tDiary の日記記述フォーマットです。
+etDiary をベースとしており、
+これに wiki 等の文法を適当に織り込んでいます。</p>
+<ol>
+<li>サーバ上の tdiary ディレクトリに <a href="mjdiary_style.rb.files/mjdiary_style.rb">mjdiary_style.rb</a> を 転送。</li>
+<li>tdiary.conf の @style を 'mjdiary' にする。</li>
+</ol>
+<p>なお、この文法をベースとした Wiki で、
+<del>Wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>
+というものもあります。</p>
+<h4 id="20050514">(2005.05.14)</h4>
+<ul>
+<li>日本語のコメントを全て削除</li>
+<li>番号付きリスト・リストの入れ子をサポート</li>
+</ul>
+<h4 id="20050110">(2005.01.10)</h4>
+<ul>
+<li><tt>http：//〜 {…}</tt> を
+&lt;&lt;〜&gt;&gt; の中にも書けるようにした。</li>
+<li>recent_list で、目次の数字がずれるのを修正した。
+(etDiary の 2004年8月前後の修正を取り込んだだけ)</li>
+<li>EUC のコメントを入れてしまいました。
+SJIS にコンバートすると動作しなくなりますので、
+ftp 転送時はご注意ください。</li>
+</ul>
+<h3 id="%E7%89%B9%E5%BE%B4">特徴</h3>
+<h4 id="%E3%82%A2%E3%83%B3%E3%82%AB%E3%83%BC%E3%82%BF%E3%82%B0%E3%82%92%E7%B0%A1%E5%8D%98%E3%81%AB%E6%9B%B8%E3%81%8F%E3%81%93%E3%81%A8%E3%81%8C%E3%81%A7%E3%81%8D%E3%82%8B%E3%80%82">アンカータグを簡単に書くことができる。</h4>
+<p>URL の後に中括弧で囲まれた被アンカー文字列を書くだけで、
+リンクが張れます。</p>
+<pre><code>    http://example.net/index.html{ほげほげ}
+	    ↓
+    &lt;a href=&quot;http://example.net/index.html&quot; target=&quot;_blank&quot;&gt;ほげほげ&lt;/a&gt;
+</code></pre>
+<p>表示上は「<a href="http://example.net/index.html">ほげほげ</a>」のようになります。
+この変換は、http：で始まる文字列のみが対象です。</p>
+<h4 id="%E7%95%AA%E5%8F%B7%E3%81%AA%E3%81%97%E3%83%AA%E3%82%B9%E3%83%88">番号なしリスト</h4>
+<p>先頭が「*」で始まる段落は、&lt;ul&gt;タグに置換されます。</p>
+<pre><code>* ひとつ目
+* ふたつ目
+    :: ← 改行させて、1インデント入れる記号
+* みっつ目
+</code></pre>
+<p>次のような表示となります。</p>
+<ul>
+<li>ひとつ目</li>
+<li>ふたつ目
+<ul>
+<li>← 改行させて、1インデント入れる記号</li>
+</ul>
+</li>
+<li>みっつ目</li>
+</ul>
+<p>「<tt>::</tt>」は、＜br＞&amp;emsp; に変換されますので、
+携帯で見ると化ける場合があります。</p>
+<h4 id="%E7%95%AA%E5%8F%B7%E3%81%82%E3%82%8A%E3%83%AA%E3%82%B9%E3%83%88">番号ありリスト</h4>
+<p>先頭が「+」で始まる段落は、&lt;ol&gt;タグに置換されます。</p>
+<pre><code>+ 数字１
++ 数字２
++ 数字３
+++ 数字３-１
+++ 数字３-２
++++ 数字３-２-１
+++ 数字３-３
+*** 文字３-３-1
++ 数字４
+</code></pre>
+<ol>
+<li>数字１</li>
+<li>数字２</li>
+<li>数字３
+<ol>
+<li>数字３-１</li>
+<li>数字３-２
+<ol>
+<li>数字３-２-１</li>
+</ol>
+</li>
+<li>数字３-３
+<ul>
+<li>文字３-３-1</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>数字４</li>
+</ol>
+<h4 id="%E5%AE%9A%E7%BE%A9%E3%83%AA%E3%82%B9%E3%83%88">定義リスト</h4>
+<p>先頭が「:」で始まる段落は、&lt;dl&gt;になります。</p>
+<pre><code>:ひとつ目
+    :: ザク
+:ふたつ目
+    :: グフ
+:みっつ目
+    :: ドム
+</code></pre>
+<ul>
+<li>ひとつ目
+<ul>
+<li>ザク</li>
+</ul>
+</li>
+<li>ふたつ目
+<ul>
+<li>グフ</li>
+</ul>
+</li>
+<li>みっつ目
+<ul>
+<li>ドム</li>
+</ul>
+</li>
+</ul>
+<p>行に収める必要はありません。
+注意すべき点としては「<tt>*</tt>」「<tt>%</tt>」
+「<tt>:</tt>」「<tt>::</tt>」の前には空白以外の文字を
+入れてはいけません。</p>
+<h4 id="%E8%A1%A8">表</h4>
+<pre><code>|| 枠11 | 枠12
+|| 枠21 | 枠22
+|| わくわくわくわく
+    | うふふふふふ
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>枠11</th>
+<th>枠12</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>枠21</td>
+<td>枠22</td>
+</tr>
+<tr>
+<td>わくわくわくわく</td>
+<td>うふふふふふ</td>
+</tr>
+</tbody>
+</table>
+<p>この表は、class=&quot;framed&quot; とクラス指定されています。</p>
+<h4 id="256%E5%80%8D%E9%A2%A8%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%AA%E3%83%B3%E3%82%B0">256倍風センタリング</h4>
+<pre><code>&gt;&gt;こんな風な感じです&lt;&lt;
+</code></pre>
+<p class="centering block" align="center">こんな風な感じです</p>
+HTML的には
+<pre><code>&lt;p align=&quot;center&quot; class=&quot;OxFF&quot;&gt;
+    こんな風な感じです。
+&lt;/p&gt;
+</code></pre>
+<p>となります。
+クラス名はオーエックスエフエフです。
+ゼロではありません。
+また、大文字・小文字も区別されます。</p>
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://hpcgi2.nifty.com/hayamatta/wifky.pl</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

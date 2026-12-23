@@ -1,0 +1,130 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20070911">(2007.09.11)</h2>
+<!-- source: 8223030373e20393e2131392 -->
+<!-- timestamp: 2011-02-07 20:34:21 -->
+<h3 id="glib-%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%A6%E3%81%BF%E3%82%84%E3%81%B5">glib を使ってみやふ</h3>
+<p>C++ も使えん環境で、手で文字列をペタペタやってると、
+漏れなく発狂するので、
+何かよい文字列ライブラリが無いか、調べてみた。</p>
+<p>glib というものが標準で使えるようだ。
+glib の g は gnome の g らしく、相当高名なライブラリのようだ。</p>
+<ul>
+<li><a href="http://www-06.ibm.com/jp/developerworks/linux/000811/j_glib.html">http://www-06.ibm.com/jp/developerworks/linux/000811/j_glib.html</a></li>
+<li><a href="http://search.luky.org/linux-users.6/msg00190.html">http://search.luky.org/linux-users.6/msg00190.html</a></li>
+</ul>
+<p>を参考に使ってみる。</p>
+<pre><code>$ cat foo.c
+#include &lt;glib.h&gt;
+
+int main(int argc,char **argv)
+{
+    GString *str = g_string_new(NULL);
+    int i;
+
+    for(i=0;i&lt;argc;i++){
+        g_string_append( str , argv[i] );
+        g_string_append_c( str , ' ' );
+    }
+    printf( &quot;%s\n&quot; , str-&gt;str );
+    g_string_free( str , FALSE );
+
+    return 0;
+}
+$ gcc `glib-config --cflags --libs` foo.c
+$ ./a.out hogehoge uhahaha ihihi
+./a.out hogehoge uhahaha ihihi
+$
+</code></pre>
+<p>素晴しい。しかし、Oracle のプリコンパイラでも使えるか、それが問題だ。</p>
+<h3 id="glib-%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%A6%E3%81%BF%E3%82%84%E3%81%B5-for-proc">glib を使ってみやふ for Pro*C</h3>
+<p>Pro*C のオプションに：</p>
+<pre><code>`glib-config --cflags | perl -pe 's/-I/INCLUDE=/g'`
+</code></pre>
+<p>を追加して、include パスを無理矢理追加したが、
+glib.h の中で使われている GNU 拡張マクロ構文を、
+Pro*C プリコンパイラがきちんと認識してくれない模様。</p>
+<p>ヘッダの include 部分を：</p>
+<pre><code>#ifdef ORA_PROC
+typedef void *GString;
+#else
+#  include &lt;glib.h&gt;
+#endif
+</code></pre>
+<p>としたところ、何とか、プリコンパイル→コンパイル→リンクが通った。
+一応、動作もしているようである。</p>
+<p>関数名については、プリコンパイラのパーサは未定義でも見逃してくれるが、
+型名だけはさすがにそうもいかないので、ダミーで void* の別名にしておく。
+汚い技だ。</p>
+<p>だが、これで巨大な SQL文字列も作れるというものである。
+サポートのことが心配ではあるが、メモリリークも心配であるしねぇ。</p>
+<ul>
+<li>Pro*C/C++ Precompiler プログラマーズ・ガイド,リリース 9.2 p.5-31 より</li>
+</ul>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

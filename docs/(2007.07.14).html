@@ -1,0 +1,193 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20070714">(2007.07.14)</h2>
+<!-- source: 8223030373e20373e2134392 -->
+<!-- timestamp: 2011-02-07 00:17:18 -->
+<ul>
+<li>
+<p>前回スナップショットに、脚注が表示されないという不具合がありました。
+(修正版 → <a href="%282007.07.14%29.files/wifky.pl">wifky.pl</a>：use strict してるので注意)</p>
+</li>
+<li>
+<p>「○○ということはありえない」とかいうと「あった時」に怒られるので、
+「○○ということは考えにくい」とか「○○であることは、△△を考えると、
+ちょっと不自然ですし…」とか言っとくと吉かも。</p>
+</li>
+<li>
+<p><a href="http://d.hatena.ne.jp/keyword/%a4%cf%a4%c6%a4%ca%a5%b9%a5%bf%a1%bc">
+はてなのキーワードの「はてなスター」</a>に、
+はてなスターを使わないためのバッドノウハウが延々と書かれているけれども、
+開発側が素直に
+「はてなスターを使わない」
+というオプションを管理画面で用意したらよいだけではないか？
+はてなキーワードのオートリンクもそうだけど、
+機能利用の押し付けはよくないと思う</p>
+</li>
+<li>
+<p>Opera：URL 欄の %xxx を自動で日本語へコンバートするのはやめてほしい。
+しかも狂ってる時があるし。</p>
+</li>
+</ul>
+<h3 id="%E8%A8%AD%E5%AE%9A%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%81%A0%E3%81%8B%E3%80%81%E7%92%B0%E5%A2%83%E5%A4%89%E6%95%B0%E3%81%A0%E3%81%8B%E3%81%A7%E3%80%81%E3%82%B7%E3%83%95%E3%83%88jis%E3%82%B3%E3%83%BC%E3%83%89%E3%82%92%E6%8C%87%E5%AE%9A%E3%81%99%E3%82%8B%E6%99%82">設定ファイルだか、環境変数だかで、シフトJISコードを指定する時</h3>
+<p>いつも sjis , shiftjis , shift-jis , shift_jis , cpなんとか、
+のどれだったか迷ってしまう。</p>
+<p>同様に EUC も、eucjp か euc_jp か euc-jp か迷う。
+UTF8 だって、utf8 か utf_8 か utf-8 か迷う。</p>
+<p class="centering block" align="center"> なんとかしてくれ </p>
+でも、Oracle の環境変数 NLS_LANG だけは、American_America.JA16SJIS
+と素で書けてしまう(他は書けんけど)。
+あ、本当は Japanese_Japan.JA16SJIS だけど、American_America にしとくと、
+エラーメッセージだけ英語になってくれるので、
+悪夢の環境では何かと都合がよいのだ。
+<h3 id="%E3%81%AF%E3%81%A6%E3%81%AA%E3%83%A1%E3%83%83%E3%82%BB%E3%83%BC%E3%82%B8">はてなメッセージ</h3>
+<ul>
+<li><a href="http://m.hatena.ne.jp/">はてなメッセージ</a></li>
+</ul>
+<blockquote>
+<p>はてなメッセージははてなスターで付いたコメントなど、はてなであなた用に届いた新着情報をお届けするメッセージサービスです。届いたメッセージはメールで受け取ることもできます。</p>
+</blockquote>
+<p>(はてなメッセージの存在を知らずに)
+はてなスターに登録し、かつログイン状態だと、
+この辺の説明が m.hatena.ne.jp に表示されないので、
+何が何やらだったのは秘密だ。</p>
+<p>ヘルプがほしいなぁ。</p>
+<h3 id="python-%E3%81%A9%E3%81%86%E6%9B%B8%E3%81%8F%EF%BC%9F---%E4%B8%80%E6%96%B9%E5%90%91%E3%83%AA%E3%82%B9%E3%83%88%E7%B7%A8">[python] どう書く？-- 一方向リスト編</h3>
+<ul>
+<li><a href="http://foma-zakki.cocolog-nifty.com/zakki/2007/07/python_4029.html">Fomalhaut of Piscis Australis : [python] どう書く？-- 一方向リスト編</a></li>
+</ul>
+<blockquote>
+<p>a は b を参照し、b は c を参照し、c は d を参照し・・・ という、いわゆる一方向リストがある。 このデータ構造体における終端のオブジェクトを返す関数を書け</p>
+</blockquote>
+<p>Python では、x → y の関係を辞書で表現できるかもしれないが、
+そう都合よく「辞書」で提供されるとは思えず、どちらかというと、
+タプルの中の１メンバで、
+次が指定されているにすぎないケースがほとんどではないかと思う。</p>
+<p>ということで、それを前提にしたコードを書いてみた。</p>
+<pre><code>#!/usr/bin/python
+# coding:shiftjis
+
+def get_endpoint( p , next ):
+    start = p
+    while next(p) and id( next(p) ) != id(start):
+        p = next(p)
+    return p
+
+e = [ &quot;最後のリスト&quot; , None ]
+d = [ &quot;ブー&quot;         , e ]
+c = [ &quot;ブー&quot;         , d ]
+b = [ &quot;ブー&quot;         , c ]
+a = [ &quot;最初のリスト&quot; , b ]
+
+print get_endpoint( a , lambda x:x[1] )[0]
+
+e[0] = &quot;循環してるぞ、俺のリスト&quot;
+e[1] = a
+
+print get_endpoint( a , lambda x:x[1] )[0]
+</code></pre>
+<pre><code>[mahershalal doukaku] $ python f.py
+最後のリスト
+循環してるぞ、俺のリスト
+</code></pre>
+<p>クラスによって、次のメンバーを取るための方法は様々だと思ったので、
+そこは抽出する関数を渡してやることで仮想化した。</p>
+<p>失敗したポイント：</p>
+<ul>
+<li>タプルでは循環リストは、作ろうとしても作れなかった。</li>
+</ul>
+<p>e のリンク先に a を指定したいところだが、この時点では a は存在していないから、
+とりあえず None を指定して、後から差し替えることを考える。
+が、Python の仕様により、タプルではメンバーを後から変更することはできない。
+一方、e そのものを差し替えると、
+e を差す d のリンクを変更しなければいけなくなってしまう。
+ということで堂々めぐりになってしまうのだ。</p>
+<p>ということで、タプルを素直にリストにしますた。
+((fn タプルは簡易構造体、リストは配列という使いわけから考えると、
+これは正しくない使い方である
+：参考→ <a href="http://ja.wikipedia.org/wiki/%E3%82%BF%E3%83%97%E3%83%AB">wikipedia:タプル</a>))</p>
+<ul>
+<li>リストに対し、id関数を使わずに、うっかり直接 == で比較したら、実行時に怒られた。</li>
+</ul>
+<p>== で比較する時、表層のメンバだけを比較するのだと安易に考えていたら、
+再帰的に比較されてしまい、無限ループになるはめになる
+(が、Pythonインタプリタが気付いてエラーにしてくれた)。</p>
+<p>ということで、アドレスを取る方法をあわてて調べて、id関数に辿りつく。</p>
+<hr />
+<p>しかし…</p>
+<pre><code>e = [ &quot;最後のリスト&quot; , None ]
+d = [ &quot;ブー&quot;         , e ]
+c = [ &quot;ブー&quot;         , d ]
+b = [ &quot;ブー&quot;         , c ]
+a = [ &quot;最初のリスト&quot; , b ]
+</code></pre>
+<p>考えてみると、Python でわざわざこんなデータ表現するというのも
+逆に不自然な気がする。もっと楽で現実的な表現もあろうに。
+たとえば、普通にリストにしておけば L[-1] で済む話だ。
+やはり、C言語とかの課題じゃないのかなー。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

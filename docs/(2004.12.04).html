@@ -1,0 +1,228 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20041204">(2004.12.04)</h2>
+<!-- source: 8223030343e21323e2034392 -->
+<!-- timestamp: 2007-04-10 13:48:24 -->
+<h3 id="%E3%83%A1%E3%83%A2%E3%83%AA%E7%AE%A1%E7%90%86%E3%81%A8%E8%81%9E%E3%81%84%E3%81%9F%E3%81%A0%E3%81%91%E3%81%A7httphpvectorcojpauthorsva014690librmisc044htmld2004-12-04"><a href="http://hp.vector.co.jp/authors/VA014690/Libr/Misc044.html#d2004-12-04">メモリ管理と聞いただけで</a></h3>
+<p>最近はメモリ管理でハマっている人が多いようで。</p>
+<p>malloc の置き替えというと、よくやるのが、
+オブジェクト 100個分くらいのメモリを一度に malloc 確保して、
+それを実際に利用するタイミングで、
+端から一個分ずつ切り出してゆくというもの(そういう関数を用意する)。
+malloc で確保された領域の直前に位置するはずのヘッダ部分の
+サイズをケチってのことですね。</p>
+<p>で、この方法を普通に使う分には、一度取得したメモリは解放できないんだけど、
+一工夫して、free の代替関数で、いらなくなったメモリを
+リスト構造でつなげていって、malloc の代替関数で、
+これらを再利用するようにすればよい。</p>
+<p>この方法は、確保/解放するメモリサイズが固定になるという
+デメリットはあるが、メモリの効率的な利用を考えると、なかなかよい手だ。
+この辺は、C++ 関係の解説書で、new 演算子の再定義のサンプルとして
+よく出ている。</p>
+<p>余談だが、Oracle の表領域配分の方法も似たような感じですな。
+どの表からも利用できる空き領域の他に、使われてはいないんだけれども、
+既に特定に表に割り当てられてしまっている領域というのがある
+（これを解放するには、表そのものを削除する必要がある）。
+RDB のテーブルの１レコードのサイズは実際固定であるし、
+これって、まさに、再利用用にリスト管理されているソレではないか。
+（← とりあえず、自己満足に浸る。
+分かってるって、そんな大したことではないってことは）</p>
+<p>この手のメモリ管理まわりの仕組みというのは、
+プログラマなら一度は「勉強のために」作ってみる価値はあるものだ。
+でも、二度、三度、好んで作ろうというのは基本的に愚かな行為だ。
+なるべく、既存のライブラリなりテンプレートなりを利用するか、
+富豪プログラミングの精神を発揮して、
+少々のメモリのオーバヘッドは気にしないことである。
+（でなきゃ、いつまでも std::vector が使えん）</p>
+<p>ちなみに、Ｃ言語/Ｃ＋＋向けのガーベッジコレクタというと、
+<a href="http://www.digitalmars.com/download/freecompiler.html">
+Digitalmars の奴</a>がありますのぉ。
+でも、(市井の誰かが書きそうな)日本語のドキュメントが見あたらない。
+英語読むこと考えると、Ｄ言語使った方が早いってか？
+わしも、そう思う。
+（よし、<a href="http://www.kmonos.net/alang/d/">Ｄ言語勉強</a>しよう）</p>
+<p>ガーベッジコレクタの存在が楽だと思うのは、
+オブジェクトの所有権管理を考えなくてもよいことだ。
+オブジェクトを new した場合、どこかで誰かが delete しなくてはいけない。
+ところが、そのオブジェクトへのポインタは、
+引数経由で、他の関数やら、vector とかのコンテナオブジェト内などに
+どんどん複製が作られる。
+そこで、作成されたオブジェクトをいつ delete するか、ルールが必要になる。
+NYAOS 2.xx の場合は、Turbo C++ の ownership の考えとか、
+他もろもろの話(どっかのブログにあったアイデアなのだが、場所失念)に基いて</p>
+<ul>
+<li>コンテナに渡されたオブジェクトの delete 義務は、
+コンテナのデストラクタに移動する。</li>
+<li>非constポインタ引数経由で渡されたオブジェクトは
+関数が delete 義務を負う。</li>
+<li>const ポインタ引数経由で渡されたオブジェクトは
+delete 義務の移動はない。</li>
+</ul>
+<p>てな感じだ。</p>
+<p class="centering block" align="center"> めんどくせ！ </p>
+そう、実にめんどくさい。
+こういうのを常に意識していたのでは、
+本当に悩むべきところに悩めない。
+儂は阿呆だ！
+<p>C++ の STL(Standard Template Library) では、ポインタだけの複製を避け、
+実体の複製をどんどん作るので、どこで delete するかで悩むということは本来ない
+（それと引替えにそれなりのオーバーヘッドが生じる）。
+が、人間の方が効率を気にして、ポインタをコンテナに格納して、
+結局だいなしというパターンは結構ありそうだ。
+ありそうだといってるのは、実は身近に STL を使うような、
+優秀なプログラマがいないので、正直、分からんからだ。難儀じゃのぉ。</p>
+<h3 id="%E3%81%8A%E3%81%95%E3%82%93%E3%81%BD-%E3%81%84%E3%81%84%E4%BB%95%E4%BA%8B%E3%81%97%E3%81%A6%E3%81%9F%E3%81%AE%E3%81%AB%E3%81%AD%E3%81%87">[おさんぽ] いい仕事してたのにねぇ</h3>
+<p>島田紳助司会者が姿を消し、開運なんでも鑑定団（再放送）が、
+土曜午後のお茶の間から消えた。
+休日の楽しみが消え、誠、遺憾の限りである。
+ええやん、別に 2,3 人、どついたところで。
+死んだわけでなし。</p>
+<ul>
+<li><a href="http://www.asahi.com/tech/apc/041130.html">asahi.com:
+    コピーコントロールCDを徹底的に総括する/
+    ファンとアーティストを傷つけ、法制度面でも問題山積</a>
+(<a href="http://planet-d.hp.infoseek.co.jp/">電脳遊星D</a>より)
+<ul>
+<li>よくよく考えると「きちんと観賞できる保証のないCDもどき」
+を売ってたわけで、消費者が逃げるのは当たりまえ。確かにマヌケすぎる。
+まぁ、個人的には音楽業界なんぞ、滅びてくれても、痛くも痒くもないんで。
+むしろ、このまま滅びてくれた方が(以下省略)</li>
+</ul>
+</li>
+<li><a href="http://www.kbstyle.net/guchi/cache.rb/578f83a4342c01c20d3fedecf9c15de2/0/http://www.zakzak.co.jp/top/2004_12/t2004120323.html">ZAKZAK
+    元ミス東大主計官「災害派遣は自衛隊の仕事じゃない」</a>
+(<a href="http://www.kbstyle.net/guchi/?date=20041203#p01">愚痴口</a>より)
+<ul>
+<li>こういう自分の仕事の範囲（＝防衛予算をなんとしても削る）しか眼中にない人、
+なんとか、なりませんか。神戸の教訓はどこに行ったんでしょう。</li>
+</ul>
+</li>
+<li><a href="http://www.sankei.co.jp/news/041129/boo015.htm">Sankei Web:
+    【クリック】『頭がいい人、悪い人の話し方』</a> (リンク元失念)
+<ul>
+<li>参考になる＋１。普通、他人に対する、デフォルトのふるまいは、
+そうあるべきですよね。
+ただし、リーダーシップが要求される立場にある人は、これをふまえた上で、
+あえて強引にもってゆくべき腕力のある話し方も必要といえば必要。</li>
+</ul>
+</li>
+<li><a href="http://pc.watch.impress.co.jp/docs/2004/1203/ibm.htm">
+    IBM が PC事業を売却!? 米NY Times紙が報道</a>
+(<a href="http://papalagi.org/diary/200412.html#20041204">
+hard で loxse な 日々</a>より)
+<ul>
+<li>元祖 IBM-PC がなくなってしまうのか！ ThinkPad 気にいってたのになぁ。
+トラックポイントPC は、なくなってしまうのか！</li>
+</ul>
+</li>
+<li><a href="http://kamurai.itspy.com/UOnikki/aa-kozinnikki.htm">
+    「Britannia 観光案内所」の更新止まる</a>
+(<a href="http://papalagi.org/diary/200412.html#20041204">
+hard で loxse な 日々</a>より)
+<ul>
+<li>Ultima Online の民間ポータルサイトとも呼べるところが
+最近更新をストップしていて、
+それに関する管理人の人の胸中が述べられています
+（こんな日記ページがあるとは知らなんだ）。
+正直、(私も含め)ネトゲをやる人間は精神年齢が低い人間が多い
+（そういう人「ばかり」では、無論ありませんが、割合の話）。
+文句ばかり一人前で、相互扶助の精神のかけらもない。
+管理人の人がウンザリしてしまうのも、仕方ないと思う。</li>
+</ul>
+</li>
+<li><a href="http://portal.nifty.com/special04/12/04/">
+    @nifty：デイリーポータルZ：砂丘戦隊トリレンジャー</a>
+<ul>
+<li>変身前にやっつけるしか！</li>
+</ul>
+</li>
+</ul>
+<p>年々、寛容さがなくなってきているように見えるが、ずばり、その通りである。
+オッサンになった証拠かもしれん。</p>
+<h3 id="%E4%BB%8A%E6%9B%B4%E3%81%AA%E3%81%8C%E3%82%89%E3%80%81%EF%BC%A4%E8%A8%80%E8%AA%9E%E3%81%AE%E5%8B%89%E5%BC%B7%E3%82%92%E3%81%BE%E3%81%98%E3%82%81%E3%81%AB%E5%A7%8B%E3%82%81%E3%81%A6%E3%81%BF%E3%81%9F">今更ながら、Ｄ言語の勉強をまじめに始めてみた</h3>
+<p>勘違いしていた。Ｄ言語においても、文字列は厳密には組込み型ではないのだ。
+だから、型名として String も string も存在していなかった。
+「<code>char[] foo;</code>」という形式で宣言するらしい。
+探してもないはずだよ。Ｄ言語で飛躍的に進化したのは配列だった。</p>
+<ul>
+<li>動的配列（自動拡張）</li>
+<li>配列同士の連結( 演算子「<tt>~</tt>」)</li>
+<li>参照されなくなった配列の自動破棄(ガーベッジコレクト)</li>
+</ul>
+<p>これらが結果的に、文字型配列に、本当の文字列型なみの利便性を与えるわけだ。
+なるほどなぁ。</p>
+<ul>
+<li>配列の添字へ配列を与えることができる。
+（「<code>char[][char[]] hash;</code>」と宣言するようだ）</li>
+</ul>
+<p>これ、すなわち、連想配列。すごいなぁ。
+少なくとも、組み込みの型だけで、Perl 4 なみのことは手軽にできそうだ
+（正規表現は、さすがにクラスらしい）。
+いかん、はまりそうな勢いだぜ。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

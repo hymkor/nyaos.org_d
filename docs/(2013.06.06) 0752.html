@@ -1,0 +1,164 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20130606-0752">(2013.06.06) 0752</h2>
+<!-- source: 8223031333e20363e20363920203735323 -->
+<!-- timestamp: 2013-06-06 08:11:26 -->
+<h3 id="---title-%E3%81%A7%E3%81%8D%E3%82%8B%EF%BC%81%E6%97%A5%E6%9C%AC%E8%AA%9E%E5%85%A5%E5%8A%9B-golang---"><!-- ((title できる！日本語入力 #golang)) --></h3>
+<p>testing パッケージを使うと、標準入力が<a href="https://twitter.com/mattn_jp/status/341690835873718272">リダイレクトされてしまうらしい</a>ので、普通にテスト用の main を作ってテストしてみるようにした。
+だいたい想定どおり動くようになった。よしよし。</p>
+<p>ソースはそのまま TEXTAREA へコピペすると、4桁想定のタブがブラウザ上で8桁に展開されてしまってみっともないので、
+expand コマンドで4桁にコンバートしてみた。</p>
+<p>ライブラリ本体：</p>
+<pre><code>$ expand -4 conio\getch.go
+package conio
+
+/*
+#include &lt;windows.h&gt;
+KEY_EVENT_RECORD* getKeyEvent(struct _INPUT_RECORD *input) {
+    return &amp;(input-&gt;Event.KeyEvent);
+}
+char getAsciiChar(struct _INPUT_RECORD *input) {
+    return input-&gt;Event.KeyEvent.uChar.AsciiChar;
+}
+WCHAR getUnicodeChar(struct _INPUT_RECORD *input) {
+    return input-&gt;Event.KeyEvent.uChar.UnicodeChar;
+}
+*/
+import &quot;C&quot;
+
+var ch chan C.WCHAR = make(chan C.WCHAR)
+
+func init(){
+    go func(ch chan C.WCHAR){
+        hConin := C.GetStdHandle( C.STD_INPUT_HANDLE )
+        for{
+            var numberOfEventsRead C.DWORD
+            var events [10]C.struct__INPUT_RECORD
+            var orgConMode C.DWORD
+
+            C.GetConsoleMode(hConin,&amp;orgConMode)
+            C.SetConsoleMode(hConin,0)
+            C.ReadConsoleInputW(hConin ,
+                                &amp;events[0] ,
+                                C.DWORD(len(events)) ,
+                                &amp;numberOfEventsRead )
+            C.SetConsoleMode(hConin,orgConMode)
+            for i:=C.DWORD(0) ; i &lt; numberOfEventsRead ; i++ {
+                if events[i].EventType == C.KEY_EVENT &amp;&amp; C.getKeyEvent(&amp;events[i]).bKeyDown != C.FALSE {
+                    ch &lt;- C.getUnicodeChar( &amp;events[i] )
+                }
+            }
+        }
+    }(ch)
+}
+
+func GetchW() uint16 {
+    return uint16(&lt;-ch)
+}
+</code></pre>
+<p>チャネルを使うと、下手なバッファリングとかをしなくていいのが、たすかる。</p>
+<p>テストプログラム：</p>
+<pre><code>[C:src]
+$ expand -4 conio_tst\conio_tst.go
+package main
+import &quot;../conio&quot;
+import &quot;fmt&quot;
+import &quot;unicode/utf16&quot;
+
+func main(){
+    fmt.Println(&quot;Start!&quot;)
+    for{
+        ch := conio.GetchW()
+        if ch == 3 {
+            return
+        }
+        if ch == 0 {
+            continue
+        }
+        cp := utf16.Decode([]uint16{ch})
+        fmt.Printf(&quot;%c[%04x]&quot;,cp[0],ch)
+    }
+}
+[C:src]
+$
+</code></pre>
+<p>動かしてみた：</p>
+<pre><code>C:src]
+$ cd conio_tst\
+[C:conio_tst]
+$ go run conio_tst.go
+Start!
+a[0061]b[0062]c[0063]わ[308f]た[305f]し[3057]日[65e5]本[672c]語[8a9e]入[5165]力[529b]可[53ef]能[80fd]で[3067]す[3059].[002e]a[0061]x[0078]z[007a][C:conio_tst]
+$
+</code></pre>
+<p>IMEでタイプ中だけど、まだ確定していないという時は、WCHAR 0 が返ってくるので、それは読み飛ばすようにしなくちゃいけないようだ。ただ、カーソルキーとか文字コードを持っていないキーなども WCHAR 0 で来るはずなので、一行入力関数を作るためには、そこもいずれきちんと実装しなくちゃいけないな。</p>
+<p>裏で動かしている goroutine だけど、APIコールをひたすら回しているいるのでCPU負荷を食うのではないかと心配したが、
+タスクマネージャーで見たところでは、さすがゴックだ何ともないぜ。
+まぁ、NYAOS もキーが入力されるまでは同じようなことをしているんですが。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

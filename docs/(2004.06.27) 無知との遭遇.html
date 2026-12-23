@@ -1,0 +1,149 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20040627-%E7%84%A1%E7%9F%A5%E3%81%A8%E3%81%AE%E9%81%AD%E9%81%87">(2004.06.27) 無知との遭遇</h2>
+<!-- source: 8223030343e20363e2237392027e481a7ef95a3e188a3e18ea9e18da9e1878 -->
+<!-- timestamp: 2008-05-04 23:57:48 -->
+<h3 id="game-%E4%BB%8A%E6%97%A5%E3%81%AE%E3%83%9D%E3%82%A4%E3%83%9C%E3%82%B9">[GAME] 今日のポイボス</h3>
+<p>弾薬を節約するために、弱い敵に遭遇した時、逃げてばかりいたら、
+信頼度が落ちて、<big>仲間に逃げられる罠</big>。</p>
+<p>幸い、戦いに 2,3度勝ったら、警告が消えた。よかったよかった。</p>
+<h3 id="%E3%81%8A%E3%81%95%E3%82%93%E3%81%BD-%E3%81%86%E3%82%8D%E3%81%86%E3%82%8D">[おさんぽ] うろうろ</h3>
+<ul>
+<li><a href="http://www.enterbrain.co.jp/digifami/products/rpgxp/shinkinou.html">
+    RPGツクールXP</a>
+( [2ch] <a href="http://pc5.2ch.net/test/read.cgi/tech/1087999575/">Rubyについて Part 9</a>より)
+<br />　<cite>
+――「『RPGツクールXP』では、『Ruby』というプログラミング言語を
+『RPGツクール』専用にカスタマイズした言語
+『Ruby Game Scripting System（以下、『RGSS』）』が採用されており…
+</cite>
+<br />　Ruby 人口大幅 Up の悪寒。
+shitaraba.com に
+<a href="http://jbbs.shitaraba.com/game/14836/">RGSSの専用掲示板</a>も出来ているようです。</li>
+<li><a href="http://www.kowa.org/modules/pukiwiki/176.html">
+    のぶのぶXOOPS - CUIブラウザw3mの意外な使い勝手</a></li>
+<li><a href="http://www.hyuki.com/yukiwiki/wiki.cgi?textarea">
+    textarea - textareaとテキストエディタ連携 </a>
+(以上 <a href="http://kitaj.no-ip.com/tdiary/20040627.html#p05">
+今日のなんでやねん</a>より)
+<br />　しまった！ w3m だと、元々、テキストエリア入力は「任意のエディタ」
+だったんだ。しかも、rxvt を組み合わせると、
+アンダーラインやボールドを表示できるし、普通にプレビューも出来る。
+<br />　ということで、tDiaryClient(仮称)は開発放棄。
+でも、VisualuRuby計画(仮称)と<code>Net::Http</code> クラスのいい勉強になったな。</li>
+<li><a href="http://www.tebichi.com/tebichi/clms/01mt/clms/040527.html">
+    TeBiCHi.com / 僕とイエスと掘っ立て小屋</a>
+(<a href="http://www109.sakura.ne.jp/~blueday/tdiary/?date=20040624#p02">愚痴口</a>より)
+<br />　かの又吉イエス氏の過去。いい先生だったんですね。</li>
+</ul>
+<h3 id="not-only-light-but-for-writing-browser-w3m">Not only light But for Writing Browser 'w3m'</h3>
+<p>正直、w3m を甘く見ていた。なんで気付かなかったんだろう。</p>
+<p>よくある誉め言葉に「w3m は、とても軽いブラウザである(light browser)」
+というのがあるけど、Opera 等、GUI ベースでも軽いものもあるわけだし、
+正直、あまり魅力を感じられなかった。</p>
+<p>だが、日記書きに w3m を使ってみて初めて気がついたんだけど、
+UNIX系ユーザにとって「<b>書く</b>」用途では最高のブラウザですね。
+今、w3m on rxvt + jvim for Windows(GUI専用)という組み合わせで書いているわけですが、</p>
+<ul>
+<li>w3m 自体のキーバインドは (だいたい) vi 準拠</li>
+<li>textarea の編集は jvim がほぼ瞬時に起動</li>
+<li>その他の一行入力は、w3m 内で readline (Emacsバインド)</li>
+<li>日記系ページは、そもそも画面装飾がある程度限られているので、
+表示内容のプレビューも w3m + rxvt で十分用足りる。</li>
+<li>日記本文だけでなく、設定画面も jvim が使える。</li>
+</ul>
+<p>など、その使い勝手の良さに、今更ながらカルチャーショックです。
+wiki とか、ウェブアプリケーション全体に対する食わずもの嫌いが一掃されました。
+ただ、オフラインでの執筆はちょっと辛いかなっていうのはありますが。</p>
+<p>ところで、jvim は Windows ネイティブのものですが、Cygwin の w3m on rxvt からも
+シームレスに呼び出せました。cygdrive パスをきちんと認識してくれるようです。
+たいしたもんだ。</p>
+<h3 id="%E3%81%8A%E3%81%95%E3%82%93%E3%81%BD-%E3%81%AF%E3%82%84%E3%81%8F%E3%81%AD%E3%82%8D%E3%82%88">[おさんぽ] はやくねろよ</h3>
+<ul>
+<li><a href="http://www.rumandmonkey.com/widgets/toys/namegen/969/">
+    Rum and Monkey: The Name Generator Generator</a>
+<br />　わたしは「浜野一真 or 彩花」だそうです。
+正直、本名ほどインパクトないなぁ。
+親に感謝しとくか。子供のころは結構キツかったんだが。</li>
+<li><a href="http://wangando.com/diary/2004/06/26/#A03">湾岸日記：中国は今エネルギー不足へ</a>
+(<a href="http://dayomon.fc2web.com/index.html">それゆけ！！だよもん星</a>より)
+<br />　まずは敵を知るべし。</li>
+<li><a href="http://www.net1.nus.ne.jp/~takahide/sap/sap.html">いろんな漫画家が描いた風のサップ</a>
+(<a href="http://dayomon.fc2web.com/index.html">それゆけ！！だよもん星</a>より)
+<br />　秀＠蔵さんという方が書く絵はインパクト高し！</li>
+<li><a href="http://www.kiy.jp/~drudgery/mukiryoku.htm">無気力度診断</a>
+(<a href="http://d.hatena.ne.jp/manhole/20040627#1088349841">manholeのおきらくごくらく日記</a>より)
+<br />　<cite>
+――かなり無気力な性格です。このまま無気力になっていくかどうかの瀬戸際ですね。
+戻るなら今ですよ！ちなみにあなたの性格を動物にたとえるとラクダです。
+しかもフタコブラクダ。コブがふたつ。
+</cite>
+<br />　言われなくても、自覚済み！</li>
+</ul>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

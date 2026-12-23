@@ -1,0 +1,173 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20090221">(2009.02.21)</h2>
+<!-- source: 8223030393e20323e2231392 -->
+<!-- timestamp: 2009-02-22 00:21:26 -->
+<h3 id="lua-lua-%E3%81%AE%E3%83%A9%E3%82%A4%E3%83%96%E3%83%A9%E3%83%AA%E7%BD%AE%E3%81%8D%E5%A0%B4">[Lua] Lua のライブラリ置き場</h3>
+<p>Lua にも CPAN のような場所があるらしい。</p>
+<ul>
+<li><a href="http://luaforge.net/">LuaForge: Welcome</a></li>
+</ul>
+<p>必要だなと思った奴を探してみた：</p>
+<ul>
+<li><a href="http://luaforge.net/projects/bitlib/">LuaForge: bitlib - library for bitwise operations: Project Info</a>
+<ul>
+<li>ビット演算ライブラリ。なんと、標準でビット演算(and/or/xor とかビットシフト)が
+できなかった！ 結構、衝撃。これ、かなり痛くね？</li>
+</ul>
+</li>
+<li><a href="http://luaforge.net/projects/luasql/">LuaForge: LuaSQL: Project Info</a>
+<ul>
+<li>DBMS用ライブラリ。ADO, ODBC, Oracle, MySQL, SQLite と
+PostgreSQLがいけるとのこと。
+<ul>
+<li>せっかく「oluacle」などという、よいネーミングを考えたのにな！</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p>なさげな奴：</p>
+<ul>
+<li>fileinput つーか ARGF みたいな奴
+<ul>
+<li>絶対ありそうなもんなんだけどな。</li>
+</ul>
+</li>
+<li><del>日本語関連</del> <strong>{5</strong>というのがあった}</li>
+</ul>
+<p>ためしに EUC-JP → ShiftJIS 変換の関数を書いてみた。
+lua は標準でマルチバイト文字をサポートはしてないけど、
+8ビットクリーンなので、C言語と同様に普通にバイト列として
+扱うことができるので、問題ないはず…</p>
+<pre><code>function euc2sjis(s)
+    return (s:gsub(&quot;[\128-\255][\128-\255]&quot;, function(s)
+        c1,c2 = string.byte(s,1,2)
+        c1 = c1 - 128
+        c2 = c2 - 128
+        if c1 % 2 ~= 0 then
+            c2 = c2 + 0x1F;
+        else
+            c2 = c2 + 0x7D;
+        end
+        if c2 &gt;= 0x7F then
+            c2 = c2 + 1
+        end
+        c1 = math.floor((c1-0x21)/2) + 0x81
+        if c1 &gt; 0x9F then
+            c1 = c1 + 0x40
+        end
+        return string.char(c1,c2)
+    end ))
+end
+
+for line in io.lines() do
+    print(euc2sjis(line))
+end
+</code></pre>
+<p>置換メソッドの第二引数に無名関数を書けるのがありがたい。</p>
+<p>EUC-JP で記述されたページの HTML をダウンロードしてきて、
+「<code>lua jcode.lua &lt; ファイル名</code>」でうまく動作した
+(ShiftJISのターミナルで化けずに表示された)。</p>
+<h4 id="%E8%BF%BD%E8%A8%98">追記</h4>
+<p>不具合があったので修正しました。</p>
+<ul>
+<li>余りを切り捨てて欲しかったのに、1/2 を 0.5 にしてしまうので、
+math.floor(…) で囲むようにした。</li>
+<li>string.gsub の結果が、変換後文字列,変換の回数という二つの値を返していたので、
+丸括弧で囲んで 2 番目の値を消すようにした。</li>
+</ul>
+<h3 id="wifky-151-0-%E3%82%92%E5%85%AC%E9%96%8B%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F">[wifky] 1.5.1_0 を公開しました</h3>
+<ul>
+<li><del>A single file wiki - wifky! - (2009.02.21) wifky 1.5.1_0 【開発版】 を公開しました</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+</ul>
+<p>前々からやっていたプルダウンメニュー対応です。
+これで、メニューバーが横に長くなってしまうことを気にせず、
+機能を追加できます。</p>
+<h3 id="game-the-return-of-american-mcgees-alice">[game] The Return of American McGee's Alice</h3>
+<p>去年か今年かに映画が出る…はずが立消えになったような雰囲気だったので、
+「もうだめかもしれんね」と思ってた「アリス・イン・ナイトメア」。</p>
+<p>まさか続編が出るとは。やるな、ブライト</p>
+<ul>
+<li><a href="http://gs.inside-games.jp/news/179/17978.html">EA、アリス・イン・ナイトメアの続編『The Return of American McGee's Alice』を発表 - Game*Spark</a></li>
+<li><a href="http://www.4gamer.net/games/085/G008532/20090220010/">4Gamer.net ― EA，あの「American McGee's Alice」の新作を発表。McGee氏の率いるSpicy Horseとパブリッシング契約を締結（The Return of American McGee's Alice（仮題））</a></li>
+</ul>
+<p>邦題はなんてなるんだろうか。Return だから「帰ってきた」か「帰還」
+といったところだが…さて。</p>
+<p>しかし、これはもう XBOX360 か PS3 を買うしかないかもしれんね。
+(PC版も出るみたいだが、たぶん、スペック足りんだろう、ノートではwww)</p>
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/cgi-bin/index.cgi?p=%282009.02.21%29+wifky+1.5.1_0+%A1%DA%B3%AB%C8%AF%C8%C7%A1%DB+%A4%F2%B8%F8%B3%AB%A4%B7%A4%DE%A4%B7%A4%BF</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

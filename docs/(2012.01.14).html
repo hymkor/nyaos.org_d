@@ -1,0 +1,130 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20120114">(2012.01.14)</h2>
+<!-- source: 8223031323e20313e2134392 -->
+<!-- timestamp: 2012-01-17 16:10:17 -->
+<h3 id="lv-for-windows-%E3%82%92%E6%89%8B%E9%A0%86%E3%81%AB%E5%BE%93%E3%81%A3%E3%81%A6%E3%80%81%E3%83%93%E3%83%AB%E3%83%89%E3%81%99%E3%82%8B%E3%81%AA%E3%81%A9">lv for Windows を手順に従って、ビルドするなど</h3>
+<p><a href="http://github.com/deflis/ckw-mod">ckw</a>(ターミナル)</p>
+<ul>
+<li><a href="http://www.nyaos.org/index.cgi?p=NYAOS+3000">NYAOS</a>(シェル)</li>
+<li><a href="http://www.piedey.co.jp/softs/ntuxtl.html">NT版UNIX-like tools</a>(コマンド群)
+のコマンドラインスタックにも穴があって、ページャーが含まれていない。</li>
+</ul>
+<p>一瞬、自前で作ろうかとも思ったけど、
+どうせ既存で良いものがあるだろうと思って探したら、
+案の定 Windows 版 lv があった。</p>
+<ul>
+<li><a href="http://mattn.kaoriya.net/software/20111031104749.htm">
+   Big Sky :: 日本語ページャlvをwindowsにポーティングした。</a></li>
+</ul>
+<p>なぜか、ビルド済みの実行バイナリが配布されていないようなので、
+次のページに従って、ビルドしてみるなど。</p>
+<ul>
+<li><a href="http://iishikawa.blogspot.com/2011/11/mingw-msys-windows-lv.html">
+   MinGW で Windows 版 lv をビルド</a></li>
+</ul>
+<p>git の使い方も github もよく分からんのだが
+<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>、
+何故か手順の中で https → http に変更する必要があった
+<sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup>。</p>
+<pre><code>git clone https://github.com/mattn/lv421-windows.git
+  ↓
+git clone http://github.com/mattn/lv421-windows.git
+</code></pre>
+<p>あとは問題なくでけた。</p>
+<pre><code>$ objdump.exe -x lv.exe | grep DLL
+ vma:            Hint    Time      Forward  DLL       First
+        DLL 名: KERNEL32.dll
+        DLL 名: msvcrt.dll
+        DLL 名: msvcrt.dll
+</code></pre>
+<p>依存DLLも特に無いようだ。せっかくなので、作ったバイナリを置いとく。</p>
+<ul>
+<li><a href="%282012.01.14%29.files/lv421-windows.zip">lv421-windows.zip</a></li>
+</ul>
+<p>もし、環境に依存してて、動かなかったら、ごめんなさい。</p>
+<ul>
+<li>(2012.01.15) 追記
+<ul>
+<li>案の定、Windows7 + Console2 + nyaos 環境だと動かないそうです。うまくいかんもんですね</li>
+</ul>
+</li>
+</ul>
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Mercurial と bitbucket をもっぱら使ってるもんで&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:2">
+<p>github にアカウントないせいですかね？&#160;<a href="#fnref:2" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20100104">(2010.01.04)</h2>
+<!-- source: 8223031303e20313e2034392 -->
+<!-- timestamp: 2010-01-05 01:03:38 -->
+<h3 id="%E3%81%82%E3%81%91%E3%81%BE%E3%81%97%E3%81%9F">あけました</h3>
+<p><img src="%282010.01.04%29.files/201001031246002.JPG" alt="201001031246002.JPG" /></p>
+<ul>
+<li>
+<p>1月3日に新幹線から撮れた一枚 <em>(雲が邪魔だなぁ)</em></p>
+</li>
+<li>
+<p>今回の年末年始では、個人的には 12月32～34日などはありませんでしたが、
+大阪のチームはがんばっていたようです。
+それも、どうやら無事終わったとのこと。よかったよかった。</p>
+</li>
+<li>
+<p>大阪の友達に「企画」という仕事について話すと、人によって反応は様々でした。
+おもしろそうな仕事だと言う人もあれば、
+災難のようにその仕事がまわってくるという人もいました。
+まぁ、要は人材と仕事のフィットギャップですよね。</p>
+</li>
+</ul>
+<h3 id="lua-lua-52-%E3%81%A7%E3%81%AF%E4%BD%95%E3%81%8C%E5%AE%9F%E8%A3%85%E3%81%95%E3%82%8C%E3%82%8B%E3%81%AE%E3%81%8B%EF%BC%9F">[lua] Lua 5.2 では何が実装されるのか？</h3>
+<p><a href="http://www.lua.org/faq.html">Lua: FAQ</a>経由で
+「<a href="http://lua-users.org/lists/lua-l/2008-02/msg00720.html">upcoming changes in Lua 5.2 [was Re: Location of a package]</a>」という文書を見付けた。</p>
+<h4 id="%E5%AE%9F%E8%A3%85%E6%B8%88%E3%81%BF">実装済み</h4>
+<ul>
+<li>緊急用ガベージコレクタ (アローケーションが失敗した時に、コアが GC を強制する)</li>
+<li>ephemeron tables (tables with weak keys only visit value when key is accessible)
+<ul>
+<li>正直、よく分からん</li>
+</ul>
+</li>
+<li>非文字列のエラーメッセージの取り扱い(John Belmonteの提案に沿うもの)
+<ul>
+<li>これはエラーメッセージというより、error文を「例外」的に使う時に都合がよくなるようなもんじゃないかと想像する</li>
+</ul>
+</li>
+<li>新関数 <code>package.searchpath</code></li>
+<li>メタメソッド <code>__pairs</code> と <code>__ipairs</code>
+<ul>
+<li>これはマジ必要。一般にはライブラリごとに xxxx.pairs という関数を作ったりしている。NYAOS 3000 では <code>__call</code> で代用している。</li>
+</ul>
+</li>
+<li>テーブルと文字列はメタメソッド <code>__len</code> を尊重する</li>
+<li>ファイナライザー付きのユーザデータは、GC向けの隔離リスト内でも維持される</li>
+<li>xpcall経由で呼び出された関数用の引数</li>
+</ul>
+<h4 id="%E3%81%93%E3%82%8C%E3%81%8B%E3%82%89%E5%AE%9F%E8%A3%85">これから実装</h4>
+<ul>
+<li>string.pack/string.unpack (along the lines of struct/lpack)</li>
+<li>Mike Pall による longjmp を使った yield 文の実装。pcall の内側やメタメソッドなど、現行 許されていない数ヶ所での yield が可能になる。</li>
+<li>数形態のビット操作  (We are not very happy with any
+known implementation. Maybe just incorporate bitlib?)
+<ul>
+<li>括弧内がよく分からんが、似て異なるビット操作ライブラリが混在してて泣いてるのか？</li>
+</ul>
+</li>
+<li>既にluaL_tolstring (tostring関数系関数) という新関数が存在していたりするが、
+我々は別途 lua_rawtostring (数列から変換しない)を定義して、
+型変換させたい時だけ luaL_tolstring (他の型からの完全変換)
+を使うようにすべきだ。
+ポイントとなるのは、どこで一方を使い、どこでもう一方を使うべきかだ
+(現行の lua_tostring の振舞いは将来的には非推奨となるだろう…)。
+<ul>
+<li>要は元のビット構造が維持されるのを保証する文字列化と、
+そうでない文字列化を lua_rawtostring と luaL_tolstring と区別するように
+したいってことかと。</li>
+</ul>
+</li>
+</ul>
+<p>えー、無理訳が入ってるので、英語心ある方は、
+<a href="http://lua-users.org/lists/lua-l/2008-02/msg00720.html">原文</a>を見ることを
+強く推奨します。</p>
+<h3 id="%E3%83%AF%E3%82%BF%E3%82%B7%E3%82%82%E3%83%A2%E3%83%8A%E3%83%BC%E7%A5%9E%E7%A4%BE%E8%A1%8C%E3%81%A3%E3%81%A6%E3%81%8D%E3%81%9F%EF%BC%81">ワタシもモナー神社行ってきた！</h3>
+<ul>
+<li><a href="http://www.dawgsdk.org/monashrine/">開運祈願 モナー神社(インターネット神社)</a></li>
+</ul>
+<pre><code>【大吉】 (No.11030) モナー神社
+願事 : 首尾よく叶う 人の言葉に迷うな
+待人 : 来る 便りあり
+失物 : 出づる 高い処
+旅立 : 急いでよし
+商売 : 利益あり 売り方に吉
+学問 : 怠ると危うし
+争事 : 思うままに勝つ
+転居 : 差し支えなし 上吉
+病気 : 快癒すべし
+縁談 : よし 早く取り決めて吉
+</code></pre>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

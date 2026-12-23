@@ -1,0 +1,288 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="%E6%96%87%E6%B3%95-1">文法-1</h2>
+<!-- source: 6e69786e3b59d213 -->
+<!-- timestamp: 2007-04-10 13:51:46 -->
+<p>【当ページの<del>ソース</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>は、コピー自由です！】</p>
+<p>wifky.pl は、他の wiki システムとは、
+ちょっと異なる体型の文法でテキストを記述します。</p>
+<p>基本は、作者が以前自分用に作った tDiary の日記記述フォーマット
+<a href="http://nyaos.org/p/mjDiary/index.html">もんじょスタイル</a>を
+ベースとしたもので、以下のような文法体系からなります。</p>
+<h3 id="1-%E9%80%9A%E5%B8%B8%E6%AE%B5%E8%90%BD">1. 通常段落</h3>
+<p>空行を挟まない連続した行は「段落」とされ、連結されます。
+(HTML的には &lt;p&gt;〜&lt;/p&gt;ブロックとなります)</p>
+<pre><code>    ほげほげ
+    うはうは
+
+    いひひひ
+</code></pre>
+<p>これは次のようになります。</p>
+<p>ほげほげ
+うはうは</p>
+<p>いひひひ</p>
+<h3 id="2-%E3%83%96%E3%83%AD%E3%83%83%E3%82%AF%E8%A6%81%E7%B4%A0">2. ブロック要素</h3>
+<p>通常、段落は &lt;p&gt;〜&lt;/p&gt; ブロックとなりますが、
+先頭にある文字によって、文法が適用されます。</p>
+<h4 id="21%E3%83%AA%E3%82%B9%E3%83%88">2.1.リスト</h4>
+<p>段落先頭を * あるいは + で始めることにより、リストとなります。</p>
+<pre><code>* その１。
+* その２。
+    おっと、次の行にも、続きを書きたくなっちった。
+** 深くも書けます
+* その３。
+++ 番号付きリストは「+」を使います。
+++ 二番目のはず。
+++ 三番目ですよ〜
+*** しつこく深く書いてみよう。
+</code></pre>
+<p>これは次のようになります。</p>
+<ul>
+<li>その１。</li>
+<li>その２。
+おっと、次の行にも、続きを書きたくなっちった。
+<ul>
+<li>深くも書けます</li>
+</ul>
+</li>
+<li>その３。
+<ol>
+<li>番号付きリストは「+」を使います。</li>
+<li>二番目のはず。</li>
+<li>三番目ですよ〜
+<ul>
+<li>しつこく深く書いてみよう。</li>
+</ul>
+</li>
+</ol>
+</li>
+</ul>
+<h4 id="22%E5%AE%9A%E7%BE%A9%E3%83%AA%E3%82%B9%E3%83%88">2.2.定義リスト</h4>
+<p>段落先頭を : で始めることにより、定義リストになります。
+「:」で始まる行が &lt;DL&gt; , 「::」で始める行は &lt;DD&gt; 相当となります。</p>
+<pre><code>: おれおれ
+:: さぎさぎ
+: いひひ
+:: うががが
+</code></pre>
+<ul>
+<li>おれおれ
+<ul>
+<li>さぎさぎ</li>
+</ul>
+</li>
+<li>いひひ
+<ul>
+<li>うががが</li>
+</ul>
+</li>
+</ul>
+<h4 id="23%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB">2.3.テーブル</h4>
+<p>段落先頭を || で始めることにより、その段落はテーブルと解釈されます。
+「行」を || (2連続)で区切り、列を | (1個単品)で区切ってください。</p>
+<pre><code>||| 0-1 | 0-2 | あ
+|| 1-1 | 1-2 | い
+|| 2-1 | 2-2 |
+    2-3 | 2-4 | 2-5 
+|| 3-1 | 3-2 | う
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>0-1</th>
+<th>0-2</th>
+<th>あ</th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1-1</td>
+<td>1-2</td>
+<td>い</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2-1</td>
+<td>2-2</td>
+<td>2-3</td>
+<td>2-4</td>
+<td>2-5</td>
+</tr>
+<tr>
+<td>3-1</td>
+<td>3-2</td>
+<td>う</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>「||」ではなく、「|||」で始まる行については、各要素は「&lt;th&gt;〜&lt;/th&gt;」で囲まれます。</p>
+<h4 id="24%E8%A6%8B%E5%87%BA%E3%81%97">2.4.見出し</h4>
+<pre><code>    &lt;&lt;大見出し&gt;&gt;
+
+    &lt;&lt;&lt;中見出し&gt;&gt;&gt;
+
+    &lt;&lt;&lt;&lt;小見出し&gt;&gt;&gt;&gt;
+
+    &lt;&lt;&lt;&lt;&lt;微少見出し&gt;&gt;&gt;&gt;&gt;
+
+    &lt;&lt;+章番号付き大見出し&gt;&gt;
+
+    &lt;&lt;&lt;+章番号付き中見出し&gt;&gt;&gt;
+
+    !!! 大見出し
+
+    !! 中見出し
+
+    ! 小見出し
+</code></pre>
+<p>見出しも段落相当なので、前後に空行が必要です。</p>
+<ol>
+<li>がついていると、LaTeX のように、章番号を付けてくれます。</li>
+</ol>
+<h4 id="25%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%AA%E3%83%B3%E3%82%B0">2.5.センタリング</h4>
+<p>256倍本のようなセンタリング文章を書きたい時：</p>
+<pre><code>    &gt;&gt; センタリング &lt;&lt;
+</code></pre>
+<p>という段落を書くことで</p>
+<p class="centering block" align="center"> センタリング </p>
+のような表現ができます。
+スタイルシートのクラスは p.centering です。
+<h4 id="26%E3%81%9D%E3%81%AE%E3%81%BE%E3%81%BE%E5%87%BA%E5%8A%9B">2.6.そのまま出力</h4>
+<blockquote>
+<p>　 &lt;pre&gt;<br />
+そのまま出力<br />
+　 &lt;/pre&gt;</p>
+</blockquote>
+<blockquote>
+<p>　 8&lt;<br />
+そのまま出力<br />
+　 &gt;8</p>
+</blockquote>
+<p>「<tt><code> 〜 </code></tt>」、「<tt><code> 〜 </code></tt>」で囲まれたブロックについては、
+改行がそのまま改行となり、後述のアンカー変換等はされません。
+また、これらの間に限って、空行が挟めます。
+（もっとも複数の空行は一つになっちゃいますが）</p>
+<h3 id="3-%E3%82%A4%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E8%A6%81%E7%B4%A0">3. インライン要素</h3>
+<p>wifky.pl は <tt><code>〜</code></tt> や <tt><code> 〜 </code></tt>
+で囲まれたブロック以外で、次のような置換を行います。</p>
+<h4 id="31-%E5%A4%96%E9%83%A8%E3%82%A2%E3%83%B3%E3%82%AB%E3%83%BC%E5%A4%89%E6%8F%9B">3.1. 外部アンカー変換</h4>
+<p>以下のようなアンカー変換を行います。</p>
+<pre><code>    http://example.com/hoge.html
+</code></pre>
+<p>⇒ <a href="http://example.com/hoge.html">http://example.com/hoge.html</a></p>
+<pre><code>    http://example.com/hoge.html{ほげ}
+</code></pre>
+<p>⇒ <a href="http://example.com/hoge.html">ほげ</a></p>
+<pre><code>    [ほげ|http://example.com/hoge.html]
+</code></pre>
+<p>⇒ <a href="http://example.com/hoge.html">ほげ</a></p>
+<h4 id="32-%E5%86%85%E9%83%A8%E3%82%A2%E3%83%B3%E3%82%AB%E3%83%BC%E5%A4%89%E6%8F%9B">3.2. 内部アンカー変換</h4>
+<pre><code>     &gt;&gt;{FrontPage}
+</code></pre>
+<p>⇒ <a href="index.html">FrontPage</a></p>
+<pre><code>     [[FrontPage]]
+</code></pre>
+<p>⇒ <a href="index.html">FrontPage</a></p>
+<pre><code>     [[表紙|FrontPage]]
+</code></pre>
+<p>⇒ <a href="index.html">表紙</a></p>
+<h4 id="33-%E7%94%BB%E5%83%8F%E8%B2%BC%E3%82%8A%E4%BB%98%E3%81%91%E6%B7%BB%E4%BB%98%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%83%AA%E3%83%B3%E3%82%AF">3.3. 画像貼り付け/添付ファイルリンク</h4>
+<pre><code>     &lt;&lt;{05-04-15_20-52.jpg}
+</code></pre>
+<p><img src="%E6%96%87%E6%B3%95-1.files/05-04-15_20-52.jpg" alt="05-04-15_20-52.jpg" /></p>
+<h4 id="34-html-%E3%82%BF%E3%82%B0">3.4. HTML タグ</h4>
+<p>以下の HTML タグは、そのまま使えます。</p>
+<ul>
+<li>b</li>
+<li>blockquote</li>
+<li>i</li>
+<li>tt</li>
+<li>strike</li>
+<li>strong</li>
+<li>em</li>
+<li>u</li>
+<li>big</li>
+<li>sup</li>
+<li>sub</li>
+<li>small</li>
+</ul>
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://hpcgi2.nifty.com/hayamatta/wifky.pl?q=edt&amp;p=%CA%B8%CB%A1%20%A1%DA%A3%B1%A1%DB&amp;u=admin</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

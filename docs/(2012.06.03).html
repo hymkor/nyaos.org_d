@@ -1,0 +1,161 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20120603">(2012.06.03)</h2>
+<!-- source: 8223031323e20363e2033392 -->
+<!-- timestamp: 2012-06-03 18:41:47 -->
+<h3 id="%E9%9D%9E%E5%B8%B8%E4%BA%8B%E6%85%8B-nyaos-%E3%83%93%E3%83%AB%E3%83%89%E4%B8%8D%E8%83%BD">非常事態 NYAOS ビルド不能</h3>
+<p>3.3.3_0 をリリースした後、3.2.0_6 をリリースしようとしたんだけど、
+その時、ふと Lua 5.1.5 をビルドし直しておこうと考えたのが間違いだった
+<em>(…が、問題をちゃんと表面化させたという意味ではよかったのかもしれない)</em></p>
+<h4 id="%E5%A5%88%E8%90%BD%E7%AF%87">奈落篇</h4>
+<p>Lua 5.1.5 をビルドし直してから、NYAOS 3.2.0_6 もビルドして、
+一応、修正箇所も意図どおり動くのは確認。
+そこで思ったのが「そういえば、この NYAOS 3.2。3.3向けの nyaos.create_object が入った
+Lua コードを実行させて、ちゃんとエラーになることまで確認してなかったな」
+― で、実行させてみましたよ</p>
+<p class="centering block" align="center"> 落ちたーーー \<\<
+<p>エラーじゃなくて、不正な動作をしたとかいう Windows のダイアログが出たんですよ。</p>
+<p>&gt;&gt; え゛えぇぇぇぇ ーーーー &lt;&lt;</p>
+<p>一番簡単な例だと「<code>lua_e &quot;hoge&quot;</code>」だけでプロセスが落ちてしまう。
+本来は「<code>[string &quot;hoge&quot;]:1: '=' expected near \&lt;eof\&gt;</code>」
+というエラーメッセージを表示させるだけってのが正常動作。</p>
+<p>ここまでの段階でまず考えたのは「<strong>Lua 5.1.5 は駄目だなぁ。安定するどころか、不安定になっちゃったじゃないか、5.1.4 に戻すか</strong>」。で、5.1.4 に戻してみたところ、ちゃーんと正しいエラーメッセージが出てくれる…と思ったら、ビルドし直してみたら、こっちも駄目になってしまった。
+同様に 5.2.0 も(以下省略)</p>
+<p>で考えた。もしかして、MinGW のせいじゃなかろうかと。</p>
+<p>PCが不安定だったので、今年の1月にOSを再インストールしたんだが、
+その際、src ディレクトリはバックアップから戻す、
+MinGW についてはダウンロードし直しということをしたんだ。
+で、src の下はその後リビルド仕直しとかしてなかったから、
+MinGW の新バージョンがおかしい可能性がある…</p>
+<p>ものは試しと、LuaBinaries の Lua52.dll をダイナミックリンクする形でビルドしてみた。
+こちらは正常にエラーメッセージを出力してくれる。
+ふむ、やはり、おいらのコードが悪いわけではなさそうだ。
+Lua をビルドする環境が問題のようだ。</p>
+<h4 id="%E8%A7%A3%E6%B1%BA%E7%AF%87">解決篇</h4>
+<p>「でもなー、コンパイラを疑っていたら、キリがないしなー」
+とか躊躇していたところ、天啓が</p>
+<ul>
+<li><a href="https://twitter.com/nocd5/status/209178379688230913">@nocd5</a>
+<ul>
+<li>@zetamatta うちの環境だと、mingw 4.6.1でビルドしたliblua.aをリンクするとダメ。4.5.1ビルドのliblua.aならnyaos本体はどっちのリビジョンでビルドでも大丈夫でした。</li>
+</ul>
+</li>
+</ul>
+<p>&gt;&gt; ΩΩ Ω&lt;なんだってーーーー) &lt;&lt;</p>
+<p>まさかとは思ったが、マジすかー。ということで、MinGW の gcc を入れ替えることにした。
+まず、使っていたバージョンを「4.6.1-2」を削除する。</p>
+<pre><code>$ mingw-get remove g++
+remove: gcc-c++-4.6.1-2-mingw32-bin.tar.lzma
+ removing release gcc-c++-4.6.1-2-mingw32-bin.tar.lzma
+[C:lua-5.2.0]
+$ mingw-get remove gcc
+remove: gcc-4.6.1-2-mingw32-lic.tar.lzma
+ removing release gcc-4.6.1-2-mingw32-lic.tar.lzma
+remove: gcc-core-4.6.1-2-mingw32-bin.tar.lzma
+ removing release gcc-core-4.6.1-2-mingw32-bin.tar.lzma
+remove: gcc-4.6.1-2-mingw32-doc.tar.lzma
+ removing release gcc-4.6.1-2-mingw32-doc.tar.lzma
+remove: gcc-4.6.1-2-mingw32-lang.tar.lzma
+ removing release gcc-4.6.1-2-mingw32-lang.tar.lzma
+</code></pre>
+<p>次に MinGW の
+<a href="http://sourceforge.net/projects/mingw/files/MinGW/Base/gcc/Version4/">gcc-4 系のダウンロードページ</a>
+を開く。ふむ、より新しいバージョンでは「4.6.2-1」、古いバージョンでは「4.5.2-1」があるのか。</p>
+<p>とりあえず、直っていることを期待して「4.6.2-1」を入れてみた。
+こっちは「mingw-get install gcc ; mingw-get install g++」でインストールできるので楽なのだが…</p>
+<p>&gt;&gt; ぶー &lt;&lt;</p>
+<p>だめでした。落ちました。</p>
+<p>で、次に動いたという 4.5.1 に近い 4.5.2-1 を入れてみた。こっちは一つ一つ zip で入れにゃならんので、ちとめんどくさい。が…</p>
+<p>&gt;&gt; 動いたーーーー </p>
+世界は平和になった</p>
+<h4 id="%E3%81%BE%E3%81%A8%E3%82%81">まとめ</h4>
+<ul>
+<li>
+<p>MinGW gcc 4.6.1-2, 4.6.2-1 では、正しく Lua をビルドできない</p>
+</li>
+<li>
+<p>MinGW gcc 4.5.1, 4.5.2-1 なら、正しく Lua をビルドできる</p>
+</li>
+<li>
+<p>正しくビルドできている時は、ビルドできた環境をきちんと控えておくことが重要</p>
+</li>
+<li>
+<p>参考: <a href="http://lua-users.org/lists/lua-l/2011-10/msg00549.html">Re: Lua executable compiled with TDM-GCC 4.6.1 has issues</a>
+(Thanks to <a href="https://twitter.com/lpproj/status/209199038032130048">@lpproj</a>さん)</p>
+</li>
+</ul>
+<p>@nocd5 さん、@lpproj さん、ありがとうございました。</p>
+<h3 id="nyaos-320-6%E5%AE%89%E5%AE%9A%E7%89%88%E3%82%92%E5%85%AC%E9%96%8B%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F">NYAOS 3.2.0_6(安定版)を公開しました</h3>
+<ul>
+<li><a href="http://www.nyaos.org/index.cgi?p=NYAOS+3000">NYAOS.ORG - NYAOS 3000</a></li>
+</ul>
+<p>3.3.3_0(開発版)にも含まれていた修正「バッチファイル実行時に、実行ファイル名と引数の両方をダブルクォート で囲むと正しく実行できない問題を修正(例: &quot;foo.bat&quot; &quot;arg1&quot;)」を取り込んだだけです。</p>
+<p>修正自体は一瞬だったのですが、前のエントリにも書きました Lua のビルド問題でトラブりまして、
+半日くらいかかってしまいました。やれやれです。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

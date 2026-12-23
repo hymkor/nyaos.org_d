@@ -1,0 +1,105 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20091121">(2009.11.21)</h2>
+<!-- source: 8223030393e21313e2231392 -->
+<!-- timestamp: 2009-11-21 15:09:57 -->
+<h3 id="nyaos-lua-e-nyaosnil-%E3%81%A8%E3%81%99%E3%82%8B%E3%81%A8%E3%80%81%E8%90%BD%E3%81%A1%E3%82%8B%E3%82%88%EF%BC%81">[NYAOS] lua_e &quot;nyaos=nil&quot; とすると、落ちるよ！</h3>
+<p>ので、<a href="http://nyaos.org/index.cgi?p=NYAOS+3000">直した</a>。</p>
+<p>NYAOS 本体で、テーブル nyaos を参照しようとして、
+テーブルじゃなかったら、スルーするようにした(だけ)。</p>
+<p>他、やったのは以下のとおり。</p>
+<ul>
+<li>lpprojさんからもらった TeraTerm で動くパッチを取り込む。
+(でも、リッチな一行編集はちょっと無理っぽい)</li>
+<li>「澤」という漢字を入力できない件対応</li>
+<li>xscript が動かなくなっている件対応</li>
+</ul>
+<hr />
+<p>ふと、JSON で alias を保存とか出来たらいいなぁとか思って、
+<a href="http://json.luaforge.net/">Lua の JSONライブラリ</a>を見た。</p>
+<pre><code>    json = require(&quot;json&quot;)
+</code></pre>
+<p>あー、require は、こういう使い方でも出来るのか
+(普通は「require &quot;json&quot;」したら、勝手に json という名前が使われる)。
+これは名前空間を汚染しなくていいなぁ。</p>
+<p><a href="http://sugarpot.sakura.ne.jp/yuno/html/lua51_manual_ja.html#pdf-require">
+Luaマニュアルの require</a>を見たところ、C言語で作ったライブラリなら簡単に
+対応できるようだ。</p>
+<pre><code>int luaopen_oluacle(lua_State *lua)
+{
+    lua_newtable(lua);
+    lua_pushstring(lua,&quot;new&quot;);
+    lua_pushcfunction(lua,olua_connect);
+    lua_settable(lua,-3);
+    return 1;
+}
+</code></pre>
+<p>ローダー関数で値を返せばいいだけだった。
+(上の場合、Luaスタックに一つテーブルを残して、戻り値の個数「1」を return している)</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

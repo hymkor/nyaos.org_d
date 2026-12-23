@@ -1,0 +1,132 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20090119">(2009.01.19)</h2>
+<!-- source: 8223030393e20313e2139392 -->
+<!-- timestamp: 2009-01-19 02:28:34 -->
+<h3 id="wifky-%E3%81%9D%E3%81%86%E3%81%84%E3%81%88%E3%81%B0%E3%80%81wifky-%E3%81%AE%E3%82%B5%E3%82%A4%E3%83%B3%E3%82%A4%E3%83%B3%E3%81%A3%E3%81%A6%E3%82%BB%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3%E3%82%AD%E3%83%BC%EF%BC%88%E3%81%AE%E4%B8%80%E9%83%A8%EF%BC%89%E3%81%A8%E3%81%97%E3%81%A6ip%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E4%BD%BF%E3%81%A3%E3%81%A6%E3%82%8B%E3%81%AE%E3%81%8B%E3%81%AA%EF%BC%9F">[wifky] そういえば、wifky のサインインってセッションキー（の一部）としてIPアドレス使ってるのかな？</h3>
+<blockquote>
+<ul>
+<li><a href="http://mugiwara.jp/ki2/wifky.pl?p=%282009.01.18%29">
+   麦わら帽子の「記」 - (2009.01.18)</a>
+　 * そういえば、wifky のサインインってセッションキー（の一部）
+としてIPアドレス使ってるのかな？</li>
+</ul>
+</blockquote>
+<p>すみません。IPアドレス、使ってます；；；；</p>
+<p>これはセキュリティーを意識しての仕様なんですが、
+見直す必要があるかなとか思ってたところでした。
+もっとも、こっちで気にしていたのは、複数人、管理者を立てた時に、
+権限の奪い合いになっちゃうことなんですけれども。</p>
+<p>他のウェブアプリとかは、どうやってるのか調べて、
+その仕様を真似ようかと思います。</p>
+<p>ところで…本件のご返事をする際、ひらがなプラグインが
+UTF-8 対応していないことに、気がつきました。</p>
+<p class="centering block" align="center"> つまり、自分のコメント投稿がはじかれちゃったwww \<\<
+<p>それで自分のページに返事を書いたりしちゃったりなんかして。
+こっちは早急に対応いたします。</p>
+<h3 id="wifky-%E3%82%BB%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3%E3%82%AD%E3%83%BC%E3%81%AB-ip-%E3%82%92%E5%90%AB%E3%82%93%E3%81%A7%E3%81%84%E3%82%8B%E4%BB%B6%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E3%81%AE%E8%BF%BD%E8%A8%98">[wifky] セッションキーに IP を含んでいる件についての追記</h3>
+<p>一時しのぎですが、セッションキーから IP を除くプラグインを書きました。</p>
+<p><a href="%282009.01.19%29.files/dropip.plg">dropip.plg</a>：(←拡張子注意)</p>
+<pre><code>$ cat dropip.plg
+$ENV{REMOTE_ADDR} = 0;
+
+$
+</code></pre>
+<p>&gt;&gt; 除くというか、潰してるというか… </p>
+IPアドレスを変えてのテストはできてませんが、
+セッションキーを保持しているファイル(session.cgi)から、
+IP アドレスが「0」に置きかわっていたので、多分、大丈夫なはず…
+なお、性質上、プラグインマネージャではなく、FTPでしか登録できません。</p>
+<p>セキュリティー的には、セッションキーが
+サインインした時に生成した乱数(実数)だけになりますので、
+1.0×10<sup>15</sup>回ほど総当りされると破られるかもしれません。
+<em>(多分、その前にウェブサーバがあぼーんしそうな気が)</em></p>
+<p>＃ こんなことしてるから、Perl 使いはヤクザもんとか言われるんだよな
+<em>(← 誰も言ってません)</em></p>
+<h3 id="perl-%E6%9C%AC%E6%97%A5%E3%81%AE%E7%B5%B6%E6%9C%9B">[Perl] 本日の絶望</h3>
+<pre><code>$ cat e.pl
+use strict;
+use warnings;
+
+my %hash=(a=&gt;1 , b=&gt;2 , c=&gt;3 , d=&gt;4 );
+
+while( my ($key,$val)=each %hash ){
+    printf &quot;%s=&gt;%s&quot;,$key,$val;
+    while( my ($key,$val)=each %hash ){
+        printf &quot; %s=&gt;%s&quot;,$key,$val;
+    }
+    print &quot;\n&quot;;
+}
+</code></pre>
+<p>無限ループになった orz</p>
+<p>どこまで読んだかという情報は、
+each のある場所ごとに記憶されるのではなく、
+ハッシュ自身に記憶されてしまうのだなぁ。
+(まぁ、場所ごとに記憶されたとしても、それはどうかと思うけど)</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

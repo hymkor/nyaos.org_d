@@ -1,0 +1,110 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20070127-from-%E4%BF%BA">(2007.01.27) from 俺</h2>
+<!-- source: 8223030373e20313e2237392026627f6d6024efbab -->
+<!-- timestamp: 2007-04-10 13:50:30 -->
+<h3 id="wifky-%E3%81%B6%E3%81%AB%E3%81%A3%E3%81%8D%E3%83%97%E3%83%A9%E3%82%B0%E3%82%A4%E3%83%B3">[wifky] ぶにっきプラグイン</h3>
+<p>機能追加要望に対し、wifky.pl 本体が無愛想（ツンデレ？）な分、
+にっきプラグインで八方美人な対応をした結果、
+見事に肥満体となってしまった。
+はっきり言って、これは好みではない。
+つーか、あっち行け。</p>
+<p>というわけで、私的使用のためにサブセットを別途用意することにした。
+名付けて、subset of nikky.pl = bnikk.pl ：ぶにっきプラグイン。</p>
+<ul>
+<li>最新日記表示モードは、a=nikky 指定時のみ。
+<ul>
+<li>インラインプラグインの lastdiary,olddiary,newdiary,prevday,
+nextday,startday,endday,prevmonth,nextmonth 等「全て」廃止</li>
+<li>パラメータが無い場合、p=FrontPage ではなく、常に a=nikky と解釈する</li>
+</ul>
+</li>
+<li>カレンダーやナビゲーションバーの記号は<code>&lt; &lt;&lt; &gt;&gt; &gt;</code> など固定。</li>
+<li>カレンダーの月の英字表記は廃止</li>
+<li>新規記事に日付だけでなく、時刻を入れるオプションも廃止。</li>
+<li>RSS出力の1ページ=1記事モード廃止。常に1セクション=1記事</li>
+<li>RSS出力量を最近5日分ではなく、3日分にした。</li>
+<li>nikky_referer , nikky_comment は廃止。referer , comment を使う。</li>
+<li>wifky 1.0 (安定版)向けのコードは全て捨てる。wifky 1.1 以降のみ対象。</li>
+</ul>
+<p>結果：</p>
+<pre><code>$ wc ../wifky.pl ../nikky.pl ./bnikk.pl
+ 1552  4553 47405 ../wifky.pl
+  646  1980 21425 ../nikky.pl
+  462  1445 14976 ./bnikk.pl
+</code></pre>
+<p>やぁ、コンパクトになったなぁ。</p>
+<p>さて、nikky.pl の方は、若干のシェイプアップの後、
+ぼちぼち 1.0 としまして、開発モードから保守モードに入る予定です。
+みなさん、どうもありがとうございました。
+はやま先生の次回作の御期待ください。</p>
+<p>ちなみに、今後、bnikk.pl を使ってくれというわけではありません
+（それ以前に公開してねーし）。
+基本的にサブセットなので、置き換えるものではありません。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

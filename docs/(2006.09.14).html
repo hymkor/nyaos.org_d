@@ -1,0 +1,100 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20060914">(2006.09.14)</h2>
+<!-- source: 8223030363e20393e2134392 -->
+<!-- timestamp: 2007-04-10 13:50:02 -->
+<ul>
+<li>XP祭関西の参加費を振込みに、りそな銀行へ行ってきた。
+が、振り込もうとすると、ATM にカードを要求される。</li>
+</ul>
+<p class="centering block" align="center"> 何故？ </p>
+この銀行に自分が口座持ってなきゃいかんの？
+<ul>
+<li>
+<p>Perl のライブラリの使い方を伝授するには、
+「参照」について、きっちりと説明せねばならぬ。
+めんどい。</p>
+</li>
+<li>
+<p>UTF8 Teraterm のデフォルトが telnet から ssh になっていたことで、
+ルータの設定を変更するマクロがうまく動作せず、
+ハマってしまうという痛ましい事故が、夜勤中の友人の身に置きた。</p>
+</li>
+<li>
+<p>列方向につながっているデータ(P_DATA,M_DATA)を、強引に行方向へ展開：</p>
+</li>
+</ul>
+<pre><code>    SELECT R.SERIAL_NO , K.KBN , DECODE(K.KBN,'P',R.P_DATA,'M',R.M_DATA)
+      FROM T_RECORDS R, 
+           ( SELECT 'P' AS KBN FROM DUAL
+              UNION ALL
+             SELECt 'M' AS KBN FROM DUAL ) K ;
+</code></pre>
+<p>これは、ひどい。我ながら。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

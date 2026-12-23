@@ -1,0 +1,182 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20061111">(2006.11.11)</h2>
+<!-- source: 8223030363e21313e2131392 -->
+<!-- timestamp: 2007-04-10 13:50:14 -->
+<ul>
+<li>
+<p>今日は Binary Hacks 発売日らしい。土曜はヒキコモる日だから、
+明日買ってくる(ぉ-ぃ)</p>
+</li>
+<li>
+<p>Python の入力時の行セパレータは、どうやって変更するんだ？</p>
+<ul>
+<li>AWK なら <code>RS</code> , Perl なら <code>$/</code> ,
+Ruby は <code>gets</code> の第一引数を変更すればいいわけだが。</li>
+</ul>
+</li>
+</ul>
+<h3 id="python-%E3%81%8A%E5%8B%89%E5%BC%B7%EF%BC%9Armclone-%E3%82%92%E6%9B%B8%E3%81%84%E3%81%A6%E3%81%BF%E3%82%8B">[python] お勉強：rmclone を書いてみる</h3>
+<p>と思ったが、
+<a href="http://hp.vector.co.jp/authors/VA009797/warp/ell.html#rmclone">rmclone </a>の詳しい仕様を忘れたので、
+引数で渡したディレクトリ以下で、重複してそうなファイルを表示するだけ：</p>
+<pre><code>#!/usr/bin/env python
+
+import os
+import sys
+
+list = {}
+for root in sys.argv:
+    for dirpath,dirnames,filenames in os.walk(root):
+        for fn in filenames:
+            fullpath = os.path.join( dirpath , fn )
+            try:
+                size = os.path.getsize( fullpath )
+            except OSError:
+                continue
+            t = list.get( (fn,size) , [])
+            t.append( fullpath )
+            list[ fn,size ] = t
+
+for fn,size in list :
+    val = list[fn,size]
+    if len(val) &lt;= 1 :
+        continue
+    print &quot;### %8d %2d %s ###&quot; % \
+        (size,len(val),fn)
+    print &quot;\n&quot;.join(val)
+    print &quot;&quot;
+</code></pre>
+<ul>
+<li>ファイルの中身自体は比較していないのに注意。</li>
+<li>ファイル名とサイズのペア(タプル)を、ハッシュ(辞書)のキーにできるのはいいな！</li>
+<li>ほんと Python では、勉強とネタを兼ねた遊びコーディングしかしてないなぁ。
+<ul>
+<li>実用的な何かを書きたいのぉ。</li>
+</ul>
+</li>
+<li>ちなみに lolipop は Python 2.2.2 が入っているようです。
+<ul>
+<li><big>2.5 入れてくれ！</big></li>
+</ul>
+</li>
+<li>Python 1.5 が入ってる Linux 環境に影響を与えずに、
+Python 2.5 を入れることはできるでしょうか？
+<ul>
+<li>できる！</li>
+<li>どうやって？</li>
+<li><big>質問は一つだけと言ったはずだ</big></li>
+</ul>
+</li>
+<li>Python と AWK って共通点がある。
+<ul>
+<li>一見、とっつきが悪いが、書いてみるとエレガント〜</li>
+</ul>
+</li>
+<li>だいたい、こういうプログラミングネタは、
+おもしろいのは書いてる側だけで、
+読者は全くもって退屈だったりして。</li>
+</ul>
+<h3 id="%E3%82%B2%E3%82%AA%E3%81%A7%E3%81%84%E3%82%8D%E3%81%84%E3%82%8D%E5%80%9F%E3%82%8A%E3%81%9F">ゲオでいろいろ借りた</h3>
+<ul>
+<li>
+<!-- ((amazon B0000DG18F)) --> 中古を買った：
+<ul>
+<li>これで、そんな、大人修正できるぞ。</li>
+</ul>
+</li>
+<li>
+<!-- ((amazon B000B8FJLG)) --> 借りた。見た：
+<ul>
+<li>ふむ、今回は、キャラクターがみんな不機嫌だな。</li>
+<li>Ｚみたいな屁理屈合戦もいいけど、エウレカみたいなシカト合戦も悪くないね
+(十分悪いです)</li>
+</ul>
+</li>
+<li>
+<!-- ((amazon B0001A7D2C)) --> 借りた。見た：
+<ul>
+<li>マヨネーズをご飯にかけて食べるのは…うまそうだけれども、体に悪そうだ。
+<ul>
+<li>どうせかけるなら、食パンにしときなさい(こら)</li>
+</ul>
+</li>
+<li>ケムマキ、いい奴ぢゃないか</li>
+<li><big>波動砲もいいけど、日本の最終兵器は、やっぱり忍者だなと思った。</big></li>
+</ul>
+</li>
+<li>
+<!-- ((amazon B000F72NTE)) -->
+<ul>
+<li>渡辺謙さんのファンとしては見ないわけにはいくまい(それでも今頃かよ)</li>
+<li>ということで、借りた。これから見る。</li>
+</ul>
+</li>
+</ul>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

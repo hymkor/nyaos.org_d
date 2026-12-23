@@ -1,0 +1,200 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20071014">(2007.10.14)</h2>
+<!-- source: 8223030373e21303e2134392 -->
+<!-- timestamp: 2011-02-12 20:46:25 -->
+<ul>
+<li>「もやしもん」と「みなみけ」と「よつばと」が、おもしろすぎる。</li>
+<li>―― なぜに、ぜんぶ、ひらがな！？</li>
+</ul>
+<hr />
+<ul>
+<li>
+<!-- ((amazon 4840224668)) -->
+</li>
+<li>
+<!-- ((amazon 4840226741)) -->
+</li>
+<li>
+<!-- ((amazon 4840228957)) -->
+</li>
+<li>
+<!-- ((amazon 484023163X)) -->
+</li>
+</ul>
+<p>4巻目読むまで「みうら」を男の子だと思ってたのは、ワシだけ？<br>
+ランボルギーニ・ミウラって、若い人分かるんだろうか。</p>
+<ul>
+<li>
+<!-- ((amazon 4047138576)) -->
+</li>
+</ul>
+<p>「よつばと」のような健全系な漫画を読んだ後だと、
+ブラックジョークまみれの漫画の味が何とも微妙になってしまうなぁ。</p>
+<p>もったいないことをした。</p>
+<h3 id="pin-%E6%A5%AD%E5%8B%99%E9%80%A3%E7%B5%A1%E6%A5%AD%E5%8B%99%E9%80%A3%E7%B5%A1">[pin] 業務連絡?業務連絡?</h3>
+<p>使ってられる方は、せいぜい 1名,2名様かと思われますが、
+操作すると、すぐログアウトしてしまう症状が見られる場合、
+nyaos.org に設定される Cookie を一度削除ください。</p>
+<p>といいますのも、nyaos.org/a/ というパスで設定していた Cookie を
+nyaos.org/a/pin.cgi とフルパスを使うようにしたからです。
+(これをしないと、同フォルダーの他の CGI とクッキーがまざってしまうもので…
+すみません)</p>
+<p>お手数をおかけいたしますが、よろしくお願い致します。</p>
+<h3 id="%E6%98%BC%E9%96%93%E3%80%81%E9%9F%B3%E3%81%8C%E7%84%A1%E3%81%84%E3%81%A8%E5%AF%82%E3%81%97%E3%81%84%E3%81%AE%E3%81%A7">昼間、音が無いと寂しいので</h3>
+<p>TV をつけてみると、ワダアキコの番組で、
+たまたま、初音ミクを取り上げているコーナーを見た。</p>
+<p>が、初音ミクのよく出来た音声合成の唄を流すのはホンの一瞬で(10秒あったか？あれ)、
+あとは、それで遊んでいるオタクの皆様を物笑いの種にすることで時間が埋められていた。
+これでは、バラエティー番組など、糞ほどの価値もないと確信せざるを得ない。</p>
+<p>よい子は、<a href="http://www.tv-tokyo.co.jp/wbs/">ワールドビジネスサテライト</a>
+のトレンドたまごでも見るべし。
+ネタ不足なのか、たまに「しょーもないもん」を取り上げることあるけど、
+まぁ、いい番組だと思います、多分。</p>
+<h3 id="python-python-%E3%81%AE%E8%BE%9E%E6%9B%B8%E3%81%AF%E3%80%81%E5%AD%98%E5%9C%A8%E3%81%97%E3%81%AA%E3%81%84%E3%82%AD%E3%83%BC%E3%82%92%E5%8F%82%E7%85%A7%E3%81%97%E3%81%9F%E6%99%82%E3%81%AB%E3%80%81%E5%8D%B3-keyerror-%E3%82%92%E5%87%BA%E3%81%99">[Python] Python の辞書は、存在しないキーを参照した時に、即 KeyError を出す</h3>
+<p>という動きが一部で嫌われてるようだけど、
+辞書(dict)を「構造体」的に使う場合には、実は都合がよい。
+誤った定数キーを指定した時、即、実行時エラーになってくれるからだ。</p>
+<p>一方、逆に例外が出ては面倒な場合などは、get メソッドを使えばよい。
+これは、キーが存在しない時の代替値を第二引数で指定できるのだ。
+無論、例外を発しない。この仕様で十分である。</p>
+<p>もっとも代替値の第二引数を実際に使わない場合まで、
+評価してしまうという問題も確かにある。これは</p>
+<ul>
+<li>実行コスト的な不利</li>
+<li>副作用が発生してしまう点</li>
+</ul>
+<p>という2点がある。まぁ、こればっかりは、</p>
+<p class="centering block" align="center"> 「なら、どないしたらええねん」</p>
+という話だし、やむをえんだろう。
+<p>わたしも foo.get(&quot;array&quot;,[]) とかいう使い方をすると、
+list オブジェクトが毎回要らん時まで生成されそうなところが、
+気にならない…と言えば嘘になる。</p>
+<p>かと言って、foo.get(&quot;array&quot;,None) or [] とかすれば、
+その不利も避けられそうではあるけれども、なんだか別のバグが誘発しそうだし、
+あまり定跡にないようなことをするもんじゃない。
+(Python はオブジェクトを False とみなすケースが多い言語だし)</p>
+<h3 id="%E3%81%A7%E3%80%81%E5%90%8C%E3%83%95%E3%82%A9%E3%83%AB%E3%83%80%E3%83%BC%E3%81%AE%E4%BB%96%E3%81%AE-cgi-%E3%81%A8%E3%81%84%E3%81%86%E3%81%AE%E3%81%AF%E2%80%A6">で、同フォルダーの他の CGI というのは…</h3>
+<p>以前から作る作ると言っていた、タスク管理ツールでございまして…</p>
+<ul>
+<li><a href="http://nyaos.org/a/taskbar.cgi">OREORE TASKBAR!</a></li>
+</ul>
+<p>まぁ、当面ぶっちぎりで不安定だと思いますが、
+それでも試してみようという奇特な方はどうぞ。
+使い方は、だいたい pin.cgi と同じ(おぃおぃ)</p>
+<p>今のところの特徴：</p>
+<ul>
+<li>
+<p>たぶん軽い</p>
+</li>
+<li>
+<p>Remember the Milk みたいなヘビー級の Ajax アプリケーションは、
+うちの会社のような(家庭用に余裕で負けるような)貧弱な回線だと、
+書いている最中にお茶が飲めてしまうぜよ。</p>
+</li>
+<li>
+<p>というわけで、こっちは画像も無ければ、CSS ファイルもないぜ。</p>
+</li>
+<li>
+<p>Ajax もやってない（DOM は使ってるけど、XMLHttpRequest は使ってない）</p>
+</li>
+<li>
+<p>メモが書ける (▼をクリックすると TEXTAREA が表示される)</p>
+</li>
+<li>
+<p>ChangeLog 的なメモを、タスクに紐付けて、メモっときたいのよ。</p>
+</li>
+<li>
+<p>いらんことしない。</p>
+</li>
+<li>
+<p>マウスカーソルを移動させただけで、
+ちょろちょろ表示が変わるような、けばい I/F は無用。
+(Google は意外とそういうことを分かってるが、真似てる連中はよく忘れる)</p>
+</li>
+</ul>
+<p>将来的には：</p>
+<ul>
+<li>
+<p>完了済みタスクのエクスポート機能</p>
+</li>
+<li>
+<p>意外とサポートしてないところが多し。</p>
+</li>
+<li>
+<p>履歴記録機能</p>
+</li>
+<li>
+<p>作成・内容修正の履歴を「全部」残しておく。</p>
+</li>
+</ul>
+<p>ところもやりたいところ。</p>
+<p>つまり、基本はタスク管理ツールなんだけど、
+後から仕事の履歴を見るための記録にも利用したいというわけなんデス。</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

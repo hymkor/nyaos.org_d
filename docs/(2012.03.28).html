@@ -1,0 +1,300 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20120328">(2012.03.28)</h2>
+<!-- source: 8223031323e20333e2238392 -->
+<!-- timestamp: 2012-03-28 10:35:05 -->
+<h3 id="%E3%82%84%E3%81%A3%E3%81%9F%E3%83%BC%E3%80%81mingw-c-%E3%81%A7-com-%E5%91%BC%E3%81%B9%E3%81%9F%E3%82%88%E3%83%BC">やったー、MinGW C++ で COM 呼べたよー</h3>
+<p>喜びのあまり、ソースコード全文コピペ
+(「#if 0」で無効化してるブロックはバグってる可能性があるから注意)。</p>
+<p>make して a.exe を実行すると、エクスプローラーが起動するだけ。
+だが、一つうまく動けば、あとはずっと楽なので(修正して動かなくなったら、
+修正した場所に問題があることは明白だから)、
+もう、NYAOS内蔵Luaから COM を呼び出せるようにするのも夢ではないね!</p>
+<h4 id="win32olecpp">win32ole.cpp</h4>
+<pre><code>#include &lt;windows.h&gt;
+#define DEBUG
+
+#ifdef DEBUG
+#  include &lt;stdio.h&gt;
+#endif
+
+BSTR c2b(const char *s)
+{
+    size_t csize=strlen(s);
+    size_t wsize=MultiByteToWideChar(CP_ACP,MB_PRECOMPOSED,s,csize,NULL,0);
+    BSTR w=SysAllocStringLen(NULL,wsize );
+    if( w == NULL ){
+#ifdef DEBUG
+        puts(&quot;memory allocation error&quot;);
+#endif
+        return NULL;
+    }
+    MultiByteToWideChar(CP_ACP,0,s,csize,w,wsize);
+    return w;
+}
+
+class ActiveXObject {
+    static int instance_count;
+    IDispatch *pApplication;
+public:
+    ActiveXObject(const char *name);
+    ~ActiveXObject();
+    int invoke(const char *name,
+            WORD wflags ,
+            VARIANT *argv ,
+            int argc ,
+            VARIANT *result );
+
+    operator const void*() const
+    { return pApplication != NULL ? this : 0; }
+    int operator !() const
+    { return pApplication == NULL; }
+};
+
+int ActiveXObject::instance_count = 0;
+
+ActiveXObject::~ActiveXObject()
+{
+    if( pApplication != NULL )
+        pApplication-&gt;Release();
+    if( --instance_count &lt;= 0 )
+        CoUninitialize();
+}
+
+ActiveXObject::ActiveXObject(const char *name)
+{
+    CLSID clsid;
+    HRESULT hr;
+
+    if( instance_count++ &lt;= 0 )
+        CoInitialize(NULL);
+
+    /* クラス名をユニコード化 */
+    BSTR wname=c2b(name);
+    if( wname == NULL ){
+#ifdef DEBUG
+        puts(&quot;Error: c2b&quot;);
+#endif
+        goto exit;
+    }
+
+    /* クラスID取得 */
+    hr = CLSIDFromProgID( wname , &amp;clsid );
+    if( FAILED(hr) ){
+#ifdef DEBUG
+        puts(&quot;Error: CLSIDFromProgID&quot;);
+#endif
+        goto exit;
+    }
+
+    /* インスタンス作成 */
+    hr = CoCreateInstance(
+            clsid ,
+            NULL ,
+            CLSCTX_INPROC_SERVER , /* or CLSCTX_LOCAL_SERVER , */
+            IID_IDispatch ,
+            (void**)&amp;this-&gt;pApplication );
+    if( FAILED(hr) ){
+#ifdef DEBUG
+        puts(&quot;Error: CoCreateInstance&quot;);
+#endif
+        goto exit;
+    }
+    SysFreeString( wname );
+    return;
+exit:
+    pApplication = NULL;
+    free( wname );
+}
+
+int ActiveXObject::invoke(
+        const char *name,
+        WORD wflags ,
+        VARIANT *argv ,
+        int argc ,
+        VARIANT *result )
+{
+    HRESULT hr;
+    DISPID dispid;
+    DISPID dispid_name;
+    DISPPARAMS disp_params;
+    UINT puArgerr = 0;
+    EXCEPINFO excepinfo;
+
+    BSTR wname=c2b( name );
+
+    hr = this-&gt;pApplication-&gt;GetIDsOfNames(
+            IID_NULL , /* 将来のための予約フィールド */
+            &amp;wname ,
+            1 ,
+            LOCALE_USER_DEFAULT , 
+            &amp;dispid );
+    if( FAILED(hr) ){
+#ifdef DEBUG
+        puts(&quot;Error: GetIDsOfNames&quot;);
+#endif
+        goto errpt;
+    }
+    
+    disp_params.cArgs  = argc ;
+    disp_params.rgvarg = argv ;
+
+    if( wflags &amp; DISPATCH_PROPERTYPUT ){
+        disp_params.cNamedArgs = 1;
+        disp_params.rgdispidNamedArgs = &amp;dispid_name;
+    }else{
+        disp_params.cNamedArgs = 0;
+        disp_params.rgdispidNamedArgs = NULL;
+    }
+
+    hr = this-&gt;pApplication-&gt;Invoke(
+            dispid ,
+            IID_NULL ,
+            LOCALE_SYSTEM_DEFAULT ,
+            wflags ,
+            &amp;disp_params ,
+            result ,
+            &amp;excepinfo ,
+            &amp;puArgerr );
+    if( FAILED(hr) ){
+#ifdef DEBUG
+        puts(&quot;Error: Invoke&quot;);
+        printf(&quot;Error=[%0X]\n&quot;,GetLastError());
+#endif
+        goto errpt;
+    }
+
+    SysFreeString(wname);
+    return 0;
+errpt:
+    SysFreeString(wname);
+    return -1;
+}
+
+#if 1
+#include &lt;stdio.h&gt;
+
+int main(int argc,char **argv)
+{
+    ActiveXObject ie(&quot;WScript.Shell&quot;);
+    if( !ie ){
+        fprintf(stderr,&quot;%s: Can not create Object.\n&quot;,argv[0]);
+        return -1;
+    }
+
+    VARIANTARG args[10];
+    VARIANT result;
+
+#if 0
+    VariantInit( &amp;args[0] );
+    BSTR w=c2b(&quot;cmd.exe&quot;);
+    args[0].vt = VT_BSTR|VT_BYREF;
+    args[0].pbstrVal = &amp;w;
+
+    VariantInit( &amp;args[1] );
+    args[1].vt = VT_I4;
+    args[1].lVal = 1;
+
+    VariantInit( &amp;args[2] );
+    args[2].vt = VT_BOOL;
+    args[2].boolVal = VARIANT_TRUE;
+
+    VariantInit( &amp;result );
+
+    ie.invoke(&quot;Run&quot;,DISPATCH_METHOD,args,3,&amp;result);
+#else
+    VariantInit( &amp;args[0] );
+    BSTR w=c2b(&quot;C:\\Windows\\explorer.exe&quot;);
+    args[0].vt = VT_BSTR;
+    args[0].bstrVal = w;
+    VariantInit( &amp;result );
+    ie.invoke(&quot;run&quot;,DISPATCH_METHOD,args,1,&amp;result);
+#endif
+    SysFreeString(w);
+}
+#endif
+</code></pre>
+<h4 id="makefile">Makefile</h4>
+<pre><code>win32com.exe : win32com.cpp
+	gcc $&lt; -lole32 -luuid -loleaut32 -lstdc++
+</code></pre>
+<h4 id="%E5%8F%82%E8%80%83">参考</h4>
+<ul>
+<li><a href="http://d.hatena.ne.jp/sirocco/20101011/1286763001">COM を学ぶ(6) : C言語でExcel を操作する(Mingw) - sirocco の書いてもすぐに忘れるメモ</a>
+<ul>
+<li>MinGW C でのサンプル。C++ ではないので、メソッドの呼び出し方法が少し違う。第一のお手本</li>
+</ul>
+</li>
+<li><a href="http://marupeke296.com/IKDADV_CPP_VARIANT.html">VARIANT型を知ってみる</a>
+<ul>
+<li>COMオブジェクトとの情報の受渡しに利用する VARIANT構造体の内部構造の解説</li>
+</ul>
+</li>
+</ul>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

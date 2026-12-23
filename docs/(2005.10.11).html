@@ -1,0 +1,155 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20051011">(2005.10.11)</h2>
+<!-- source: 8223030353e21303e2131392 -->
+<!-- timestamp: 2007-04-10 13:49:10 -->
+<h3 id="rss-%E3%81%AB%E5%AF%BE%E5%BF%9C%E3%81%A7%E3%81%8D%E3%81%9F%E3%81%8B%E3%81%AA%EF%BC%9F">RSS に対応できたかな？</h3>
+<p>約１人日<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>をかけて、なんとか動くものができました。</p>
+<p><a href="http://nyaos.org/d/monjoe.cgi?a=rss%20%28Download%E2%86%92%3C%3C">rss.pl</a>)</p>
+<p>稼働テストは下記の通り。</p>
+<table>
+<thead>
+<tr>
+<th>表示</th>
+<th>リーダ名</th>
+<th>稼働プラットフォーム</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>×<sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup></td>
+<td>Sage</td>
+<td>FireFox プラグイン</td>
+</tr>
+<tr>
+<td>○</td>
+<td>SharpReader</td>
+<td>Windows用のリーダ</td>
+</tr>
+<tr>
+<td>○</td>
+<td>はてな</td>
+<td>サーバサイドリーダ</td>
+</tr>
+<tr>
+<td>○</td>
+<td>nifty</td>
+<td>サーバサイドリーダ</td>
+</tr>
+</tbody>
+</table>
+<p>Sage で駄目なのは、やっぱり、EUC-JP だからでしょうかねぇ。</p>
+<p>正直、RSS の出力の仕方について、述べられているページが少ないので、
+この実装で正しいのか、非常に不安があります。</p>
+<ul>
+<li>どれだけの記事を出力すればいいのか？</li>
+</ul>
+<p>とりあえず、最新の３日分の日記を新しいもの順に出力するようにしましたが、
+出力件数は適当(=固定)でよいものやら。</p>
+<ul>
+<li>自分自身の URL を知るのに、今回、<strong>初めて</strong>
+HTTP_HOST , SCRIPT_NAME といった環境変数を参照した。</li>
+</ul>
+<p>今までは全部相対パスで逃げてたんですが、
+今回ばかりは、RSS の中にフル URL を書かなくちゃいけないので、
+ブラウザから指定されるフル URL を得なくてはいけません。</p>
+<p>設定ファイルに書いておくというのはポリシー的に避けたいので、
+環境変数から何とか得られないかといろいろ調べては見たのですが…。
+実のところ、本当に SERVER_NAME ではなくて、HTTP_HOST でよかったのか、
+未だ自信がありません。実験したところ</p>
+<ul>
+<li>nifty , lolipop では
+<ul>
+<li>$SERVER_NAME = $HTTP_HOST = ブラウザの指定したホスト名</li>
+</ul>
+</li>
+<li>ANHTTP では
+<ul>
+<li>$SERVER_NAME = PC名 , $HTTP_HOST = ブラウザの指定したホスト名</li>
+</ul>
+</li>
+</ul>
+<p>となったため、HTTP_HOST としたわけなんですが…本当にこれでいいのかしらん。
+まぁ、$HTTP_HOST はポート番号とかも含んでいるそうなので、
+こっちの方が都合いいんですが。</p>
+<p>しかし、こんなに乏しい知識で、
+CGI なんて作っていいのでしょうかね、まったく
+<em>（← 実はクッキーの読み書きの仕方も未だ知らぬ奴）</em></p>
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>10月10日 体育の日、またの名を 萌えの日&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:2">
+<p>Error: XMLパースエラー&#160;<a href="#fnref:2" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

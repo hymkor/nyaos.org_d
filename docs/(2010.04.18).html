@@ -1,0 +1,122 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20100418">(2010.04.18)</h2>
+<!-- source: 8223031303e20343e2138392 -->
+<!-- timestamp: 2010-04-18 17:14:55 -->
+<h3 id="nyaos-3000-%E6%98%A8%E6%97%A5%E8%A6%8B%E3%81%A4%E3%81%91%E3%81%9F%E4%B8%8D%E5%85%B7%E5%90%88">[NYAOS-3000] 昨日見つけた不具合</h3>
+<p>昨日のトラブル対応ヘルプの際に、NYAOS 3000 の不具合を見付けてしまった。</p>
+<pre><code>[C:hayama]
+$ start hogehoge.csv
+[C:hayama]
+$ echo ahaha,ihihi &gt; hogehoge.csv
+hogehoge.csv: can't open temporary file.
+hogehoge.csv: can't open.
+ahaha,ihihi
+</code></pre>
+<p>出力先が排他OPENされているなど、リダイレクトに失敗すると、
+そこで処理を中断しなくちゃいけないのに、
+そのまま(リダイレクトせずに)処理を継続させてしまっている。</p>
+<p>これから直します。</p>
+<h3 id="python-csv-%E3%82%92%E6%A8%99%E6%BA%96%E5%87%BA%E5%8A%9B%E3%81%AB%E5%90%90%E3%81%8F">[Python] CSV を標準出力に吐く</h3>
+<h4 id="%E5%95%8F%E9%A1%8C">問題</h4>
+<ul>
+<li>csv モジュール
+<ul>
+<li>CRLF を出力する</li>
+<li>バイナリ出力を前提にしている</li>
+</ul>
+</li>
+<li>sys.stdout はテキストモードでオープンされている</li>
+<li>RFC上、CSVファイルの改行コードは CRLF でよろしい</li>
+</ul>
+<p>というわけで、普通に</p>
+<pre><code>out = csv.writer( sys.stdout )
+out.writerows( rows )
+</code></pre>
+<p>とかやってしまうと:</p>
+<p class="centering block" align="center"> 見事に CRCRLF になってしまう \<\<
+<h4 id="%E8%A7%A3%E6%B1%BA%E3%81%B8%E3%81%AE%E8%A9%A6%E3%81%BF-1">解決への試み-1</h4>
+<p>まぁ、普通に考えると、標準出力をバイナリモードにすればいいんだけど:</p>
+<p>&gt;&gt; 方法が分からない &lt;&lt;</p>
+<p>実はググってみて、方法の載ってるページは2,3見付けたんだけれども、
+そのうちの一つで試してみても、何故か CRCRLF 現象は直らなかったので、
+紹介は控えることにする。<em>(環境問題かもしれないからね)</em></p>
+<h4 id="%E8%A7%A3%E6%B1%BA%E3%81%B8%E3%81%AE%E8%A9%A6%E3%81%BF-2">解決への試み-2</h4>
+<ul>
+<li>csv モジュールの吐く改行コードを LF にしてもらう。</li>
+<li>LF→CRLF 変換はファイルオブジェクトにしてもらう。</li>
+</ul>
+<p>結論から言うと:</p>
+<pre><code>out = csv.writer( sys.stdout , lineterminator='\n' )
+</code></pre>
+<p>でいいらしい。csv モジュールの挙動を定義するというクラス：</p>
+<p>&gt;&gt; csv.Dialects なんて、ややこしいもんがあるから </p>
+最初、こういうシンプルな書き方が出来るとなかなか気付かんかったよ。</p>
+<p>Python 2.6 の英文リファレンス「<a href="http://docs.python.org/library/csv.html">13.1. csv ― CSV File Reading and Writing ― Python v2.6.5 documentation</a>」の方にサンプルがあったので、最終的に見付けることができたけど、2.5 の和文の方にはそこまでなかったから…(多分、翻訳当時の原文にもなかったんでしょうなぁ)</p>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html><html><head>
+<link rel="stylesheet" href="./default.css" />
+</head><body>
+<div class="main markdown-body">
+<!-- source: 845616465627 -->
+<!-- timestamp: 2013-04-07 19:20:06 -->
+<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<!-- ((mcalendar)) -->
+<h1 id="mhi-50">MHI 5.0</h1>
+<p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
+<!-- ((outline)) -->
+<h2 id="20121106">(2012.11.06)</h2>
+<!-- source: 8223031323e21313e2036392 -->
+<!-- timestamp: 2012-11-07 17:49:31 -->
+<h3 id="python-%E5%88%86%E6%95%A3%E3%83%91%E3%83%83%E3%82%B1%E3%83%BC%E3%82%B8%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%80%E3%83%BC%E3%82%92%E4%BD%9C%E3%82%8D%E3%81%86%E3%81%A8%E3%81%97%E3%81%A6%E3%81%BE%E3%81%99">[python] 分散パッケージダウンローダーを作ろうとしてます</h3>
+<p>Windows にも yum とか apt-get みたいなパッケージマネージャーが欲しいなぁと思いました。</p>
+<p>が、たいていのアプリにはクローズドソースなインストーラーがついていて、
+その挙動をバラして、パッケージマネージャーでエミュレートするのは、
+レジストリ変更なども含まれるため、かなり難しい。</p>
+<p>ならば、せめて、アプリケーションのアーカイブファイルの最新版を自動で検索・ダウンロードして、
+インストーラーを起動させるくらいのことくらいなら出来るんじゃねと、
+Python スクリプトを書き始めました。</p>
+<ul>
+<li>名前は暫定的に「nya-get」
+<ul>
+<li>名前が命なので、<strong>いい名前を思いついたら即変えます</strong>。</li>
+</ul>
+</li>
+<li>設定ファイルには、アーカイブファイルが置いてある HTML の URL が書いてあって、
+そこからのリンクされている URL で、一定のパターンにマッチしたもので、
+最もバージョンナンバが高いと思われるものをダウンロードするようにする。
+<ul>
+<li>設定ファイル「nya-get.txt」の内容は1行1アプリ：「アプリ名＿検索先ページURL＿ダウンロードURL候補の正規表現」</li>
+<li>具体的には以下のような感じ</li>
+</ul>
+</li>
+</ul>
+<pre><code>7zip32 http://sevenzip.sourceforge.jp/ /7z.*\.exe/$
+7zip64 http://sevenzip.sourceforge.jp/ /7z.*\.msi/$
+ffftp http://sourceforge.jp/projects/ffftp/releases/?package_id=12429 /ffftp-.*\.zip/
+lua52w32 http://sourceforge.net/projects/luabinaries/files/5.2.1/Executables/ /lua-.*_Win32_bin\.zip/download
+ntuxtl http://www.piedey.co.jp/softs/ntuxtl016.html ntuxtl.*\.lzh$
+nyaos https://bitbucket.org/zetamatta/nyaos3000/downloads /nyaos-.*-win\.zip$
+opentween http://sourceforge.jp/projects/opentween/releases/ /OpenTween_.*\.zip/$
+teraterm http://sourceforge.jp/projects/ttssh2/releases/ /teraterm-.*\.zip/$
+wifky http://sourceforge.jp/projects/wifky/releases/ /wifky-.*\.zip/$
+</code></pre>
+<h4 id="%E4%BD%BF%E7%94%A8%E4%BE%8B">使用例</h4>
+<pre><code>[c:nya-get]
+$ nya-get wifky
+wifky-1.5.11_4.zip: downloading .done
+[c:nya-get]
+</code></pre>
+<p>この直後に、ダウンロードしたファイルに割当てられたアプリケーション
+(デフォルトだと、エクスプローラー)
+が起動して、wifky-1.5.11_4.zip が自動で開かれるので、
+あとはユーザがインストール先を決めて展開するだけです。</p>
+<h4 id="%E6%9C%80%E6%96%B0%E7%89%88%E3%81%AE%E3%83%AC%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA">最新版のレポジトリ</h4>
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/nya-get">https://bitbucket.org/zetamatta/nya-get</a></li>
+</ul>
+<h4 id="%E8%AA%B2%E9%A1%8C">課題</h4>
+<ul>
+<li>sourceforge.jp 向けに &lt;meta&gt; タグによるリダイレクトにも対応しているが、
+どうも、某サイトではそれが誤認識されてしまう。
+<ul>
+<li>ダウンロード先の Content-Type が text/html だったら、
+&lt;meta&gt; タグを検索するようにしているが、
+某サイトでは本体そのものが落ちてくるのに、何故か text/html になってたりする可能性がある。
+(無論、不具合の可能性も高いので、おいおい調査する)</li>
+<li>リダイレクトが分かっているサイトは、設定ファイルにその旨、明示させた方がよいか？</li>
+</ul>
+</li>
+<li>現状だと、インストール済のアプリがバージョンアップしているかのチェックが個別にしか出来ない
+<ul>
+<li>ダウンロード済みか否かの識別はカレントディレクトリに、
+該当ファイルがあるかどうかだけでしか判別していないので、
+きちんとファイル管理するようにする。</li>
+</ul>
+</li>
+<li>一部のサイトでは、最新ファイルが置いてあるページがバージョン毎に別々になっていて困ったなぁ。</li>
+<li>Python 2.7 が必須なので、できたら C# 化できたらいいなぁ。
+<ul>
+<li>だったら、最初から C# でやればいいじゃんという感じなんですが、
+まずはウェブ側の問題を概ねクリアしておかないと、
+いきなり C# はハードルが高いです！高いです！</li>
+<li>C++ + libcurl も、ありか？</li>
+</ul>
+</li>
+<li>32bit版と64bit版の両方がある場合、自動で選択できるようにしたいが、どういう仕様にしたらよいものか</li>
+</ul>
+</div><!-- "main" -->
+<div class="sidebar markdown-body">
+<!-- source: 35964656261627 -->
+<!-- timestamp: 2013-05-25 19:13:36 -->
+<ul>
+<li>Profile
+<ul>
+<li><a href="http://iddy.jp/profile/iyahaya/">iyahaya@iddy</a></li>
+</ul>
+</li>
+<li>Google+
+<ul>
+<li><a href="http://gplus.to/zetamatta">http://gplus.to/zetamatta</a></li>
+</ul>
+</li>
+<li>Tumblr
+<ul>
+<li><a href="http://zetamatta.tumblr.com">zeta-tumblr</a></li>
+</ul>
+</li>
+<li>My Application
+<ul>
+<li><a href="http://www.nyaos.org/">Nihongo Yet Another Open Shell</a></li>
+<li><del>A Single file Wiki-wifky</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=oluacle">
+   Lua for Oracle(oluacle)</a></li>
+</ul>
+</li>
+<li>My Repository
+<ul>
+<li><a href="https://bitbucket.org/zetamatta/">My Bitbucket</a></li>
+</ul>
+</li>
+<li>My Service
+<ul>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=OreOre+TaskBar">
+   OreOre TaskBar</a></li>
+<li><a href="http://forgot.uh-oh.jp/doc/index.cgi?p=Onetime+Bookmark+Pin+%21">
+   Onetime Bookmark Pin !</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="man-himazine-news21">MAN HIMAZINE NEWS/2.1</h3>
+<!-- ((rssreader b.hatena.ne.jp/zetamatta/rss)) -->
+<p><a href="http://b.hatena.ne.jp/zetamatta">''(もっと読む？)''</a></p>
+<h3 id="%E6%9C%80%E8%BF%91%E3%81%AE%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88">最近のコメント</h3>
+<!-- ((recent_comment)) -->
+<!-- ((bokin)) -->
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div><!-- "sidebar" -->
+</body></html>
