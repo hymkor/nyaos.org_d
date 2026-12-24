@@ -14,6 +14,7 @@ endif
 DATDIR=$(CURDIR)/orig/index.d
 MDDIR=$(CURDIR)/doc
 HTMLDIR=$(CURDIR)/docs
+NEWDIR=$(CURDIR)/newdoc
 
 doc:
 	wifky2fs -nglist nglist.txt -menubar "[FrontPage](README.md) [Index](IndexPage.md) [Recent](RecentPage.md)" -utc -frontpage-to-readme $(DATDIR) $(MDDIR)
@@ -22,7 +23,7 @@ doc:
 	indexpage -utc -r $(MDDIR) > $(MDDIR)/RecentPage.md
 
 docs:
-	for %%I in ($(MDDIR)\*.md) do minipage -css "./default.css" -readme-to-index -sidebar $(MDDIR)\Sidebar.md $(MDDIR)/Header.md "%%~I" > "$(HTMLDIR)\%%~nI.html"
+	for %%I in ($(MDDIR)\*.md) do minipage -css "./default.css" -readme-to-index -sidebar $(NEWDIR)\Sidebar.md $(MDDIR)/Header.md "%%~I" > "$(HTMLDIR)\%%~nI.html"
 	cd "$(HTMLDIR)" && move "README.html" "index.html"
 
 files:
