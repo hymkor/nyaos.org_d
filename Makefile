@@ -16,7 +16,7 @@ MDDIR=$(CURDIR)/doc
 HTMLDIR=$(CURDIR)/docs
 
 doc:
-	wifky2fs -menubar "[FrontPage](README.md) [Index](IndexPage.md) [Recent](RecentPage.md)" -utc -frontpage-to-readme $(DATDIR) $(MDDIR)
+	wifky2fs -nglist nglist.txt -menubar "[FrontPage](README.md) [Index](IndexPage.md) [Recent](RecentPage.md)" -utc -frontpage-to-readme $(DATDIR) $(MDDIR)
 	joinarticles $(MDDIR)/(2*.md > $(MDDIR)/README.md
 	indexpage -utc $(MDDIR) > $(MDDIR)/IndexPage.md
 	indexpage -utc -r $(MDDIR) > $(MDDIR)/RecentPage.md
