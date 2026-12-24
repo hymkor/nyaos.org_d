@@ -16,10 +16,10 @@ MDDIR=$(CURDIR)/doc
 HTMLDIR=$(CURDIR)/docs
 
 doc:
-	wifky2fs -menubar "[FrontPage](README.md) [Index](_IndexPage.md) [Recent](_RecentPage.md)" -utc -frontpage-to-readme $(DATDIR) $(MDDIR)
+	wifky2fs -menubar "[FrontPage](README.md) [Index](IndexPage.md) [Recent](RecentPage.md)" -utc -frontpage-to-readme $(DATDIR) $(MDDIR)
 	joinarticles $(MDDIR)/(2*.md > $(MDDIR)/README.md
-	indexpage -utc $(MDDIR) > $(MDDIR)/_IndexPage.md
-	indexpage -utc -r $(MDDIR) > $(MDDIR)/_RecentPage.md
+	indexpage -utc $(MDDIR) > $(MDDIR)/IndexPage.md
+	indexpage -utc -r $(MDDIR) > $(MDDIR)/RecentPage.md
 
 docs:
 	for %%I in ($(MDDIR)\*.md) do minipage -css "./default.css" -readme-to-index -sidebar $(MDDIR)\Sidebar.md $(MDDIR)/Header.md "%%~I" > "$(HTMLDIR)\%%~nI.html"

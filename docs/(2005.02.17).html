@@ -4,7 +4,7 @@
 <div class="main markdown-body">
 <!-- source: 845616465627 -->
 <!-- timestamp: 2013-04-07 19:20:06 -->
-<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<p><a href="index.html">FrontPage</a> <a href="IndexPage.html">Index</a> <a href="RecentPage.html">Recent</a></p>
 <!-- ((mcalendar)) -->
 <h1 id="mhi-50">MHI 5.0</h1>
 <p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
@@ -33,9 +33,7 @@ OS 依存性を排するために、I/O 系とかは(Stream系を除き)基本�
 とってますね。</p>
 <ul>
 <li>char,wchar_t は、特殊な意味付けを持たさない。
-あくまで 8bit/16bit で、0 コードを末端とする((fn
-Pascal 的な長さ管理をしているから、実は 0 コード自体を
-含めることもできるみたいだけれども))バイト列/ワード列である。
+あくまで 8bit/16bit で、0 コードを末端とする<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>バイト列/ワード列である。
 <ul>
 <li>(UTF16をベースとした Java , UTF8 の D とは対象的。
 処理系が完璧なサポートをしない場合については、
@@ -66,7 +64,7 @@ Java , Ｄ言語 , Ruby など、最初から「例外処理」がある言語�
 ある意味安心したプログラミングが出来るというものです。</p>
 <p>いや、別に戻り値でエラーを返すのもいいんですけどね。
 全ての戻り値をその全値域について、きちんとチェックするようなコード
-<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>
+<sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup>
 を書いてくれるような、マメなプログラマーの人が揃ってさえいれば。</p>
 <p>あぁ、だが、わしの仕事場にはそんなコードを書く人も、
 そういう近代言語をメンテできる人もいない。
@@ -87,8 +85,7 @@ Java , Ｄ言語 , Ruby など、最初から「例外処理」がある言語�
 <p>つーか、もっと楽な境遇な奴らがどんどこ辞めてるのに、
 何故わしはそこまで義理立てしてるのか、自分でも理解できん。
 すなわち、わしはアホということですな。くぅ、やってられん。
-((fn 自分で言っている分にはいいんだが、これを他人に言われると
-「貴様に何が分かる」てな具合に逆に怒り出してしまうのが、わたしの悪い癖だ))</p>
+<sup id="fnref:3"><a href="#fn:3" class="footnote-ref" role="doc-noteref">3</a></sup></p>
 <p>しかし、こんな恨みがましいことを書きながらも、
 しょうもないタイトルを書いてしまう自分が通常の三倍なさけなや。
 顔を赤く塗装してしまいそうな勢いだぜ。
@@ -131,7 +128,15 @@ Advanced Server より安価なディストリビューション？</li>
 <hr />
 <ol>
 <li id="fn:1">
-<p>わしは、それを「象が踏んでも壊れないコード」と呼ぶ&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+<p>Pascal 的な長さ管理をしているから、実は 0 コード自体を
+含めることもできるみたいだけれども&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:2">
+<p>わしは、それを「象が踏んでも壊れないコード」と呼ぶ&#160;<a href="#fnref:2" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:3">
+<p>自分で言っている分にはいいんだが、これを他人に言われると
+「貴様に何が分かる」てな具合に逆に怒り出してしまうのが、わたしの悪い癖だ&#160;<a href="#fnref:3" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
 </li>
 </ol>
 </div>

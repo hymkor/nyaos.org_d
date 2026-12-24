@@ -4,7 +4,7 @@
 <div class="main markdown-body">
 <!-- source: 845616465627 -->
 <!-- timestamp: 2013-04-07 19:20:06 -->
-<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<p><a href="index.html">FrontPage</a> <a href="IndexPage.html">Index</a> <a href="RecentPage.html">Recent</a></p>
 <!-- ((mcalendar)) -->
 <h1 id="mhi-50">MHI 5.0</h1>
 <p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
@@ -31,10 +31,7 @@ vim の場合、標準入力でコマンドを流し込むのが難しいため�
 これはこれで扱うファイルが増えて、いやん。</p>
 <p>sed とか awk と違い、ファイルを置き替えるのに、
 リダイレクト先のためにテンポラリファイルを
-作らなくてもよい((fn 元ファイル名を直接(リダイレクトの出力先にすると、
-ファイルが 0 バイトになってしまって、あぼーんするから、
-一度、テンポラリファイルに吐かせて、
-mv で元ファイルとさしかえるのは常識だよね!))
+作らなくてもよい<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>
 というのもメリットだな。
 （Perl/Ruby では -i オプションが使えるけど）</p>
 <p>問題は、こういう手段を取ると、
@@ -82,12 +79,10 @@ hard で loxse な 日々</a>より)</li>
 <h3 id="%E3%81%A7%E3%81%8D%E3%82%8B%E3%81%8B%E3%81%AA-thinkpad-%E3%81%AB-vaio-%E3%81%AE%E6%A9%9F%E5%99%A8%E3%82%92%E5%B7%AE%E3%81%97%E3%81%A6%E3%81%BF%E3%81%9D">[できるかな] ThinkPad に VAIO の機器を差してみそ</h3>
 <p>やたっ、ThinkPadX31 で、VAIO の PCMCIA I/F の
 CD-ROM Drive (PCGA-CD5) 普通に認識された
-((fn 個人的に試してみただけであり、
-メーカー・筆者ともに動作を保証するものではありません))。
+<sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup>。
 一見、外面は VAIO 専用に見えるのだが、
 普通の ATAPI CD-ROM インターフェースカード
-((fn Ricoh R/RL/5C476(II) or Compatible CardBus Controller
-上位互換と出ている))なのか。</p>
+<sup id="fnref:3"><a href="#fn:3" class="footnote-ref" role="doc-noteref">3</a></sup>なのか。</p>
 <p>調子に乗って、KNOPPIX 使って CD-ROM Boot できるか試してみました。</p>
 <p class="centering block" align="center"> だめでした、てへっ </p>
 さすがに、BIOS レベルで認識できないと、だめか。
@@ -110,6 +105,25 @@ ThinkPad は「休止状態」からの復帰に失敗した。
 </ul>
 </li>
 </ul>
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>元ファイル名を直接(リダイレクトの出力先にすると、
+ファイルが 0 バイトになってしまって、あぼーんするから、
+一度、テンポラリファイルに吐かせて、
+mv で元ファイルとさしかえるのは常識だよね!&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:2">
+<p>個人的に試してみただけであり、
+メーカー・筆者ともに動作を保証するものではありません&#160;<a href="#fnref:2" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:3">
+<p>Ricoh R/RL/5C476(II) or Compatible CardBus Controller
+上位互換と出ている&#160;<a href="#fnref:3" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
 </div><!-- "main" -->
 <div class="sidebar markdown-body">
 <!-- source: 35964656261627 -->

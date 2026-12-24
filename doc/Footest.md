@@ -12,4 +12,4 @@
 
 <!-- ((blogram)) -->
 
-[FrontPage](README.md) [Index](_IndexPage.md) [Recent](_RecentPage.md)
+[FrontPage](README.md) [Index](IndexPage.md) [Recent](RecentPage.md)

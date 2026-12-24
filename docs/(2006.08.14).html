@@ -4,7 +4,7 @@
 <div class="main markdown-body">
 <!-- source: 845616465627 -->
 <!-- timestamp: 2013-04-07 19:20:06 -->
-<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<p><a href="index.html">FrontPage</a> <a href="IndexPage.html">Index</a> <a href="RecentPage.html">Recent</a></p>
 <!-- ((mcalendar)) -->
 <h1 id="mhi-50">MHI 5.0</h1>
 <p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
@@ -55,11 +55,7 @@ VAIO 亡き後はあきらめて、ずっと Firefox + Mozex
 （以下、回想編）。</p>
 <blockquote>
 <p>　 テープユーザであった当時、わたしは、月刊 ◎h!FM 誌に掲載された、
-　 「裏RAMファイル」((fn Advanced Software Designs F.S.氏謹製。
-　 高速書き込みモードで有名な T.I.氏ではない。
-　 BASIC ROM の裏に隠れている RAM を、ファイルシステムとして使うためのドライバ。
-　 裏RAM「ディスク」ではなく、裏RAM「ファイル」であるのは、
-　 ディスク BASIC が不要ということを強調する意味があったのであろう))
+　 「裏RAMファイル」<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>
 　 を非常に重宝して使っておりました。
 　 ただ、残念ながら、これには EOF か何かの関数で稼働中の BASIC
 　 プログラムが異常終了しまうという不具合があったのです。
@@ -71,10 +67,9 @@ VAIO 亡き後はあきらめて、ずっと Firefox + Mozex
 　 どうやら、それは ROM BASIC と DISK BASIC でのメモリマッピングの
 　 違いに起因するものだったようです。
 　 一応、公式には ROM BASIC は 〈CLEAR文で宣言したアドレス
-　 ((fn BASIC では、変数を全てクリアする CLEAR 文で、文字列の領域のサイズや、
-　 ユーザが使うマシン語プログラムで使うプログラムの領域を確保できたんです))〉
+　 <sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup>〉
 　 〜&amp;H7FFF
-　 <sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>
+　 <sup id="fnref:3"><a href="#fn:3" class="footnote-ref" role="doc-noteref">3</a></sup>
 　 , DISK BASIC は 〈CLEAR文で宣言したアドレス〉〜&amp;H6FFF の領域が
 　 使えるということになっているのですが、
 　 実際は &amp;H7000 から、ちょっとだけ上位のメモリも空いていて、
@@ -107,28 +102,43 @@ VAIO 亡き後はあきらめて、ずっと Firefox + Mozex
 だが、しかし、どうもディレクトリのパスの指定がうまくゆかん。
 しかも、試行錯誤しているうちに、
 ~~
-リポジトリが非常にみっともない状態~~<sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup>になってしまった。
+リポジトリが非常にみっともない状態~~<sup id="fnref:4"><a href="#fn:4" class="footnote-ref" role="doc-noteref">4</a></sup>になってしまった。
 いかんいかん、ローカル環境で十分、CVS の初期の登録手順を
 検証してから実施すればよかった。</p>
 <p>こりゃ、やっぱり、Sourceforge.jp のスタッフの人に
 依頼しなくちゃいかんのかなと思って
 ~~
-見てみたら~~<sup id="fnref:3"><a href="#fn:3" class="footnote-ref" role="doc-noteref">3</a></sup>、あぁ、みんな結構同じ失敗しているわ（笑）</p>
+見てみたら~~<sup id="fnref:5"><a href="#fn:5" class="footnote-ref" role="doc-noteref">5</a></sup>、あぁ、みんな結構同じ失敗しているわ（笑）</p>
 <p>ということで、まぁ、問題なく使えるようになったのは分かったので、
 今日のところは、これくらいにしておくことにする。
 これ以上やると、ずぶずぶと同じ失敗を繰り返すだけだろう。
 また週末、手順をローカルで確認・検証した上で、削除依頼→再トライといこう。</p>
+<blockquote>
+<p>　 高速書き込みモードで有名な T.I.氏ではない。
+　 BASIC ROM の裏に隠れている RAM を、ファイルシステムとして使うためのドライバ。
+　 裏RAM「ディスク」ではなく、裏RAM「ファイル」であるのは、
+　 ディスク BASIC が不要ということを強調する意味があったのであろう</p>
+</blockquote>
+<blockquote>
+<p>　 ユーザが使うマシン語プログラムで使うプログラムの領域を確保できたんです</p>
+</blockquote>
 <div class="footnotes" role="doc-endnotes">
 <hr />
 <ol>
 <li id="fn:1">
-<p>「&amp;H」は16進数を示すプレフィックス, 0x と同じようなもん&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+<p>Advanced Software Designs F.S.氏謹製。&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
 </li>
 <li id="fn:2">
-<p>Link removed for security reasons: <del>h<!-- -->ttp://cvs.sourceforge.jp/cgi-bin/viewcvs.cgi/wifky/</del>&#160;<a href="#fnref:2" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+<p>BASIC では、変数を全てクリアする CLEAR 文で、文字列の領域のサイズや、&#160;<a href="#fnref:2" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
 </li>
 <li id="fn:3">
-<p>Link removed for security reasons: <del>h<!-- -->ttps://sourceforge.jp/tracker/index.php?group_id=1&amp;atid=114</del>&#160;<a href="#fnref:3" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+<p>「&amp;H」は16進数を示すプレフィックス, 0x と同じようなもん&#160;<a href="#fnref:3" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:4">
+<p>Link removed for security reasons: <del>h<!-- -->ttp://cvs.sourceforge.jp/cgi-bin/viewcvs.cgi/wifky/</del>&#160;<a href="#fnref:4" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:5">
+<p>Link removed for security reasons: <del>h<!-- -->ttps://sourceforge.jp/tracker/index.php?group_id=1&amp;atid=114</del>&#160;<a href="#fnref:5" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
 </li>
 </ol>
 </div>

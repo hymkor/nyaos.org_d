@@ -4,7 +4,7 @@
 <div class="main markdown-body">
 <!-- source: 845616465627 -->
 <!-- timestamp: 2013-04-07 19:20:06 -->
-<p><a href="index.html">FrontPage</a> <a href="_IndexPage.html">Index</a> <a href="_RecentPage.html">Recent</a></p>
+<p><a href="index.html">FrontPage</a> <a href="IndexPage.html">Index</a> <a href="RecentPage.html">Recent</a></p>
 <!-- ((mcalendar)) -->
 <h1 id="mhi-50">MHI 5.0</h1>
 <p>この「にっき」には暴力シーンやグロテスクな表現が含まれています。</p>
@@ -27,9 +27,7 @@
 <p>7月末に<del>掲示板</del><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>で VOYAGER 氏より、
 「インラインプラグインに渡す引数で、<code>((,)),&quot;</code> とかが1バイトに符号化されてて、こっちのプラグイン全滅だよ」という指摘を受けていた。</p>
 <p>その頃といえば、それどころではない状態だったというのもあるし、
-アンテナ監視から漏れていた((fn 月初で必ず「はてなアンテナ」で wifky.sourceforge.jp の更新が検出されるんだけれども、
-これってカレンダープラグインの表示が変わってただけのことが多いので、
-今回もそれだと思っていた))ため、見逃していた。</p>
+アンテナ監視から漏れていた<sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup>ため、見逃していた。</p>
 <p>指摘の挙動は、まさに引数として <code>((,)),&quot;</code> を受け取れるようにする対応のためで、画面表示の段階で元に戻すようにしていた。プラグインコードの中で一時的に符号になっちゃうのは実害無いかな…と思っていたのだけれども、そう甘くはなかったようだ。すみません。</p>
 <p>というわけで、昨日、ちょっとそれに対応してみた*(今日じゃないよ)*。
 とりあえず、安定版(1.4)だけ対応して、こっそりリリースした(1.4.0.3)。
@@ -40,6 +38,11 @@
 <ol>
 <li id="fn:1">
 <p>Link removed for security reasons: <del>h<!-- -->ttp://wifky.sourceforge.jp/cgi-bin/index.cgi?p=%B7%C7%BC%A8%C8%C4</del>&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:2">
+<p>月初で必ず「はてなアンテナ」で wifky.sourceforge.jp の更新が検出されるんだけれども、
+これってカレンダープラグインの表示が変わってただけのことが多いので、
+今回もそれだと思っていた&#160;<a href="#fnref:2" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
 </li>
 </ol>
 </div>
