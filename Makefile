@@ -30,6 +30,7 @@ files:
 
 monjoe:
 	robocopy "$(CURDIR)\orig\monjoe" "$(HTMLDIR)\monjoe\." /E
+	nkf32 -w --in-place "$(HTMLDIR)\monjoe\*.html"
 
 .PHONY: dist doc docs
 .SUFFIXES: .md .html
