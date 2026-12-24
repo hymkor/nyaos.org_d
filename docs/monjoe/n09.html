@@ -2,7 +2,7 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=ISO-2022-JP" />
 <meta name="robots" contents="noindex, nofollow" />
-<title>高速増殖ログ「もんじょ」Part9
+<title>$B9bB.A}?#%m%0!V$b$s$8$g!W(BPart9
 </title>
     <style type="text/css">
     <!--
@@ -70,142 +70,142 @@ A:hover{
 </head>
 <body text="white" bgcolor="black" link="silver" vlink="gray">
 <!--start-->
-<DIV ALIGN=RIGHT><TABLE><TR><TD><DIV CLASS="BOX"><A HREF="n08.html">前頁</A></DIV></TD><TD><DIV CLASS="BOX"><A HREF="n10.html">次頁</A></DIV></TD><TD><DIV CLASS="BOX"><A HREF="http://hp.vector.co.jp/authors/VA009797/">扉頁</A></DIV></TD><TD><DIV CLASS="BOX"><A HREF="index.html">目次</A></DIV></TD></TR></TABLE></DIV>
+<DIV ALIGN=RIGHT><TABLE><TR><TD><DIV CLASS="BOX"><A HREF="n08.html">$BA0JG(B</A></DIV></TD><TD><DIV CLASS="BOX"><A HREF="n10.html">$B<!JG(B</A></DIV></TD><TD><DIV CLASS="BOX"><A HREF="http://hp.vector.co.jp/authors/VA009797/">$BHbJG(B</A></DIV></TD><TD><DIV CLASS="BOX"><A HREF="index.html">$BL\<!(B</A></DIV></TD></TR></TABLE></DIV>
 
 
 <!--section-->
-<H2><A NAME="2003.09.17">神聖再帰句探偵団</A>
-<SMALL>　(2003.09.17)</SMALL></H2>
+<H2><A NAME="2003.09.17">$B?@@;:F5"6gC5DeCD(B</A>
+<SMALL>$B!!(B(2003.09.17)</SMALL></H2>
 
 
 
 <p><table align="left" cellspacing="0" cellpadding="0">
 <tr><td><span class="FIRSTLETTER">
 <a name="2003.09.17.1" href="#2003.09.17.1"
- style="text-decoration:none">某</a></td></tr></table>
-メーカーのベテランエンジニアの人が、ファイルのバックアップを取るのに、<pre>
+ style="text-decoration:none">$BK?(B</a></td></tr></table>
+$B%a!<%+!<$N%Y%F%i%s%(%s%8%K%"$N?M$,!"%U%!%$%k$N%P%C%/%"%C%W$r<h$k$N$K!"(B<pre>
     cp -p foo/bar{,-20030915}
 </pre>
-とタイプしていた。</p>
-<p>ご存知の方はご存知だと思うが、bash はこれを<pre>
+$B$H%?%$%W$7$F$$$?!#(B</p>
+<p>$B$4B8CN$NJ}$O$4B8CN$@$H;W$&$,!"(Bbash $B$O$3$l$r(B<pre>
     cp -p foo/bar foo/bar-20030915
 </pre>
-と展開してくれるのだ。これを手入力すると 2 回目と 1 回目で違うファイル名を補完してしまうという罠が待ち受けている<em>(そんなドジ踏むのは、おまいだけ)</em>。</p>
-<p>これ(中括弧)はよいテクニックだと思いきや、NYACUS にはなかった。ということで、さっそく盛り込みました。当然ながら、やっちゃいましたよ。<strong>無限展開</strong>を(笑)
+$B$HE83+$7$F$/$l$k$N$@!#$3$l$r<jF~NO$9$k$H(B 2 $B2sL\$H(B 1 $B2sL\$G0c$&%U%!%$%kL>$rJd40$7$F$7$^$&$H$$$&f+$,BT$A<u$1$F$$$k(B<em>($B$=$s$J%I%8F'$`$N$O!"$*$^$$$@$1(B)</em>$B!#(B</p>
+<p>$B$3$l(B($BCf3g8L(B)$B$O$h$$%F%/%K%C%/$@$H;W$$$-$d!"(BNYACUS $B$K$O$J$+$C$?!#$H$$$&$3$H$G!"$5$C$=$/@9$j9~$_$^$7$?!#EvA3$J$,$i!"$d$C$A$c$$$^$7$?$h!#(B<strong>$BL58BE83+(B</strong>$B$r(B($B>P(B)
 
 </p>
-<p>「<tt>A{1,2}{3,4}</tt>」は「<tt>A13B A14B A23B A24B</tt>」って展開しなくちゃいけないんだけど、途中経過を見ると「<tt>A1{3,4} A2{3,4}</tt>」→「<tt>A13 A2{3,4} A14 A2{3,4}</tt>」…</p>
-<p align="center" class="SAY1"> 中括弧の数、全然減ってないじゃん!! </p>
+<p>$B!V(B<tt>A{1,2}{3,4}</tt>$B!W$O!V(B<tt>A13B A14B A23B A24B</tt>$B!W$C$FE83+$7$J$/$A$c$$$1$J$$$s$@$1$I!"ESCf7P2a$r8+$k$H!V(B<tt>A1{3,4} A2{3,4}</tt>$B!W"*!V(B<tt>A13 A2{3,4} A14 A2{3,4}</tt>$B!W!D(B</p>
+<p align="center" class="SAY1"> $BCf3g8L$N?t!"A4A38:$C$F$J$$$8$c$s(B!! </p>
 
 
-<p>再帰でよくやる失敗をやってしまいましたわ、はは。展開関数を f とすると、</p>
+<p>$B:F5"$G$h$/$d$k<:GT$r$d$C$F$7$^$$$^$7$?$o!"$O$O!#E83+4X?t$r(B f $B$H$9$k$H!"(B</p>
 <pre>
       f('A{1,2}{3,4}')
     = f('A1{3,4} A2{3,4}')
 </pre>
 
 
-<p>とやっちゃいました。こりゃ、確かに永遠に終わりませんわ。そうではなく</p>
+<p>$B$H$d$C$A$c$$$^$7$?!#$3$j$c!"3N$+$K1J1s$K=*$o$j$^$;$s$o!#$=$&$G$O$J$/(B</p>
 <pre>
       f('A{1,2}{3,4}')
     = f('A1{3,4}') + ' ' + f('A2{3,4}')
 </pre>
 
 
-<p>と変換せねばならぬわけですな。いや、はは。</p>
-<p>なお、パッケージやドキュメントまで作る時間がないので、公開はまだ先です。</p>
+<p>$B$HJQ49$;$M$P$J$i$L$o$1$G$9$J!#$$$d!"$O$O!#(B</p>
+<p>$B$J$*!"%Q%C%1!<%8$d%I%-%e%a%s%H$^$G:n$k;~4V$,$J$$$N$G!"8x3+$O$^$@@h$G$9!#(B</p>
 <ul>
-<li><a href="http://pc.2ch.net/test/read.cgi/unix/1062728017/" target="_blank">神聖モテモテ UNIX</a>
-    (<a href="http://tabesugi.net/memo/cur/cur.html#121104" target="_blank">たべすぎねっと</a>より)
-    <div class="COMMENT"> モテモテ王国は永遠の原点です<em>(なんじゃそれ)</em></div>
+<li><a href="http://pc.2ch.net/test/read.cgi/unix/1062728017/" target="_blank">$B?@@;%b%F%b%F(B UNIX</a>
+    (<a href="http://tabesugi.net/memo/cur/cur.html#121104" target="_blank">$B$?$Y$9$.$M$C$H(B</a>$B$h$j(B)
+    <div class="COMMENT"> $B%b%F%b%F2&9q$O1J1s$N86E@$G$9(B<em>($B$J$s$8$c$=$l(B)</em></div>
 </li>
 <li><a href="http://quox.org/tips/" target="_blank">Tips Collection</a>
-    (<a href="http://kitaj.no-ip.com/tdiary/20030916.html#p05" target="_blank">今日のなんでやねん</a>より)
-    <div class="COMMENT"> えぐりこむようにして、<em>(今、忙しいから、あとで)</em>読むべし！</div>
+    (<a href="http://kitaj.no-ip.com/tdiary/20030916.html#p05" target="_blank">$B:#F|$N$J$s$G$d$M$s(B</a>$B$h$j(B)
+    <div class="COMMENT"> $B$($0$j$3$`$h$&$K$7$F!"(B<em>($B:#!"K;$7$$$+$i!"$"$H$G(B)</em>$BFI$`$Y$7!*(B</div>
 </li>
 </ul>
 
 <!--section-->
-<H2><A NAME="2003.09.14">腐ったプログラムサイトの方程式</A>
-<SMALL>　(2003.09.14)</SMALL></H2>
+<H2><A NAME="2003.09.14">$BIe$C$?%W%m%0%i%`%5%$%H$NJ}Dx<0(B</A>
+<SMALL>$B!!(B(2003.09.14)</SMALL></H2>
 
 
 
 <p><table align="left" cellspacing="0" cellpadding="0">
 <tr><td><span class="FIRSTLETTER">
 <a name="2003.09.14.1" href="#2003.09.14.1"
- style="text-decoration:none">私</a></td></tr></table>
-は外出するとか、バックアップの時とかのために、ファイルサーバ上の特定のディレクトリを丸ごと、ノートPC の中にコピーしておくということをよくやってしまう。その為、ディスクの中は、いろんな時期のスナップショットがたくさん存在する。</p>
-<p>古いのを(CD-R に焼いてから)容赦なく削除するというのも手だと思うが、もし、古い方のツリーの中のファイルを修正していたりすると、そんなファイルが埋もれたまま、失ってしまう。。。</p>
-<p>さらに、私は最近、PC を新調した。だいたいのデータはニューマシンに移動済みだが、抜けがあるかもしれない。</p>
-<p>そんな場合のために、ディレクトリツリーの<a href="./n09.files/mergetre.rb">マージツール</a>を Ruby で作ってみた「<tt>mergetre.rb dir1 dir2 &gt; f.sh</tt>」とやると dir1 の中を dir2 の中に移動させるスクリプト(f.sh)を作成する。<strong>(公開はするけど、ファイルが失われた時の責任はとれないので、こいつで作ったシェルスクリプトは決して実行させないように!)</strong>。この f.sh は</p>
+ style="text-decoration:none">$B;d(B</a></td></tr></table>
+$B$O30=P$9$k$H$+!"%P%C%/%"%C%W$N;~$H$+$N$?$a$K!"%U%!%$%k%5!<%P>e$NFCDj$N%G%#%l%/%H%j$r4]$4$H!"%N!<%H(BPC $B$NCf$K%3%T!<$7$F$*$/$H$$$&$3$H$r$h$/$d$C$F$7$^$&!#$=$N0Y!"%G%#%9%/$NCf$O!"$$$m$s$J;~4|$N%9%J%C%W%7%g%C%H$,$?$/$5$sB8:_$9$k!#(B</p>
+<p>$B8E$$$N$r(B(CD-R $B$K>F$$$F$+$i(B)$BMF<O$J$/:o=|$9$k$H$$$&$N$b<j$@$H;W$&$,!"$b$7!"8E$$J}$N%D%j!<$NCf$N%U%!%$%k$r=$@5$7$F$$$?$j$9$k$H!"$=$s$J%U%!%$%k$,Kd$b$l$?$^$^!"<:$C$F$7$^$&!#!#!#(B</p>
+<p>$B$5$i$K!";d$O:G6a!"(BPC $B$r?7D4$7$?!#$@$$$?$$$N%G!<%?$O%K%e!<%^%7%s$K0\F0:Q$_$@$,!"H4$1$,$"$k$+$b$7$l$J$$!#(B</p>
+<p>$B$=$s$J>l9g$N$?$a$K!"%G%#%l%/%H%j%D%j!<$N(B<a href="./n09.files/mergetre.rb">$B%^!<%8%D!<%k(B</a>$B$r(B Ruby $B$G:n$C$F$_$?!V(B<tt>mergetre.rb dir1 dir2 &gt; f.sh</tt>$B!W$H$d$k$H(B dir1 $B$NCf$r(B dir2 $B$NCf$K0\F0$5$;$k%9%/%j%W%H(B(f.sh)$B$r:n@.$9$k!#(B<strong>($B8x3+$O$9$k$1$I!"%U%!%$%k$,<:$o$l$?;~$N@UG$$O$H$l$J$$$N$G!"$3$$$D$G:n$C$?%7%'%k%9%/%j%W%H$O7h$7$F<B9T$5$;$J$$$h$&$K(B!)</strong>$B!#$3$N(B f.sh $B$O(B</p>
 <ul>
-<li>同名のファイルが存在していて、サイズ・タイムスタンプが同一の場合はdir1 の中のファイルを削除するのみ</li>
-<li>同名のファイルが存在していて、サイズ・タイムスタンプのいずれかが違う場合はdir1 の中のファイルに @YYYYMMDDhhmmss と日付をつけて、dir2 の中へ移動させる。</li>
-<li>dir1 にしか存在しないファイルは、名前をかえずに、そのまま dir2 に移動させる。</li>
-<li>ディレクトリまでは削除してくれない不親切設計。</li>
+<li>$BF1L>$N%U%!%$%k$,B8:_$7$F$$$F!"%5%$%:!&%?%$%`%9%?%s%W$,F10l$N>l9g$O(Bdir1 $B$NCf$N%U%!%$%k$r:o=|$9$k$N$_(B</li>
+<li>$BF1L>$N%U%!%$%k$,B8:_$7$F$$$F!"%5%$%:!&%?%$%`%9%?%s%W$N$$$:$l$+$,0c$&>l9g$O(Bdir1 $B$NCf$N%U%!%$%k$K(B @YYYYMMDDhhmmss $B$HF|IU$r$D$1$F!"(Bdir2 $B$NCf$X0\F0$5$;$k!#(B</li>
+<li>dir1 $B$K$7$+B8:_$7$J$$%U%!%$%k$O!"L>A0$r$+$($:$K!"$=$N$^$^(B dir2 $B$K0\F0$5$;$k!#(B</li>
+<li>$B%G%#%l%/%H%j$^$G$O:o=|$7$F$/$l$J$$IT?F@Z@_7W!#(B</li>
 </ul>
 
-<p>というようなことを行う。</p>
-<p>mergetre.rb がファイルの移動・削除を直接実行しないのは、実行しないで結果を見たいためである。重大な結果を伴うようなスクリプトの場合、こういう中間物を一度作るようにしておけば、お客さんが同業者の場合には確認してもらって、責任を分散させることができるというメリットがある。</p>
-<p>で、ある程度やってみて、特に問題なく動くようなので、実際に使ってみた。ふむ、それなりに使えるが…うーむ、どーも、Windows でやってみると、ファイル名に逆クォートとかシングルクォートが含まれていて、bash だと誤削除こそありませんが、移動ができないようだ。つーことで、そういうファイルに限っては手作業で移動させた。</p>
-<p class="SEP" align="center">⊂⌒~⊃。Д。）⊃</p>
+<p>$B$H$$$&$h$&$J$3$H$r9T$&!#(B</p>
+<p>mergetre.rb $B$,%U%!%$%k$N0\F0!&:o=|$rD>@\<B9T$7$J$$$N$O!"<B9T$7$J$$$G7k2L$r8+$?$$$?$a$G$"$k!#=EBg$J7k2L$rH<$&$h$&$J%9%/%j%W%H$N>l9g!"$3$&$$$&Cf4VJ*$r0lEY:n$k$h$&$K$7$F$*$1$P!"$*5R$5$s$,F16H<T$N>l9g$K$O3NG'$7$F$b$i$C$F!"@UG$$rJ,;6$5$;$k$3$H$,$G$-$k$H$$$&%a%j%C%H$,$"$k!#(B</p>
+<p>$B$G!"$"$kDxEY$d$C$F$_$F!"FC$KLdBj$J$/F0$/$h$&$J$N$G!"<B:]$K;H$C$F$_$?!#$U$`!"$=$l$J$j$K;H$($k$,!D$&!<$`!"$I!<$b!"(BWindows $B$G$d$C$F$_$k$H!"%U%!%$%kL>$K5U%/%)!<%H$H$+%7%s%0%k%/%)!<%H$,4^$^$l$F$$$F!"(Bbash $B$@$H8m:o=|$3$=$"$j$^$;$s$,!"0\F0$,$G$-$J$$$h$&$@!#$D!<$3$H$G!"$=$&$$$&%U%!%$%k$K8B$C$F$O<j:n6H$G0\F0$5$;$?!#(B</p>
+<p class="SEP" align="center">$B">"^(B~$B"?!#'%!#!K"?(B</p>
 
 
 <p><table align="left" cellspacing="0" cellpadding="0">
 <tr><td><span class="FIRSTLETTER">
 <a name="2003.09.14.2" href="#2003.09.14.2"
- style="text-decoration:none">巷</a></td></tr></table>
-に Ctrlキーと CapsLock キーを入れ替えるツールは結構ある。</p>
-<p>一方、たくさんではないが、窓使いの憂鬱のように、UNIX 的なキー操作を Windows のそれに変換してくれるツールがある。しかしながら、これだと Windows の機能であるところのCtrl-X (カット) と、Emacs 的な２ストロークキーであるところの Ctrl-X が重複してしまい、何かと不都合がありそうだ。</p>
-<p>ここは、やはり CapsLock を機械的に Ctrlキーにしてしまうのではなく、CapsLock + 他のキーを、これこれに変換するといったように個別に置換できた方がよろしい。そうすれば、Ctrl-X と CapsLock-X という形で二つの機能が混在できる。いうなれば、CapsLock が「真Ctrlキー」となるわけだ。</p>
-<p>そんなことを実現するツールはないものか…。つーか、Windows を使わなければ皆幸せになれるわけだが。</p>
-<p class="SEP" align="center">⊂⌒~⊃。Д。）⊃</p>
+ style="text-decoration:none">$B9+(B</a></td></tr></table>
+$B$K(B Ctrl$B%-!<$H(B CapsLock $B%-!<$rF~$lBX$($k%D!<%k$O7k9=$"$k!#(B</p>
+<p>$B0lJ}!"$?$/$5$s$G$O$J$$$,!"Ak;H$$$NM+]5$N$h$&$K!"(BUNIX $BE*$J%-!<A`:n$r(B Windows $B$N$=$l$KJQ49$7$F$/$l$k%D!<%k$,$"$k!#$7$+$7$J$,$i!"$3$l$@$H(B Windows $B$N5!G=$G$"$k$H$3$m$N(BCtrl-X ($B%+%C%H(B) $B$H!"(BEmacs $BE*$J#2%9%H%m!<%/%-!<$G$"$k$H$3$m$N(B Ctrl-X $B$,=EJ#$7$F$7$^$$!"2?$+$HITET9g$,$"$j$=$&$@!#(B</p>
+<p>$B$3$3$O!"$d$O$j(B CapsLock $B$r5!3#E*$K(B Ctrl$B%-!<$K$7$F$7$^$&$N$G$O$J$/!"(BCapsLock + $BB>$N%-!<$r!"$3$l$3$l$KJQ49$9$k$H$$$C$?$h$&$K8DJL$KCV49$G$-$?J}$,$h$m$7$$!#$=$&$9$l$P!"(BCtrl-X $B$H(B CapsLock-X $B$H$$$&7A$GFs$D$N5!G=$,:.:_$G$-$k!#$$$&$J$l$P!"(BCapsLock $B$,!V??(BCtrl$B%-!<!W$H$J$k$o$1$@!#(B</p>
+<p>$B$=$s$J$3$H$r<B8=$9$k%D!<%k$O$J$$$b$N$+!D!#$D!<$+!"(BWindows $B$r;H$o$J$1$l$P3'9,$;$K$J$l$k$o$1$@$,!#(B</p>
+<p class="SEP" align="center">$B">"^(B~$B"?!#'%!#!K"?(B</p>
 
 
 <p><table align="left" cellspacing="0" cellpadding="0">
 <tr><td><span class="FIRSTLETTER">
 <a name="2003.09.14.3" href="#2003.09.14.3"
- style="text-decoration:none">モ</a></td></tr></table>
-バイル DB サーバでけたー！</p>
-<p>VAIO TR の導入により、これまでお世話になってきた VAIO-C1R が暇しているので、Turbo Linux 4.5 + Oracle 8.0.5 を入れて、DB サーバにしちまいました。見よ、この七転八倒ぶり。通常の SE なら、これの３倍の速度で導入できるだろうに。</p>
+ style="text-decoration:none">$B%b(B</a></td></tr></table>
+$B%P%$%k(B DB $B%5!<%P$G$1$?!<!*(B</p>
+<p>VAIO TR $B$NF3F~$K$h$j!"$3$l$^$G$*@$OC$K$J$C$F$-$?(B VAIO-C1R $B$,2K$7$F$$$k$N$G!"(BTurbo Linux 4.5 + Oracle 8.0.5 $B$rF~$l$F!"(BDB $B%5!<%P$K$7$A$^$$$^$7$?!#8+$h!"$3$N<7E>H,E]$V$j!#DL>o$N(B SE $B$J$i!"$3$l$N#3G\$NB.EY$GF3F~$G$-$k$@$m$&$K!#(B</p>
 <ol>
-    <li>最初は Redhat Linux 6.1J を入れようとする</li>
-    <li>CD-ROMブートで導入はできたが、PCMCIA スロットが１ポートしかなくて、インストール時に LAN カードが認識できず</li>
-    <li>なんとか LAN カードを認識できるようにできたが、今度は何故か CD-ROM が認識できないようになる。</li>
-    <li>対処方法結局分からず。Oracle インストールに支障をきたすので、最初からやり直し</li>
-    <li>OS 導入/LANカードの導入/X11の設定/Oracle の RDBMS の導入まで終わったが、svrmgrl が起動できない</li>
-    <li>RHL 6.1J で Oracle 8.0.5 を使う時には、パッチがいることを思い出すが、そのパッチは会社のハードディスクの中のみ。だめじゃん。</li>
-    <li>仕方ないので、Turbo Linux 4.5 で最初からやり直す。</li>
-    <li>RDBMS 導入中になーんでか、RHL では発生しなかったエラーが発生する。シェルスクリプトで一時的に使っている環境変数名(GROUPS)が問題のようなので、強引に書き換えて回避する</li>
-    <li>でけたー</li>
+    <li>$B:G=i$O(B Redhat Linux 6.1J $B$rF~$l$h$&$H$9$k(B</li>
+    <li>CD-ROM$B%V!<%H$GF3F~$O$G$-$?$,!"(BPCMCIA $B%9%m%C%H$,#1%]!<%H$7$+$J$/$F!"%$%s%9%H!<%k;~$K(B LAN $B%+!<%I$,G'<1$G$-$:(B</li>
+    <li>$B$J$s$H$+(B LAN $B%+!<%I$rG'<1$G$-$k$h$&$K$G$-$?$,!":#EY$O2?8N$+(B CD-ROM $B$,G'<1$G$-$J$$$h$&$K$J$k!#(B</li>
+    <li>$BBP=hJ}K!7k6IJ,$+$i$:!#(BOracle $B%$%s%9%H!<%k$K;Y>c$r$-$?$9$N$G!":G=i$+$i$d$jD>$7(B</li>
+    <li>OS $BF3F~(B/LAN$B%+!<%I$NF3F~(B/X11$B$N@_Dj(B/Oracle $B$N(B RDBMS $B$NF3F~$^$G=*$o$C$?$,!"(Bsvrmgrl $B$,5/F0$G$-$J$$(B</li>
+    <li>RHL 6.1J $B$G(B Oracle 8.0.5 $B$r;H$&;~$K$O!"%Q%C%A$,$$$k$3$H$r;W$$=P$9$,!"$=$N%Q%C%A$O2q<R$N%O!<%I%G%#%9%/$NCf$N$_!#$@$a$8$c$s!#(B</li>
+    <li>$B;EJ}$J$$$N$G!"(BTurbo Linux 4.5 $B$G:G=i$+$i$d$jD>$9!#(B</li>
+    <li>RDBMS $BF3F~Cf$K$J!<$s$G$+!"(BRHL $B$G$OH/@8$7$J$+$C$?%(%i!<$,H/@8$9$k!#%7%'%k%9%/%j%W%H$G0l;~E*$K;H$C$F$$$k4D6-JQ?tL>(B(GROUPS)$B$,LdBj$N$h$&$J$N$G!"6/0z$K=q$-49$($F2sHr$9$k(B</li>
+    <li>$B$G$1$?!<(B</li>
 </ol>
 
 
-<p>これでいつでもどこでも自宅でも<em>(しくしく)</em>、いろんな技術の検証ができるというものですよ、えぇ。</p>
-<p>まぁ、もっと新しい組み合わせもあるでしょうが、MMX Pentium 266MHz 程度ではこれが精一杯。最新技術こそ試せませんが、PL/SQL とか Ruby/OCI8 とかスクリプト系には十分ですよ。これで憎いあんちくしょうに差をつけられます<em>(誰だ？それ)</em>。</p>
-<p>一応、今後の導入のために<a href="./n09.files/linux2vaioc1.txt">メモ</a>
-を残す。ほとんどは他のサイトからの<strike>パクリ</strike>コピーだ。ちなみに Oracle のことはほとんど書いていない<em>(ぉぃ)</em>。</p>
+<p>$B$3$l$G$$$D$G$b$I$3$G$b<+Bp$G$b(B<em>($B$7$/$7$/(B)</em>$B!"$$$m$s$J5;=Q$N8!>Z$,$G$-$k$H$$$&$b$N$G$9$h!"$($'!#(B</p>
+<p>$B$^$!!"$b$C$H?7$7$$AH$_9g$o$;$b$"$k$G$7$g$&$,!"(BMMX Pentium 266MHz $BDxEY$G$O$3$l$,@:0lGU!#:G?75;=Q$3$=;n$;$^$;$s$,!"(BPL/SQL $B$H$+(B Ruby/OCI8 $B$H$+%9%/%j%W%H7O$K$O==J,$G$9$h!#$3$l$GA~$$$"$s$A$/$7$g$&$K:9$r$D$1$i$l$^$9(B<em>($BC/$@!)$=$l(B)</em>$B!#(B</p>
+<p>$B0l1~!":#8e$NF3F~$N$?$a$K(B<a href="./n09.files/linux2vaioc1.txt">$B%a%b(B</a>
+$B$r;D$9!#$[$H$s$I$OB>$N%5%$%H$+$i$N(B<strike>$B%Q%/%j(B</strike>$B%3%T!<$@!#$A$J$_$K(B Oracle $B$N$3$H$O$[$H$s$I=q$$$F$$$J$$(B<em>($B$)$#(B)</em>$B!#(B</p>
 <ul>
-<li><a href="http://www.alles.or.jp/~spiegel/200309.html#d14_t2" target="_blank">最悪新幹線</a>
-    <div class="COMMENT">「大阪の人ってマナー悪いよなぁ」と書かれる屈辱。って、大阪府民のワタシも実際辟易することがありますが。</div>
+<li><a href="http://www.alles.or.jp/~spiegel/200309.html#d14_t2" target="_blank">$B:G0-?744@~(B</a>
+    <div class="COMMENT">$B!VBg:e$N?M$C$F%^%J!<0-$$$h$J$!!W$H=q$+$l$k6~?+!#$C$F!"Bg:eI\L1$N%o%?%7$b<B:]md0W$9$k$3$H$,$"$j$^$9$,!#(B</div>
 </li>
-<li><a href="http://www.sandiegozoo.org/pandas/pandacam/index.html" target="_blank">パンダカメラ</a>
-    (<a href="http://news.2log.net/hanazuc/archives/blog20030913.html" target="_blank">NOT WILD STYLE</a>より)
-    <div class="COMMENT"> すごいすごい。パンダが動いているの見える、見えるぞ、ララァ。このワタシにもサンディエゴ動物園のパンダが見える。でも…ゴロゴロしているだけだな、こいつ(笑)
-    <sup style="font-size:x-small"><a href="#2003.09.14.3.1" title="「客よせパンダ」という専門用語もあるし" name="2003.09.14.3.1.">*1</a></sup>
+<li><a href="http://www.sandiegozoo.org/pandas/pandacam/index.html" target="_blank">$B%Q%s%@%+%a%i(B</a>
+    (<a href="http://news.2log.net/hanazuc/archives/blog20030913.html" target="_blank">NOT WILD STYLE</a>$B$h$j(B)
+    <div class="COMMENT"> $B$9$4$$$9$4$$!#%Q%s%@$,F0$$$F$$$k$N8+$($k!"8+$($k$>!"%i%i%!!#$3$N%o%?%7$K$b%5%s%G%#%(%4F0J*1`$N%Q%s%@$,8+$($k!#$G$b!D%4%m%4%m$7$F$$$k$@$1$@$J!"$3$$$D(B($B>P(B)
+    <sup style="font-size:x-small"><a href="#2003.09.14.3.1" title="$B!V5R$h$;%Q%s%@!W$H$$$&@lLgMQ8l$b$"$k$7(B" name="2003.09.14.3.1.">*1</a></sup>
 
 </div>
 </li>
 </ul>
 
 <div style="margin-top:5pt">
-<div class="FOOTNOTE"><sup><a name="2003.09.14.3.1" href="#2003.09.14.3.1.">*1</a></sup>「客よせパンダ」という専門用語もあるし</div>
+<div class="FOOTNOTE"><sup><a name="2003.09.14.3.1" href="#2003.09.14.3.1.">*1</a></sup>$B!V5R$h$;%Q%s%@!W$H$$$&@lLgMQ8l$b$"$k$7(B</div>
 
 </div>
 <!--section-->
-<H2><A NAME="2003.09.11">プラズマX11</A>
-<SMALL>　(2003.09.11)</SMALL></H2>
+<H2><A NAME="2003.09.11">$B%W%i%:%^(BX11</A>
+<SMALL>$B!!(B(2003.09.11)</SMALL></H2>
 
 
 
@@ -213,173 +213,173 @@ A:hover{
 <tr><td><span class="FIRSTLETTER">
 <a name="2003.09.11.1" href="#2003.09.11.1"
  style="text-decoration:none">X</a></td></tr></table>
-onWindows2 で他の Linux マシンから X Server を起動させる方法が分かりました。単体で立ち上げた kterm から、Cygwin の telnet or ssh を使って、X Client のあるマシンへ入ればよろしかったわけですね。今までは、X Server だけを立ち上げて、別途 TeraTerm で telnet しておりました。確実にうまくゆく例が一つ見つかれば、あとは何とでもなりそうです。要は /boot/xow-xwinsys.sh をしっかり読めと。</p>
-<p>ふむ、やっぱり X11 はいいなぁ。心地よさに鳥肌がたちましたよ。</p>
-<p class="SEP" align="center">⊂⌒~⊃。Д。）⊃</p>
+onWindows2 $B$GB>$N(B Linux $B%^%7%s$+$i(B X Server $B$r5/F0$5$;$kJ}K!$,J,$+$j$^$7$?!#C1BN$GN)$A>e$2$?(B kterm $B$+$i!"(BCygwin $B$N(B telnet or ssh $B$r;H$C$F!"(BX Client $B$N$"$k%^%7%s$XF~$l$P$h$m$7$+$C$?$o$1$G$9$M!#:#$^$G$O!"(BX Server $B$@$1$rN)$A>e$2$F!"JLES(B TeraTerm $B$G(B telnet $B$7$F$*$j$^$7$?!#3N<B$K$&$^$/$f$/Nc$,0l$D8+$D$+$l$P!"$"$H$O2?$H$G$b$J$j$=$&$G$9!#MW$O(B /boot/xow-xwinsys.sh $B$r$7$C$+$jFI$a$H!#(B</p>
+<p>$B$U$`!"$d$C$Q$j(B X11 $B$O$$$$$J$!!#?4CO$h$5$KD;H)$,$?$A$^$7$?$h!#(B</p>
+<p class="SEP" align="center">$B">"^(B~$B"?!#'%!#!K"?(B</p>
 
 
 <p><table align="left" cellspacing="0" cellpadding="0">
 <tr><td><span class="FIRSTLETTER">
 <a name="2003.09.11.2" href="#2003.09.11.2"
- style="text-decoration:none">先</a></td></tr></table>
-日のマイドキュメントと HOME の件は、結局は現状どおり：マイドキュメント = HOME でゆくこととした。よくよく考えるに、マイドキュメントフォルダー直下はドットファイルとフォルダー(ディレクトリ)だけという形があるべき姿で、一般のファイルがわさわさとあること自体がよろしくないと結論付けたのであった。。</p>
+ style="text-decoration:none">$B@h(B</a></td></tr></table>
+$BF|$N%^%$%I%-%e%a%s%H$H(B HOME $B$N7o$O!"7k6I$O8=>u$I$*$j!'%^%$%I%-%e%a%s%H(B = HOME $B$G$f$/$3$H$H$7$?!#$h$/$h$/9M$($k$K!"%^%$%I%-%e%a%s%H%U%)%k%@!<D>2<$O%I%C%H%U%!%$%k$H%U%)%k%@!<(B($B%G%#%l%/%H%j(B)$B$@$1$H$$$&7A$,$"$k$Y$-;Q$G!"0lHL$N%U%!%$%k$,$o$5$o$5$H$"$k$3$H<+BN$,$h$m$7$/$J$$$H7kO@IU$1$?$N$G$"$C$?!#!#(B</p>
 <ul>
-<li><a href="http://www.hyuki.com/tf/?20030904233037" target="_blank">Weird-X 作ってる会社</a>って、日本の会社だったのか！(<a href="http://www.hyuki.com/tf/?20030904233037" target="_blank">textfile.org</a>より)
-    <div class="COMMENT"> 英語しか書いてないから、英語圏の会社かと思ってたよー。</div>
+<li><a href="http://www.hyuki.com/tf/?20030904233037" target="_blank">Weird-X $B:n$C$F$k2q<R(B</a>$B$C$F!"F|K\$N2q<R$@$C$?$N$+!*(B(<a href="http://www.hyuki.com/tf/?20030904233037" target="_blank">textfile.org</a>$B$h$j(B)
+    <div class="COMMENT"> $B1Q8l$7$+=q$$$F$J$$$+$i!"1Q8l7w$N2q<R$+$H;W$C$F$?$h!<!#(B</div>
 </li>
-<li><a href="http://www.atmarkit.co.jp/fwin2k/win2ktips/333eventquery/eventquery.html" target="_blank">コマンド・プロンプトでイベント・ログを表示する</a>
-    (<a href="http://www.otsune.com/diary/2003/09/07.html#200309073" target="_blank">void GraphicWizardsLair( void ); //</a>より)
-    <div class="COMMENT"> ちょうどイベントログを取得したかったところなんですよ…って、XP Professional や 2003 Server だけですか!!</div>
+<li><a href="http://www.atmarkit.co.jp/fwin2k/win2ktips/333eventquery/eventquery.html" target="_blank">$B%3%^%s%I!&%W%m%s%W%H$G%$%Y%s%H!&%m%0$rI=<($9$k(B</a>
+    (<a href="http://www.otsune.com/diary/2003/09/07.html#200309073" target="_blank">void GraphicWizardsLair( void ); //</a>$B$h$j(B)
+    <div class="COMMENT"> $B$A$g$&$I%$%Y%s%H%m%0$r<hF@$7$?$+$C$?$H$3$m$J$s$G$9$h!D$C$F!"(BXP Professional $B$d(B 2003 Server $B$@$1$G$9$+(B!!</div>
 </li>
-<li><a href="http://www.atmarkit.co.jp/fwin2k/win2ktips/332offlnhotf/offlnhotf.html" target="_blank">オフラインで修正プログラムを入手・適用する</a>
-    (<a href="http://www.otsune.com/diary/2003/09/07.html#200309073" target="_blank">void GraphicWizardsLair( void ); //</a>より)</li>
-<li><a href="http://www.microsoft.com/japan/technet/treeview/default.asp?url=/japan/technet/security/fixedhome.asp" target="_blank">製品別修正プログラム一覧 / Microsof TechNet</a>
-    (<a href="http://www.otsune.com/diary/2003/09/09.html#200309093" target="_blank">void GraphicWizardsLair( void ); //</a>より)
-    <div class="COMMENT"> φ（。。）</div>
+<li><a href="http://www.atmarkit.co.jp/fwin2k/win2ktips/332offlnhotf/offlnhotf.html" target="_blank">$B%*%U%i%$%s$G=$@5%W%m%0%i%`$rF~<j!&E,MQ$9$k(B</a>
+    (<a href="http://www.otsune.com/diary/2003/09/07.html#200309073" target="_blank">void GraphicWizardsLair( void ); //</a>$B$h$j(B)</li>
+<li><a href="http://www.microsoft.com/japan/technet/treeview/default.asp?url=/japan/technet/security/fixedhome.asp" target="_blank">$B@=IJJL=$@5%W%m%0%i%`0lMw(B / Microsof TechNet</a>
+    (<a href="http://www.otsune.com/diary/2003/09/09.html#200309093" target="_blank">void GraphicWizardsLair( void ); //</a>$B$h$j(B)
+    <div class="COMMENT"> $B&U!J!#!#!K(B</div>
 </li>
-<li><a href="http://www.zdnet.co.jp/products/0309/05/rj01_sdrive.html" target="_blank">ハードディスクに「秘密のドライブ」を作るUSBキー</a>
-    (<a href="http://papalagi.org/diary/200309.html#20030910" target="_blank">hard で loxse な日々</a>よりの)
-    <div class="COMMENT"> ずばり、恥ずかしい画像を隠すためのものですね！</div>
+<li><a href="http://www.zdnet.co.jp/products/0309/05/rj01_sdrive.html" target="_blank">$B%O!<%I%G%#%9%/$K!VHkL)$N%I%i%$%V!W$r:n$k(BUSB$B%-!<(B</a>
+    (<a href="http://papalagi.org/diary/200309.html#20030910" target="_blank">hard $B$G(B loxse $B$JF|!9(B</a>$B$h$j$N(B)
+    <div class="COMMENT"> $B$:$P$j!"CQ$:$+$7$$2hA|$r1#$9$?$a$N$b$N$G$9$M!*(B</div>
 </li>
 <li><b class="doken">slashdot.jp</b>
-    <a href="http://slashdot.jp/article.pl?sid=03/09/11/011212&amp;topic=110&amp;mode=thread" target="_blank">Windows NT系のRPCSSにまたバッファ・オーバーフロー脆弱性</a>
-    <div class="COMMENT"> char 配列やめて string を使えと何回言えば…<em>(一度も言ってません!)</em>
+    <a href="http://slashdot.jp/article.pl?sid=03/09/11/011212&amp;topic=110&amp;mode=thread" target="_blank">Windows NT$B7O$N(BRPCSS$B$K$^$?%P%C%U%!!&%*!<%P!<%U%m!<@H<e@-(B</a>
+    <div class="COMMENT"> char $BG[Ns$d$a$F(B string $B$r;H$($H2?2s8@$($P!D(B<em>($B0lEY$b8@$C$F$^$;$s(B!)</em>
 
 </div>
 </li>
 </ul>
 
 <!--section-->
-<H2><A NAME="2003.09.07">ヤフーとメルコ</A>
-<SMALL>　(2003.09.07)</SMALL></H2>
+<H2><A NAME="2003.09.07">$B%d%U!<$H%a%k%3(B</A>
+<SMALL>$B!!(B(2003.09.07)</SMALL></H2>
 
 
 
 <p><table align="left" cellspacing="0" cellpadding="0">
 <tr><td><span class="FIRSTLETTER">
 <a name="2003.09.07.1" href="#2003.09.07.1"
- style="text-decoration:none">ず</a></td></tr></table>
-っと前に買ったのはいいが、うまく動作しなくなったため埃をかぶっていた無線ルータを復活させる。</p>
-<p>ひさしぶりにつなげてみると、おぉ、一応きちんと動くではないですか。ということで、上機嫌で設定作業に入る。が、パケットフィルタの設定を触っているうちに、内部同士は有線・無線共につながるのに、外部(イソターネット)とはつながらなくなってしまった。全てを元通りに戻しても特に変化なし。</p>
-<p>こういう場合は、どこが悪いか切り分けするために、対照実験です。</p>
+ style="text-decoration:none">$B$:(B</a></td></tr></table>
+$B$C$HA0$KGc$C$?$N$O$$$$$,!"$&$^$/F0:n$7$J$/$J$C$?$?$aT<$r$+$V$C$F$$$?L5@~%k!<%?$rI|3h$5$;$k!#(B</p>
+<p>$B$R$5$7$V$j$K$D$J$2$F$_$k$H!"$*$)!"0l1~$-$A$s$HF0$/$G$O$J$$$G$9$+!#$H$$$&$3$H$G!">e5!7y$G@_Dj:n6H$KF~$k!#$,!"%Q%1%C%H%U%#%k%?$N@_Dj$r?($C$F$$$k$&$A$K!"FbItF1;N$OM-@~!&L5@~6&$K$D$J$,$k$N$K!"30It(B($B%$%=%?!<%M%C%H(B)$B$H$O$D$J$,$i$J$/$J$C$F$7$^$C$?!#A4$F$r85DL$j$KLa$7$F$bFC$KJQ2=$J$7!#(B</p>
+<p>$B$3$&$$$&>l9g$O!"$I$3$,0-$$$+@Z$jJ,$1$9$k$?$a$K!"BP>H<B83$G$9!#(B</p>
 <table align="center" cellspacing="0" border="0">
 <tr><td bgcolor="white">
-<table cellspacing="1" border="0"><tr><td bgcolor="black">○</td>
-<td bgcolor="black">PC … ルータ -- 別のPC</td>
+<table cellspacing="1" border="0"><tr><td bgcolor="black">$B!{(B</td>
+<td bgcolor="black">PC $B!D(B $B%k!<%?(B -- $BJL$N(BPC</td>
 </tr>
-<tr><td bgcolor="black">×</td>
-<td bgcolor="black">PC … ルータ -- ADSLモデム -- インターネット</td>
+<tr><td bgcolor="black">$B!_(B</td>
+<td bgcolor="black">PC $B!D(B $B%k!<%?(B -- ADSL$B%b%G%`(B -- $B%$%s%?!<%M%C%H(B</td>
 </tr>
-<tr><td bgcolor="black">○</td>
-<td bgcolor="black">PC -- ADSLモデム -- インターネット</td>
+<tr><td bgcolor="black">$B!{(B</td>
+<td bgcolor="black">PC -- ADSL$B%b%G%`(B -- $B%$%s%?!<%M%C%H(B</td>
 </tr>
-<tr><td bgcolor="black">○</td>
-<td bgcolor="black">PC -- AirH&quot;… インターネット</td>
+<tr><td bgcolor="black">$B!{(B</td>
+<td bgcolor="black">PC -- AirH&quot;$B!D(B $B%$%s%?!<%M%C%H(B</td>
 </tr>
 </table></td></tr></table>
 
 <div align="center">
-「…」は無線、「--」は有線</div>
+$B!V!D!W$OL5@~!"!V(B--$B!W$OM-@~(B</div>
 
 
-<p align="center" class="SAY1"> どこが悪いねん！ </p>
+<p align="center" class="SAY1"> $B$I$3$,0-$$$M$s!*(B </p>
 
 
-<p>メルコのページを参照してみると…おぉ、<a href="http://buffalo.melcoinc.co.jp/qa/wireless/b2ag0140.html" target="_blank">FAQ</a>
-にあったではないですか。</p>
+<p>$B%a%k%3$N%Z!<%8$r;2>H$7$F$_$k$H!D$*$)!"(B<a href="http://buffalo.melcoinc.co.jp/qa/wireless/b2ag0140.html" target="_blank">FAQ</a>
+$B$K$"$C$?$G$O$J$$$G$9$+!#(B</p>
 <dl>
 <dt></dt>
 <dt>Q.
 </dt>
-<dd> Yahoo！BBでインターネットにつながりません。</dd>
+<dd> Yahoo$B!*(BBB$B$G%$%s%?!<%M%C%H$K$D$J$,$j$^$;$s!#(B</dd>
 <dt>A.
 </dt>
-<dd> Yahoo！BB回線の場合、出荷時設定でインターネットにつながります。<br />　⇒ と以下初期化の方法がつらつらと…</dd>
+<dd> Yahoo$B!*(BBB$B2s@~$N>l9g!"=P2Y;~@_Dj$G%$%s%?!<%M%C%H$K$D$J$,$j$^$9!#(B<br />$B!!"M(B $B$H0J2<=i4|2=$NJ}K!$,$D$i$D$i$H!D(B</dd>
 </dl>
 
-<p>やってみましたら、<strong>確かに直りました</strong><em>(ほんまかい)</em>。でも、できれば、何が悪かったか、明らかにしてほしいなぁと。なんとなく、内部のフラグが線の差し替えの時に狂ったんだろなぁとは思うんですがね…。</p>
-<p>巷の評判を聞くに、なんとなく、ヤフーとメルコって、ある意味、ゴールデンコンビのような気がしないでもない。</p>
-<p class="SEP" align="center">⊂⌒~⊃。Д。）⊃</p>
+<p>$B$d$C$F$_$^$7$?$i!"(B<strong>$B3N$+$KD>$j$^$7$?(B</strong><em>($B$[$s$^$+$$(B)</em>$B!#$G$b!"$G$-$l$P!"2?$,0-$+$C$?$+!"L@$i$+$K$7$F$[$7$$$J$!$H!#$J$s$H$J$/!"FbIt$N%U%i%0$,@~$N:9$7BX$($N;~$K68$C$?$s$@$m$J$!$H$O;W$&$s$G$9$,$M!D!#(B</p>
+<p>$B9+$NI>H=$rJ9$/$K!"$J$s$H$J$/!"%d%U!<$H%a%k%3$C$F!"$"$k0UL#!"%4!<%k%G%s%3%s%S$N$h$&$J5$$,$7$J$$$G$b$J$$!#(B</p>
+<p class="SEP" align="center">$B">"^(B~$B"?!#'%!#!K"?(B</p>
 
 
 <p><table align="left" cellspacing="0" cellpadding="0">
 <tr><td><span class="FIRSTLETTER">
 <a name="2003.09.07.2" href="#2003.09.07.2"
- style="text-decoration:none">っ</a></td></tr></table>
-て、何のために、こんなことをしているかというと、自宅に勉強用に DB サーバを用意したかったからなんですね。</p>
-<p>「サーバを用意するなら、まずネットワークから」と別に誰も言ってませんが<sup style="font-size:x-small"><a href="#2003.09.07.2.1" title="誰か言ってたらすみません" name="2003.09.07.2.1.">*2</a></sup>、ウェブからファイルをとってきたりというのは結構ありますから、外部環境を整えるのは大切でしょう。それに、寝ながら DBサーバにログインするには無線LAN は必要不可欠なのです。別に気がついたら<strong>手段と目的が入れ替わってた</strong>わけじゃないですよ、ええ。肝心の DB サーバが構築できていないのは単に時間が足りなくなっただけです。</p>
-<p>しかし、インストールマニアな人ってよく聞くけど、実際インストールする時間だけでなく、周辺機器の対応状況調べたり、ドライバーをダウンロードしたり、結構時間かかるだろうに、よくやるなぁ。</p>
+ style="text-decoration:none">$B$C(B</a></td></tr></table>
+$B$F!"2?$N$?$a$K!"$3$s$J$3$H$r$7$F$$$k$+$H$$$&$H!"<+Bp$KJY6/MQ$K(B DB $B%5!<%P$rMQ0U$7$?$+$C$?$+$i$J$s$G$9$M!#(B</p>
+<p>$B!V%5!<%P$rMQ0U$9$k$J$i!"$^$:%M%C%H%o!<%/$+$i!W$HJL$KC/$b8@$C$F$^$;$s$,(B<sup style="font-size:x-small"><a href="#2003.09.07.2.1" title="$BC/$+8@$C$F$?$i$9$_$^$;$s(B" name="2003.09.07.2.1.">*2</a></sup>$B!"%&%'%V$+$i%U%!%$%k$r$H$C$F$-$?$j$H$$$&$N$O7k9=$"$j$^$9$+$i!"30It4D6-$r@0$($k$N$OBg@Z$G$7$g$&!#$=$l$K!"?2$J$,$i(B DB$B%5!<%P$K%m%0%$%s$9$k$K$OL5@~(BLAN $B$OI,MWIT2D7g$J$N$G$9!#JL$K5$$,$D$$$?$i(B<strong>$B<jCJ$HL\E*$,F~$lBX$o$C$F$?(B</strong>$B$o$1$8$c$J$$$G$9$h!"$($(!#4N?4$N(B DB $B%5!<%P$,9=C[$G$-$F$$$J$$$N$OC1$K;~4V$,B-$j$J$/$J$C$?$@$1$G$9!#(B</p>
+<p>$B$7$+$7!"%$%s%9%H!<%k%^%K%"$J?M$C$F$h$/J9$/$1$I!"<B:]%$%s%9%H!<%k$9$k;~4V$@$1$G$J$/!"<~JU5!4o$NBP1~>u67D4$Y$?$j!"%I%i%$%P!<$r%@%&%s%m!<%I$7$?$j!"7k9=;~4V$+$+$k$@$m$&$K!"$h$/$d$k$J$!!#(B</p>
 <div style="margin-top:5pt">
-<div class="FOOTNOTE"><sup><a name="2003.09.07.2.1" href="#2003.09.07.2.1.">*2</a></sup>誰か言ってたらすみません</div>
+<div class="FOOTNOTE"><sup><a name="2003.09.07.2.1" href="#2003.09.07.2.1.">*2</a></sup>$BC/$+8@$C$F$?$i$9$_$^$;$s(B</div>
 
 </div>
-<p class="SEP" align="center">⊂⌒~⊃。Д。）⊃</p>
+<p class="SEP" align="center">$B">"^(B~$B"?!#'%!#!K"?(B</p>
 
 
 <p><table align="left" cellspacing="0" cellpadding="0">
 <tr><td><span class="FIRSTLETTER">
 <a name="2003.09.07.3" href="#2003.09.07.3"
  style="text-decoration:none">W</a></td></tr></table>
-indows 環境に擬似 UNIX 環境を構築している人は本ページ読者には少なからずいると思いますが、ディレクトリ構成とか、どうされているんでしょう？</p>
-<p>私は D:\home を環境変数 HOME に設定し、かつ、マイドキュメントにも設定していて、しばらく幸せだったんですが、エクスプローラで開いたときに、.bashrc とか _nya などのドットファイルの類が丸見えになり、かつ邪魔なので気になってきました。思うに</p>
+indows $B4D6-$K5<;w(B UNIX $B4D6-$r9=C[$7$F$$$k?M$OK\%Z!<%8FI<T$K$O>/$J$+$i$:$$$k$H;W$$$^$9$,!"%G%#%l%/%H%j9=@.$H$+!"$I$&$5$l$F$$$k$s$G$7$g$&!)(B</p>
+<p>$B;d$O(B D:\home $B$r4D6-JQ?t(B HOME $B$K@_Dj$7!"$+$D!"%^%$%I%-%e%a%s%H$K$b@_Dj$7$F$$$F!"$7$P$i$/9,$;$@$C$?$s$G$9$,!"%(%/%9%W%m!<%i$G3+$$$?$H$-$K!"(B.bashrc $B$H$+(B _nya $B$J$I$N%I%C%H%U%!%$%k$NN`$,4]8+$($K$J$j!"$+$D<YKb$J$N$G5$$K$J$C$F$-$^$7$?!#;W$&$K(B</p>
 <ol>
-    <li>$HOME/ をマイドキュメントにする。</li>
-    <li>$HOME/My Documents をマイドキュメントにする。</li>
-    <li>マイドキュメントのサブフォルダに HOME を設定する。</li>
-    <li>マイドキュメントと全く関係ないところに HOME を設定する。</li>
+    <li>$HOME/ $B$r%^%$%I%-%e%a%s%H$K$9$k!#(B</li>
+    <li>$HOME/My Documents $B$r%^%$%I%-%e%a%s%H$K$9$k!#(B</li>
+    <li>$B%^%$%I%-%e%a%s%H$N%5%V%U%)%k%@$K(B HOME $B$r@_Dj$9$k!#(B</li>
+    <li>$B%^%$%I%-%e%a%s%H$HA4$/4X78$J$$$H$3$m$K(B HOME $B$r@_Dj$9$k!#(B</li>
 </ol>
 
 
-<p>などいろいろあると思いますが、どれも一長一短あるような気がする。うーん。</p>
+<p>$B$J$I$$$m$$$m$"$k$H;W$$$^$9$,!"$I$l$b0lD90lC;$"$k$h$&$J5$$,$9$k!#$&!<$s!#(B</p>
 <ul>
-<li><b class="doken">2ch</b> <a href="http://pc.2ch.net/test/read.cgi/os/1062770929/" target="_blank">OS/2って？ 【WARP4】</a>
-    <div class="COMMENT"> OS/2 スレッドの Part.4 が始まりました。OS/2 七資産さん、お疲れ様です。</div>
+<li><b class="doken">2ch</b> <a href="http://pc.2ch.net/test/read.cgi/os/1062770929/" target="_blank">OS/2$B$C$F!)(B $B!Z(BWARP4$B![(B</a>
+    <div class="COMMENT"> OS/2 $B%9%l%C%I$N(B Part.4 $B$,;O$^$j$^$7$?!#(BOS/2 $B<7;q;:$5$s!"$*Hh$lMM$G$9!#(B</div>
 </li>
-<li><a href="http://www.famitsu.com/game/coming/2003/08/30/104,1062246523,15705,0,0.html" target="_blank">PCで発売された懐かしのアクションアドベンチャーが復活！ 『レリクス』</a>
-    (<a href="http://kitaj.no-ip.com/tdiary/20030905.html#p03" target="_blank">今日のなんでやねん</a>より)
-    <div class="COMMENT"> どうして XBox だけなんだよ！--- おれにだってわからないことぐらい…ある！</div>
+<li><a href="http://www.famitsu.com/game/coming/2003/08/30/104,1062246523,15705,0,0.html" target="_blank">PC$B$GH/Gd$5$l$?2{$+$7$N%"%/%7%g%s%"%I%Y%s%A%c!<$,I|3h!*(B $B!X%l%j%/%9!Y(B</a>
+    (<a href="http://kitaj.no-ip.com/tdiary/20030905.html#p03" target="_blank">$B:#F|$N$J$s$G$d$M$s(B</a>$B$h$j(B)
+    <div class="COMMENT"> $B$I$&$7$F(B XBox $B$@$1$J$s$@$h!*(B--- $B$*$l$K$@$C$F$o$+$i$J$$$3$H$0$i$$!D$"$k!*(B</div>
 </li>
-<li><a href="http://tryasp.winscom.co.jp/document/vbscript/vbstoc.htm" target="_blank">VBScript ランゲージリファレンス</a></li>
-<li><a href="http://members.at.infoseek.co.jp/m6809/index-j.html" target="_blank">Rubyで超お手軽SNMP!</a>
-    (<a href="http://www.otsune.com/diary/2003/09/04.html#200309045" target="_blank">void GraphicWizardsLair( void ); //</a>より)
-    <div class="COMMENT"> おまいはどの言語をやりたいのか、はっきりせいと問い詰められそうです。実のところ、その言語において、作るために必要なコマンドを「その時に覚えているかどうか」が一番のファクターでございます。</div>
-<div class="COMMENT"> ところで… C言語・Perl・Ruby から system 関数呼ぶのになんとなく抵抗があるのは私だけでしょうか？そのせいで、何かと bash で書いてしまいがちになってしまいます。</div>
+<li><a href="http://tryasp.winscom.co.jp/document/vbscript/vbstoc.htm" target="_blank">VBScript $B%i%s%2!<%8%j%U%!%l%s%9(B</a></li>
+<li><a href="http://members.at.infoseek.co.jp/m6809/index-j.html" target="_blank">Ruby$B$GD6$*<j7Z(BSNMP!</a>
+    (<a href="http://www.otsune.com/diary/2003/09/04.html#200309045" target="_blank">void GraphicWizardsLair( void ); //</a>$B$h$j(B)
+    <div class="COMMENT"> $B$*$^$$$O$I$N8@8l$r$d$j$?$$$N$+!"$O$C$-$j$;$$$HLd$$5M$a$i$l$=$&$G$9!#<B$N$H$3$m!"$=$N8@8l$K$*$$$F!":n$k$?$a$KI,MW$J%3%^%s%I$r!V$=$N;~$K3P$($F$$$k$+$I$&$+!W$,0lHV$N%U%!%/%?!<$G$4$6$$$^$9!#(B</div>
+<div class="COMMENT"> $B$H$3$m$G!D(B C$B8@8l!&(BPerl$B!&(BRuby $B$+$i(B system $B4X?t8F$V$N$K$J$s$H$J$/Dq93$,$"$k$N$O;d$@$1$G$7$g$&$+!)$=$N$;$$$G!"2?$+$H(B bash $B$G=q$$$F$7$^$$$,$A$K$J$C$F$7$^$$$^$9!#(B</div>
 </li>
-<li><a href="http://allabout.co.jp/computer/hpcreate/closeup/CU20030902A/index.htm" target="_blank">スタイルシート活用講座[8] 文字間隔を空白で調節してはダメ</a></li>
-<li><a href="http://papalagi.org/diary/200309.html#20030904" target="_blank">続・knoppix でバックアップ</a>
-    <div class="COMMENT"> 初回の <a href="http://papalagi.org/diary/200309.html#20030901" target="_blank">knoppix でバックアップ</a>と合わせてドゾー。</div>
+<li><a href="http://allabout.co.jp/computer/hpcreate/closeup/CU20030902A/index.htm" target="_blank">$B%9%?%$%k%7!<%H3hMQ9V:B(B[8] $BJ8;z4V3V$r6uGr$GD4@a$7$F$O%@%a(B</a></li>
+<li><a href="http://papalagi.org/diary/200309.html#20030904" target="_blank">$BB3!&(Bknoppix $B$G%P%C%/%"%C%W(B</a>
+    <div class="COMMENT"> $B=i2s$N(B <a href="http://papalagi.org/diary/200309.html#20030901" target="_blank">knoppix $B$G%P%C%/%"%C%W(B</a>$B$H9g$o$;$F%I%>!<!#(B</div>
 </li>
-<li><a href="http://www.vector.co.jp/soft/win95/net/se240895.html" target="_blank">メールサーバ直送暗号化通信対応軽量 SMTP サーバ / POP3 Proxy サーバ</a>
-    <div class="COMMENT"> プロバイダーの SMTP サーバは From: 行を変えられないから、AirH" でお客さんへのメール出す時、個人アドレスが晒されてしまう、どうしよう…という時はコレ<em>(まわりくどい)</em>。自前で簡易 SMTP サーバを立てるので、そういう制限はありませんし、相手先に直送するので、配送失敗がすぐ分かります。</div>
-<div class="COMMENT"> でも、サーバサイドの有料ウィルスチェッカサービスを捨てるのはもったいない。もちろん、PC の対ウィルスソフトでチェックするのも手なんですが、劣悪な電波状態での AirH" 送信失敗率がさらに上がるんですよね。</div>
+<li><a href="http://www.vector.co.jp/soft/win95/net/se240895.html" target="_blank">$B%a!<%k%5!<%PD>Aw0E9f2=DL?.BP1~7ZNL(B SMTP $B%5!<%P(B / POP3 Proxy $B%5!<%P(B</a>
+    <div class="COMMENT"> $B%W%m%P%$%@!<$N(B SMTP $B%5!<%P$O(B From: $B9T$rJQ$($i$l$J$$$+$i!"(BAirH" $B$G$*5R$5$s$X$N%a!<%k=P$9;~!"8D?M%"%I%l%9$,;/$5$l$F$7$^$&!"$I$&$7$h$&!D$H$$$&;~$O%3%l(B<em>($B$^$o$j$/$I$$(B)</em>$B!#<+A0$G4J0W(B SMTP $B%5!<%P$rN)$F$k$N$G!"$=$&$$$&@)8B$O$"$j$^$;$s$7!"Aj<j@h$KD>Aw$9$k$N$G!"G[Aw<:GT$,$9$0J,$+$j$^$9!#(B</div>
+<div class="COMMENT"> $B$G$b!"%5!<%P%5%$%I$NM-NA%&%#%k%9%A%'%C%+%5!<%S%9$r<N$F$k$N$O$b$C$?$$$J$$!#$b$A$m$s!"(BPC $B$NBP%&%#%k%9%=%U%H$G%A%'%C%/$9$k$N$b<j$J$s$G$9$,!"Nt0-$JEEGH>uBV$G$N(B AirH" $BAw?.<:GTN($,$5$i$K>e$,$k$s$G$9$h$M!#(B</div>
 </li>
-<li><a href="http://scan.sygatetech.com/" target="_blank">Sygaet Online Serviceによるポートスキャンサービスによるポートのセキュリティ・チェック</a>
-    (<a href="http://www.be.wakwak.com/~yokohama/bb/airstation/as1.htm" target="_blank">AirStation WLAR-L11-L Setup</a>より)
-    <div class="COMMENT"> これで一応チェックしてみました。合格っぽかったです。</div>
+<li><a href="http://scan.sygatetech.com/" target="_blank">Sygaet Online Service$B$K$h$k%]!<%H%9%-%c%s%5!<%S%9$K$h$k%]!<%H$N%;%-%e%j%F%#!&%A%'%C%/(B</a>
+    (<a href="http://www.be.wakwak.com/~yokohama/bb/airstation/as1.htm" target="_blank">AirStation WLAR-L11-L Setup</a>$B$h$j(B)
+    <div class="COMMENT"> $B$3$l$G0l1~%A%'%C%/$7$F$_$^$7$?!#9g3J$C$]$+$C$?$G$9!#(B</div>
 </li>
 </ul>
 
-<p>お悔やみ</p>
+<p>$B$*2y$d$_(B</p>
 <ul>
-<li><a href="http://www.asahi.com/obituaries/update/0905/002.html" target="_blank">漫画「ナニワ金融道」の作者・青木雄二さん死去</a>
-    (<a href="http://capsctrl.que.jp/kdmsnr/diary/?date=20030905#p04" target="_blank">capsctrldays</a>より)</li>
-<li><a href="http://news.goo.ne.jp/news/sanspo/geino/20030902/20030902-s-11.html" target="_blank">さらば男よ…チャールズ・ブロンソンさん死去</a>
+<li><a href="http://www.asahi.com/obituaries/update/0905/002.html" target="_blank">$BL!2h!V%J%K%o6bM;F;!W$N:n<T!&@DLZM:Fs$5$s;`5n(B</a>
+    (<a href="http://capsctrl.que.jp/kdmsnr/diary/?date=20030905#p04" target="_blank">capsctrldays</a>$B$h$j(B)</li>
+<li><a href="http://news.goo.ne.jp/news/sanspo/geino/20030902/20030902-s-11.html" target="_blank">$B$5$i$PCK$h!D%A%c!<%k%:!&%V%m%s%=%s$5$s;`5n(B</a>
 
 </li>
 </ul>
 
-<p class="SEP" align="center">⊂⌒~⊃。Д。）⊃</p>
+<p class="SEP" align="center">$B">"^(B~$B"?!#'%!#!K"?(B</p>
 
 
 <p><table align="left" cellspacing="0" cellpadding="0">
 <tr><td><span class="FIRSTLETTER">
 <a name="2003.09.07.4" href="#2003.09.07.4"
- style="text-decoration:none">ソ</a></td></tr></table>
-フマップ天王寺店に行ったが、Virtual PC は影も形も見当たらず。サポートのないソフトはさすがに売るわけには参りませんか。とほほ。</p>
-<p>このままでは、せっかく作った仮想OS/2環境が、半月くらいであぼ〜んしてしまいますよ。しょぼーん。</p>
+ style="text-decoration:none">$B%=(B</a></td></tr></table>
+$B%U%^%C%WE72&;{E9$K9T$C$?$,!"(BVirtual PC $B$O1F$b7A$b8+Ev$?$i$:!#%5%]!<%H$N$J$$%=%U%H$O$5$9$,$KGd$k$o$1$K$O;2$j$^$;$s$+!#$H$[$[!#(B</p>
+<p>$B$3$N$^$^$G$O!"$;$C$+$/:n$C$?2>A[(BOS/2$B4D6-$,!"H>7n$/$i$$$G$"$\!A$s$7$F$7$^$$$^$9$h!#$7$g$\!<$s!#(B</p>
 <!--section-->
 <H2><A NAME="2003.09.01">Beatiful Programmer</A>
-<SMALL>　(2003.09.01)</SMALL></H2>
+<SMALL>$B!!(B(2003.09.01)</SMALL></H2>
 
 
 
@@ -387,169 +387,169 @@ indows 環境に擬似 UNIX 環境を構築している人は本ページ読者�
 <tr><td><span class="FIRSTLETTER">
 <a name="2003.09.01.1" href="#2003.09.01.1"
  style="text-decoration:none">9</a></td></tr></table>
-月ですか…。8月1日に戻ってなくてよかった。</p>
-<p>んなアホウな。それじゃあ、まるで<a href="http://user.ecc.u-tokyo.ac.jp/~c00231/translation/urusei/sbd.html" target="_blank">Beautiful Dreamer</a>ですよ。</p>
-<p>起きているのに、何か寝ぼけているような気がする。マトリックスの見すぎです。</p>
-<p class="SEP" align="center">⊂⌒~⊃。Д。）⊃</p>
+$B7n$G$9$+!D!#(B8$B7n(B1$BF|$KLa$C$F$J$/$F$h$+$C$?!#(B</p>
+<p>$B$s$J%"%[%&$J!#$=$l$8$c$"!"$^$k$G(B<a href="http://user.ecc.u-tokyo.ac.jp/~c00231/translation/urusei/sbd.html" target="_blank">Beautiful Dreamer</a>$B$G$9$h!#(B</p>
+<p>$B5/$-$F$$$k$N$K!"2?$+?2$\$1$F$$$k$h$&$J5$$,$9$k!#%^%H%j%C%/%9$N8+$9$.$G$9!#(B</p>
+<p class="SEP" align="center">$B">"^(B~$B"?!#'%!#!K"?(B</p>
 
 
 <p><table align="left" cellspacing="0" cellpadding="0">
 <tr><td><span class="FIRSTLETTER">
 <a name="2003.09.01.2" href="#2003.09.01.2"
- style="text-decoration:none">は</a></td></tr></table>
-てなアンテナって、URL 指定が「<tt>http://a.hatena.ne.jp/go?飛び先ＵＲＬ</tt>」みたいになっている。まぁ、そうやっている理由は分かるんだけど<sup style="font-size:x-small"><a href="#2003.09.01.2.1" title="単純に末尾に ?YYYYMMDDhhmmss などの文字列をつけると、動的なページでは動かなくなる可能性が高い" name="2003.09.01.2.1.">*3</a></sup>
-これじゃあ、アンテナサーバが重いと、リンク先にも飛べない。</p>
-<p>JavaScript とか何とかでうまいことやって、アンテナサーバなしでリンクくらいたどれるようにならないかな…<em>(言ってること分かるかな〜？)</em>。</p>
+ style="text-decoration:none">$B$O(B</a></td></tr></table>
+$B$F$J%"%s%F%J$C$F!"(BURL $B;XDj$,!V(B<tt>http://a.hatena.ne.jp/go?$BHt$S@h#U#R#L(B</tt>$B!W$_$?$$$K$J$C$F$$$k!#$^$!!"$=$&$d$C$F$$$kM}M3$OJ,$+$k$s$@$1$I(B<sup style="font-size:x-small"><a href="#2003.09.01.2.1" title="$BC1=c$KKvHx$K(B ?YYYYMMDDhhmmss $B$J$I$NJ8;zNs$r$D$1$k$H!"F0E*$J%Z!<%8$G$OF0$+$J$/$J$k2DG=@-$,9b$$(B" name="2003.09.01.2.1.">*3</a></sup>
+$B$3$l$8$c$"!"%"%s%F%J%5!<%P$,=E$$$H!"%j%s%/@h$K$bHt$Y$J$$!#(B</p>
+<p>JavaScript $B$H$+2?$H$+$G$&$^$$$3$H$d$C$F!"%"%s%F%J%5!<%P$J$7$G%j%s%/$/$i$$$?$I$l$k$h$&$K$J$i$J$$$+$J!D(B<em>($B8@$C$F$k$3$HJ,$+$k$+$J!A!)(B)</em>$B!#(B</p>
 <ul>
-<li><a href="http://papalagi.org/diary/200309.html#20030901" target="_blank">knoppix でバックアップ</a>
-    <div class="COMMENT"> なるほど、うまい方法を考えられたもんです。TO BE CONTINUED みたいですが、今後に期待age。</div>
+<li><a href="http://papalagi.org/diary/200309.html#20030901" target="_blank">knoppix $B$G%P%C%/%"%C%W(B</a>
+    <div class="COMMENT"> $B$J$k$[$I!"$&$^$$J}K!$r9M$($i$l$?$b$s$G$9!#(BTO BE CONTINUED $B$_$?$$$G$9$,!":#8e$K4|BT(Bage$B!#(B</div>
 </li>
 </ul>
 
 <div style="margin-top:5pt">
-<div class="FOOTNOTE"><sup><a name="2003.09.01.2.1" href="#2003.09.01.2.1.">*3</a></sup>単純に末尾に ?YYYYMMDDhhmmss などの文字列をつけると、
-動的なページでは動かなくなる可能性が高い</div>
+<div class="FOOTNOTE"><sup><a name="2003.09.01.2.1" href="#2003.09.01.2.1.">*3</a></sup>$BC1=c$KKvHx$K(B ?YYYYMMDDhhmmss $B$J$I$NJ8;zNs$r$D$1$k$H!"(B
+$BF0E*$J%Z!<%8$G$OF0$+$J$/$J$k2DG=@-$,9b$$(B</div>
 
 </div>
 <!--section-->
-<H2><A NAME="2003.08.31">かえってきた仮想OS/2</A>
-<SMALL>　(2003.08.31)</SMALL></H2>
+<H2><A NAME="2003.08.31">$B$+$($C$F$-$?2>A[(BOS/2</A>
+<SMALL>$B!!(B(2003.08.31)</SMALL></H2>
 
 
 
 <p><table align="left" cellspacing="0" cellpadding="0">
 <tr><td><span class="FIRSTLETTER">
 <a name="2003.08.31.1" href="#2003.08.31.1"
- style="text-decoration:none">や</a></td></tr></table>
-たー、OS/2 を Virtual PC にインストールできたヨ!
+ style="text-decoration:none">$B$d(B</a></td></tr></table>
+$B$?!<!"(BOS/2 $B$r(B Virtual PC $B$K%$%s%9%H!<%k$G$-$?%h(B!
 
 </p>
 <div align="center">
 <a href="./n09.files/VOS2-full.png"
 ><img src="./n09.files/VOS2-mini.jpg" width="384" height="231" /></a>
-<br />(フルサイズ140KB)
+<br />($B%U%k%5%$%:(B140KB)
 </div>
 
 
-<p>といっても、前回トライした Warp 4.5 ではなく、Warp 4.0 ではありますが。<a href="http://www.geocities.co.jp/SiliconValley/2994/" target="_blank">euee のおうち</a>というサイトを見ると、4.0 だと別段問題なく導入できているように見えましたので…とりあえず、4.5 はあきらめました。<em>(根性なし)</em>
+<p>$B$H$$$C$F$b!"A02s%H%i%$$7$?(B Warp 4.5 $B$G$O$J$/!"(BWarp 4.0 $B$G$O$"$j$^$9$,!#(B<a href="http://www.geocities.co.jp/SiliconValley/2994/" target="_blank">euee $B$N$*$&$A(B</a>$B$H$$$&%5%$%H$r8+$k$H!"(B4.0 $B$@$HJLCJLdBj$J$/F3F~$G$-$F$$$k$h$&$K8+$($^$7$?$N$G!D$H$j$"$($:!"(B4.5 $B$O$"$-$i$a$^$7$?!#(B<em>($B:,@-$J$7(B)</em>
 
 </p>
-<p>第二の難関はネットワーク設定で、ルータが今使えず、DHCP で得られるIPが一つしかないので、どないしょーと思いましたが、最終的には、ホスト側(XP)に<a href="http://www.microsoft.com/japan/msdn/library/default.asp?url=/japan/msdn/library/ja/wcepb40/htm/pbtskInstallingMicrosoftLoopbackAdapter.asp" target="_blank">ループバックのネットワークアダプタを追加</a>して、VirtualPC の使用アダプタをそちらに変更することで、ゲスト⇔ホストと、ホスト⇔外部の通信を別個に確立することにしました。(参考：<a href="http://6908.teacup.com/thinkinmachinemacb/bbs" target="_blank">Virtual PC一問一答</a>)
+<p>$BBhFs$NFq4X$O%M%C%H%o!<%/@_Dj$G!"%k!<%?$,:#;H$($:!"(BDHCP $B$GF@$i$l$k(BIP$B$,0l$D$7$+$J$$$N$G!"$I$J$$$7$g!<$H;W$$$^$7$?$,!":G=*E*$K$O!"%[%9%HB&(B(XP)$B$K(B<a href="http://www.microsoft.com/japan/msdn/library/default.asp?url=/japan/msdn/library/ja/wcepb40/htm/pbtskInstallingMicrosoftLoopbackAdapter.asp" target="_blank">$B%k!<%W%P%C%/$N%M%C%H%o!<%/%"%@%W%?$rDI2C(B</a>$B$7$F!"(BVirtualPC $B$N;HMQ%"%@%W%?$r$=$A$i$KJQ99$9$k$3$H$G!"%2%9%H"N%[%9%H$H!"%[%9%H"N30It$NDL?.$rJL8D$K3NN)$9$k$3$H$K$7$^$7$?!#(B($B;29M!'(B<a href="http://6908.teacup.com/thinkinmachinemacb/bbs" target="_blank">Virtual PC$B0lLd0lEz(B</a>)
 
 </p>
-<p>NetBEUI は、実在のPCでもうまくいっていなかったからおいといて<em>(笑)</em>、emx その他を ftp で転送して、さて、展開と思ったところで、ぎゃ〜ん、キーボードが効かなくなった。う〜ん、なんか不安定だなぁ。あと、ブートも「とてつもなく」遅いし。<em>(なんか、体感20分くらいかかってるような気がしますよ)</em>
+<p>NetBEUI $B$O!"<B:_$N(BPC$B$G$b$&$^$/$$$C$F$$$J$+$C$?$+$i$*$$$H$$$F(B<em>($B>P(B)</em>$B!"(Bemx $B$=$NB>$r(B ftp $B$GE>Aw$7$F!"$5$F!"E83+$H;W$C$?$H$3$m$G!"$.$c!A$s!"%-!<%\!<%I$,8z$+$J$/$J$C$?!#$&!A$s!"$J$s$+IT0BDj$@$J$!!#$"$H!"%V!<%H$b!V$H$F$D$b$J$/!WCY$$$7!#(B<em>($B$J$s$+!"BN46(B20$BJ,$/$i$$$+$+$C$F$k$h$&$J5$$,$7$^$9$h(B)</em>
 
 </p>
-<p>ところで、<a href="http://www.microsoft.com/japan/windowsxp/virtualpc/" target="_blank">Microsoft Virtual PC公式ページ</a>によりますと、2004年初旬まで製品が購入できないとあります。通販できないってことか…では、店頭で買うか…は、長期出張！か、買えるのか！？</p>
-<p>まぁ、気をとりなおして、NYAOS-II をコンパイルしよう。げっ、ファイルシステムを FAT でインストールしてたよ。ファイル名が長すぎて、コンパイルでことごとく弾かれる #include 文…</p>
-<p align="center" class="SAY1"> もう、寝る！ </p>
+<p>$B$H$3$m$G!"(B<a href="http://www.microsoft.com/japan/windowsxp/virtualpc/" target="_blank">Microsoft Virtual PC$B8x<0%Z!<%8(B</a>$B$K$h$j$^$9$H!"(B2004$BG/=i=\$^$G@=IJ$,9XF~$G$-$J$$$H$"$j$^$9!#DLHN$G$-$J$$$C$F$3$H$+!D$G$O!"E9F,$GGc$&$+!D$O!"D94|=PD%!*$+!"Gc$($k$N$+!*!)(B</p>
+<p>$B$^$!!"5$$r$H$j$J$*$7$F!"(BNYAOS-II $B$r%3%s%Q%$%k$7$h$&!#$2$C!"%U%!%$%k%7%9%F%`$r(B FAT $B$G%$%s%9%H!<%k$7$F$?$h!#%U%!%$%kL>$,D9$9$.$F!"%3%s%Q%$%k$G$3$H$4$H$/CF$+$l$k(B #include $BJ8!D(B</p>
+<p align="center" class="SAY1"> $B$b$&!"?2$k!*(B </p>
 
 
 <ul>
-<li><b class="doken">2ch</b> <a href="http://comic.2ch.net/test/read.cgi/csaloon/1031128525" target="_blank">最近、80年代ぽい絵が新鮮に感じる</a>
-    (<a href="http://artifact-jp.com/" target="_blank">ARTIFACT</a>より)
-    <div class="COMMENT"> 妙に記号化が進んで、不自然に感じられる最近の漫画/アニメーションの画風に違和感を感じる方はこのスレを読むべし？ただし、分かる人にしか分からない話が多すぎるかも。</div>
+<li><b class="doken">2ch</b> <a href="http://comic.2ch.net/test/read.cgi/csaloon/1031128525" target="_blank">$B:G6a!"(B80$BG/Be$]$$3($,?7A/$K46$8$k(B</a>
+    (<a href="http://artifact-jp.com/" target="_blank">ARTIFACT</a>$B$h$j(B)
+    <div class="COMMENT"> $BL/$K5-9f2=$,?J$s$G!"IT<+A3$K46$8$i$l$k:G6a$NL!2h(B/$B%"%K%a!<%7%g%s$N2hIw$K0cOB46$r46$8$kJ}$O$3$N%9%l$rFI$`$Y$7!)$?$@$7!"J,$+$k?M$K$7$+J,$+$i$J$$OC$,B?$9$.$k$+$b!#(B</div>
 </li>
-<li><b class="doken">2ch</b> <a href="http://comic3.2ch.net/test/read.cgi/x3/1061995883/-100" target="_blank">もうやらないからな、誰が二度と宿題なんか！</a>
-    <div class="COMMENT"> あー、そういえば夏休み最後の日だったんですね。わたしより苦しい人が今日だけは沢山<em>(ぉぃ)</em>
+<li><b class="doken">2ch</b> <a href="http://comic3.2ch.net/test/read.cgi/x3/1061995883/-100" target="_blank">$B$b$&$d$i$J$$$+$i$J!"C/$,FsEY$H=IBj$J$s$+!*(B</a>
+    <div class="COMMENT"> $B$"!<!"$=$&$$$($P2F5Y$_:G8e$NF|$@$C$?$s$G$9$M!#$o$?$7$h$j6l$7$$?M$,:#F|$@$1$OBt;3(B<em>($B$)$#(B)</em>
 
 </div>
 </li>
 </ul>
 
 <!--section-->
-<H2><A NAME="2003.08.30">ヒマイノリティーリポート</A>
-<SMALL>　(2003.08.30)</SMALL></H2>
+<H2><A NAME="2003.08.30">$B%R%^%$%N%j%F%#!<%j%]!<%H(B</A>
+<SMALL>$B!!(B(2003.08.30)</SMALL></H2>
 
 
 
 <p><table align="left" cellspacing="0" cellpadding="0">
 <tr><td><span class="FIRSTLETTER">
 <a name="2003.08.30.1" href="#2003.08.30.1"
- style="text-decoration:none">家</a></td></tr></table>
-に引きこもっていてはイカン！と思って、近所に買い物に出るが、だんだん息苦しくなってくる。必要最小限の購入<em>(何買ったんだ？)</em>を済ませ、退散。</p>
-<p>うーん、いろいろ、やばい予感。</p>
+ style="text-decoration:none">$B2H(B</a></td></tr></table>
+$B$K0z$-$3$b$C$F$$$F$O%$%+%s!*$H;W$C$F!"6a=j$KGc$$J*$K=P$k$,!"$@$s$@$sB)6l$7$/$J$C$F$/$k!#I,MW:G>.8B$N9XF~(B<em>($B2?Gc$C$?$s$@!)(B)</em>$B$r:Q$^$;!"B`;6!#(B</p>
+<p>$B$&!<$s!"$$$m$$$m!"$d$P$$M=46!#(B</p>
 <ul>
 <li><a href="http://www.misuzilla.org/dist/net/mdumpfs/" target="_blank">mdumpfs</a>
-    (<a href="http://nmnl.jp/diary/20030830.html#p05" target="_blank">A DAY IN THE LIFE</a>より)
-    <div class="COMMENT"> ハードリンクを駆使して、必要最小限のディスク消費量で、日々のディスクのスナップショットを作成してゆくソフトウェア<ul>
+    (<a href="http://nmnl.jp/diary/20030830.html#p05" target="_blank">A DAY IN THE LIFE</a>$B$h$j(B)
+    <div class="COMMENT"> $B%O!<%I%j%s%/$r6n;H$7$F!"I,MW:G>.8B$N%G%#%9%/>CHqNL$G!"F|!9$N%G%#%9%/$N%9%J%C%W%7%g%C%H$r:n@.$7$F$f$/%=%U%H%&%'%"(B<ul>
 	<li><a href="http://plan9.aichi-u.ac.jp/dumpfs/" target="_blank">dumpfs</a>(Plan9)</li>
 	<li><a href="http://namazu.org/~satoru/pdumpfs/index.html.ja" target="_blank">pdumpfs</a>(UNIX)</li>
 	</ul>
-	の Windows 版ともいえるものです。WindowsNT系列ならハードリンクがあるから、実現できるはずと誰もが思っていたと思いますが…やってくれました。ただし、2000,XP,2003 Server のみですが。</div>
+	$B$N(B Windows $BHG$H$b$$$($k$b$N$G$9!#(BWindowsNT$B7ONs$J$i%O!<%I%j%s%/$,$"$k$+$i!"<B8=$G$-$k$O$:$HC/$b$,;W$C$F$$$?$H;W$$$^$9$,!D$d$C$F$/$l$^$7$?!#$?$@$7!"(B2000,XP,2003 Server $B$N$_$G$9$,!#(B</div>
 </li>
-<li><a href="http://www.lbm.go.jp/toda/comp/struct.html" target="_blank">Ｃ言語の構造体をめぐって</a>
-    (<a href="http://www.t3.rim.or.jp/~raeva/diary/?200308c&amp;to=200308302S3#200308302S3" target="_blank">The diary formerly known as Go ahead make my day.</a>より)
-    <div class="COMMENT"> Ｃ言語の構造体はなぜパディングは許すのに、順番は保障することになったのか。その長年の「Ｃ言語のひみつ」に fj.comp.lang.c の有志達がいどんだ！</div>
+<li><a href="http://www.lbm.go.jp/toda/comp/struct.html" target="_blank">$B#C8@8l$N9=B$BN$r$a$0$C$F(B</a>
+    (<a href="http://www.t3.rim.or.jp/~raeva/diary/?200308c&amp;to=200308302S3#200308302S3" target="_blank">The diary formerly known as Go ahead make my day.</a>$B$h$j(B)
+    <div class="COMMENT"> $B#C8@8l$N9=B$BN$O$J$<%Q%G%#%s%0$O5v$9$N$K!"=gHV$OJ]>c$9$k$3$H$K$J$C$?$N$+!#$=$ND9G/$N!V#C8@8l$N$R$_$D!W$K(B fj.comp.lang.c $B$NM-;VC#$,$$$I$s$@!*(B</div>
 </li>
-<li><a href="http://member.nifty.ne.jp/hippo2000/perltips/index.htm" target="_blank">Perlの小技</a>
-    <div class="COMMENT"> より、まずは <a href="http://member.nifty.ne.jp/hippo2000/perltips/dbimemo.htm" target="_blank">DBI モジュール</a>をマスターして、Oracle のコントロールだ！<em>(って、Ruby/OCI はどうしたんですか？)</em></div>
+<li><a href="http://member.nifty.ne.jp/hippo2000/perltips/index.htm" target="_blank">Perl$B$N>.5;(B</a>
+    <div class="COMMENT"> $B$h$j!"$^$:$O(B <a href="http://member.nifty.ne.jp/hippo2000/perltips/dbimemo.htm" target="_blank">DBI $B%b%8%e!<%k(B</a>$B$r%^%9%?!<$7$F!"(BOracle $B$N%3%s%H%m!<%k$@!*(B<em>($B$C$F!"(BRuby/OCI $B$O$I$&$7$?$s$G$9$+!)(B)</em></div>
 </li>
-<li><b class="doken">DVD</b> <a href="http://www.amazon.co.jp/exec/obidos/ASIN/B00006CTJN/qid=1062251249/sr=1-1/ref=sr_1_2_1/250-0504390-9518627" target="_blank">マイノリティ・リポート</a>
-    <div class="COMMENT"> レンタルして、VAIO で見ました。すばらしい。痛そうなシーンはウインドウを小さくして<em>(←小心者)</em>、重要な場面は無論、最大化で閲覧ですよ。</div>
-<div class="COMMENT"> さて、何が痛いかっていうと、人間の虹彩パターンが RFID みたいに機能しているもんだから<em>(以下自粛)</em>
+<li><b class="doken">DVD</b> <a href="http://www.amazon.co.jp/exec/obidos/ASIN/B00006CTJN/qid=1062251249/sr=1-1/ref=sr_1_2_1/250-0504390-9518627" target="_blank">$B%^%$%N%j%F%#!&%j%]!<%H(B</a>
+    <div class="COMMENT"> $B%l%s%?%k$7$F!"(BVAIO $B$G8+$^$7$?!#$9$P$i$7$$!#DK$=$&$J%7!<%s$O%&%$%s%I%&$r>.$5$/$7$F(B<em>($B"+>.?4<T(B)</em>$B!"=EMW$J>lLL$OL5O@!":GBg2=$G1\Mw$G$9$h!#(B</div>
+<div class="COMMENT"> $B$5$F!"2?$,DK$$$+$C$F$$$&$H!"?M4V$NFz:L%Q%?!<%s$,(B RFID $B$_$?$$$K5!G=$7$F$$$k$b$s$@$+$i(B<em>($B0J2<<+=M(B)</em>
 
 </div>
 </li>
 </ul>
 
-<p>某女史からリニューアルしないのという質問をいただく。リニューアルなんて、そんな頻繁にするもんじゃありません。見かけでなく、コンテンツで勝負です。</p>
-<p>って、日記しか更新していないのによく言う＞ワシ。</p>
+<p>$BK?=w;K$+$i%j%K%e!<%"%k$7$J$$$N$H$$$&<ALd$r$$$?$@$/!#%j%K%e!<%"%k$J$s$F!"$=$s$JIQHK$K$9$k$b$s$8$c$"$j$^$;$s!#8+$+$1$G$J$/!"%3%s%F%s%D$G>!Ii$G$9!#(B</p>
+<p>$B$C$F!"F|5-$7$+99?7$7$F$$$J$$$N$K$h$/8@$&!d%o%7!#(B</p>
 <!--section-->
-<H2><A NAME="2003.08.29">謀ったなchar！</A>
-<SMALL>　(2003.08.29)</SMALL></H2>
+<H2><A NAME="2003.08.29">$BKE$C$?$J(Bchar$B!*(B</A>
+<SMALL>$B!!(B(2003.08.29)</SMALL></H2>
 
 
 
 <p><table align="left" cellspacing="0" cellpadding="0">
 <tr><td><span class="FIRSTLETTER">
 <a name="2003.08.29.1" href="#2003.08.29.1"
- style="text-decoration:none">え</a></td></tr></table>
-ーと、タイトルから「THE」を取りました。ちょっと軽くなった気分です。</p>
-<p class="SEP" align="center">⊂⌒~⊃。Д。）⊃</p>
+ style="text-decoration:none">$B$((B</a></td></tr></table>
+$B!<$H!"%?%$%H%k$+$i!V(BTHE$B!W$r<h$j$^$7$?!#$A$g$C$H7Z$/$J$C$?5$J,$G$9!#(B</p>
+<p class="SEP" align="center">$B">"^(B~$B"?!#'%!#!K"?(B</p>
 
 
 <p><table align="left" cellspacing="0" cellpadding="0">
 <tr><td><span class="FIRSTLETTER">
 <a name="2003.08.29.2" href="#2003.08.29.2"
- style="text-decoration:none">え</a></td></tr></table>
-ーと、</p>
+ style="text-decoration:none">$B$((B</a></td></tr></table>
+$B!<$H!"(B</p>
 <ul>
-<li><a href="http://www.asahi-net.or.jp/~SU2N-NI/nikkj/0308.htm#d28" target="_blank">日日に森の下つゆ(2003.09.28)</a></li>
-<li><a href="http://dempa.2ch.net/dat/2003/08/prog-1055426368.html?dempa2ch" target="_blank">でさ、これ何て読むのよ</a>(電波２ちゃんねるより)
+<li><a href="http://www.asahi-net.or.jp/~SU2N-NI/nikkj/0308.htm#d28" target="_blank">$BF|F|$K?9$N2<$D$f(B(2003.09.28)</a></li>
+<li><a href="http://dempa.2ch.net/dat/2003/08/prog-1055426368.html?dempa2ch" target="_blank">$B$G$5!"$3$l2?$FFI$`$N$h(B</a>($BEEGH#2$A$c$s$M$k$h$j(B)
 
 </li>
 </ul>
 
-<p>とかで話題になっている専門用語の読み方。ワタシの場合：</p>
+<p>$B$H$+$GOCBj$K$J$C$F$$$k@lLgMQ8l$NFI$_J}!#%o%?%7$N>l9g!'(B</p>
 <dl>
 <dt></dt>
 <dt>char
 </dt>
-<dd>「charactor(キャラクター)」の略だから「キャラ」と私は読んでしまうわけですが、そんな人は他にいないようで…。ましてや「シャア」と読むようなガノタは…<em>(以下省略)</em>
+<dd>$B!V(Bcharactor($B%-%c%i%/%?!<(B)$B!W$NN,$@$+$i!V%-%c%i!W$H;d$OFI$s$G$7$^$&$o$1$G$9$,!"$=$s$J?M$OB>$K$$$J$$$h$&$G!D!#$^$7$F$d!V%7%c%"!W$HFI$`$h$&$J%,%N%?$O!D(B<em>($B0J2<>JN,(B)</em>
 </dd>
 <dt>MySQL
 </dt>
-<dd> マイスキュールと呼びたいが、(使わないから)そもそもそんな機会がない。</dd>
+<dd> $B%^%$%9%-%e!<%k$H8F$S$?$$$,!"(B($B;H$o$J$$$+$i(B)$B$=$b$=$b$=$s$J5!2q$,$J$$!#(B</dd>
 </dl>
 
-<p>えーと、とりあえず、<a href="http://kwatch.tripod.co.jp/diary/diary.html" target="_blank">プログラマー天国</a>に栄光あれ! 
-<sup style="font-size:x-small"><a href="#2003.08.29.2.1" title="って、本当に閉鎖しちゃうんでしょうか？「あとn日」ってありますが" name="2003.08.29.2.1.">*4</a></sup>
+<p>$B$(!<$H!"$H$j$"$($:!"(B<a href="http://kwatch.tripod.co.jp/diary/diary.html" target="_blank">$B%W%m%0%i%^!<E79q(B</a>$B$K1I8w$"$l(B! 
+<sup style="font-size:x-small"><a href="#2003.08.29.2.1" title="$B$C$F!"K\Ev$KJD:?$7$A$c$&$s$G$7$g$&$+!)!V$"$H(Bn$BF|!W$C$F$"$j$^$9$,(B" name="2003.08.29.2.1.">*4</a></sup>
 
 </p>
-<p>参考：</p>
+<p>$B;29M!'(B</p>
 <div style="margin-top:5pt">
-<div class="FOOTNOTE"><sup><a name="2003.08.29.2.1" href="#2003.08.29.2.1.">*4</a></sup>って、本当に閉鎖しちゃうんでしょうか？「あとn日」ってありますが</div>
+<div class="FOOTNOTE"><sup><a name="2003.08.29.2.1" href="#2003.08.29.2.1.">*4</a></sup>$B$C$F!"K\Ev$KJD:?$7$A$c$&$s$G$7$g$&$+!)!V$"$H(Bn$BF|!W$C$F$"$j$^$9$,(B</div>
 
 </div>
-<p class="SEP" align="center">⊂⌒~⊃。Д。）⊃</p>
+<p class="SEP" align="center">$B">"^(B~$B"?!#'%!#!K"?(B</p>
 
 
 <p><table align="left" cellspacing="0" cellpadding="0">
 <tr><td><span class="FIRSTLETTER">
 <a name="2003.08.29.3" href="#2003.08.29.3"
  style="text-decoration:none">W</a></td></tr></table>
-indows上でプログラムで、ディスク容量とか、プロセスの有無をチェックする必要がでてきたので、例によって、VBScript でやろうかなぁと調査してみた。</p>
+indows$B>e$G%W%m%0%i%`$G!"%G%#%9%/MFNL$H$+!"%W%m%;%9$NM-L5$r%A%'%C%/$9$kI,MW$,$G$F$-$?$N$G!"Nc$K$h$C$F!"(BVBScript $B$G$d$m$&$+$J$!$HD4::$7$F$_$?!#(B</p>
 <ul>
 <li><a href="http://www.interq.or.jp/student/exeal/dss/" target="_blank">Dynamic Scripting</a></li>
 <li><a href="http://www.microsoft.com/japan/technet/treeview/default.asp?url=/japan/technet/scriptcenter/default.asp" target="_blank">Microsoft TechNet</a>
@@ -557,179 +557,179 @@ indows上でプログラムで、ディスク容量とか、プロセスの有�
 </li>
 </ul>
 
-<p>プロセスチェックはWindowsNT ではスクリプトレベルではできないようだ。MS のページでも、対応は 2000 以上と但し書きがついてあったし。実際の環境も 2000 Server だから、まぁ、よし！</p>
+<p>$B%W%m%;%9%A%'%C%/$O(BWindowsNT $B$G$O%9%/%j%W%H%l%Y%k$G$O$G$-$J$$$h$&$@!#(BMS $B$N%Z!<%8$G$b!"BP1~$O(B 2000 $B0J>e$HC"$7=q$-$,$D$$$F$"$C$?$7!#<B:]$N4D6-$b(B 2000 Server $B$@$+$i!"$^$!!"$h$7!*(B</p>
 <ul>
-<li><a href="http://nais.to/~yto/tools/css_tabs/" target="_blank">CSS と JavaScript でタブ切り替え</a>
-    (<a href="http://kitaj.no-ip.com/tdiary/20030828.html#p04" target="_blank">今日のなんでやねん</a>より)
-    <div class="COMMENT"> やるな！ブライト</div>
+<li><a href="http://nais.to/~yto/tools/css_tabs/" target="_blank">CSS $B$H(B JavaScript $B$G%?%V@Z$jBX$((B</a>
+    (<a href="http://kitaj.no-ip.com/tdiary/20030828.html#p04" target="_blank">$B:#F|$N$J$s$G$d$M$s(B</a>$B$h$j(B)
+    <div class="COMMENT"> $B$d$k$J!*%V%i%$%H(B</div>
 </li>
-<li><a href="http://news.fs.biglobe.ne.jp/news/photo/jj030822-1431417.html" target="_blank">「ロボット」の父に花束</a>
-    (<a href="http://sho.tdiary.net/20030829.html#p02" target="_blank">ただのにっき</a>より)
-    <div class="COMMENT"> 絵になるなぁ。</div>
+<li><a href="http://news.fs.biglobe.ne.jp/news/photo/jj030822-1431417.html" target="_blank">$B!V%m%\%C%H!W$NIc$K2VB+(B</a>
+    (<a href="http://sho.tdiary.net/20030829.html#p02" target="_blank">$B$?$@$N$K$C$-(B</a>$B$h$j(B)
+    <div class="COMMENT"> $B3($K$J$k$J$!!#(B</div>
 </li>
-<li><a href="http://www.yomiuri.co.jp/national/news/20030828i512.htm" target="_blank">「超大盛り２０分以内に食べるとタダ」サービス中止へ</a>
-    (<a href="http://papalagi.org/diary/200308.html#20030829" target="_blank">hard で loxses な日々</a>より)
-    <div class="COMMENT"> 残念だけど、食べ残しはもったいないからなぁ。</div>
+<li><a href="http://www.yomiuri.co.jp/national/news/20030828i512.htm" target="_blank">$B!VD6Bg@9$j#2#0J,0JFb$K?)$Y$k$H%?%@!W%5!<%S%9Cf;_$X(B</a>
+    (<a href="http://papalagi.org/diary/200308.html#20030829" target="_blank">hard $B$G(B loxses $B$JF|!9(B</a>$B$h$j(B)
+    <div class="COMMENT"> $B;DG0$@$1$I!"?)$Y;D$7$O$b$C$?$$$J$$$+$i$J$!!#(B</div>
 </li>
 <li><a href="http://forums.mozillazine.org/viewtopic.php?t=18401" target="_blank">Bookmark Links Checker for Mozilla/Firebird</a>
-    (<a href="http://kengo.preston-net.com/archives/000845.shtml" target="_blank">GOING MY WAY</a>より)
-    <div class="COMMENT"> Mozilla Firebird で使える更新チェッカ</div>
+    (<a href="http://kengo.preston-net.com/archives/000845.shtml" target="_blank">GOING MY WAY</a>$B$h$j(B)
+    <div class="COMMENT"> Mozilla Firebird $B$G;H$($k99?7%A%'%C%+(B</div>
 </li>
-<li><a href="http://www.tv-asahi.co.jp/n-station/news/hiraishi/frmain.html" target="_blank">平石直之のとにかく行って見た：Vol.1 夢の技術、ついに実現か!?
-「エネルギー大国・日本」への道</a>
-    (<a href="http://www.tees.ne.jp/~sin-x/200308c.html#2601" target="_blank">アキレスの亀を追いかける日々</a>より)
-    <div class="COMMENT"> すばらしい。でも、<ol>
-	    <li>プラント規模をそのまま大きくできるのか？</li>
-	    <li>環境への悪影響は十分小さいか？</li>
+<li><a href="http://www.tv-asahi.co.jp/n-station/news/hiraishi/frmain.html" target="_blank">$BJ?@PD>G7$N$H$K$+$/9T$C$F8+$?!'(BVol.1 $BL4$N5;=Q!"$D$$$K<B8=$+(B!?
+$B!V%(%M%k%.!<Bg9q!&F|K\!W$X$NF;(B</a>
+    (<a href="http://www.tees.ne.jp/~sin-x/200308c.html#2601" target="_blank">$B%"%-%l%9$N55$rDI$$$+$1$kF|!9(B</a>$B$h$j(B)
+    <div class="COMMENT"> $B$9$P$i$7$$!#$G$b!"(B<ol>
+	    <li>$B%W%i%s%H5,LO$r$=$N$^$^Bg$-$/$G$-$k$N$+!)(B</li>
+	    <li>$B4D6-$X$N0-1F6A$O==J,>.$5$$$+!)(B</li>
 	</ol>
-	が、化学工学の割れてしまった卵としては気になるところでございます。そういえば、メタンハイドレートはどうなったんだろう。あれも注目株なんだよなー。がんばってくだされ、研究者/技術者の皆様。</div>
+	$B$,!"2=3X9)3X$N3d$l$F$7$^$C$?Mq$H$7$F$O5$$K$J$k$H$3$m$G$4$6$$$^$9!#$=$&$$$($P!"%a%?%s%O%$%I%l!<%H$O$I$&$J$C$?$s$@$m$&!#$"$l$bCmL\3t$J$s$@$h$J!<!#$,$s$P$C$F$/$@$5$l!"8&5f<T(B/$B5;=Q<T$N3'MM!#(B</div>
 </li>
-<li><a href="http://www.ceres.dti.ne.jp/~mayo/computing/computing003.html" target="_blank">第３話　マクガイバーとUNIX文化</a>
-    (<a href="http://www.tees.ne.jp/~sin-x/200308c.html#25" target="_blank">アキレスの亀を追いかける日々</a>より)
-	<div class="COMMENT"> 同意。でも、一つのツール/ファイルで何もかもできるのも、それなりにイイです。ツールを組み合わせると、時々ファイルが増えすぎて収集が…<em>(そんな奴はおまいだけです)</em></div>
+<li><a href="http://www.ceres.dti.ne.jp/~mayo/computing/computing003.html" target="_blank">$BBh#3OC!!%^%/%,%$%P!<$H(BUNIX$BJ82=(B</a>
+    (<a href="http://www.tees.ne.jp/~sin-x/200308c.html#25" target="_blank">$B%"%-%l%9$N55$rDI$$$+$1$kF|!9(B</a>$B$h$j(B)
+	<div class="COMMENT"> $BF10U!#$G$b!"0l$D$N%D!<%k(B/$B%U%!%$%k$G2?$b$+$b$G$-$k$N$b!"$=$l$J$j$K%$%$$G$9!#%D!<%k$rAH$_9g$o$;$k$H!";~!9%U%!%$%k$,A}$($9$.$F<}=8$,!D(B<em>($B$=$s$JE[$O$*$^$$$@$1$G$9(B)</em></div>
 </li>
-<li><a href="http://eg.nttpub.co.jp/news/20030829_05.html" target="_blank">名作『ガンダムDX』の続編はもちろん『Z』！　AC『機動戦士Zガンダム エゥーゴvs.ティターンズ』</a>
-    (<a href="http://char-custom.net/data/2003/08/29.html" target="_blank">シャア専用ポータル</a>より)
-    <div class="COMMENT"> なるほど、本編「機動戦士ガンダム」の続編が「めぐりあい宇宙」なら、DX の続編は Z ですか！しかも「変形」までできるとは！</div>
+<li><a href="http://eg.nttpub.co.jp/news/20030829_05.html" target="_blank">$BL>:n!X%,%s%@%`(BDX$B!Y$NB3JT$O$b$A$m$s!X(BZ$B!Y!*!!(BAC$B!X5!F0@o;N(BZ$B%,%s%@%`(B $B%(%%!<%4(Bvs.$B%F%#%?!<%s%:!Y(B</a>
+    (<a href="http://char-custom.net/data/2003/08/29.html" target="_blank">$B%7%c%"@lMQ%]!<%?%k(B</a>$B$h$j(B)
+    <div class="COMMENT"> $B$J$k$[$I!"K\JT!V5!F0@o;N%,%s%@%`!W$NB3JT$,!V$a$0$j$"$$1'Ch!W$J$i!"(BDX $B$NB3JT$O(B Z $B$G$9$+!*$7$+$b!VJQ7A!W$^$G$G$-$k$H$O!*(B</div>
 </li>
 </ul>
 
 <!--section-->
-<H2><A NAME="2003.08.28">塹壕</A>
-<SMALL>　(2003.08.28)</SMALL></H2>
+<H2><A NAME="2003.08.28">$BTO9h(B</A>
+<SMALL>$B!!(B(2003.08.28)</SMALL></H2>
 
 
 
 <p><table align="left" cellspacing="0" cellpadding="0">
 <tr><td><span class="FIRSTLETTER">
 <a name="2003.08.28.1" href="#2003.08.28.1"
- style="text-decoration:none">銃</a></td></tr></table>
-弾が飛び交う危険地帯を何とか越え、あぁ、ここは安全地帯だ、ここはさすがに大丈夫だろうと思った矢先に、背後から鋭いナイフで刺されて死んでゆく<sup style="font-size:x-small"><a href="#2003.08.28.1.1" title="地雷踏んだ or 自爆した、の方が適切かも" name="2003.08.28.1.1.">*5</a></sup>。</p>
-<p>そんな儚い脇役の今日このごろ。</p>
+ style="text-decoration:none">$B=F(B</a></td></tr></table>
+$BCF$,Ht$S8r$&4m81COBS$r2?$H$+1[$(!"$"$!!"$3$3$O0BA4COBS$@!"$3$3$O$5$9$,$KBg>fIW$@$m$&$H;W$C$?Lp@h$K!"GX8e$+$i1T$$%J%$%U$G;I$5$l$F;`$s$G$f$/(B<sup style="font-size:x-small"><a href="#2003.08.28.1.1" title="$BCOMkF'$s$@(B or $B<+Gz$7$?!"$NJ}$,E,@Z$+$b(B" name="2003.08.28.1.1.">*5</a></sup>$B!#(B</p>
+<p>$B$=$s$JQ3$$OFLr$N:#F|$3$N$4$m!#(B</p>
 <div style="margin-top:5pt">
-<div class="FOOTNOTE"><sup><a name="2003.08.28.1.1" href="#2003.08.28.1.1.">*5</a></sup>地雷踏んだ or 自爆した、の方が適切かも</div>
+<div class="FOOTNOTE"><sup><a name="2003.08.28.1.1" href="#2003.08.28.1.1.">*5</a></sup>$BCOMkF'$s$@(B or $B<+Gz$7$?!"$NJ}$,E,@Z$+$b(B</div>
 
 </div>
-<p class="SEP" align="center">⊂⌒~⊃。Д。）⊃</p>
+<p class="SEP" align="center">$B">"^(B~$B"?!#'%!#!K"?(B</p>
 
 
 <p><table align="left" cellspacing="0" cellpadding="0">
 <tr><td><span class="FIRSTLETTER">
 <a name="2003.08.28.2" href="#2003.08.28.2"
- style="text-decoration:none">は</a></td></tr></table>
-てなの中の人曰く「<a href="http://www.hatena.ne.jp/1061908552" target="_blank">文章中に読点（、）を多くうつ人は精神的におかしな人が多いと思います</a>」(<a href="http://210.143.110.44/diaryweb/?200308c&amp;to=200308271#200308271" target="_blank">inside out</a>より)
+ style="text-decoration:none">$B$O(B</a></td></tr></table>
+$B$F$J$NCf$N?M[)$/!V(B<a href="http://www.hatena.ne.jp/1061908552" target="_blank">$BJ8>OCf$KFIE@!J!"!K$rB?$/$&$D?M$O@:?@E*$K$*$+$7$J?M$,B?$$$H;W$$$^$9(B</a>$B!W(B(<a href="http://210.143.110.44/diaryweb/?200308c&amp;to=200308271#200308271" target="_blank">inside out</a>$B$h$j(B)
 
 </p>
-<p>んなあほな。でも読みにくいのは確か。単に推敲不足な気もしますね。</p>
+<p>$B$s$J$"$[$J!#$G$bFI$_$K$/$$$N$O3N$+!#C1$K?dZJITB-$J5$$b$7$^$9$M!#(B</p>
 <ul>
-<li>読点が多い場合、<ol>
-	<li>そもそも読点自体を削減できないか?
-	    <br />⇒ 単純に構造を分割しすぎではないのか?
-	    近い節は分割しない方がいい。</li>
-	<li>長すぎる文を、そもそも複数の文に分割できないか?</li>
+<li>$BFIE@$,B?$$>l9g!"(B<ol>
+	<li>$B$=$b$=$bFIE@<+BN$r:o8:$G$-$J$$$+(B?
+	    <br />$B"M(B $BC1=c$K9=B$$rJ,3d$7$9$.$G$O$J$$$N$+(B?
+	    $B6a$$@a$OJ,3d$7$J$$J}$,$$$$!#(B</li>
+	<li>$BD9$9$.$kJ8$r!"$=$b$=$bJ#?t$NJ8$KJ,3d$G$-$J$$$+(B?</li>
     </ol></li>
-<li>括弧や脚注に書いてしまいたくなるとき<ol>
-	<li>文章そのものに組み込んで表現はできないか？</li>
+<li>$B3g8L$d5SCm$K=q$$$F$7$^$$$?$/$J$k$H$-(B<ol>
+	<li>$BJ8>O$=$N$b$N$KAH$_9~$s$GI=8=$O$G$-$J$$$+!)(B</li>
     </ol>
 
 </li>
 </ul>
 
-<p>一応それなりに気にはしているんですが、それにもかかわらず、最近、明らかに頭がおかしいです。あひゃひゃひゃひゃ。</p>
-<p>それはともかく、解答内容は興味深いものが多いですね。</p>
+<p>$B0l1~$=$l$J$j$K5$$K$O$7$F$$$k$s$G$9$,!"$=$l$K$b$+$+$o$i$:!":G6a!"L@$i$+$KF,$,$*$+$7$$$G$9!#$"$R$c$R$c$R$c$R$c!#(B</p>
+<p>$B$=$l$O$H$b$+$/!"2rEzFbMF$O6=L#?<$$$b$N$,B?$$$G$9$M!#(B</p>
 <!--section-->
-<H2><A NAME="2003.08.26">千度滅入る</A>
-<SMALL>　(2003.08.26)</SMALL></H2>
+<H2><A NAME="2003.08.26">$B@iEYLGF~$k(B</A>
+<SMALL>$B!!(B(2003.08.26)</SMALL></H2>
 
 
 
 <p><table align="left" cellspacing="0" cellpadding="0">
 <tr><td><span class="FIRSTLETTER">
 <a name="2003.08.26.1" href="#2003.08.26.1"
- style="text-decoration:none">プ</a></td></tr></table>
-ログラムから自動でメールを送信する必要があって、以前作った、Mail/SendMail.pm (Perlのメール送信モジュール)
-の日本語フロントエンドを掘り出そうとしたが…、見つからん！きぃぃぃ。</p>
-<p>というわけで、仕方なしに一生懸命思い出して作り直したが、Subject の日本語のエンコード方法を忘れていて、かなり苦労。Base64 エンコードする時に漢字ON/OFFに相当する ESC $B , ESC (B なども含めなくてはならないとはね。わざわざ除いてしまったよ。</p>
-<p>で、完成後に、<a href="http://internet.watch.impress.co.jp/www/article/1999/1122/special.htm" target="_blank">そのあたりを詳しく解説したページを発見してしまう罠</a>。アーカイブ名の「Mail-Sendmail-0.79.tar.gz」ではなくずばり「SendMail.pm」でググればよかったなぁ。とほほ。何やってんだ、わし。</p>
+ style="text-decoration:none">$B%W(B</a></td></tr></table>
+$B%m%0%i%`$+$i<+F0$G%a!<%k$rAw?.$9$kI,MW$,$"$C$F!"0JA0:n$C$?!"(BMail/SendMail.pm (Perl$B$N%a!<%kAw?.%b%8%e!<%k(B)
+$B$NF|K\8l%U%m%s%H%(%s%I$r7!$j=P$=$&$H$7$?$,!D!"8+$D$+$i$s!*$-$#$#$#!#(B</p>
+<p>$B$H$$$&$o$1$G!";EJ}$J$7$K0l@87|L?;W$$=P$7$F:n$jD>$7$?$,!"(BSubject $B$NF|K\8l$N%(%s%3!<%IJ}K!$rK:$l$F$$$F!"$+$J$j6lO+!#(BBase64 $B%(%s%3!<%I$9$k;~$K4A;z(BON/OFF$B$KAjEv$9$k(B ESC $B , ESC (B $B$J$I$b4^$a$J$/$F$O$J$i$J$$$H$O$M!#$o$6$o$6=|$$$F$7$^$C$?$h!#(B</p>
+<p>$B$G!"40@.8e$K!"(B<a href="http://internet.watch.impress.co.jp/www/article/1999/1122/special.htm" target="_blank">$B$=$N$"$?$j$r>\$7$/2r@b$7$?%Z!<%8$rH/8+$7$F$7$^$&f+(B</a>$B!#%"!<%+%$%VL>$N!V(BMail-Sendmail-0.79.tar.gz$B!W$G$O$J$/$:$P$j!V(BSendMail.pm$B!W$G%0%0$l$P$h$+$C$?$J$!!#$H$[$[!#2?$d$C$F$s$@!"$o$7!#(B</p>
 <ul>
-<li><a href="http://tabesugi.net/memo/cur/cur.html#241210" target="_blank">座敷わらしウイルス</a>
-    (<a href="http://210.143.110.44/diaryweb/?200308c&amp;to=200308253#200308253" target="_blank">inside out</a>より)
-    <div class="COMMENT"> なんか、そんなのいたらいいなぁ<em>(ほのぼの)</em>。同ページの<a href="http://tabesugi.net/memo/cur/cur.html#242155" target="_blank">出張・自己嫌悪サービス</a>
-    もイイ！</div>
+<li><a href="http://tabesugi.net/memo/cur/cur.html#241210" target="_blank">$B:BI_$o$i$7%&%$%k%9(B</a>
+    (<a href="http://210.143.110.44/diaryweb/?200308c&amp;to=200308253#200308253" target="_blank">inside out</a>$B$h$j(B)
+    <div class="COMMENT"> $B$J$s$+!"$=$s$J$N$$$?$i$$$$$J$!(B<em>($B$[$N$\$N(B)</em>$B!#F1%Z!<%8$N(B<a href="http://tabesugi.net/memo/cur/cur.html#242155" target="_blank">$B=PD%!&<+8J7y0-%5!<%S%9(B</a>
+    $B$b%$%$!*(B</div>
 </li>
-<li><b class="doken">2ch</b> <a href="http://pc.2ch.net/test/read.cgi/prog/1051957375/1-100" target="_blank">携帯電話開発　もういや</a>
-    <div class="COMMENT"> たいへんそうだなぁ…。それとは別に 33-35 はワラた。</div>
+<li><b class="doken">2ch</b> <a href="http://pc.2ch.net/test/read.cgi/prog/1051957375/1-100" target="_blank">$B7HBSEEOC3+H/!!$b$&$$$d(B</a>
+    <div class="COMMENT"> $B$?$$$X$s$=$&$@$J$!!D!#$=$l$H$OJL$K(B 33-35 $B$O%o%i$?!#(B</div>
 </li>
 </ul>
 
 <!--section-->
-<H2><A NAME="2003.08.25">めぐりあい奈良</A>
-<SMALL>　(2003.08.25)</SMALL></H2>
+<H2><A NAME="2003.08.25">$B$a$0$j$"$$F`NI(B</A>
+<SMALL>$B!!(B(2003.08.25)</SMALL></H2>
 
 
 
 <p><table align="left" cellspacing="0" cellpadding="0">
 <tr><td><span class="FIRSTLETTER">
 <a name="2003.08.25.1" href="#2003.08.25.1"
- style="text-decoration:none">出</a></td></tr></table>
-張先で、ついガンダムエースを買ってしまう今日このごろかな。</p>
+ style="text-decoration:none">$B=P(B</a></td></tr></table>
+$BD%@h$G!"$D$$%,%s%@%`%(!<%9$rGc$C$F$7$^$&:#F|$3$N$4$m$+$J!#(B</p>
 <p align="center">
-トニーたけざき、いい仕事してますねぇ。</p>
+$B%H%K!<$?$1$6$-!"$$$$;E;v$7$F$^$9$M$'!#(B</p>
 
 
-<p class="SEP" align="center">⊂⌒~⊃。Д。）⊃</p>
+<p class="SEP" align="center">$B">"^(B~$B"?!#'%!#!K"?(B</p>
 
 
 <p><table align="left" cellspacing="0" cellpadding="0">
 <tr><td><span class="FIRSTLETTER">
 <a name="2003.08.25.2" href="#2003.08.25.2"
  style="text-decoration:none">M</a></td></tr></table>
-izillaFirebird はいろいろとアドオンを使うと極めて格好よく、かつ快適なのではありますが、やはり…ちょっと、他のブラウザとの非互換性がありますなぁ。</p>
-<p>わたくしはよく、@nifty の路線検索を利用するのでありますが、同じ経路だけど日程が異なるというときに[Back]で戻ると、駅を選んでいないというエラーが出てきてしまいます。Opera で散々こういう使い方をしましたが、そのときには問題は特に問題なく使えたんですがねぇ。</p>
-<p>昔、サーブレットの開発をした際、IE で近い症状を見たことがあります。</p>
+izillaFirebird $B$O$$$m$$$m$H%"%I%*%s$r;H$&$H6K$a$F3J9%$h$/!"$+$D2wE,$J$N$G$O$"$j$^$9$,!"$d$O$j!D$A$g$C$H!"B>$N%V%i%&%6$H$NHs8_49@-$,$"$j$^$9$J$!!#(B</p>
+<p>$B$o$?$/$7$O$h$/!"(B@nifty $B$NO)@~8!:w$rMxMQ$9$k$N$G$"$j$^$9$,!"F1$87PO)$@$1$IF|Dx$,0[$J$k$H$$$&$H$-$K(B[Back]$B$GLa$k$H!"1X$rA*$s$G$$$J$$$H$$$&%(%i!<$,=P$F$-$F$7$^$$$^$9!#(BOpera $B$G;6!9$3$&$$$&;H$$J}$r$7$^$7$?$,!"$=$N$H$-$K$OLdBj$OFC$KLdBj$J$/;H$($?$s$G$9$,$M$'!#(B</p>
+<p>$B@N!"%5!<%V%l%C%H$N3+H/$r$7$?:]!"(BIE $B$G6a$$>I>u$r8+$?$3$H$,$"$j$^$9!#(B</p>
 <ol>
-    <li>ページA を開く</li>
-    <li>(JavaScriptが起動する)Submitボタンを押す</li>
-    <li>JavaScript がフォームの内容を書き換える</li>
-    <li>JavaScript がページをページB遷移させる</li>
+    <li>$B%Z!<%8(BA $B$r3+$/(B</li>
+    <li>(JavaScript$B$,5/F0$9$k(B)Submit$B%\%?%s$r2!$9(B</li>
+    <li>JavaScript $B$,%U%)!<%`$NFbMF$r=q$-49$($k(B</li>
+    <li>JavaScript $B$,%Z!<%8$r%Z!<%8(BB$BA+0\$5$;$k(B</li>
 </ol>
 
 
-<p>とした時、ページ B から A に [Back] で戻ると、フォームの内容は</p>
+<p>$B$H$7$?;~!"%Z!<%8(B B $B$+$i(B A $B$K(B [Back] $B$GLa$k$H!"%U%)!<%`$NFbMF$O(B</p>
 <ul>
-<li>Netscape Navigator 4.x だと→ 1. の時点</li>
-<li>Internet Explorer だと → 3. の時点</li>
+<li>Netscape Navigator 4.x $B$@$H"*(B 1. $B$N;~E@(B</li>
+<li>Internet Explorer $B$@$H(B $B"*(B 3. $B$N;~E@(B</li>
 </ul>
 
-<p>になるといったことを確認しました。この時は「IEってなんつー仕様だ」と思ったもんですが、一方で、実は IE の方が振る舞い的に正しいというのも耳にしたような気があります。正直、どっちが正しいのか、よー分からんのですが、サーブレット開発者としては NN 4.x の方が都合がいいなぁと思ったもんです。</p>
-<p>さて、今回の症状は、どういったことが原因なんでしょうなぁ。</p>
+<p>$B$K$J$k$H$$$C$?$3$H$r3NG'$7$^$7$?!#$3$N;~$O!V(BIE$B$C$F$J$s$D!<;EMM$@!W$H;W$C$?$b$s$G$9$,!"0lJ}$G!"<B$O(B IE $B$NJ}$,?6$kIq$$E*$K@5$7$$$H$$$&$N$b<*$K$7$?$h$&$J5$$,$"$j$^$9!#@5D>!"$I$C$A$,@5$7$$$N$+!"$h!<J,$+$i$s$N$G$9$,!"%5!<%V%l%C%H3+H/<T$H$7$F$O(B NN 4.x $B$NJ}$,ET9g$,$$$$$J$!$H;W$C$?$b$s$G$9!#(B</p>
+<p>$B$5$F!":#2s$N>I>u$O!"$I$&$$$C$?$3$H$,860x$J$s$G$7$g$&$J$!!#(B</p>
 <ul>
 <li><b class="doken">slashdot.jp</b>
-    <a href="http://slashdot.jp/articles/03/08/25/0130259.shtml?topic=68" target="_blank">OS/2からのリプレイス需要を狙うMad Hatter Project</a>
-    <div class="COMMENT"> /2er としては、リンクせねばなるまい。</div>
+    <a href="http://slashdot.jp/articles/03/08/25/0130259.shtml?topic=68" target="_blank">OS/2$B$+$i$N%j%W%l%$%9<{MW$rA@$&(BMad Hatter Project</a>
+    <div class="COMMENT"> /2er $B$H$7$F$O!"%j%s%/$;$M$P$J$k$^$$!#(B</div>
 </li>
 <li><b class="doken">Flash</b>
-    <a href="http://www.geocities.co.jp/SiliconValley-PaloAlto/7325/block.html" target="_blank">ブロック崩され</a>
-    (<a href="http://papalagi.org/diary/200308.html#20030825" target="_blank">hardでloxse な日々</a>)より<div class="COMMENT"> これはなかなか面白い。どちらかというと、ドッヂボールやってるような感覚ですね。</div>
+    <a href="http://www.geocities.co.jp/SiliconValley-PaloAlto/7325/block.html" target="_blank">$B%V%m%C%/Jx$5$l(B</a>
+    (<a href="http://papalagi.org/diary/200308.html#20030825" target="_blank">hard$B$G(Bloxse $B$JF|!9(B</a>)$B$h$j(B<div class="COMMENT"> $B$3$l$O$J$+$J$+LLGr$$!#$I$A$i$+$H$$$&$H!"%I%C%B%\!<%k$d$C$F$k$h$&$J463P$G$9$M!#(B</div>
 </li>
 </ul>
 
-<p class="SEP" align="center">⊂⌒~⊃。Д。）⊃</p>
+<p class="SEP" align="center">$B">"^(B~$B"?!#'%!#!K"?(B</p>
 
 
 <p><table align="left" cellspacing="0" cellpadding="0">
 <tr><td><span class="FIRSTLETTER">
 <a name="2003.08.25.3" href="#2003.08.25.3"
- style="text-decoration:none">当</a></td></tr></table>
-たり前のことを、当たり前のように実現し続けるのは難しい。</p>
+ style="text-decoration:none">$BEv(B</a></td></tr></table>
+$B$?$jA0$N$3$H$r!"Ev$?$jA0$N$h$&$K<B8=$7B3$1$k$N$OFq$7$$!#(B</p>
 <p align="center">
-苦労は報われず、過失には容赦なく。</p>
+$B6lO+$OJs$o$l$:!"2a<:$K$OMF<O$J$/!#(B</p>
 
 
-<p>ただ、縁の下の力持ちが、縁の下から腐乱死体で発見されぬことを祈るばかりなりけり。</p>
+<p>$B$?$@!"1o$N2<$NNO;}$A$,!"1o$N2<$+$iIeMp;`BN$GH/8+$5$l$L$3$H$r5'$k$P$+$j$J$j$1$j!#(B</p>
 <!--section-->
-<H2><A NAME="2003.08.24">ブラウザ忍法火の鳥！</A>
-<SMALL>　(2003.08.24)</SMALL></H2>
+<H2><A NAME="2003.08.24">$B%V%i%&%6G&K!2P$ND;!*(B</A>
+<SMALL>$B!!(B(2003.08.24)</SMALL></H2>
 
 
 
@@ -737,7 +737,7 @@ izillaFirebird はいろいろとアドオンを使うと極めて格好よく�
 <tr><td><span class="FIRSTLETTER">
 <a name="2003.08.24.1" href="#2003.08.24.1"
  style="text-decoration:none">M</a></td></tr></table>
-ozillaFirebird でのマウスジェスチャーの件ですが、<a href="http://nmnl.jp/diary/?year=2003;month=3Q;category=Re%3A" target="_blank">ねういち様</a>より、</p>
+ozillaFirebird $B$G$N%^%&%9%8%'%9%A%c!<$N7o$G$9$,!"(B<a href="http://nmnl.jp/diary/?year=2003;month=3Q;category=Re%3A" target="_blank">$B$M$&$$$AMM(B</a>$B$h$j!"(B</p>
 <ul>
 <li><a href="http://sleipnir.pos.to/software/browserassistant/index.html" target="_blank">Browser Assistant</a></li>
 <li><a href="http://texturizer.net/firebird/extensions.html#All-in-One%20Gestures" target="_blank">All-in-One</a>
@@ -745,39 +745,39 @@ ozillaFirebird でのマウスジェスチャーの件ですが、<a href="http:
 </li>
 </ul>
 
-<p>というソフトがあると教えていただきました。</p>
-<p>前者は多ブラウザ対応のマウスジェスチャー拡張ソフトです。Opera っぽい２ストロークな操作(２押す→下→右→２離す)はなく、１ストローク(２押す→下→２離す)だけですが、通常の使い方ではこれで充分ですね。</p>
-<p>後者は、MozillaFirebird のアドオンです。インストールした後、一度 Firebird を終了しなくては有効にならないのに気づかず、「あれ？動かないなぁ、なんでだろう」と 10分くらい悩んだのは秘密です。ジェスチャーで書いた線の軌跡を表示できるのは面白いですね。</p>
-<p>まずは後者の方を使ってみたいと思います。ありがとうございました。</p>
-<p class="SEP" align="center">⊂⌒~⊃。Д。）⊃</p>
+<p>$B$H$$$&%=%U%H$,$"$k$H65$($F$$$?$@$-$^$7$?!#(B</p>
+<p>$BA0<T$OB?%V%i%&%6BP1~$N%^%&%9%8%'%9%A%c!<3HD%%=%U%H$G$9!#(BOpera $B$C$]$$#2%9%H%m!<%/$JA`:n(B($B#22!$9"*2<"*1&"*#2N%$9(B)$B$O$J$/!"#1%9%H%m!<%/(B($B#22!$9"*2<"*#2N%$9(B)$B$@$1$G$9$,!"DL>o$N;H$$J}$G$O$3$l$G=<J,$G$9$M!#(B</p>
+<p>$B8e<T$O!"(BMozillaFirebird $B$N%"%I%*%s$G$9!#%$%s%9%H!<%k$7$?8e!"0lEY(B Firebird $B$r=*N;$7$J$/$F$OM-8z$K$J$i$J$$$N$K5$$E$+$:!"!V$"$l!)F0$+$J$$$J$!!"$J$s$G$@$m$&!W$H(B 10$BJ,$/$i$$G:$s$@$N$OHkL)$G$9!#%8%'%9%A%c!<$G=q$$$?@~$N50@W$rI=<($G$-$k$N$OLLGr$$$G$9$M!#(B</p>
+<p>$B$^$:$O8e<T$NJ}$r;H$C$F$_$?$$$H;W$$$^$9!#$"$j$,$H$&$4$6$$$^$7$?!#(B</p>
+<p class="SEP" align="center">$B">"^(B~$B"?!#'%!#!K"?(B</p>
 
 
 <p><table align="left" cellspacing="0" cellpadding="0">
 <tr><td><span class="FIRSTLETTER">
 <a name="2003.08.24.2" href="#2003.08.24.2"
- style="text-decoration:none">プ</a></td></tr></table>
-リインストールされていた、Norton AntiVirus でマシン全体をスキャンしたら、14時間9分42秒もかかってしまーたよ。ファイルの数を見たら、2,291,473個。う〜ん。</p>
-<p>サーバからのバックアップファイルを持ち込みすぎです。ちょっと削除しよう…。</p>
-<p>まぁ「感染は見つかりませんでした」だから、ヨシとすべきかな。</p>
+ style="text-decoration:none">$B%W(B</a></td></tr></table>
+$B%j%$%s%9%H!<%k$5$l$F$$$?!"(BNorton AntiVirus $B$G%^%7%sA4BN$r%9%-%c%s$7$?$i!"(B14$B;~4V(B9$BJ,(B42$BIC$b$+$+$C$F$7$^!<$?$h!#%U%!%$%k$N?t$r8+$?$i!"(B2,291,473$B8D!#$&!A$s!#(B</p>
+<p>$B%5!<%P$+$i$N%P%C%/%"%C%W%U%!%$%k$r;}$A9~$_$9$.$G$9!#$A$g$C$H:o=|$7$h$&!D!#(B</p>
+<p>$B$^$!!V46@w$O8+$D$+$j$^$;$s$G$7$?!W$@$+$i!"%h%7$H$9$Y$-$+$J!#(B</p>
 <ul>
-<li><a href="http://spw.tripod.co.jp/spwtop.htm" target="_blank">ＳＰＷ財団 新ジョジョ研究部署</a>
-    (<a href="http://www.henjinkutsu.net/" target="_blank">変人窟</a>より)</li>
-<li><a href="http://www3.kcn.ne.jp/~vistacar/vistacar/haisen/haisen_main.html" target="_blank">廃線跡の旅</a>
+<li><a href="http://spw.tripod.co.jp/spwtop.htm" target="_blank">$B#S#P#W:bCD(B $B?7%8%g%8%g8&5fIt=p(B</a>
+    (<a href="http://www.henjinkutsu.net/" target="_blank">$BJQ?M7"(B</a>$B$h$j(B)</li>
+<li><a href="http://www3.kcn.ne.jp/~vistacar/vistacar/haisen/haisen_main.html" target="_blank">$BGQ@~@W$NN9(B</a>
 
 </li>
 </ul>
 
 <!--section-->
-<H2><A NAME="2003.08.23">おぉ、脳</A>
-<SMALL>　(2003.08.23)</SMALL></H2>
+<H2><A NAME="2003.08.23">$B$*$)!"G>(B</A>
+<SMALL>$B!!(B(2003.08.23)</SMALL></H2>
 
 
 
 <p><table align="left" cellspacing="0" cellpadding="0">
 <tr><td><span class="FIRSTLETTER">
 <a name="2003.08.23.1" href="#2003.08.23.1"
- style="text-decoration:none">写</a></td></tr></table>
-真は最近利用している某地方の鉄道。電化されてません。とっても田舎田舎しているけど、駅から見える夕方の景色がすばらしい。私の腕が悪いので、写りはいまいちですが。</p>
+ style="text-decoration:none">$B<L(B</a></td></tr></table>
+$B??$O:G6aMxMQ$7$F$$$kK?COJ}$NE4F;!#EE2=$5$l$F$^$;$s!#$H$C$F$bED<KED<K$7$F$$$k$1$I!"1X$+$i8+$($kM<J}$N7J?'$,$9$P$i$7$$!#;d$NOS$,0-$$$N$G!"<L$j$O$$$^$$$A$G$9$,!#(B</p>
 <div align="center">
 <img src="./n09.files/03-08-22_18-21.jpg"
  width="128" height="120" />
@@ -789,134 +789,134 @@ ozillaFirebird でのマウスジェスチャーの件ですが、<a href="http:
 
 
 <ul>
-<li><b class="doken">2ch</b> <a href="http://hobby3.2ch.net/test/read.cgi/train/1059271024/" target="_blank">★鉄ちゃんの常識的知識が一般人には驚きらしい★</a>
-    (<a href="http://dempa.gozans.com/" target="_blank">電波２ちゃんねる</a>より)
-    <div class="COMMENT"> ヘェー</div>
+<li><b class="doken">2ch</b> <a href="http://hobby3.2ch.net/test/read.cgi/train/1059271024/" target="_blank">$B!zE4$A$c$s$N>o<1E*CN<1$,0lHL?M$K$O6C$-$i$7$$!z(B</a>
+    (<a href="http://dempa.gozans.com/" target="_blank">$BEEGH#2$A$c$s$M$k(B</a>$B$h$j(B)
+    <div class="COMMENT"> $B%X%'!<(B</div>
 </li>
 </ul>
 
-<p>実は最近<strike>電車</strike>列車が結構好きになってきてまして、鉄道で一人旅もしてみたいなぁーと思う今日このごろでございます。</p>
-<p class="SEP" align="center">⊂⌒~⊃。Д。）⊃</p>
+<p>$B<B$O:G6a(B<strike>$BEE<V(B</strike>$BNs<V$,7k9=9%$-$K$J$C$F$-$F$^$7$F!"E4F;$G0l?MN9$b$7$F$_$?$$$J$!!<$H;W$&:#F|$3$N$4$m$G$4$6$$$^$9!#(B</p>
+<p class="SEP" align="center">$B">"^(B~$B"?!#'%!#!K"?(B</p>
 
 
 <p><table align="left" cellspacing="0" cellpadding="0">
 <tr><td><span class="FIRSTLETTER">
 <a name="2003.08.23.2" href="#2003.08.23.2"
- style="text-decoration:none">そ</a></td></tr></table>
-、<a href="http://hp.vector.co.jp/authors/VA014690/Misc.html#d2003-08-18" target="_blank">そうか！</a> 層化とはそうか!<em>(げしげし)</em>
+ style="text-decoration:none">$B$=(B</a></td></tr></table>
+$B!"(B<a href="http://hp.vector.co.jp/authors/VA014690/Misc.html#d2003-08-18" target="_blank">$B$=$&$+!*(B</a> $BAX2=$H$O$=$&$+(B!<em>($B$2$7$2$7(B)</em>
 
 </p>
-<p>拡張部分は、メンバ変数<sup style="font-size:x-small"><a href="#2003.08.23.2.1" title="C++ならポインタ変数として" name="2003.08.23.2.1.">*6</a></sup>
-に持っちまうってわけね。φ（。。）多重継承を使わずに、２方向への独立した拡張が考えられるクラスを設計するのに有用ですね。</p>
+<p>$B3HD%ItJ,$O!"%a%s%PJQ?t(B<sup style="font-size:x-small"><a href="#2003.08.23.2.1" title="C++$B$J$i%]%$%s%?JQ?t$H$7$F(B" name="2003.08.23.2.1.">*6</a></sup>
+$B$K;}$C$A$^$&$C$F$o$1$M!#&U!J!#!#!KB?=E7Q>5$r;H$o$:$K!"#2J}8~$X$NFHN)$7$?3HD%$,9M$($i$l$k%/%i%9$r@_7W$9$k$N$KM-MQ$G$9$M!#(B</p>
 <div style="margin-top:5pt">
-<div class="FOOTNOTE"><sup><a name="2003.08.23.2.1" href="#2003.08.23.2.1.">*6</a></sup>C++ならポインタ変数として</div>
+<div class="FOOTNOTE"><sup><a name="2003.08.23.2.1" href="#2003.08.23.2.1.">*6</a></sup>C++$B$J$i%]%$%s%?JQ?t$H$7$F(B</div>
 
 </div>
-<p class="SEP" align="center">⊂⌒~⊃。Д。）⊃</p>
+<p class="SEP" align="center">$B">"^(B~$B"?!#'%!#!K"?(B</p>
 
 
 <p><table align="left" cellspacing="0" cellpadding="0">
 <tr><td><span class="FIRSTLETTER">
 <a name="2003.08.23.3" href="#2003.08.23.3"
- style="text-decoration:none">イ</a></td></tr></table>
-イ言葉を二つ知った。</p>
+ style="text-decoration:none">$B%$(B</a></td></tr></table>
+$B%$8@MU$rFs$DCN$C$?!#(B</p>
 <ul>
-<li><b class="doken">BOOK</b> <a href="http://www.amazon.co.jp/exec/obidos/ASIN/4062555735/ref=sr_aps_d_1_3/qid=1061597282/249-2085661-2227505" target="_blank">十二国記 華胥の幽夢</a>
-    <div class="COMMENT">「責難は成事にあらず」人を責め、非難することは何かを成すことではない。</div>
+<li><b class="doken">BOOK</b> <a href="http://www.amazon.co.jp/exec/obidos/ASIN/4062555735/ref=sr_aps_d_1_3/qid=1061597282/249-2085661-2227505" target="_blank">$B==Fs9q5-(B $B2Zfq$NM)L4(B</a>
+    <div class="COMMENT">$B!V@UFq$O@.;v$K$"$i$:!W?M$r@U$a!"HsFq$9$k$3$H$O2?$+$r@.$9$3$H$G$O$J$$!#(B</div>
 </li>
-<li><a href="http://ishinao.net/wl/id/835" target="_blank">そんなこと俺が知るか！</a>
-    (織華さんの「<a href="http://hp.vector.co.jp/authors/VA014690/Misc.html#d2003-08-20" target="_blank">雑記</a>」より)
-<div class="COMMENT"> 「なぜガスが効かない！」「そんなこと俺が知るか！」島本和彦テーストを感じます。</div>
+<li><a href="http://ishinao.net/wl/id/835" target="_blank">$B$=$s$J$3$H26$,CN$k$+!*(B</a>
+    ($B?%2Z$5$s$N!V(B<a href="http://hp.vector.co.jp/authors/VA014690/Misc.html#d2003-08-20" target="_blank">$B;(5-(B</a>$B!W$h$j(B)
+<div class="COMMENT"> $B!V$J$<%,%9$,8z$+$J$$!*!W!V$=$s$J$3$H26$,CN$k$+!*!WEgK\OBI'%F!<%9%H$r46$8$^$9!#(B</div>
 </li>
 </ul>
 
-<p>言葉の内容はともかく、組み合わせが問題という指摘もございますが、そんなこと俺が知るか！</p>
-<p class="SEP" align="center">⊂⌒~⊃。Д。）⊃</p>
+<p>$B8@MU$NFbMF$O$H$b$+$/!"AH$_9g$o$;$,LdBj$H$$$&;XE&$b$4$6$$$^$9$,!"$=$s$J$3$H26$,CN$k$+!*(B</p>
+<p class="SEP" align="center">$B">"^(B~$B"?!#'%!#!K"?(B</p>
 
 
 <p><table align="left" cellspacing="0" cellpadding="0">
 <tr><td><span class="FIRSTLETTER">
 <a name="2003.08.23.4" href="#2003.08.23.4"
  style="text-decoration:none">A</a></td></tr></table>
-verage 先生が<a href="http://hp.vector.co.jp/authors/VA016875/try19.html#8-16-3" target="_blank">高く評価されている</a>ようなので、MozillaFirebird を VAIO に導入してみました。実際使ってみると、いい感じですね。</p>
+verage $B@h@8$,(B<a href="http://hp.vector.co.jp/authors/VA016875/try19.html#8-16-3" target="_blank">$B9b$/I>2A$5$l$F$$$k(B</a>$B$h$&$J$N$G!"(BMozillaFirebird $B$r(B VAIO $B$KF3F~$7$F$_$^$7$?!#<B:];H$C$F$_$k$H!"$$$$46$8$G$9$M!#(B</p>
 <ul>
-<li>Opera と違って、広告が入らなくて画面が広い。</li>
-<li>起動が確かに速い。</li>
-<li>user.js の「user_pref("browser.linkTarget", 1);」で新規ウインドウのタブ化もばっちり</li>
+<li>Opera $B$H0c$C$F!"9-9p$,F~$i$J$/$F2hLL$,9-$$!#(B</li>
+<li>$B5/F0$,3N$+$KB.$$!#(B</li>
+<li>user.js $B$N!V(Buser_pref("browser.linkTarget", 1);$B!W$G?75,%&%$%s%I%&$N%?%V2=$b$P$C$A$j(B</li>
 </ul>
 
-<p>あと、マウスジェスチャーがあれば、ばっちりなんだけどなぁ。ありましたっけ？</p>
-<p class="SEP" align="center">⊂⌒~⊃。Д。）⊃</p>
+<p>$B$"$H!"%^%&%9%8%'%9%A%c!<$,$"$l$P!"$P$C$A$j$J$s$@$1$I$J$!!#$"$j$^$7$?$C$1!)(B</p>
+<p class="SEP" align="center">$B">"^(B~$B"?!#'%!#!K"?(B</p>
 
 
 <p><table align="left" cellspacing="0" cellpadding="0">
 <tr><td><span class="FIRSTLETTER">
 <a name="2003.08.23.5" href="#2003.08.23.5"
- style="text-decoration:none">急</a></td></tr></table>
-遽、直接コンソールを閲覧できない UNIX マシンで GUI 操作をしなくてはならなくなりまして、<a href="http://www.jcraft.com/wiredx/" target="_blank">Weired-X</a> という Java のX サーバソフトを久しぶりに使ってみました。おぉ、ニューマシンではそれなりに使えるではないですか<sup style="font-size:x-small"><a href="#2003.08.23.5.1" title="以前は MMX Pentium 266MHz でしたからねぇ。重くても仕方あるまい" name="2003.08.23.5.1.">*7</a></sup>。少々、何か画面が乱れがちになりますが。バッチファイルと jar ファイルの二つだけで手軽に使えるので、誰にでも薦められますねぇ。</p>
-<p>まぁ、ワタシの場合、そもそも<a href="http://www.holonlinux.com/products/xon/xon2/" target="_blank">XonWindows2</a> を導入済みなので、理論上は既に X 端末が利用できる環境にあるはずなんですが、なーんでか、kterm を起動しようとしても、拒否されてしまう。普段の行いが悪化してるのか？Weired-X で画面乱れてるのもワタシだけ？</p>
-<p>まぁ、その他のコンソールアプリは、コマンドプロンプトとか rxvt 上から利用できるから、まるまる役に立っていないというわけではないんだけど。う〜ん。</p>
+ style="text-decoration:none">$B5^(B</a></td></tr></table>
+$Bn1!"D>@\%3%s%=!<%k$r1\Mw$G$-$J$$(B UNIX $B%^%7%s$G(B GUI $BA`:n$r$7$J$/$F$O$J$i$J$/$J$j$^$7$F!"(B<a href="http://www.jcraft.com/wiredx/" target="_blank">Weired-X</a> $B$H$$$&(B Java $B$N(BX $B%5!<%P%=%U%H$r5W$7$V$j$K;H$C$F$_$^$7$?!#$*$)!"%K%e!<%^%7%s$G$O$=$l$J$j$K;H$($k$G$O$J$$$G$9$+(B<sup style="font-size:x-small"><a href="#2003.08.23.5.1" title="$B0JA0$O(B MMX Pentium 266MHz $B$G$7$?$+$i$M$'!#=E$/$F$b;EJ}$"$k$^$$(B" name="2003.08.23.5.1.">*7</a></sup>$B!#>/!9!"2?$+2hLL$,Mp$l$,$A$K$J$j$^$9$,!#%P%C%A%U%!%$%k$H(B jar $B%U%!%$%k$NFs$D$@$1$G<j7Z$K;H$($k$N$G!"C/$K$G$bA&$a$i$l$^$9$M$'!#(B</p>
+<p>$B$^$!!"%o%?%7$N>l9g!"$=$b$=$b(B<a href="http://www.holonlinux.com/products/xon/xon2/" target="_blank">XonWindows2</a> $B$rF3F~:Q$_$J$N$G!"M}O@>e$O4{$K(B X $BC<Kv$,MxMQ$G$-$k4D6-$K$"$k$O$:$J$s$G$9$,!"$J!<$s$G$+!"(Bkterm $B$r5/F0$7$h$&$H$7$F$b!"5qH]$5$l$F$7$^$&!#IaCJ$N9T$$$,0-2=$7$F$k$N$+!)(BWeired-X $B$G2hLLMp$l$F$k$N$b%o%?%7$@$1!)(B</p>
+<p>$B$^$!!"$=$NB>$N%3%s%=!<%k%"%W%j$O!"%3%^%s%I%W%m%s%W%H$H$+(B rxvt $B>e$+$iMxMQ$G$-$k$+$i!"$^$k$^$kLr$KN)$C$F$$$J$$$H$$$&$o$1$G$O$J$$$s$@$1$I!#$&!A$s!#(B</p>
 <ul>
-<li><a href="http://www2.gol.com/users/takem/winlin.html" target="_blank">Windows と Linux 両方使う！</a>
-    <div class="COMMENT"> Weired-X , XonWindows2 , デュアルブートによる OS の共存など、上に書いたようなことをする際のノウハウが簡潔にまとめられていて、すばらしきかな。</div>
+<li><a href="http://www2.gol.com/users/takem/winlin.html" target="_blank">Windows $B$H(B Linux $BN>J};H$&!*(B</a>
+    <div class="COMMENT"> Weired-X , XonWindows2 , $B%G%e%"%k%V!<%H$K$h$k(B OS $B$N6&B8$J$I!">e$K=q$$$?$h$&$J$3$H$r$9$k:]$N%N%&%O%&$,4J7i$K$^$H$a$i$l$F$$$F!"$9$P$i$7$-$+$J!#(B</div>
 </li>
-<li><a href="http://jibun.atmarkit.co.jp/ljibun01/column/horiuchi/horiuchi03.html" target="_blank">「やる気」がわいてこないときの対処法〜特効薬は自分の脳の中にあった！〜</a>
-(<a href="http://www.t3.rim.or.jp/~raeva/diary/?200308b&amp;to=200308190#200308190" target="_blank">The diary formerly known as Go ahead make my day.</a>より)
-    <div class="COMMENT"> おぉ、脳！</div>
+<li><a href="http://jibun.atmarkit.co.jp/ljibun01/column/horiuchi/horiuchi03.html" target="_blank">$B!V$d$k5$!W$,$o$$$F$3$J$$$H$-$NBP=hK!!AFC8zLt$O<+J,$NG>$NCf$K$"$C$?!*!A(B</a>
+(<a href="http://www.t3.rim.or.jp/~raeva/diary/?200308b&amp;to=200308190#200308190" target="_blank">The diary formerly known as Go ahead make my day.</a>$B$h$j(B)
+    <div class="COMMENT"> $B$*$)!"G>!*(B</div>
 </li>
-<li><a href="http://pcweb.mycom.co.jp/news/2003/08/19/09.html" target="_blank">新しいTurboLinux「Suzuka」発表 - Linuxを工具から文房具に</a>
-    (<a href="http://slashdot.jp/article.pl?sid=03/08/20/0728254&amp;topic=2&amp;mode=thread" target="_blank">slashdot.jp</a>より)
-    <div class="COMMENT"> 先生！ <a href="#2003.08.17.1">前言</a>を撤回せざるをえません。KDE は格好よかったでした。といいますか、よく考えたら、昔<sup style="font-size:x-small"><a href="#2003.08.23.5.2" title="Sunをデスクトップで使っていた頃" name="2003.08.23.5.2.">*8</a></sup>
-	は fvwm-95 で結構幸せだったなぁ。</div>
+<li><a href="http://pcweb.mycom.co.jp/news/2003/08/19/09.html" target="_blank">$B?7$7$$(BTurboLinux$B!V(BSuzuka$B!WH/I=(B - Linux$B$r9)6q$+$iJ8K<6q$K(B</a>
+    (<a href="http://slashdot.jp/article.pl?sid=03/08/20/0728254&amp;topic=2&amp;mode=thread" target="_blank">slashdot.jp</a>$B$h$j(B)
+    <div class="COMMENT"> $B@h@8!*(B <a href="#2003.08.17.1">$BA08@(B</a>$B$rE12s$;$6$k$r$($^$;$s!#(BKDE $B$O3J9%$h$+$C$?$G$7$?!#$H$$$$$^$9$+!"$h$/9M$($?$i!"@N(B<sup style="font-size:x-small"><a href="#2003.08.23.5.2" title="Sun$B$r%G%9%/%H%C%W$G;H$C$F$$$?:"(B" name="2003.08.23.5.2.">*8</a></sup>
+	$B$O(B fvwm-95 $B$G7k9=9,$;$@$C$?$J$!!#(B</div>
 </li>
-<li><a href="http://bom-ba-ye.com/d.cgi?tcopuranai=2" target="_blank">あなたの１０年後は・・？</a>
-    (どっかから)
-    <div class="COMMENT"> ワタシの10年後は「特別天然記念物」でした。どうやってなるんだろう(笑)</div>
+<li><a href="http://bom-ba-ye.com/d.cgi?tcopuranai=2" target="_blank">$B$"$J$?$N#1#0G/8e$O!&!&!)(B</a>
+    ($B$I$C$+$+$i(B)
+    <div class="COMMENT"> $B%o%?%7$N(B10$BG/8e$O!VFCJLE7A35-G0J*!W$G$7$?!#$I$&$d$C$F$J$k$s$@$m$&(B($B>P(B)</div>
 </li>
-<li><a href="http://sho.tdiary.net/20030820.html" target="_blank">NaverのBOTさらに悪質化</a>
-    <div class="COMMENT"> 目的のためには手段を選ばずだな。</div>
+<li><a href="http://sho.tdiary.net/20030820.html" target="_blank">Naver$B$N(BBOT$B$5$i$K0-<A2=(B</a>
+    <div class="COMMENT"> $BL\E*$N$?$a$K$O<jCJ$rA*$P$:$@$J!#(B</div>
 </li>
 </ul>
 
 <div style="margin-top:5pt">
-<div class="FOOTNOTE"><sup><a name="2003.08.23.5.1" href="#2003.08.23.5.1.">*7</a></sup>以前は MMX Pentium 266MHz でしたからねぇ。重くても仕方あるまい</div>
+<div class="FOOTNOTE"><sup><a name="2003.08.23.5.1" href="#2003.08.23.5.1.">*7</a></sup>$B0JA0$O(B MMX Pentium 266MHz $B$G$7$?$+$i$M$'!#=E$/$F$b;EJ}$"$k$^$$(B</div>
 
-<div class="FOOTNOTE"><sup><a name="2003.08.23.5.2" href="#2003.08.23.5.2.">*8</a></sup>Sunをデスクトップで使っていた頃</div>
+<div class="FOOTNOTE"><sup><a name="2003.08.23.5.2" href="#2003.08.23.5.2.">*8</a></sup>Sun$B$r%G%9%/%H%C%W$G;H$C$F$$$?:"(B</div>
 
 </div>
 <!--section-->
-<H2><A NAME="2003.08.17">スーパーオブジェクト指向大戦FX</A>
-<SMALL>　(2003.08.17)</SMALL></H2>
+<H2><A NAME="2003.08.17">$B%9!<%Q!<%*%V%8%'%/%H;X8~Bg@o(BFX</A>
+<SMALL>$B!!(B(2003.08.17)</SMALL></H2>
 
 
 
 <p><table align="left" cellspacing="0" cellpadding="0">
 <tr><td><span class="FIRSTLETTER">
 <a name="2003.08.17.1" href="#2003.08.17.1"
- style="text-decoration:none">ア</a></td></tr></table>
-マグラマ雑記<a href="http://hp.vector.co.jp/authors/VA016875/try19.html#8-16-1" target="_blank">継承 vs 委譲</a>より「<cite>3階層以上の継承を使うとツライ感じです</cite>」。ごもっとも。Ruby の作者まつもとゆきひろ氏も著書にて「継承は最後の武器だ」とおっしゃられており、その意図が<a href="http://www.rubyist.net/~matz/?date=20030806" target="_blank">Matzにっき</a>で語られていますね。</p>
-<p>委譲とか、層化という単語の意味が分からなかったので、<a href="http://www.netlaputa.ne.jp/~hijk/study/oo/ooglossary.html" target="_blank">オブジェクト指向用語集</a>で調べてみました。委譲は要はプロキシーなオブジェクトを作ることですか<sup style="font-size:x-small"><a href="#2003.08.17.1.1" title="デリケーションとプロキシーって言葉の意味が微妙に違うように記憶してますが、それはおいといて" name="2003.08.17.1.1.">*9</a></sup>。面倒ですが、後の憂いが少なそうな方法ですね。層化は載ってないですね…ググっても出てきません。新語なのかな。語感から、なんとなく、Java の interface を想像しますが、どうなんでしょうかね。</p>
+ style="text-decoration:none">$B%"(B</a></td></tr></table>
+$B%^%0%i%^;(5-(B<a href="http://hp.vector.co.jp/authors/VA016875/try19.html#8-16-1" target="_blank">$B7Q>5(B vs $B0Q>y(B</a>$B$h$j!V(B<cite>3$B3,AX0J>e$N7Q>5$r;H$&$H%D%i%$46$8$G$9(B</cite>$B!W!#$4$b$C$H$b!#(BRuby $B$N:n<T$^$D$b$H$f$-$R$m;a$bCx=q$K$F!V7Q>5$O:G8e$NIp4o$@!W$H$*$C$7$c$i$l$F$*$j!"$=$N0U?^$,(B<a href="http://www.rubyist.net/~matz/?date=20030806" target="_blank">Matz$B$K$C$-(B</a>$B$G8l$i$l$F$$$^$9$M!#(B</p>
+<p>$B0Q>y$H$+!"AX2=$H$$$&C18l$N0UL#$,J,$+$i$J$+$C$?$N$G!"(B<a href="http://www.netlaputa.ne.jp/~hijk/study/oo/ooglossary.html" target="_blank">$B%*%V%8%'%/%H;X8~MQ8l=8(B</a>$B$GD4$Y$F$_$^$7$?!#0Q>y$OMW$O%W%m%-%7!<$J%*%V%8%'%/%H$r:n$k$3$H$G$9$+(B<sup style="font-size:x-small"><a href="#2003.08.17.1.1" title="$B%G%j%1!<%7%g%s$H%W%m%-%7!<$C$F8@MU$N0UL#$,HyL/$K0c$&$h$&$K5-21$7$F$^$9$,!"$=$l$O$*$$$H$$$F(B" name="2003.08.17.1.1.">*9</a></sup>$B!#LLE]$G$9$,!"8e$NM+$$$,>/$J$=$&$JJ}K!$G$9$M!#AX2=$O:\$C$F$J$$$G$9$M!D%0%0$C$F$b=P$F$-$^$;$s!#?78l$J$N$+$J!#8l46$+$i!"$J$s$H$J$/!"(BJava $B$N(B interface $B$rA[A|$7$^$9$,!"$I$&$J$s$G$7$g$&$+$M!#(B</p>
 <div style="margin-top:5pt">
-<div class="FOOTNOTE"><sup><a name="2003.08.17.1.1" href="#2003.08.17.1.1.">*9</a></sup>デリケーションとプロキシーって言葉の意味が微妙に違うように
-記憶してますが、それはおいといて</div>
+<div class="FOOTNOTE"><sup><a name="2003.08.17.1.1" href="#2003.08.17.1.1.">*9</a></sup>$B%G%j%1!<%7%g%s$H%W%m%-%7!<$C$F8@MU$N0UL#$,HyL/$K0c$&$h$&$K(B
+$B5-21$7$F$^$9$,!"$=$l$O$*$$$H$$$F(B</div>
 
 </div>
-<p class="SEP" align="center">⊂⌒~⊃。Д。）⊃</p>
+<p class="SEP" align="center">$B">"^(B~$B"?!#'%!#!K"?(B</p>
 
 
 <p><table align="left" cellspacing="0" cellpadding="0">
 <tr><td><span class="FIRSTLETTER">
 <a name="2003.08.17.2" href="#2003.08.17.2"
- style="text-decoration:none">さ</a></td></tr></table>
-らに<a href="http://hp.vector.co.jp/authors/VA016875/try19.html#8-16-2" target="_blank">IDEを使うという事</a>より「<cite>IDEがあるからといって極端に効率は向上しない、が、いい経験にはなる</cite>」φ（。。）.oＯ（暇な時に試してみよう）<sup style="font-size:x-small"><a href="#2003.08.17.2.1" title="暇な時など永遠に来ない罠" name="2003.08.17.2.1.">*10</a></sup>
+ style="text-decoration:none">$B$5(B</a></td></tr></table>
+$B$i$K(B<a href="http://hp.vector.co.jp/authors/VA016875/try19.html#8-16-2" target="_blank">IDE$B$r;H$&$H$$$&;v(B</a>$B$h$j!V(B<cite>IDE$B$,$"$k$+$i$H$$$C$F6KC<$K8zN($O8~>e$7$J$$!"$,!"$$$$7P83$K$O$J$k(B</cite>$B!W&U!J!#!#!K(B.o$B#O!J2K$J;~$K;n$7$F$_$h$&!K(B<sup style="font-size:x-small"><a href="#2003.08.17.2.1" title="$B2K$J;~$J$I1J1s$KMh$J$$f+(B" name="2003.08.17.2.1.">*10</a></sup>
 
 </p>
-<p>「<cite>Unix系列のアプリのGUIってちょっちダサくない?</cite>」う〜ん、ワタクシも何となくそんな気がしないでもないっす。しかし、MacOSX 上のアプリであれば…。はっ、あれは UNIX ではなく BSD か<em>(そういう問題ではない)</em>!
+<p>$B!V(B<cite>Unix$B7ONs$N%"%W%j$N(BGUI$B$C$F$A$g$C$A%@%5$/$J$$(B?</cite>$B!W$&!A$s!"%o%?%/%7$b2?$H$J$/$=$s$J5$$,$7$J$$$G$b$J$$$C$9!#$7$+$7!"(BMacOSX $B>e$N%"%W%j$G$"$l$P!D!#$O$C!"$"$l$O(B UNIX $B$G$O$J$/(B BSD $B$+(B<em>($B$=$&$$$&LdBj$G$O$J$$(B)</em>!
 
 </p>
 <ul>
-<li><b class="doken">BOOK</b> <a href="http://www.amazon.co.jp/exec/obidos/ASIN/4150307326/ref=sr_aps_d_1_1/qid=1061094669/250-5624041-9673804" target="_blank">グイン・サーガ 91 魔宮の攻防</a>
-    <div class="COMMENT"> 月曜に買ったのに、読めたのは次の週の日曜日。やれやれ。</div>
+<li><b class="doken">BOOK</b> <a href="http://www.amazon.co.jp/exec/obidos/ASIN/4150307326/ref=sr_aps_d_1_1/qid=1061094669/250-5624041-9673804" target="_blank">$B%0%$%s!&%5!<%,(B 91 $BKb5\$N96KI(B</a>
+    <div class="COMMENT"> $B7nMK$KGc$C$?$N$K!"FI$a$?$N$O<!$N=5$NF|MKF|!#$d$l$d$l!#(B</div>
 </li>
 </ul>
 
@@ -924,12 +924,12 @@ verage 先生が<a href="http://hp.vector.co.jp/authors/VA016875/try19.html#8-16
 
 
 <div style="margin-top:5pt">
-<div class="FOOTNOTE"><sup><a name="2003.08.17.2.1" href="#2003.08.17.2.1.">*10</a></sup>暇な時など永遠に来ない罠</div>
+<div class="FOOTNOTE"><sup><a name="2003.08.17.2.1" href="#2003.08.17.2.1.">*10</a></sup>$B2K$J;~$J$I1J1s$KMh$J$$f+(B</div>
 
 </div>
 <!--section-->
-<H2><A NAME="2003.08.16">赤い思想の仮装OS/2V3</A>
-<SMALL>　(2003.08.16)</SMALL></H2>
+<H2><A NAME="2003.08.16">$B@V$$;WA[$N2>Au(BOS/2V3</A>
+<SMALL>$B!!(B(2003.08.16)</SMALL></H2>
 
 
 
@@ -937,101 +937,101 @@ verage 先生が<a href="http://hp.vector.co.jp/authors/VA016875/try19.html#8-16
 <tr><td><span class="FIRSTLETTER">
 <a name="2003.08.16.1" href="#2003.08.16.1"
  style="text-decoration:none">V</a></td></tr></table>
-irtualPC 体験版を試してみました。</p>
-<p>最初、<a href="http://www.connectix-japan.com/products/vpc5w.html" target="_blank">Connectix社のページ</a>からダウンロードしようとしたのですが、何故かダウンロードページのリンクが切れていました。いろいろ探してみたところ、<a href="http://www.microsoft.com/windowsxp/virtualpc/" target="_blank">Microsoft社にダウンロードページ</a>
-が設置されていることを発見。そういえば、Microsoft 社に買収か譲渡されたのでしたね。</p>
-<p>元のページではユーザ登録しなくては体験版のダウンロードができなかったようですが、MSのページでは、期間限定(〜9/27まで)のシリアル番号も公開されており、気軽にダウンロードできます。やるな、ブライト。<!-- VPT5-1181-2302-9277-6447.(9/27までの試用シリアル番号) -->
+irtualPC $BBN83HG$r;n$7$F$_$^$7$?!#(B</p>
+<p>$B:G=i!"(B<a href="http://www.connectix-japan.com/products/vpc5w.html" target="_blank">Connectix$B<R$N%Z!<%8(B</a>$B$+$i%@%&%s%m!<%I$7$h$&$H$7$?$N$G$9$,!"2?8N$+%@%&%s%m!<%I%Z!<%8$N%j%s%/$,@Z$l$F$$$^$7$?!#$$$m$$$mC5$7$F$_$?$H$3$m!"(B<a href="http://www.microsoft.com/windowsxp/virtualpc/" target="_blank">Microsoft$B<R$K%@%&%s%m!<%I%Z!<%8(B</a>
+$B$,@_CV$5$l$F$$$k$3$H$rH/8+!#$=$&$$$($P!"(BMicrosoft $B<R$KGc<}$+>yEO$5$l$?$N$G$7$?$M!#(B</p>
+<p>$B85$N%Z!<%8$G$O%f!<%6EPO?$7$J$/$F$OBN83HG$N%@%&%s%m!<%I$,$G$-$J$+$C$?$h$&$G$9$,!"(BMS$B$N%Z!<%8$G$O!"4|4V8BDj(B($B!A(B9/27$B$^$G(B)$B$N%7%j%"%kHV9f$b8x3+$5$l$F$*$j!"5$7Z$K%@%&%s%m!<%I$G$-$^$9!#$d$k$J!"%V%i%$%H!#(B<!-- VPT5-1181-2302-9277-6447.(9/27$B$^$G$N;nMQ%7%j%"%kHV9f(B) -->
 
 </p>
-<p>さて、ダウンロードすると、Virtual PC 自体は比較的簡単にインストールできました。新規PC環境を作るのも簡単。メモリも現在のマシンは 700MB あるので、その 1/10 もあてがえば充分です。</p>
-<p>次に行うのは、いうまでもなく OS/2 Warp 4.52 の仮想 PC へのインストール。だが、しかし、フロッピー３枚目を入れ替えて、CD-ROM を読み出したところで…</p>
+<p>$B$5$F!"%@%&%s%m!<%I$9$k$H!"(BVirtual PC $B<+BN$OHf3SE*4JC1$K%$%s%9%H!<%k$G$-$^$7$?!#?75,(BPC$B4D6-$r:n$k$N$b4JC1!#%a%b%j$b8=:_$N%^%7%s$O(B 700MB $B$"$k$N$G!"$=$N(B 1/10 $B$b$"$F$,$($P=<J,$G$9!#(B</p>
+<p>$B<!$K9T$&$N$O!"$$$&$^$G$b$J$/(B OS/2 Warp 4.52 $B$N2>A[(B PC $B$X$N%$%s%9%H!<%k!#$@$,!"$7$+$7!"%U%m%C%T!<#3KgL\$rF~$lBX$($F!"(BCD-ROM $B$rFI$_=P$7$?$H$3$m$G!D(B</p>
 <div align="center">
     <img src="./n09.files/OS2-install-red-s.png" />
 </div>
 
 
-<p>くっ、これまでか<sup style="font-size:x-small"><a href="#2003.08.16.1.1" title="あっさりあきらめたように見えますが、4,5回最初からやり直した上での断念。" name="2003.08.16.1.1.">*11</a></sup>。<a href="http://www.hmr.ne.jp/yakata/my_room/jikken/vpc_trial/vpc_trial.html" target="_blank">うまくいったというお話</a>もあるのになぁ…<sup style="font-size:x-small"><a href="#2003.08.16.1.2" title="一応、ハードディスクを FDISK や FORMAT したりもしたんですがねぇ…。とほほ" name="2003.08.16.1.2.">*12</a></sup>。</p>
+<p>$B$/$C!"$3$l$^$G$+(B<sup style="font-size:x-small"><a href="#2003.08.16.1.1" title="$B$"$C$5$j$"$-$i$a$?$h$&$K8+$($^$9$,!"(B4,5$B2s:G=i$+$i$d$jD>$7$?>e$G$NCGG0!#(B" name="2003.08.16.1.1.">*11</a></sup>$B!#(B<a href="http://www.hmr.ne.jp/yakata/my_room/jikken/vpc_trial/vpc_trial.html" target="_blank">$B$&$^$/$$$C$?$H$$$&$*OC(B</a>$B$b$"$k$N$K$J$!!D(B<sup style="font-size:x-small"><a href="#2003.08.16.1.2" title="$B0l1~!"%O!<%I%G%#%9%/$r(B FDISK $B$d(B FORMAT $B$7$?$j$b$7$?$s$G$9$,$M$'!D!#$H$[$[(B" name="2003.08.16.1.2.">*12</a></sup>$B!#(B</p>
 <div style="margin-top:5pt">
-<div class="FOOTNOTE"><sup><a name="2003.08.16.1.1" href="#2003.08.16.1.1.">*11</a></sup>あっさりあきらめたように見えますが、4,5回最初からやり直した上での断念。</div>
+<div class="FOOTNOTE"><sup><a name="2003.08.16.1.1" href="#2003.08.16.1.1.">*11</a></sup>$B$"$C$5$j$"$-$i$a$?$h$&$K8+$($^$9$,!"(B4,5$B2s:G=i$+$i$d$jD>$7$?>e$G$NCGG0!#(B</div>
 
-<div class="FOOTNOTE"><sup><a name="2003.08.16.1.2" href="#2003.08.16.1.2.">*12</a></sup>一応、ハードディスクを FDISK や FORMAT したりもしたんですがねぇ…。
-とほほ</div>
+<div class="FOOTNOTE"><sup><a name="2003.08.16.1.2" href="#2003.08.16.1.2.">*12</a></sup>$B0l1~!"%O!<%I%G%#%9%/$r(B FDISK $B$d(B FORMAT $B$7$?$j$b$7$?$s$G$9$,$M$'!D!#(B
+$B$H$[$[(B</div>
 
 </div>
-<p class="SEP" align="center">⊂⌒~⊃。Д。）⊃</p>
+<p class="SEP" align="center">$B">"^(B~$B"?!#'%!#!K"?(B</p>
 
 
 <p><table align="left" cellspacing="0" cellpadding="0">
 <tr><td><span class="FIRSTLETTER">
 <a name="2003.08.16.2" href="#2003.08.16.2"
- style="text-decoration:none">＜</a></td></tr></table>
-ＮＡＯ＞さんのところで<a href="http://hpcgi1.nifty.com/~naotosi/zatubun.pl?s=9&amp;b=90" target="_blank">勝手に仮登録されたというお話</a>がありましたが、ワタシは出張中に仮登録だけでなく、本登録まで勝手にされてました。</p>
+ style="text-decoration:none">$B!c(B</a></td></tr></table>
+$B#N#A#O!d$5$s$N$H$3$m$G(B<a href="http://hpcgi1.nifty.com/~naotosi/zatubun.pl?s=9&amp;b=90" target="_blank">$B>!<j$K2>EPO?$5$l$?$H$$$&$*OC(B</a>$B$,$"$j$^$7$?$,!"%o%?%7$O=PD%Cf$K2>EPO?$@$1$G$J$/!"K\EPO?$^$G>!<j$K$5$l$F$^$7$?!#(B</p>
 <pre style="color:silver;font-size:x-small;margin-left:2em"
->☆　総合ビジネス情報誌【世界情報発信倶楽部】より　☆
+>$B!y!!Am9g%S%8%M%9>pJs;o!Z@$3&>pJsH/?.6f3ZIt![$h$j!!!y(B
 ****************************************************
-　
-この度は『世界情報発信倶楽部』『世界情報発信倶楽部 BBS掲示板』
-より購読登録頂き、誠に有り難うございます。
-　
-登録されたアドレスはこちらです。
-E-mail　＝　xxxxxxxx@xxxxx.xx.xx
-　
-★この登録に心当たりの無い場合や購読を解除したい場合は、
-お手数ではございますが、http://e5.wingmailer.com/wingmailer/mr.cgi?uid=xxxx&amp;ctl=del&amp;email=xxxxxxxx@xxxxx.xx.xx で解除ができます。
-このメールを返信いただいても解除出来ません。m(_ _)m</pre>
+$B!!(B
+$B$3$NEY$O!X@$3&>pJsH/?.6f3ZIt!Y!X@$3&>pJsH/?.6f3ZIt(B BBS$B7G<(HD!Y(B
+$B$h$j9XFIEPO?D:$-!"@?$KM-$jFq$&$4$6$$$^$9!#(B
+$B!!(B
+$BEPO?$5$l$?%"%I%l%9$O$3$A$i$G$9!#(B
+E-mail$B!!!a!!(Bxxxxxxxx@xxxxx.xx.xx
+$B!!(B
+$B!z$3$NEPO?$K?4Ev$?$j$NL5$$>l9g$d9XFI$r2r=|$7$?$$>l9g$O!"(B
+$B$*<j?t$G$O$4$6$$$^$9$,!"(Bhttp://e5.wingmailer.com/wingmailer/mr.cgi?uid=xxxx&amp;ctl=del&amp;email=xxxxxxxx@xxxxx.xx.xx $B$G2r=|$,$G$-$^$9!#(B
+$B$3$N%a!<%k$rJV?.$$$?$@$$$F$b2r=|=PMh$^$;$s!#(Bm(_ _)m</pre>
 
 
-<p>で、その１時間後くらいに届いたメール</p>
+<p>$B$G!"$=$N#1;~4V8e$/$i$$$KFO$$$?%a!<%k(B</p>
 <pre style="color:silver;font-size:x-small;margin-left:2em"
->☆　総合ビジネス情報誌【世界情報発信倶楽部】より　☆
+>$B!y!!Am9g%S%8%M%9>pJs;o!Z@$3&>pJsH/?.6f3ZIt![$h$j!!!y(B
 ****************************************************
-　
-この度は『世界情報発信倶楽部』』『世界情報発信倶楽部 BBS掲示板』
-より購読登録頂き、誠に有り難うございました。
-一括投稿サイトからの投稿は代理登録させていただきました。
-　
-登録されたアドレスはこちらです。
-E-mail　＝　xxxxxxxx@xxxxx.xx.xx
-　
-★この登録に心当たりの無い場合や購読を解除したい場合は、
-お手数ではございますが、http://wsbn.jp/で解除ができます。
-このメールを返信いただいても解除出来ません。m(_ _)m</pre>
+$B!!(B
+$B$3$NEY$O!X@$3&>pJsH/?.6f3ZIt!Y!Y!X@$3&>pJsH/?.6f3ZIt(B BBS$B7G<(HD!Y(B
+$B$h$j9XFIEPO?D:$-!"@?$KM-$jFq$&$4$6$$$^$7$?!#(B
+$B0l3gEj9F%5%$%H$+$i$NEj9F$OBeM}EPO?$5$;$F$$$?$@$-$^$7$?!#(B
+$B!!(B
+$BEPO?$5$l$?%"%I%l%9$O$3$A$i$G$9!#(B
+E-mail$B!!!a!!(Bxxxxxxxx@xxxxx.xx.xx
+$B!!(B
+$B!z$3$NEPO?$K?4Ev$?$j$NL5$$>l9g$d9XFI$r2r=|$7$?$$>l9g$O!"(B
+$B$*<j?t$G$O$4$6$$$^$9$,!"(Bhttp://wsbn.jp/$B$G2r=|$,$G$-$^$9!#(B
+$B$3$N%a!<%k$rJV?.$$$?$@$$$F$b2r=|=PMh$^$;$s!#(Bm(_ _)m</pre>
 
 
-<p>ホントお手数だ。</p>
+<p>$B%[%s%H$*<j?t$@!#(B</p>
 <ul>
-<li><a href="http://www.geocities.co.jp/Playtown-Domino/6885/jo4top.html" target="_blank">鋼鉄の街：ジョジョ４コマ</a>
-    (<a href="http://www.otsune.com/diary/2003/08/15.html#2003081518" target="_blank">void GraphicWizardsLair(void);//</a>より)
-    <div class="COMMENT"> すばらしい。<a href="http://www.geocities.co.jp/Playtown-Domino/6885/manga71.htm" target="_blank">キャプテントーマスな DIO</a>がサイコーでございます。</div>
+<li><a href="http://www.geocities.co.jp/Playtown-Domino/6885/jo4top.html" target="_blank">$B9]E4$N39!'%8%g%8%g#4%3%^(B</a>
+    (<a href="http://www.otsune.com/diary/2003/08/15.html#2003081518" target="_blank">void GraphicWizardsLair(void);//</a>$B$h$j(B)
+    <div class="COMMENT"> $B$9$P$i$7$$!#(B<a href="http://www.geocities.co.jp/Playtown-Domino/6885/manga71.htm" target="_blank">$B%-%c%W%F%s%H!<%^%9$J(B DIO</a>$B$,%5%$%3!<$G$4$6$$$^$9!#(B</div>
 </li>
-<li><a href="http://www.tohoku.ac.jp/TAINS/news/st-news-12/3238.html" target="_blank">パソコン端末を使った図形表示</a>
-    (<a href="http://pc.2ch.net/test/read.cgi/linux/1012915309/" target="_blank">2ch:Linux板</a>より)
-    <div class="COMMENT"> TeraTerm で GNUPLOT のグラフを描けるなんて、知らなかったよー。set term vttek ですか。大学時代に知ってたらなぁ。<em>(今でも、Windows の GNUPLOT のグラフを MicrosoftWord に貼り付けているのは秘密だ!)</em></div>
+<li><a href="http://www.tohoku.ac.jp/TAINS/news/st-news-12/3238.html" target="_blank">$B%Q%=%3%sC<Kv$r;H$C$??^7AI=<((B</a>
+    (<a href="http://pc.2ch.net/test/read.cgi/linux/1012915309/" target="_blank">2ch:Linux$BHD(B</a>$B$h$j(B)
+    <div class="COMMENT"> TeraTerm $B$G(B GNUPLOT $B$N%0%i%U$rIA$1$k$J$s$F!"CN$i$J$+$C$?$h!<!#(Bset term vttek $B$G$9$+!#Bg3X;~Be$KCN$C$F$?$i$J$!!#(B<em>($B:#$G$b!"(BWindows $B$N(B GNUPLOT $B$N%0%i%U$r(B MicrosoftWord $B$KE=$jIU$1$F$$$k$N$OHkL)$@(B!)</em></div>
 </li>
-<li><a href="http://www.geocities.co.jp/Playtown-Denei/4192/ttwc.html" target="_blank">なんでもタブ化計画 TeraTermWindowChanger</a>
-    <div class="COMMENT"> 前にもリンク張ったけど、テラタームつながりということで。</div>
+<li><a href="http://www.geocities.co.jp/Playtown-Denei/4192/ttwc.html" target="_blank">$B$J$s$G$b%?%V2=7W2h(B TeraTermWindowChanger</a>
+    <div class="COMMENT"> $BA0$K$b%j%s%/D%$C$?$1$I!"%F%i%?!<%`$D$J$,$j$H$$$&$3$H$G!#(B</div>
 </li>
-<li><a href="http://www.memn0ck.com/airh/" target="_blank">AirH"完全マニュアル</a>
-    <div class="COMMENT"> 今月は長期出張で AirH" は大活躍です。</div>
+<li><a href="http://www.memn0ck.com/airh/" target="_blank">AirH"$B40A4%^%K%e%"%k(B</a>
+    <div class="COMMENT"> $B:#7n$OD94|=PD%$G(B AirH" $B$OBg3hLv$G$9!#(B</div>
 </li>
 </ul>
 
 
 <!--section-->
-<!--index:2003.09.17:神聖再帰句探偵団-->
-<!--index:2003.09.14:腐ったプログラムサイトの方程式-->
-<!--index:2003.09.11:プラズマX11-->
-<!--index:2003.09.07:ヤフーとメルコ-->
+<!--index:2003.09.17:$B?@@;:F5"6gC5DeCD(B-->
+<!--index:2003.09.14:$BIe$C$?%W%m%0%i%`%5%$%H$NJ}Dx<0(B-->
+<!--index:2003.09.11:$B%W%i%:%^(BX11-->
+<!--index:2003.09.07:$B%d%U!<$H%a%k%3(B-->
 <!--index:2003.09.01:Beatiful Programmer-->
-<!--index:2003.08.31:かえってきた仮想OS/2-->
-<!--index:2003.08.30:ヒマイノリティーリポート-->
-<!--index:2003.08.29:謀ったなchar！-->
-<!--index:2003.08.28:塹壕-->
-<!--index:2003.08.26:千度滅入る-->
-<!--index:2003.08.25:めぐりあい奈良-->
-<!--index:2003.08.24:ブラウザ忍法火の鳥！-->
-<!--index:2003.08.23:おぉ、脳-->
-<!--index:2003.08.17:スーパーオブジェクト指向大戦FX-->
-<!--index:2003.08.16:赤い思想の仮装OS/2V3-->
+<!--index:2003.08.31:$B$+$($C$F$-$?2>A[(BOS/2-->
+<!--index:2003.08.30:$B%R%^%$%N%j%F%#!<%j%]!<%H(B-->
+<!--index:2003.08.29:$BKE$C$?$J(Bchar$B!*(B-->
+<!--index:2003.08.28:$BTO9h(B-->
+<!--index:2003.08.26:$B@iEYLGF~$k(B-->
+<!--index:2003.08.25:$B$a$0$j$"$$F`NI(B-->
+<!--index:2003.08.24:$B%V%i%&%6G&K!2P$ND;!*(B-->
+<!--index:2003.08.23:$B$*$)!"G>(B-->
+<!--index:2003.08.17:$B%9!<%Q!<%*%V%8%'%/%H;X8~Bg@o(BFX-->
+<!--index:2003.08.16:$B@V$$;WA[$N2>Au(BOS/2V3-->
 </body>
 </HTML>
