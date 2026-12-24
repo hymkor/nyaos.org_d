@@ -28,5 +28,8 @@ docs:
 files:
 	for /D %%I in ($(MDDIR)\*.files) do xcopy "%%~I" "$(HTMLDIR)\%%~nI.files" /E /Y /Q
 
+monjoe:
+	robocopy "$(CURDIR)\orig\monjoe" "$(HTMLDIR)\monjoe\." /E
+
 .PHONY: dist doc docs
 .SUFFIXES: .md .html
