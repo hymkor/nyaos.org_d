@@ -5,7 +5,7 @@
 ### 移転
 
 
-独自文法で書くのもしんどくなってきたので、続きは [markdowned_wifky&#x0020;で書いた方にて](http://nyaos.org/md/)
+独自文法で書くのもしんどくなってきたので、続きは [markdowned_wifky&#x0020;で書いた方にて](https://hymkor.github.io/nyaos.org_md/)
 ## (2015.07.15) 1118
 
 <!-- source: 8223031353e20373e21353920213131383 -->
